@@ -1,0 +1,13 @@
+# Keep archived sources, logs and certificates byte-identical on checkout.
+* -text
+*.pdf binary
+*.npz binary
+*.wav binary
+*.png binary
+*.jpg binary
+*.wl linguist-language=Mathematica
+*.wlout linguist-generated=true
+*.log linguist-generated=true
+**/frozen_sources/** linguist-vendored=true
+**/peer_review/*_snapshot/** linguist-vendored=true
+**/peer_review/pre_final_revision/** linguist-vendored=true
