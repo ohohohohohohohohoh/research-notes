@@ -4,7 +4,12 @@
 
 **Working drafts.** These notes include conjectures, counterexamples and numerical evidence alongside analytical arguments. Some preparation and checking involved AI assistance. Simulated reviews are internal exercises. No claim of publication or independent peer review is made.
 
-For an English introduction, start with the [beam splitter manuscript](drafts/optics/beam_splitter_zeros/manuscript.pdf) or the [Wigner negativity letter](drafts/phase_space/publication/main.pdf) and its [supplement](drafts/phase_space/publication/supplement.pdf). Most project guides are in Chinese.
+Wenrui Ma’s [quantum optics page](https://wenrui-ma-quantum-optics.wenruima247.chatgpt.site/) links to two working manuscripts with abstracts, PDFs, BibTeX and reproduction files.
+
+- [Counting exact dark outputs of a fixed beam splitter](https://wenrui-ma-quantum-optics.wenruima247.chatgpt.site/beam-splitter/)
+- [Universal Scaling and Singular Limits of Wigner Negativity Near Coherent States](https://wenrui-ma-quantum-optics.wenruima247.chatgpt.site/wigner-negativity/)
+
+In both reproduction packages, the MIT License covers original code and CC BY 4.0 covers original data and documentation. These licenses exclude the manuscripts and supplemental proofs. Most project guides are in Chinese.
 
 ## Optics and measurement
 

@@ -4,6 +4,8 @@
 
 这里收录 16 个研究专题的手稿、计算脚本、数据证书、反例和未解决的问题。**所有研究均以草稿公开。** 部分推导、代码和审阅记录有 AI 协助，模拟评审仅供自查。各项结果的适用范围以对应稿件为准。
 
+Wenrui Ma 的两篇量子光学草稿各有独立页面。[固定分束器的暗输出](https://wenrui-ma-quantum-optics.wenruima247.chatgpt.site/beam-splitter/)和[相干态附近的 Wigner 负性](https://wenrui-ma-quantum-optics.wenruima247.chatgpt.site/wigner-negativity/)均提供中英文概要、PDF、BibTeX 和复现包。两份复现包中的原创代码采用 MIT 许可，数据与说明采用 CC BY 4.0。授权范围不含论文与补充证明。
+
 ## 从一个问题开始
 
 - **两段都能接上，为什么整条路径走不通？** [机器人动作拼接](drafts/computation/action_chunk_stitching/)的 2 cm 算例里，左、右两处接缝分别能匹配 19 对和 16 对，一起安排却只能得到 11 条完整路径。
