@@ -1,0 +1,59 @@
+{
+  "six": {
+    "binary_cuts_equal": 31,
+    "three_prices": [
+      4,
+      5
+    ]
+  },
+  "cn_fit": {
+    "binary": 1103,
+    "ternary": 1128,
+    "total": 2231,
+    "readings_sha256": "21a194ffdb188603036be30314dc38de79b78ac96b2dad983c7cfda55eff30bb",
+    "sites": 16,
+    "distinct": 287,
+    "requests": 4096,
+    "nonadaptive": 65519
+  },
+  "cn_test": {
+    "binary": 1115,
+    "ternary": 1126,
+    "total": 2241,
+    "readings_sha256": "26dd0627d7ddd04572670945aa26c6aaea0c55b6c0401dbaad175bf6f40ef0c8",
+    "sites": 16,
+    "distinct": 295,
+    "requests": 4096,
+    "nonadaptive": 65519
+  },
+  "code": {
+    "binary": 345,
+    "ternary": 413,
+    "total": 758,
+    "readings_sha256": "f94cf70ce87a516243243efaa3d462e9178a77917aace54c9cfbeba529dc59eb",
+    "sites": 16,
+    "distinct": 90,
+    "requests": 3075,
+    "nonadaptive": 65519
+  },
+  "single": {
+    "binary": 700,
+    "ternary": 933,
+    "total": 1633,
+    "readings_sha256": "5010c32e0bf7e6036a8fe15d8827e32d85eee387743eabb0764ba5ee43d0b618",
+    "sites": 16,
+    "distinct": 272,
+    "requests": 1385,
+    "nonadaptive": 65519
+  },
+  "full": {
+    "binary": 10125,
+    "ternary": 11942,
+    "total": 22067,
+    "readings_sha256": "02d5f5713d068ca89bf962ceef90235605cf7d13a45ecb6218a15805952a20d4",
+    "sites": 128,
+    "distinct": 669,
+    "requests": 4096,
+    "potential_eight_sets": 1429702652400
+  }
+}

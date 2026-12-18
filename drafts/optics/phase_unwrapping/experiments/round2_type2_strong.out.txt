@@ -1,0 +1,15 @@
+15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)
+Facet orbit representatives and sizes: {{1, 2}, {3, 12}}
+Outer facet 1 checked 100
+Outer facet 1 checked 200
+Outer facet 1 checked 300
+Outer facet 1 checked 400
+Outer facet 1 checked 500
+Excluded all 560 sorted triples against outer facet 1
+Outer facet 3 checked 100
+Outer facet 3 checked 200
+Outer facet 3 checked 300
+Outer facet 3 checked 400
+Outer facet 3 checked 500
+Excluded all 560 sorted triples against outer facet 3
+Type II impossible even when pair sums are allowed anywhere in K.

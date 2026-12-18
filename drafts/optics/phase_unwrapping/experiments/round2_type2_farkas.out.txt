@@ -1,0 +1,5 @@
+15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)
+Checked covering facet permutations: 12
+Checked full rational coefficient/constant certificate: 1120
+Largest denominator present: 32
+All Type II exterior cases excluded by exact linear inequalities.

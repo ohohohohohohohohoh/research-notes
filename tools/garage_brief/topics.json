@@ -1,0 +1,25 @@
+{
+  "subjects":{
+    "西班牙":["西班牙","spain","spanish","spaniards","espanha"],
+    "以色列":["以色列","israeli","israel","netanyahu","eisenkot"],
+    "也门":["也门","葉門","也門","yemen","houthi","青年運動","胡塞"],
+    "巴基斯坦":["巴基斯坦","pakistan","paquistão"],
+    "瑞士":["瑞士","swiss","switzerland","suíça"],
+    "台湾":["台湾","台灣","臺灣","taiwan"],
+    "南苏丹":["南苏丹","南蘇丹","south sudan","sudão do sul"],
+    "巴西":["巴西","brazil","brasil"],
+    "美国":["美国","美國","united states","u.s.","estados unidos"],
+    "欧洲央行":["欧洲央行","歐洲央行","欧洲中央银行","ecb","european central bank"],
+    "麻疹":["麻疹","measles","sarampo"],
+    "埃博拉":["埃博拉","伊波拉","ebola"],
+    "马尔维纳斯群岛":["falkland","sea lion","malvinas","马尔维纳斯","馬爾維納斯","福克兰","福克蘭"]
+  },
+  "actions":{
+    "选举或公投":["选举","選舉","大选","大選","公投","投票","election","votes","referendum","eleição","eleições"],
+    "组阁谈判":["组阁","組閣","组建政府","組建政府","unity talks","coalition talks","rotation deal","government talks"],
+    "派遣部队":["派兵","驻军","駐軍","sends troops","deploys troops","envia tropas"],
+    "卫生指标":["死亡","疫苗","接种","接種","deaths","vaccine","vaccination","vacina","mortes"],
+    "油气与裁定":["钻探","鑽探","油田","石油","法庭","drilling","oil","tribunal","petróleo"],
+    "利率决议":["利率","降息","加息","interest rates","rate cut","rate hike","juros"]
+  }
+}

@@ -1,0 +1,10 @@
+Independently generated orbit set equals mix_orbits_U3.csv of size 1517
+Exact projection counts: [('constant or opposing bounds', 581), ('empty after projection', 234), ('feasible at parameter endpoint 0 only', 657), ('feasible at parameter endpoint 1 only', 2), ('inconsistent contact equations', 22), ('nonempty in (0,1), free dimension 3', 18), ('nonempty in (0,1), free dimension 4', 3)]
+Distinct vertex sets: 7 all contained in one five-vertex set
+Maximal cells: [[1, 2, 3, 2, 1, 5, 4], [1, 2, 3, 2, 1, 5, 10], [1, 2, 3, 2, 1, 11, 10]]
+Five vertices of the common maximal cell:
+('0', '-2', '0', '0', '0', '0', '0', '2', '2', '0')
+('0', '0', '0', '0', '-2', '0', '0', '2', '2', '0')
+('0', '0', '0', '0', '0', '2', '0', '2', '0', '0')
+('0', '0', '2', '0', '0', '0', '0', '2', '0', '0')
+('1/2', '-1/2', '1/2', '-1/2', '-1/2', '1/2', '0', '2', '1', '1/2')

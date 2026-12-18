@@ -1,0 +1,31 @@
+15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)
+number of tested body symmetries: 24
+checking U1.281.0
+  Reduce: False
+checking U1.282.0
+  exact point: {(7 - Sqrt[61])/6, (-7 + Sqrt[61])/6, (-4 + Sqrt[61])/6}
+  exact basis: {{1, (-1 + Sqrt[61])/12, (13 - Sqrt[61])/12}, {(7 - Sqrt[61])/6, (25 - Sqrt[61])/12, 1/2}, {(-7 + Sqrt[61])/6, (-4 + Sqrt[61])/6, (11 + Sqrt[61])/12}}
+  full lattice coefficient box: {1, 2, 2}; nonzero vectors: 74; exact min gauge: 1
+  symmetry and integer change: {{{-1, 0, 0}, {0, -1, 0}, {0, 0, -1}}, {{-1, 0, 0}, {0, -1, 0}, {0, 0, -1}}}
+checking U1.282.1
+  exact point: {(7 - Sqrt[61])/6, (-7 + Sqrt[61])/6, (-4 + Sqrt[61])/6}
+  exact basis: {{1, (-1 + Sqrt[61])/12, (13 - Sqrt[61])/12}, {(7 - Sqrt[61])/6, (25 - Sqrt[61])/12, 1/2}, {(-7 + Sqrt[61])/6, (-4 + Sqrt[61])/6, (11 + Sqrt[61])/12}}
+  full lattice coefficient box: {1, 2, 2}; nonzero vectors: 74; exact min gauge: 1
+  symmetry and integer change: {{{-1, 0, 0}, {0, -1, 0}, {0, 0, -1}}, {{-1, 0, 0}, {0, -1, 0}, {0, 0, -1}}}
+checking U1.282.2
+  exact point: {(7 - Sqrt[61])/6, (-7 + Sqrt[61])/6, (-4 + Sqrt[61])/6}
+  exact basis: {{1, (-1 + Sqrt[61])/12, (13 - Sqrt[61])/12}, {(7 - Sqrt[61])/6, (25 - Sqrt[61])/12, 1/2}, {(-7 + Sqrt[61])/6, (-4 + Sqrt[61])/6, (11 + Sqrt[61])/12}}
+  full lattice coefficient box: {1, 2, 2}; nonzero vectors: 74; exact min gauge: 1
+  symmetry and integer change: {{{-1, 0, 0}, {0, -1, 0}, {0, 0, -1}}, {{-1, 0, 0}, {0, -1, 0}, {0, 0, -1}}}
+checking U1.282.3
+  exact point: {(7 - Sqrt[61])/6, (-7 + Sqrt[61])/6, (-4 + Sqrt[61])/6}
+  exact basis: {{1, (-1 + Sqrt[61])/12, (13 - Sqrt[61])/12}, {(7 - Sqrt[61])/6, (25 - Sqrt[61])/12, 1/2}, {(-7 + Sqrt[61])/6, (-4 + Sqrt[61])/6, (11 + Sqrt[61])/12}}
+  full lattice coefficient box: {1, 2, 2}; nonzero vectors: 74; exact min gauge: 1
+  symmetry and integer change: {{{-1, 0, 0}, {0, -1, 0}, {0, 0, -1}}, {{-1, 0, 0}, {0, -1, 0}, {0, 0, -1}}}
+checking U1.307.0
+  Reduce: False
+checking U1.307.1
+  Reduce: False
+empty equality loci: {U1.281.0, U1.307.0, U1.307.1}
+singleton equality loci: {U1.282.0, U1.282.1, U1.282.2, U1.282.3}
+all equality checks pass: True

@@ -1,0 +1,24 @@
+15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)
+slice normalization  True
+plane density and radial tail  True
+planar Green density away from zero  True
+Green pole flux  True
+one-mode kernel  True
+log curvature of each kernel component  True
+component curvature bound  True
+cutoff logarithmic curvature  True
+switch bounds and endpoint jets  True
+outer curvature and Green error constants  True
+Green moment on a disk  True
+truncated shell rescaling  True
+full homogeneous moment  True
+Gaussian tail exponential moment  True
+subharmonic Orlicz comparison  True
+Husimi maximum removes each linear coefficient  True
+cross-Wigner envelope and linear phase  True
+Gaussian-vacuum product normalization  True
+moving radius powers  True
+fringe mean  True
+full-rank coherent simplex  True
+tangent spectral gap (base and positive increment)  True
+Passed 22/22

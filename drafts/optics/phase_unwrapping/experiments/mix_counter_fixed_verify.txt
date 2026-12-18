@@ -1,0 +1,7 @@
+15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)
+1/50: 102 cells {'Wolfram': 99, 'Bernstein': 3}
+1/2: 102 cells {'Bernstein': 95, 'Wolfram': 7}
+4/5: 102 cells {'Bernstein': 16, 'empty': 80, 'Wolfram': 6}
+49/50: 102 cells {'Bernstein': 16, 'empty': 80, 'Wolfram': 6}
+exact decisions by slope: {{1/50, {{False, 99}}}, {1/2, {{False, 7}}}, {4/5, {{False, 6}}}, {49/50, {{False, 6}}}}
+all fixed rational checks pass: True

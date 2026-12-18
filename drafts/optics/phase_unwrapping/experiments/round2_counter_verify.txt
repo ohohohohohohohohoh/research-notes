@@ -1,0 +1,8 @@
+15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)
+symmetry permutes support normals: True
+integer basis change determinant: 1
+reconstructed basis within numeric residual: 1.6752416975851503*^-7
+integer coefficient bounds: {2, 2, 2}; number: 124
+exact shortest gauge: 1
+exact determinant: (901 - 61*Sqrt[61])/216
+exact reconstruction matches reference determinant and validates admissibility: True

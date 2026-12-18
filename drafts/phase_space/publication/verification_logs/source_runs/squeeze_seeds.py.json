@@ -1,0 +1,31 @@
+{
+  "script": "squeeze_seeds.py",
+  "argv": [
+    "python.exe",
+    "-u",
+    "squeeze_seeds.py",
+    "--output",
+    "generated_endpoints.npz"
+  ],
+  "timeout_seconds": 240.0,
+  "started_utc": "2026-12-02T11:25:30.607936+00:00",
+  "stdout": "squeeze_seeds.py.stdout.txt",
+  "stderr": "squeeze_seeds.py.stderr.txt",
+  "environment_overrides": {
+    "PYTHONOPTIMIZE": "0",
+    "PYTHONIOENCODING": "utf-8",
+    "OPENBLAS_NUM_THREADS": "2",
+    "OMP_NUM_THREADS": "2",
+    "MKL_NUM_THREADS": "2"
+  },
+  "status": "OK",
+  "exit_code": 0,
+  "cwd": "./.source-run",
+  "elapsed_seconds": 10.312,
+  "finished_utc": "2026-12-02T11:25:40.926567+00:00",
+  "generated_artifact": {
+    "path": "generated_endpoints.npz",
+    "sha256": "52814dc8c07c183479b28aec861e1200e4b5713427fb6894d92d626e1a186cbe",
+    "matches_original_file_byte_for_byte": true
+  }
+}

@@ -1,0 +1,241 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{xeCJK,amsmath,amssymb,xcolor}
+\setCJKmainfont[BoldFont=Microsoft YaHei Bold]{SimSun}
+\usepackage[margin=24mm,top=21mm,bottom=21mm]{geometry}
+\definecolor{ink}{HTML}{183C55}
+\newcommand{\sect}[1]{\par\medskip{\Large\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\E}{\mathbb E}\newcommand{\CN}{\mathcal N_{\mathbb C}}
+\newcommand{\W}{\mathcal W}\newcommand{\B}{\mathcal B}\newcommand{\gap}{\mathcal D}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\pos}[1]{\bigl(#1\bigr)_+}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}\linespread{1.13}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+{\LARGE\bfseries\color{ink}半阶高斯多项式不等式中的中点相消}\par
+{\large 精确余量、两族系数为一的证明与逐点估计的障碍}\par
+研究笔记\quad 2026 年 11 月 27 日
+
+\sect{把原问题化为负部的大小}
+设 $P$ 为任意复多项式，$Z=X+iY$，其中 $X,Y$ 独立服从 $N(0,1)$。以下变量无量纲，$\CN(v)$ 的平面密度为 $e^{-|z|^2/v}/(\pi v)$。记
+\[
+ T_P(z)=\sum_{j=0}^{\deg P}\frac{(-1)^j}{j!}|P^{(j)}(z)|^2,\quad
+ \W(P)=\E|T_P(Z)|,\qquad \B(P)=(\E|P(Z)|)^2 .
+\]
+目标是 $\W\le\B$。取 $M,D$ 独立服从 $\CN(1)$，则 $M+D,M-D$ 独立同分布于 $Z$。由全纯多项式的角平均性质，
+\[
+ \E_D[P(m+D)P(m-D)]=P(m)^2 .
+\]
+另有 $\E T_P(Z)=\E|P(M)|^2$。取独立的复生成参数 $s,t$，由下式比较幂级数系数即可；其中 $\overline{Z}$ 与 $\overline{M}$ 均表示复共轭。
+\[
+ \E\exp(sZ+t\overline{Z}-st)=e^{st}=\E\exp(sM+t\overline{M}).
+\]
+因此定义
+\[
+ G_P(m)=\E_D|P(m+D)P(m-D)|-|P(m)|^2\ \ge0,\qquad
+ \gap(P)=\B(P)-\E T_P(Z)=\E_M G_P(M).
+\]
+原不等式精确等价于
+\[
+ \boxed{\quad 2\,\E\pos{-T_P(Z)}\ \le\ \E_M G_P(M).\quad}
+\]
+左端保留同一位置的所有交错导数项，右端已减去有符号积分，尤其适合判断接近取等的态。
+
+\textbf{逐中点比较有一个二次反例。} 取 $z=2m$ 后，左端对 $M$ 的积分密度是
+$4e^{-|m|^2}\pos{-T_P(2m)}$。选 $P(z)=z^2$，有 $G_P(m)=2$，且
+$T_P(z)=|z|^4-4|z|^2+2$。在 $|m|^2=1/2$ 时，左边密度是
+$8e^{-1/2}>2$，附近的开环带也严格违反逐点比较。全平面积分仍满足原猜想。这说明按相同 $m$ 逐点分配右端余量的办法行不通。
+
+\newpage
+\sect{平方多项式的余量可以完全算出}
+若 $P=H^2$，写 $H(m+t)H(m-t)=\sum_{j=0}^{\deg H}q_{2j}(m)t^{2j}$。
+它是 $t$ 的偶多项式。将这两个因子的乘积先合并，再用
+$\E D^j\bar D^k=\delta_{jk}j!$，得到逐中点的等式
+\[
+ \boxed{\displaystyle G_{H^2}(m)=\sum_{j=1}^{\deg H}(2j)!\,|q_{2j}(m)|^2 .}
+\]
+平方把原来的绝对值变成模平方，才可使用高斯正交性。含奇重零点的 $P$ 一般没有多项式平方根。对 $H(z)=(z-a)^m$ 可以继续完成系数比较。
+
+\textbf{定理一。} 若 $a\in\mathbb C$，$n=2,4,\ldots,40$，则
+$P(z)=(z-a)^n$ 严格满足 $\W(P)<\B(P)$。第 5--6 页将结论推广至所有充分大的偶数 $n$，两个结论都允许 $a$ 取遍复平面。
+
+写 $n=2m$，$\lambda=|a|^2/2$，$L_k$ 为普通拉盖尔多项式。对导数直接求和，并展开 $((M-a)^2-D^2)^m$，得到
+\begin{align*}
+ T_P(z)&=n!\,L_n(|z-a|^2),\\
+ \frac{\gap(P)}{n!}
+ &=\sum_{j=1}^m w_j L_{n-2j}(-2\lambda),\qquad
+ w_j=\frac{\binom{m}{j}^2}{\binom{n}{2j}} .
+\end{align*}
+这里用到 $\E|M-a|^{2l}=l!L_l(-|a|^2)$，它可由二项展开后对角平均导出。
+
+令 $y=|Z-a|^2/2$。其密度为 $e^{-\lambda-y} I_0(2\sqrt{\lambda y})$。
+展开 $I_0$ 等于先取参数为 $\lambda$ 的泊松变量 $k$，再按密度 $e^{-y}y^k/k!$ 积分。定义
+\begin{align*}
+ h_{n,k}&=\int_0^\infty e^{-y}\frac{y^k}{k!}\pos{-L_n(2y)}\dd y,\\
+ A_{n,k}&=\sum_{j=1}^m w_j
+ \sum_{\ell=0}^{\min(k,n-2j)}2^\ell\binom{n-2j}{\ell}\binom{k}{\ell}.
+\end{align*}
+把目标两端除以 $n!$ 再乘以 $e^\lambda$，左、右两端的 $\lambda^k/k!$ 系数分别是 $2h_{n,k}$ 和 $A_{n,k}$。所以只要逐项严格比较，就同时覆盖所有位移。每个 $A_{n,k}$ 为正，且随 $k$ 单调不减。
+
+\textbf{二次重根的手工证明。} 此时 $\gap=2$，只需证
+$\E(2-(u-2)^2)_+<1$，$u=|Z-a|^2$。在上述混合中，$k=0$ 的积分为
+$4[(2+\sqrt2)e^{-1-1/\sqrt2}-(2-\sqrt2)e^{-1+1/\sqrt2}]$，约 $0.72898926$。
+当 $k\ge1$ 时 $u$ 的条件密度至多为 $1/(2e)$，因为 $k^ke^{-k}/k!$ 随 $k$ 递减。正部抛物线下的面积为 $8\sqrt2/3$，故此时积分至多为 $4\sqrt2/(3e)<1$。
+
+\newpage
+\sect{重根定理的有理数证书}
+负区间由 $L_n(2y)$ 的相邻简单零点成对界定。程序先给每个根找到两端符号相反的二进有理区间，再用精确整数运算二分。验证有 $n$ 个互不相交的区间、全部位于 $(0,2n)$，由次数可知已找全。浮点近似只提供初始区间的位置。
+
+写 $Q_k(y)=e^{-y}\sum_{\ell=0}^k y^\ell/\ell!$。对任意负区间内部的有理子区间 $[a,b]$，负部积分的值是
+\[
+ \sum_{j=0}^n(-2)^j\binom{n}{j}\binom{k+j}{j}
+            [Q_{k+j}(b)-Q_{k+j}(a)] .
+\]
+程序对 $e^{-y}$ 在缩小自变量后使用交错 Taylor 上下界，再用向外取整的整数乘法还原尺度。漏掉的根区间用
+$|e^{-y}L_n(2y)|\le1$ 估计。该界来自归一化数态的幺正位移矩阵元
+$\langle n|D(\alpha)|n\rangle=e^{-|\alpha|^2/2}L_n(|\alpha|^2)$，取 $|\alpha|^2=2y$。
+
+由于负部支撑在 $0<y<2n$，还有
+\[
+ 2h_{n,k}\le\frac{2(2n)^{k+1}}{(k+1)!}.
+\]
+在 $k\ge2n$ 以后，此上界递减。对每个 $n$，程序找出一个整数 $K_n\ge2n$，使上界在 $K_n$ 已严格小于 $A_{n,K_n}$，从而一次覆盖此后的无穷尾部。对 $k<K_n$，20 个次数一共核验了 853 个严格有理不等式；这些有限项全部满足 $2h_{n,k}/A_{n,k}<0.73$。尾部使用的是严格小于一的比较。
+
+\textbf{任意偶数次数的大位移。} 若 $n\ge2$ 为任意偶数且
+\[
+ |a|> 2\sqrt n+\sqrt{4n+2\ln2},
+\]
+也有 $\W<\B$。事实上，$L_n$ 的 Jacobi 矩阵对角元为 $2j+1$、邻对角元为 $j+1$（$j$ 从 $0$ 起），由行和界，最大根小于 $4n$。负区间满足 $|Z-a|<2\sqrt n$，其概率至多为 $e^{-(|a|-2\sqrt n)^2/2}$。在该区间 $|L_n(|Z-a|^2)|\le e^{2n}$；而 $j=m$ 项已经给出 $\gap/n!\ge1$。代入即得所述条件。
+
+\textbf{复算。} 本机执行 \texttt{wolframscript -file midpoint.wl} 核验符号恒等式，执行 \texttt{python midpoint\_certificate.py} 核验 853 个有限系数及 20 条尾界。证明没有使用有限个 $a$ 的样本来代替整个复平面。
+
+\newpage
+\sect{两个不同零点：所有偶二次多项式}
+\textbf{定理二。} 对任意 $P(z)=A+Bz^2$，$A,B\in\mathbb C$，均有 $\W\le\B$；当 $B\ne0$ 时严格成立。利用齐次性和旋转化为 $P(z)=z^2-b$，$b\ge0$。令 $u=|Z|^2$，其密度为 $e^{-u/2}/2$。角变量可取在 $[0,\pi]$ 上均匀的 $\theta$。有
+\[
+ \E T_P=b^2+2,\qquad
+ J=\E\pos{4u-2-(u-b)^2-2bu(1-\cos\theta)} .
+\]
+所以需证 $(\E|ue^{i\theta}-b|)^2>b^2+2+2J$。角平均有下界
+\[
+ \E_\theta|ue^{i\theta}-b|\ge L+\frac{l^2}{4L},
+ \qquad L=\max(u,b),\quad l=\min(u,b),
+\]
+在 $L=0$ 取零。理由是展开 $(1-(l/L)e^{i\theta})^{1/2}$，再对模平方取角平均；所得各项非负，前两项给出该界。$l=L$ 时取连续极限。
+
+当 $b\ge14$ 时，这个下界也至少是 $b+\min(u,b)^2/(4b)$。利用指数分布的截断二阶矩，得到 $\B-b^2-2\ge2-(2b+4)e^{-b/2}\ge2-32e^{-7}$。另一方面负部只能在 $u>b+2-\sqrt{4b+2}\ge8$ 出现，所以
+$2J\le 2\E[4u\,\mathbf{1}_{u\ge8}]=80e^{-4}<2-32e^{-7}$。
+
+当 $0\le b\le14$ 时，用闭区间同时覆盖 $b$ 和 $u$，宽度均为 $1/64$。负部在 $u>32$ 时为零。均值下界取上式在每个矩形左下角的值（它对两变量单调）。负部上界对每个矩形分别取 $4u$ 的最大值、$(u-b)^2$ 的最小值以及 $bu$ 的最小值；将 $[0,\pi]$ 分为 64 段，用左端点的余弦上界。高斯质量、余弦和最终比较均用向外取整的整数运算。执行 \texttt{python midpoint\_quadratic.py}，全部 896 个参数区间都通过，$\B-\W>0.385$。这里的数值是首一多项式在这段参数上的严格加性下界。
+
+\textbf{寻找违反的多根多项式。} 另对
+$P(z)=(b+z^d/\sqrt{2^d d!})^2$ 取 $1\le d\le16$，每个次数测 61 个 $b$。角积分先解析完成，再做径向求积。较细网格上最大的 $2\E(-T_P)_+/\gap(P)$ 约 $0.7294$，未发现严格违反。此搜索与上面的整数证明相互独立。一般复系数、多重不同零点和任意次数仍未得到统一的负部上界。
+
+\small 原光学猜想见 C. N. Gagatsos，arXiv:2611.30969，猜想 1。\normalsize
+
+\newpage
+\sect{重根族在大次数时的一致极限}
+对 $\gap(P)>0$ 定义 $R(P)=2\E(-T_P)_+/\gap(P)$。在归一化态上此量为 $(\W-1)/(\B-1)$。以下 $n=2m\to\infty$，所有高斯变量约定同第 1 页。
+
+\textbf{定理三。} 对所有复根位置取上确界，有
+\[
+ \boxed{\displaystyle
+ \lim_{\substack{n\to\infty\\ n\ {\rm even}}}
+ \sup_{a\in\mathbb C} R\bigl((z-a)^n\bigr)
+ =\frac{8\Gamma(3/4)^2}{\pi^{5/2}}=0.6867250604\ldots .}
+\]
+证明分为固定 $k$ 与 $k$ 随 $n$ 发散两部分。第 2 页的级数说明，任意根位置的比值是 $b_{n,k}=2h_{n,k}/A_{n,k}$ 的加权平均，权重正比于 $A_{n,k}\lambda^k/k!$。在 $a=0$ 时恰取 $b_{n,0}$。
+
+\textbf{固定 $k$。} 记 $c_j=\binom{2j}{j}/4^j$，$D_{p,k}=\sum_\ell 2^\ell\binom p\ell\binom k\ell$。
+则 $w_j=c_jc_{m-j}/c_m$。概率权重 $c_jc_{m-j}$（含 $j=0$）是先取 $U\sim{\rm Beta}(1/2,1/2)$、再取 $J\sim{\rm Bin}(m,U)$ 的分布，这由 Beta 积分直接验证。从而 $J/m$ 依分布收敛到 $U$。结合 $D_{p,k}$ 关于 $p$ 的最高次项 $(2p)^k/k!$、排除 $j=0$ 仅损失一个权重 $w_0=1$，得到
+\[
+ A_{n,k}\sim \sqrt{\frac{\pi n}{2}}\frac{(2n)^k}{k!}\,c_k ,
+ \qquad \E(1-U)^k=c_k .
+\]
+令 $N_n(k)=\int_0^\infty e^{-x/2}|L_n(x)|\,x^k\dd x$。则
+$2h_{n,k}=N_n(k)/(2^{k+1}k!)-D_{n,k}$。有符号项的生成函数为
+$(1+t)^n/(1-t)^{n+1}$，直接从拉盖尔多项式的 Laplace 变换可得。应用 Aptekarev--Tulyakov 定理 1(a,b)，取 $\alpha=0,p=1/2,\beta=k$，有
+\[
+ \lim_n b_{n,k}=C_k=\frac{4}{\pi^2 c_k}\,{\rm B}(k+3/4,3/4),
+ \qquad
+ \frac{C_{k+1}}{C_k}=\frac{(k+3/4)(k+1)}{(k+3/2)(k+1/2)} .
+\]
+故 $C_0=C_1$，此后严格递减。$\mathrm B$ 为 Euler 的 Beta 函数。这个文献定理在这里仅用于固定 $k$，下面单独处理随 $n$ 改变的指标。
+
+\small A. I. Aptekarev 与 D. N. Tulyakov，\textit{Asymptotics of $L_p$-norms of Laguerre polynomials}，Russian Math. Surveys 70 (2015)，955--957，定理 1、式 (4)，DOI 10.1070/RM2015v070n05ABEH004968。\normalsize
+
+\newpage
+\sect{随次数增长的指标不会逼近系数一}
+\textbf{分母的统一下界。} $D_{p,k}$ 的普通生成函数是
+\[
+ \sum_{k\ge0}D_{p,k}t^k=\frac{\exp(2p\,\operatorname{arctanh}t)}{1-t}.
+\]
+按非负系数逐项比较，$D_{p,k}\ge(2p)^k/k!$。对 $1\le k\le6n$，在 $A_{n,k}$ 中仅保留 $1\le j\le J=\max(1,\lfloor n/[8(k+1)]\rfloor)$。有 $w_j\ge c_j\ge c/\sqrt{j+1}$，而 $(1-2j/n)^k$ 有与 $n,k$ 无关的正下界。确实若 $J=1$ 则 $k/n\le6$，若 $J>1$ 则 $jk/n\le1/8$；对充分大的 $n$ 可用 $\log(1-x)\ge-2x$（$0\le x\le1/2$）。对 $j$ 求和得到绝对常数 $c'>0$ 使
+\[
+ A_{n,k}\ \ge\ c'\frac{(2n)^k}{k!}\sqrt{\frac{n}{k+1}} .
+\]
+
+\textbf{分子的端点估计。} 定义概率测度
+$\dd\mu_n(t)=4n e^{-4nt}L_n(4nt)^2\dd t$。
+它弱收敛于 $[0,1]$ 上的反正弦分布。一个直接证明是对任意固定整数 $s\ge0$ 用拉盖尔三项递推计算 $\int t^s\dd\mu_n(t)$。在距第 $n$ 行至多 $s$ 的邻域，除以 $4n$ 的 Jacobi 矩阵对角元趋于 $1/2$，邻对角元经符号变换后趋于 $1/4$。返回第 $n$ 行的路径和遂趋于 $(2\pi)^{-1}\int_0^{2\pi}[(1+\cos\theta)/2]^s\dd\theta$。这些矩唯一确定该紧支撑分布，矩收敛给出弱收敛。
+
+偶数阶负部支撑于 $t\le1$。取任意固定 $0<\delta<1$，在 $[0,1-\delta]$、$[1-\delta,1]$ 分别用 Cauchy--Schwarz，得到
+\[
+ 2h_{n,k}\le\frac{(2n)^k}{k!}\frac{2\sqrt n}{\sqrt{2k+1}}
+ \left[(1-\delta)^{k+1/2}+\sqrt{\mu_n([1-\delta,1])}\right].
+\]
+对任意 $k=k(n)\to\infty$、$k\le6n$，除以上述分母下界再取上极限，第一项趋零，第二项受反正弦分布的端点区间质量控制。令 $\delta\downarrow0$，端点无原子，所以 $b_{n,k}\to0$。对 $k\ge6n$，用第 3 页的阶乘界及 $A_{n,k}\ge1$，直接得 $b_{n,k}\le2(e/3)^{k+1}\to0$。
+
+任何接近 $\sup_k b_{n,k}$ 的指标序列都有固定指标或发散子序列。因此 $\limsup_n\sup_k b_{n,k}\le C_0$，而 $a=0$ 给出匹配下界，定理三得证。此证明对根位置一致，但未给出可与 $n=40$ 衔接的显式起点 $n_0$；$40<n<n_0$ 中尚无整体认证。
+
+\newpage
+\sect{单光子给出所有一次多项式的最大比值}
+当 $P(z)=z$ 时，$|Z|^2$ 服从均值为 $2$ 的指数分布，$T_P=|Z|^2-1$。因此
+\[
+ R_1=\frac{4e^{-1/2}-2}{\pi/2-1}=0.7465406115\ldots .
+\]
+\textbf{定理四。} 所有一次多项式 $P(z)=b(z-a)$（$b\ne0$）均满足 $R(P)\le R_1$，等号恰在 $a=0$ 取得。此外，在纯单光子的整条单模 Gaussian 酉轨道上，非零压缩也使 $R$ 严格下降。以下两种极值分别取于各自的集合。
+
+\textbf{一次多项式。} 令 $\lambda=|a|^2/2$。分别记 $B_j,D_j$ 为在 $b=1$ 时，$e^\lambda\,2\E(-T_P)_+$ 和 $e^\lambda\gap(P)$ 的 $\lambda^j/j!$ 系数。第一项来自 $u=|Z-a|^2<1$ 的圆盘，展开非中心卡方密度，得到
+\[
+ B_j=\frac1{2^j j!}\int_0^1 (1-u)u^j e^{-u/2}\dd u
+ \le\frac1{2^j j!(j+1)(j+2)} .
+\]
+由莱斯均值公式，$D_j=(\pi/2)H_j-(2j+1)$，其中
+$H_{2k}=(8k^2+4k+1)c_k^2$，$H_{2k+1}=2(2k+1)^2c_k^2$，$c_k=\binom{2k}{k}/4^k$。这些系数也可通过展开
+$[(1+\lambda)I_0(\lambda/2)+\lambda I_1(\lambda/2)]^2$ 得到。代入 $c_{k+1}/c_k=(2k+1)/(2k+2)$ 直接交叉相乘，可见 $(2j+1+1/[4(j+1)])/H_j$ 的奇、偶子序列均严格递增，且由 Stirling 公式极限均为 $\pi/2$。故 $D_j>1/[4(j+1)]$。对 $j\ge1$，有
+\[
+ B_j/D_j<4/[2^j j!(j+2)]\le2/3<R_1.
+\]
+零次系数的比值恰为 $R_1$。原比值是这些系数比值的正权平均，所以每个 $a\ne0$ 都严格小于 $R_1$。
+
+\textbf{压缩单光子。} 去掉旋转、位移后，取 $r\in\mathbb R$，$\tau=\tanh r$。压缩单光子的 Bargmann 函数正比于 $z\,e^{\tau z^2/2}$，归一化因子为 $(1-\tau^2)^{3/4}$。高斯积分伸缩实虚坐标后，得到
+\[
+ \B_r=\frac{\pi}{2}\cosh r
+ \left(\E_\theta\sqrt{1+\tau\cos2\theta}\right)^2
+ \ge\frac{\pi}{4}(1+\cosh r).
+\]
+这里角变量均匀；令 $a=(1+\sqrt{1-\tau^2})/2$，把 $1+\tau\cos2\theta$ 写成 $a|1+q e^{2i\theta}|^2$，$q=\tau/(2a)$。对数角平均等于 $\log a$，几何平均给出下界。因 $\W$ 在压缩下不变，$\B_r>\pi/2$（$r\ne0$）证得结论。
+
+\newpage
+\sect{把压缩强度和方向纳入反例搜索}
+对归一化态，以 $R=(\W-1)/(\B-1)$ 为目标，阈值是 $1$。平移属于仿射辛变换；由于两边都平移不变，优化只需考察 $Sp(2,\mathbb R)$ 的幺正实现。通过把压缩转移到异相探测的窗口，可以直接计算连续变量态的 Husimi 积分。普通波函数的窗口取为
+\[
+ g_{u,v}(x)=(u/\pi)^{1/4}e^{-(u+iv)x^2/2},\qquad u>0,\ v\in\mathbb R.
+\]
+令 $V_g f(q,p)=\int f(x)\overline{g(x-q)}e^{-ipx}\dd x$。以 $\dd q\,\dd p/(2\pi)$ 定义范数，则 $\sqrt\B=\|V_{g_{u,v}} f\|_1/2$，$\W=\|V_{\Pi f}f\|_1/2$，其中 $\Pi f(x)=f(-x)$。固定输入只优化分母；离散计算使用零填充。这保留了压缩后任意高的光子数分量。
+
+\textbf{数值结果。} 对 18 个复系数非对称种子（次数 $3,5,7$）、6 个猫态和 4 个三次相位强度的完整波函数及其 15 光子截断，共 32 个固定种子，搜索 $|\log u|\le2,|v|\le4$。下表各行的 $R$ 均按同一归一化计算；前三行取较细网格。
+\[
+\begin{array}{lcc}
+ \text{种子态（波函数取归一化）}&R\text{，圆窗口}&R\text{，优化窗口}\\ \hline
+ e^{-(x-1)^2/2}-e^{-(x+1)^2/2}&0.7262&0.7451\\
+ e^{-x^2/2+0.5ix^3}&0.4397&0.6356\\
+ e^{-x^2/2+0.85ix^3}&0.3940&0.6595\\
+ \text{上一行投影至 }0\le n\le15 &0.4407&0.6072
+\end{array}
+\]
+另对 $3,5,7$ 次复多项式各取 12 个初值，同时优化所有系数和 $|r|\le1.4$ 的压缩；自由系数的相位包含压缩前的旋转。用解析变换的 Bargmann 多项式计算分母，并在独立的位置网格复算 36 个终点。粗网格曾给出 $0.75042$；复算按次数的最好值分别为 $0.74639,0.74633,0.74622$，均低于 $R_1$。复核用步长 $0.060$，每组最佳者再用 $0.030$；表中完整三次相位态另用 $0.025$ 检查。无严格反例，参数及采样有限，整体最优值未知。
+
+\textbf{对照极限。} 固定有限个非零猫态系数，至少两个分量；不同对角中心与非对角中点之间、各非对角中点之间的间距均趋于无穷。记 $A=\sum_i |a_i|,\ S=\sum_i|a_i|^2$。未归一化时 $\B\to A^2$，$\W\to S+(2/\pi)(A^2-S)$，态范数平方趋于 $S$。原因是高斯包络分离、每个交叉条纹的绝对余弦平均为 $2/\pi$。因此 $R\to2/\pi$。有限距离或系数同时趋零需另行估计。
+
+\small 搜索脚本为 \texttt{squeeze\_orbits.py} 与 \texttt{squeeze\_seeds.py}。光学归一化和辛群等价形式见 Gagatsos，arXiv:2611.30969，第 II 节。\normalsize
+\end{document}

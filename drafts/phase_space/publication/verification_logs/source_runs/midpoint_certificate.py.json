@@ -1,0 +1,24 @@
+{
+  "script": "midpoint_certificate.py",
+  "argv": [
+    "python.exe",
+    "-u",
+    "midpoint_certificate.py"
+  ],
+  "timeout_seconds": 90.0,
+  "started_utc": "2026-12-02T11:25:24.035974+00:00",
+  "stdout": "midpoint_certificate.py.stdout.txt",
+  "stderr": "midpoint_certificate.py.stderr.txt",
+  "environment_overrides": {
+    "PYTHONOPTIMIZE": "0",
+    "PYTHONIOENCODING": "utf-8",
+    "OPENBLAS_NUM_THREADS": "2",
+    "OMP_NUM_THREADS": "2",
+    "MKL_NUM_THREADS": "2"
+  },
+  "status": "OK",
+  "exit_code": 0,
+  "cwd": "./.source-run",
+  "elapsed_seconds": 2.328,
+  "finished_utc": "2026-12-02T11:25:26.385571+00:00"
+}

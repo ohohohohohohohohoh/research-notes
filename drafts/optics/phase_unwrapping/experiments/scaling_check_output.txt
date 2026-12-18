@@ -1,0 +1,14 @@
+Wolfram Language 15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)
+local gap factorization = True
+conjugate polynomial identity for integer d >= 1 = True
+sample resultants for m = 2 through 8 = {-577, 19458, -647927, 21183458, -677640407, 21203270918, -651003738623}
+sample resultants are nonzero integers = True
+epsilon axis inversion = True
+nu axis inversion = True
+large-h interval joins = True
+large-h last interval endpoint = True
+large-h axis epsilon normalization = True
+large-h axis nu normalization = True
+lower comparison with capped scale = True
+upper comparison with capped scale = True
+All symbolic checks passed.

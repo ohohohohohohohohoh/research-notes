@@ -1,0 +1,41 @@
+15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)
+I. Upper bound via symmetric interpolation.
+PASS five grid points
+PASS interpolation quotient 0
+PASS interpolation quotient 1
+PASS interpolation quotient 2
+PASS interpolation quotient 3
+PASS interpolation quotient 4
+PASS interpolation quotient 5
+PASS interpolation quotient 6
+PASS interpolation quotient 7
+PASS coarse coefficients
+PASS tail ratio even and odd
+PASS coefficient energy < 11/1000
+PASS uniform weighted nodal bound by real quantifier elimination
+PASS relative error via Cauchy
+PASS strict accuracy after normalization
+coefficient energy bound, normalized relative-error bound {0.01092833725939918228379028379028379028`12., 0.00008910793951741100132021763139095693`12.}
+II. Five groups of values and four degrees of mass freedom
+PASS clock, signal and mass counts
+PASS nominal masses between 4096 and 5140
+PASS weighted inverse norm via Neumann
+PASS Hermite-free exponential endpoints
+PASS linear interpolation loss
+PASS sum of four boundary losses < 1/4
+PASS mass simplex normalization
+PASS signal half-difference
+PASS two common suffix signs isolate slope
+PASS mean scale estimate
+PASS both strict margins exceed 1/10000
+inverse norm upper, rounding error upper, value and mass half separations {1743.8583890916065583017`12., 0.2320625`12., 0.00010742363026129259441355160285707692`12., 0.0001075843030984520080084562338324676`12.}
+PASS real count for d=128 and ratio
+III. Extend the construction to every integer t>=256. No divisibility assumption.
+PASS rounding leaves one full atom per mass interval
+PASS Bernstein subinterval bound for all twenty polynomials
+PASS Bernstein transformation identity
+PASS true cardinal function error under 1/4
+PASS half error after four fractional boundaries
+PASS robust margins at every t>=256
+Bernstein coefficients bound, Taylor inflation, half-margins for arbitrary t>=256 {0.24339737057240250664793921179530338657`12., 2.299632101150790906857206119`12.*^-11, 0.00010275049334953675314684535025029824`12., 0.00010148158611432887126255545403368479`12.}
+DONE 33 scalar exact-dimension checks

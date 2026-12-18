@@ -1,0 +1,292 @@
+\documentclass[aps,pra,onecolumn,notitlepage,10pt,nofootinbib]{revtex4-2}
+\usepackage{amsmath,amssymb,booktabs,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}\newcommand{\res}{\operatorname{Res}}
+\begin{document}
+\title{Counting exact dark outputs of a fixed beam splitter}
+\IfFileExists{authors.tex}{\input{authors.tex}}{\author{Anonymous review copy}}
+\date{November 27, 2026}
+\begin{abstract}
+How many photon-count events can one fixed beam splitter suppress as the population in one input port varies? For \(m\) indistinguishable photons in the other port and a transmission of algebraic degree \(k\ge2\), we bound the total number of ordered dark outputs by \(\sum_{j\ge1}\max(0,m-(k-1)j)\). The quadratic bound is attained for \(m=2,3\). At \(m=4\), every irrational transmission suppresses at most three outputs. Three require a quadratic minimal polynomial of primitive discriminant 21 in the intensity ratio \(T/(1-T)\). The proof counts integral roots of a residual sextic over local fields. For a 75:25 splitter, a rank-four elliptic curve gives exactly four dark outputs at \(m=4\), the largest at 5,935,107 photons. We also classify a three-port Fourier input family and compare six-photon leakage with Hong--Ou--Mandel coincidences under a common distinguishability calibration.
+\end{abstract}
+\maketitle
+
+\section{Counting outputs at fixed transmission}
+A balanced beam splitter receiving one photon in each input port suppresses coincidences. Higher Fock inputs generate further exact zeros, including channels away from the balanced setting \cite{HOM,Alsing,Bezerra}. A zero of a transition as a function of transmission and a list of transitions suppressed by one device answer different experimental questions. We address the latter, allowing the population in one input port to vary. For ordered output counts \(a,b\ge0\), let \(N=a+b\ge m\); the input is \(\lvert m,N-m\rangle\). Thus each output specifies its own input, and two outputs need not belong to the same counting histogram. We assume an ideal lossless two-mode device and indistinguishable bosons except where an internal overlap is introduced explicitly.
+
+Let \(T\in(0,1)\) be the power transmission, \(r=T/(1-T)\), and \(x=2T-1\). Back-propagating the output number state and retaining the term with \(m\) photons in the first input gives, up to a nonzero factor,
+\begin{equation}
+ P_m(a,b;r)=[z^m](1+rz)^a(1-z)^b
+ =\sum_{i=0}^{m}(-1)^{m-i}\binom ai\binom b{m-i}r^i.
+ \label{eq:amp}
+\end{equation}
+We write \(Z_m(T)\) for the number of ordered physical outputs at which this coefficient vanishes. At \(r=q-1\), Eq.~\eqref{eq:amp} is the \(q\)-ary Krawtchouk polynomial \(K_m(b;q,N)\). Integral zeros with the alphabet size \(q\) an integer have a substantial coding-theoretic literature \cite{HS,KL,SW}. The parameter in our main theorem is a fixed algebraic irrational and the length \(N\) ranges over all permitted values.
+
+\section{Algebraic degree bounds the number of dark outputs}
+\textbf{Theorem 1.} If \(k=[\Q(T):\Q]\ge2\), then
+\begin{equation}
+ Z_m(T)\le B(m,k)=\sum_{j\ge1}\max\{0,m-(k-1)j\}.
+ \label{eq:B}
+\end{equation}
+A transcendental \(T\) has no dark output. In particular \(B(m,2)=\binom m2\), and \(B(4,k)=6,2,1,0\) for \(k=2,3,4,>4\), respectively.
+
+\textit{Proof.}
+Use polynomial binomials in \(a,b\), and let \(r_i\) run over the \(k\) distinct conjugates of \(r\). Each integer zero of Eq.~\eqref{eq:amp} is a common affine point of the \(k\) curves. Their leading forms are \(L_i^m/m!\), where \(L_i=r_i a-b\). Two distinct directions already imply a finite intersection. Filtering the coordinate ring by total degree bounds its length by the length of the graded quotient by \((L_1^m,\ldots,L_k^m)\), since the leading ideal contains every \(L_i^m\).
+In degree \(D=m+j\), the degree-\(j\) multiples of \(L_i^m\) span the first \(j+1\) derivatives (orders zero to \(j\)) of \((ta-b)^D\) at \(t=r_i\). In the dual, each linear functional gives a unique polynomial in \(t\) of degree at most \(D\). It annihilates all the indicated derivatives exactly when that polynomial is divisible by \(\prod_i(t-r_i)^{j+1}\). The quotient dimension in this degree is \(\max(0,D+1-k(j+1))\). This is the binary linear-form power calculation underlying the fat-point formulation \cite{GS}. The degrees below \(m\) contribute \(\binom{m+1}{2}\) dimensions, exactly the number of distinct universal nonphysical points \(a,b\in\Z_{\ge0}\) with \(a+b<m\). Subtracting these from the length gives Eq.~\eqref{eq:B}. For a physical output the polynomial in \(r\) is nonzero: at least one binomial product is positive and the powers of \(r\) are distinct. This proves the transcendental assertion as well. \(\square\)
+
+\begin{table}[b]
+\caption{Equality in the quadratic bound and its failure at order four. Each row fixes either one of the two conjugate transmissions displayed. The last row gives an attained lower bound.}\label{tab:witness}
+\begin{ruledtabular}\begin{tabular}{cccc}
+\(m\)& \(T\)& verified dark outputs & global quadratic upper bound\\
+2 & \((3\pm\sqrt3)/6\)& \((2,2)\)&1\\
+3 & \((5\pm\sqrt5)/10\)& \((2,4),(4,2),(8,8)\)&3\\
+4 & \((1\pm1/\sqrt7)/2\)& \((2,6),(6,2)\)&3
+\end{tabular}\end{ruledtabular}
+\end{table}
+All entries of Table~\ref{tab:witness} follow by substitution in Eq.~\eqref{eq:amp}. In the first two rows the minimal polynomials in \(r\) are \(r^2-4r+1\) and \(r^2-3r+1\). At the opposite extreme, \(B(m,m)=1\) is sharp for every \(m\ge2\): take \(a=m,b=p\) for a prime \(p>m\). The monic polynomial in \(r\) is Eisenstein at \(p\). Its roots are positive, as follows from the derivative formula below, since both output occupancies are at least \(m\).
+
+There is also a finite test for one specified irrational setting. The monic amplitude polynomial in \(x\) is
+\begin{equation}
+ F_m(x)=\frac{m!}{N!}\frac{d^{N-m}}{dx^{N-m}}[(x+1)^a(x-1)^b].
+ \label{eq:der}
+\end{equation}
+Leibniz's rule gives a nonzero scalar times \((1-x)^m P_m(a,b;(1+x)/(1-x))\). Rolle's theorem, with endpoint multiplicities included, places all roots in \([-1,1]\); the interior roots are simple. With \(d=a-b\), the first two nonleading coefficients are \(md/N\) and \(\binom m2(d^2-N)/(N(N-1))\) for \(N\ge m\ge2\). The sum of squared deviations of the roots from their mean is \(m(m-1)(1-d^2/N^2)/(N-1)\). Thus a conjugate span \(h>0\) in \(x\) forces \(N\le1+2m(m-1)/h^2\).
+
+\section{Four photons and the arithmetic of six residual intersections}
+\textbf{Theorem 2.} For every irrational \(T\in(0,1)\), \(Z_4(T)\le3\). Equality requires a quadratic intensity ratio \(T/(1-T)\) whose primitive integral minimal polynomial has discriminant exactly 21.
+
+Only a quadratic parameter could produce three distinct physical outputs. Write its minimal polynomial in \(r\) as \(t^2-ut+v\), with \(\delta=u^2-4v\). Both conjugates must be positive if a physical point exists, by Eq.~\eqref{eq:der} and the exclusion of rational endpoints. In particular \(\delta>0\) and \(v>0\). Put \(F=24P_4(a,b;t)\) and reduce it modulo the minimal polynomial to \(f_0(a,b)+tf_1(a,b)\). The two conjugate curves have no common point at infinity and have intersection length 16. Over the splitting field they generate the same ideal as \(f_0,f_1\). Removing one copy of each of the ten universal points leaves a rational effective zero-cycle of degree six. Coincident projections and intersection multiplicities are retained throughout.
+
+Since \(f_0\) is monic of degree four in \(b\), the following is the monic polynomial whose six roots are the residual \(a\) coordinates:
+\begin{equation}
+ H_{u,v}(a)=\frac{\res_b(f_0,f_1)}
+ {\delta^6 a^4(a-1)^3(a-2)^2(a-3)}. \label{eq:res}
+\end{equation}
+Indeed, the resultant is the determinant of multiplication by \(f_1\) modulo \(f_0\); its vanishing order at a fixed \(a\) sums the local intersection lengths above that coordinate. The factors displayed remove the ten specified contributions. Expansion gives the leading coefficient \(\delta^6\) before normalization.
+
+\subsection{Integral projections at a prime dividing the discriminant}
+Put \(h=\delta^6 H_{u,v}\), and write the primitive minimal polynomial as
+\(At^2-Bt+C\) with \(A>0\) and \(\mathcal D=B^2-4AC>0\).
+Every physical output contributes an integral root to each of the projections onto
+\(a,b,c=3-a-b\), counted with multiplicity when coordinates coincide.
+The identities \(F(a,b;t)=t^4F(b,a;1/t)=F(a,c;-1-t)\) permute the
+three coordinates and the three parameter values \(0,-1,\infty\). These
+transformations are integral on the coordinates and unimodular on the
+binary quadratic form. They preserve primitivity and \(\mathcal D\).
+Positivity is needed only for the original outputs.
+
+We use the following local root count. Scale a nonzero polynomial over
+\(\Q_p\) so its coefficients lie in \(\Z_p\) and at least one is a unit.
+The degree of its reduction bounds the number of roots in \(\Z_p\), with
+multiplicity. Indeed, monic division by each integral linear factor
+preserves integrality, and the product of two primitive polynomials remains
+primitive modulo \(p\). For a parameter ball the same bound is uniform if
+some coefficient of the normalized polynomial reduces to a nonzero constant
+for all parameter digits. One may also sum the bounds after substituting
+\(a=d+p a'\) for \(d=0,\ldots,p-1\).
+
+Suppose three physical points exist and \(p\mid\mathcal D\). The primitive
+form has a double root on \(\mathbb P^1(\F_p)\). If the root is one of
+\(0,-1,\infty\), move it to zero. Then \(A\) is a unit and
+\(u=B/A,v=C/A\) both belong to \(p\Z_p\). An ordinary finite double
+root has \(A\) a unit and, for odd \(p\), \(v\equiv u^2/4\).
+Direct elimination gives
+\[
+ h(a;u,u^2/4)=27u^6(u+2)^6/4 .
+\]
+For \(p\ge5\) this is a nonzero constant at an ordinary double root,
+so even one integral projected root is impossible there.
+
+At a double root moved to zero, the following three substitutions cover
+all valuations. Entries in the last column give the normalized polynomial
+at \(x=0\). The coefficient formulas follow by substituting in
+Eq.~\eqref{eq:res}; the accompanying scripts reconstruct them from \(F\).
+\begin{center}
+\begin{tabular}{ccll}
+chart & \((u,v)\) & normalized polynomial & value at \(x=0\)\\
+I & \((xw,x)\) & \(g_1=h/x^4\) & \(256(2a+3w)(14a+3w-4)\)\\
+II & \((xw,x^2w)\) & \(g_2=h/(x^6w^4)\) & \(1152(w-1)(w-2)\)\\
+III & \((x,x^2w)\) & \(g_3=h/x^6\) & \(1152(1-w)(1-2w)\)
+\end{tabular}
+\end{center}
+Use I when \(\nu_p(u)\ge\nu_p(v)\); otherwise use III when
+\(\nu_p(v)\ge2\nu_p(u)\), and II in the remaining case. In every
+chart \(p\mid x\), and in II also \(p\mid w\). A zero trace is covered
+by I. The nonzero constant term of the minimal polynomial ensures that the
+displayed divisors are nonzero. All three quotients are integer polynomials.
+In III, \(x^j\mid[a^j]g_3\) and
+\[
+ [a x]g_3=-96(1-4w)(29-70w+32w^2).
+\]
+
+For \(p\ge5\), chart II reduces to a nonzero constant. Chart III does
+also unless \(w\equiv1,1/2\); at either exception \([a x]g_3\) is a
+unit. All coefficients of degree at least two then have higher valuation
+than the linear coefficient, so at most one integral root is possible.
+In I the quadratic coefficient at \(x=0\) is \(256\cdot28\), a unit
+for \(p\ne7\). At 7, if \(49\mid x\), that coefficient has valuation one
+while all coefficients of degree at least three have valuation at least two.
+Thus only \(p=7\) in chart I with \(\nu_7(x)=1\) can occur. There
+\(\delta=x(xw^2-4)\) has valuation one.
+
+\subsection{The dyadic and inert-prime tests}
+At 2 a double root always belongs to \(\{0,-1,\infty\}\). For charts I
+and II the following entries bound the integral roots uniformly over each
+parameter ball. For I the columns give \(w=0,1,2,3\pmod4\); for II they
+give \(w=0,2\pmod4\). The rows give \(x=0,2\pmod4\), in that order.
+\[
+ \mathrm{I}:\ \begin{pmatrix}2&0&2&0\\2&6&2&6\end{pmatrix},
+ \qquad
+ \mathrm{II}:\ \begin{pmatrix}0&6\\0&6\end{pmatrix}.
+\]
+To check each entry, substitute \(x=x_0+4i,w=w_0+4j\) and divide out
+the common power of 2 in the coefficients of \(g_l(a,i,j)\). Use the
+local degree bound above, or record the trivial bound six if no coefficient
+has a constant unit reduction. In the surviving I cells, \(x=2\pmod4\)
+and \(w\) is odd, so \(\delta/x^2=w^2-4/x\) is a 2-adic unit
+congruent to 3 or 7 modulo 8. In the surviving II cells,
+\(\delta=x^2 w(w-4)\); writing \(w=2m\) with \(m\) odd gives
+\(w(w-4)/4=(m-1)^2-1\equiv3,7\pmod8\). Chart III has
+\(\delta=x^2(1-4w)\) of even valuation for all integral \(w\).
+Thus the positive squarefree part \(D\) of \(\mathcal D\) is odd. By the
+large-prime argument and irrationality, \(D\in\{3,7,21\}\).
+
+For an inert prime \(p\in\{5,13\}\) the preceding result gives
+\(p\nmid\mathcal D\). The coefficients \(A,C,A+B+C\) are units, since
+the quadratic has no root at \(\infty,0,-1\) modulo \(p\).
+For each monic irreducible \(t^2-ut+v\) over \(\F_p\), count the
+linear factors of \(h\), with multiplicity. Take the minimum for the
+three parameter pairs
+\[
+ (u,v),\qquad (u/v,1/v),\qquad (-(2+u)/(1+u+v),1/(1+u+v)).
+\]
+Each minimum bounds the number of integral residual points. Exact
+division by \(a-d\) for all \(d\in\F_p\) gives the complete counts
+\[
+\begin{array}{c|rrrr|r}
+ &\text{bound }0&1&2&3&\text{quadratics tested}\\ \hline
+ p=5&1&6&3&0&10\\
+ p=13&12&24&36&6&78
+\end{array}
+\]
+Both 3 and 7 are quadratic nonresidues modulo 5, which leaves only
+\(D=21\). This is a nonresidue modulo 13. The second row proves the
+global upper bound three.
+
+\subsection{Determining the primitive discriminant}
+Write \(\mathcal D=21 f^2\). We already know that 7 occurs to the first
+power and no other prime at least five divides \(f\).
+If \(2\mid f\), charts I and II above exclude the required unit
+squareclass \(21\equiv5\pmod8\). In III, \(x\) is even and \(w\) odd.
+If \(64\mid x\), the coefficient of \(a\) has valuation
+\(\nu_2(x)+5\), from the displayed slope, whereas degree at least two
+has valuation at least \(2\nu_2(x)\). In the other cells this finite
+recursion gives a uniform bound two. Start with \((x,w)=(0,1)\bmod2\).
+On each cell compute the primitive reduction bound, optionally summing
+over the two output residues to depth two. Keep the smaller bound. Stop
+when it is at most two or when \(64\mid x\) throughout. Otherwise split
+both parameter residues by one further binary digit. Exactly 48 terminal
+cells satisfy the root bound and four satisfy the slope condition, all by
+modulus 64. The certificate retains the unspecified digits as indeterminates.
+
+If \(3\mid f\), then \(\nu_3(\mathcal D)\ge3\) is odd and its unit
+part is a square modulo 3. For the ordinary double root, \(u=2,v=1\pmod3\)
+and \(u^2=4v\pmod9\); all three such residue pairs modulo 9 give bound
+zero. For the special double root, chart I gives degree two modulo 3.
+In chart II the nine pairs \(x,w\in\{0,3,6\}\pmod9\) give three
+bounds zero and six bounds two. In III, odd discriminant valuation forces
+\(w=1\pmod3\). For \(w=1\pmod9\), \((1-4w)/3=2\pmod3\) contradicts
+the unit squareclass. For \(w=4,7\pmod9\) all six pairs with
+\(x=0,3,6\pmod9\) give bound zero. These mod-9 entries use exactly
+the polynomial-ball rule used at 2. We conclude \(f=1\). \(\square\)
+
+\section{A rational device with complete output lists}
+The preceding bounds concern irrational transmissions. For \(r=u/v\) with \(u,v\) coprime positive integers, write \(D=ua-vb\). Expanding the third-order coefficient yields
+\begin{equation}
+ u(u+v)[3D-2(u-v)]a=D(D+v)(D+2v).
+\end{equation}
+For \(u\ne v\), \(h=3D-2(u-v)\) is nonzero at a root and divides \(4(u-v)(2u+v)(u+2v)\): reduce 27 times the right side modulo \(h\). Enumerate signed divisors, recover \(D,a,b\), and keep nonnegative integers with \(a+b\ge3\). This extends the divisibility calculation for integer alphabet sizes discussed by Habsieger and Stanton \cite{HS}. At \(u=v=1\) the factor \(D\) instead gives an infinite diagonal family. At \(T=3/4\), this proves completeness of the four physical events reported by Alsing \emph{et al.} \cite{Alsing}.
+
+For \(m=4\) and any positive rational \(r\), put \(s=ra-b\) and \(B=3s^2+(7-4r)s+3(r^2-r+1)\). Completing the square gives \(y^2=B^2-3s(s+1)(s+2)(s+3)\), \(y=3r(r+1)a-B\). The quartic has four simple roots for every such \(r\): its discriminant divided by \(-5184\) is a degree-12 integer polynomial with leading and constant coefficients 72, and direct substitution of the positive ratios of divisors of 72 gives no zero (certificate in the Supplemental Material). The smooth completion has genus one and the point \(s=0,\ y=B(0)\). The denominators of \(s,y\) are supported at the primes in the denominator of \(r\). Siegel's theorem on \(S\)-integral points gives finiteness at each fixed rational \(r>0\), including the balanced case.
+
+At \(r=3\) the equation and reconstruction are
+\begin{equation}
+ y^2=6s^4-48s^3+118s^2-228s+441,\qquad
+ a=(y+3s^2-5s+21)/36,\qquad b=3a-s. \label{eq:q}
+\end{equation}
+The quartic has 17 integral points up to negation of \(y\). The Supplemental Material gives all 34 signed points and a completeness proof on the minimal curve \(Y^2=X^3+X^2-4281X+185175\). Magma certifies a full rank-four basis. An elliptic logarithm bound \cite{Tzanakis}, followed by verified lattice reductions, bounds all four Mordell--Weil coefficients by 28 for \(|s|>25000\); an exhaustive sieve finds no solutions there. Checking the remaining integers and applying both signs in Eq.~\eqref{eq:q} gives Table~\ref{tab:rational}. Ordinary integral points of the minimal Weierstrass equation alone would not suffice, because the birational map introduces denominators depending on \(s\).
+
+\begin{table}[h]
+\caption{Complete lists for a 75:25 beam splitter, across all photon totals. Port labels follow Eq.~\eqref{eq:amp}.}\label{tab:rational}
+\begin{ruledtabular}\begin{tabular}{cl}
+fixed input \(m\)&ordered dark outputs\\
+3&\((1,11),(3,1),(11,55),(70,162)\)\\
+4&\((1,15),(78,210),(247,780),(1484560,4450547)\)
+\end{tabular}\end{ruledtabular}
+\end{table}
+
+\section{Leakage of one six-photon output}
+For \(\lvert3,3\rangle\) count the single event \((2,4)\) at \(T_*=(5\pm\sqrt5)/10\). Its reflected event has equal probability. The setting itself follows also by specializing Eq.~(12) of Ref.~\cite{Bezerra}. Within each input port all photons share a pure internal state. The two port states have squared overlap \(\eta\), and the detectors resolve occupations but do not resolve internal states. Decomposing the second input into parallel and orthogonal internal modes puts \(k\) orthogonal photons in that input with probability \(\binom3k(1-\eta)^k\eta^{3-k}\). Convolving their binomial output statistics with the indistinguishable remainder gives
+\begin{align}
+ P_{2,4}(T,1)&=12T(1-T)(1-5T+5T^2)^2,\nonumber\\
+ P_{2,4}(T_*,\eta)&=3(2-3\eta^2+\eta^3)/25 .
+\end{align}
+The distinguishable reference is the same ordered event at the same transmission, \(P^{\rm dist}(T)=P(T,0)\). At \(T_*\), the normalized six-photon leakage is exactly \(1-3\eta^2/2+\eta^3/2\). At the balanced HOM setting the corresponding ratio is \(1-\eta\). In both cases the first detuning derivative at the ideal zero vanishes.
+
+\begin{table}[h]
+\caption{Local leakage per prepared input. Each pair \((A,B)\) gives \(A\,\delta^2+B\,\epsilon+O(|\delta|^3+|\delta|\epsilon+\epsilon^2)\) for \(\delta=T-T_*\), \(\epsilon=1-\eta\). Loss and source brightness are outside this conditional probability.}\label{tab:dip}
+\begin{ruledtabular}\begin{tabular}{lccc}
+single ordered event&\(P^{\rm dist}(T_*)\)&absolute \(P\)&normalized \(P/P^{\rm dist}(T)\)\\
+six photons \((2,4)\)&\(6/25\)&\((12,9/25)\)&\((50,3/2)\)\\
+two-photon HOM \((1,1)\)&\(1/2\)&\((4,1/2)\)&\((8,1)\)
+\end{tabular}\end{ruledtabular}
+\end{table}
+The six-photon event has a smaller absolute response to lost overlap, \(9/25\) versus \(1/2\), despite its larger response relative to the distinguishable baseline. The two normalizations answer distinct measurement questions.
+
+\section{A three-port Fourier classification}
+Take the normalized three-mode Fourier matrix and input \(\lvert3,N-3,0\rangle\). The probability vanishes precisely when \([z^3](1+z)^a(1+\omega z)^b(1+\omega^2z)^c=0\), with \(\omega=\exp(2\pi i/3)\), \(N=a+b+c\ge3\). Put \(S=a+\omega b+\omega^2c\). By Newton's identities, six times the coefficient equals \(S^3-3|S|^2+2N\). Its imaginary part is \(-3\sqrt3(a-b)(b-c)(c-a)/2\), so two counts coincide. Permutations preserve the zero condition by conjugation or a cube-root phase. Set \(b=c=t,\ a=t+h\); the real part becomes \(h(h-1)(h-2)+6t\). Nonnegativity and \(N\ge3\) leave exactly the permutations of
+\begin{equation}
+ (t-j,t,t),\qquad t=\binom{j+2}{3},\qquad j=2,3,\ldots .
+\end{equation}
+For example the first two totals are 10 and 27. The counting statement is necessary and sufficient for this specified fixed input family. Periodic-input Fourier laws \cite{Tichy,Tichy12}, permutation-based suppression \cite{Dittel}, and the variable-tritter families of Ref.~\cite{Bezerra} treat complementary classes of transitions.
+
+\section{Open problems}
+The global maximum at \(m=4\) is either two or three. A three-point example must have \(A,B,C>0\), \(B^2-4AC=21\), and \(A\ne C\) by the reciprocal-conjugate result in the Appendix. The discriminant equation has infinitely many positive solutions. For example, \((A,B,C)=(1,2n+1,n(n+1)-5)\) has discriminant 21 for every \(n\ge2\). Even the mod-13 bound is attained locally. The primitive form \((A,B,C)=(7,91,295)\) realizes \((u,v)=(0,5)\bmod13\). Here the sextic is \(12a(a+6)(a+12)(a^3+6a^2+3)\); the cubic is irreducible and the three linear factors are simple. Each lifts to a \(13\)-adic root by Hensel's lemma. Deciding whether three projected roots lift to physical integer pairs on one such device remains open. Two outputs already occur in this field since \(t^2-5t+1\) divides both amplitudes for \((3,5)\) and \((5,3)\).
+
+For cubic transmissions at \(m=4\), the global bound is two. Exact factorization over \(\Q[x]\) for all 29\,151 ordered pairs with \(4\le N\le240\) finds 480 distinct irreducible cubic factors, each occurring once. A degree-three setting attaining two would therefore require at least one event at \(N\ge241\). The only quadratic factors occurring twice in that window were \(7x^2-1,\ 7x^2-3,\ 5x^2-1\). Another open question is whether the finite number of cubic-order zeros at unbalanced rational transmissions admits a uniform bound over all devices.
+
+\appendix
+\section{Reciprocal-conjugate transmissions}
+For \(x^2=w\in(0,1)\) rational nonsquare, the fourth-order amplitude modulo \(x^2-w\) supplies two rational equations. At \(d=0\) these reduce to \(3+(18-6N)w+(N^2-4N+3)w^2=0\), with even \(N\ge4\). For \(d\ne0\) they give
+\[
+ d^2=3N-2-(N-1)(N-2)w,\qquad 3+(20-6N)w+(2N^2-12N+17)w^2=0 .
+\]
+The denominator of \(w\) divides both \((N-1)(N-2)\) and \(2N^2-12N+17\); their resultant is 7. Testing \(w=i/7,\ 1\le i\le6\), gives only \(N=8\), \(d=\pm4\) at \(w=1/7\), or \(d=\pm2\) at \(w=3/7\), and neither permits a diagonal event. This subclass therefore has exact maximum two.
+
+At third order two distinct dark outputs at the same total \(N\) force this reciprocal-conjugate subclass. Indeed write the quadratic in \(x\) as \(x^2-Ux+V\), \(\Delta=U^2-4V\). Polynomial division of the constant coefficient of the reduced amplitude by its linear coefficient, as polynomials in \(d\), yields the necessary condition
+\[
+ d[(2N-3)\Delta-6(1-V)]+NU[(N-1)\Delta-3(1-V)]=0 .
+\]
+If the first bracket vanishes, the second is \(\Delta/2\). Thus \(U\ne0\) allows at most one \(d\). For \(U=0,\ d\ne0\), the amplitude gives \(w=3/(4N-9)\) and \((4N-9)d^2=N(3N-8)\). Hence \(4N-9\mid45\), leaving the single physical setting \(N=6,\ w=1/5,\ d=\pm2\). Its diagonal condition \(w=3/(N-1)\) then gives \(N=16\).
+
+\section*{Data and code availability}
+The accompanying source bundle includes the Wolfram Language identities and an independent standard-library Python reconstruction of the local polynomial tests. The elliptic-curve certificate uses Magma, exact rational arithmetic, and Arb interval arithmetic. Reproduction commands and software versions accompany the scripts.
+
+\section*{Acknowledgment}
+OpenAI Codex assisted in developing the arguments, preparing and running the computational certificates, checking related literature, and drafting the manuscript.
+
+\begin{thebibliography}{12}
+\bibitem{HOM} C. K. Hong, Z. Y. Ou, and L. Mandel, \href{https://doi.org/10.1103/PhysRevLett.59.2044}{Phys. Rev. Lett. \textbf{59}, 2044 (1987)}.
+\bibitem{Alsing} P. M. Alsing, R. J. Birrittella, C. C. Gerry, J. Mimih, and P. L. Knight, \href{https://doi.org/10.1103/PhysRevA.105.013712}{Phys. Rev. A \textbf{105}, 013712 (2022)}, Sec.~IV.B.
+\bibitem{Bezerra} M. E. O. Bezerra and V. Shchesnovich, \href{https://doi.org/10.1088/1367-2630/acfa1e}{New J. Phys. \textbf{25}, 093047 (2023)}, Secs.~2.1--2.2 and Appendix A.
+\bibitem{HS} L. Habsieger and D. Stanton, \href{https://www-users.cse.umn.edu/~stant001/PAPERS/krhab.pdf}{More zeros of Krawtchouk polynomials}, Graphs Combin. \textbf{9}, 163--172 (1993).
+\bibitem{KL} I. Krasikov and S. Litsyn, \href{https://cris.tau.ac.il/en/publications/on-integral-zeros-of-krawtchouk-polynomials/}{On integral zeros of Krawtchouk polynomials}, J. Combin. Theory Ser. A \textbf{74}, 71--99 (1996).
+\bibitem{SW} R. J. Stroeker and B. M. M. de Weger, \href{https://research.tue.nl/en/publications/on-integral-zeroes-of-binary-krawtchouk-polynomials/}{On integral zeroes of binary Krawtchouk polynomials}, Nieuw Arch. Wisk. (4) \textbf{17}, 175--186 (1999).
+\bibitem{GS} A. V. Geramita and H. K. Schenck, \href{https://doi.org/10.1006/jabr.1997.7361}{Fat points, inverse systems, and piecewise polynomial functions}, J. Algebra \textbf{204}, 116--128 (1998).
+\bibitem{Tzanakis} N. Tzanakis, \href{https://doi.org/10.4064/aa-75-2-165-190}{Acta Arith. \textbf{75}, 165--190 (1996)}; \href{https://www.math.uoc.gr/~tzanakis/Papers/Ellqua-v2.pdf}{corrected version}, Appendix~1.
+\bibitem{Tichy} M. C. Tichy \emph{et al.}, \href{https://doi.org/10.1103/PhysRevLett.104.220405}{Phys. Rev. Lett. \textbf{104}, 220405 (2010)}.
+\bibitem{Tichy12} M. C. Tichy \emph{et al.}, \href{https://doi.org/10.1088/1367-2630/14/9/093015}{New J. Phys. \textbf{14}, 093015 (2012)}.
+\bibitem{Dittel} C. Dittel \emph{et al.}, \href{https://doi.org/10.1103/PhysRevLett.120.240404}{Phys. Rev. Lett. \textbf{120}, 240404 (2018)}.
+\end{thebibliography}
+\end{document}

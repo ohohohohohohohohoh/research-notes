@@ -1,0 +1,15 @@
+15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)
+Outer facet 1 checked 100; nonempty projections 0
+Outer facet 1 checked 200; nonempty projections 0
+Outer facet 1 checked 300; nonempty projections 0
+Outer facet 1 checked 400; nonempty projections 0
+Outer facet 1 checked 500; nonempty projections 0
+Outer facet 1: 560 checked; 0 nonempty.
+Outer facet 3 checked 100; nonempty projections 4
+Outer facet 3 checked 200; nonempty projections 4
+Outer facet 3 checked 300; nonempty projections 4
+Outer facet 3 checked 400; nonempty projections 4
+Outer facet 3 checked 500; nonempty projections 4
+Outer facet 3: 560 checked; 4 nonempty.
+Exact nonempty parameter projections: InputForm[{{{3, {1, 2, 4}, Inequality[0, Less, r, Less, 1/2]}, {3, {1, 2, 8}, Inequality[0, Less, r, Less, 1/2]}, {3, {1, 2, 10}, Inequality[0, Less, r, Less, 1/2]}, {3, {1, 2, 14}, Inequality[0, Less, r, Less, 1/2]}}}]
+All parameter projections verified.

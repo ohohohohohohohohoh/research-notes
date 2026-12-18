@@ -1,0 +1,4 @@
+15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)
+Triple-orbit interval counts: {{{0, 0}, 28}, {{0, 1}, 52}, {{}, 52}, {{1, 1}, 12}}
+Ordered plus-triple interval counts: {{{0, 0}, 476}, {{0, 1}, 1068}, {{}, 984}, {{1, 1}, 216}}
+CSV records: 2744

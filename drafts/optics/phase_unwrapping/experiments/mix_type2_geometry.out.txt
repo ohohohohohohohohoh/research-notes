@@ -1,0 +1,18 @@
+15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)
+Reflection preserves the transverse body and first coordinate: True
+Opposite caps imply zero third time: True
+Each transverse contact has second coordinate at most minus r: True
+Second-coordinate and exterior signs force the sum contact facet: True
+Exterior slope is at most 3 minus 2r: True
+Determinant in the original time coordinate: True
+Determinant gap identity at the contact: True
+Absolute determinant strictly exceeds three: True
+Example satisfies all six boundary contacts: True
+Example has a strictly exterior total sum: True
+Example is nonsingular with determinant 4 minus 2r: True
+The type-II infimum family has six boundary contacts: True
+The type-II infimum family has strictly exterior total sum: True
+The type-II infimum of the family is three: True
+Reference lattice determinant and index condition: True
+The sole point of the index-three planar lattice with H below two is zero: True
+All exact geometric checks passed.

@@ -1,0 +1,784 @@
+[
+  {
+    "id": "T201",
+    "title": "损耗归一化与齐次缺陷换算",
+    "status": "CHECKED",
+    "statement": "对迹一态 D=(½∫√q dμ)²−1，N=∫|W|dμ−1=2∫W₋dμ。未归一化纯态 f 对应齐次 D(f)=A(f)²−m(f) 和 Nη(f)=‖W_{Lη(|f⟩⟨f|)}‖₁−m(f)，物理缺陷为 D(f)/m(f)，比例保持不变。",
+    "hypotheses": "单模，ℏ=1；真空环境；η 为功率透射率；α=(x+ip)/√2；dμ=d²α/π；W=2Tr(ρΠ_α)；Wigner 变量 z=2ᾱ；dγ=e^(−|z|²/2)d²z/(2π)。 纯态且 A(f)=∫|f|dγ<∞；物理态为 |f⟩⟨f|/m(f)，m(f)=∫|f|²e^(−|z|²)d²z/π。",
+    "sources": [
+      {
+        "file": "wigner_husimi/loss_cutoff.tex",
+        "start": 20,
+        "end": 43
+      },
+      {
+        "file": "wigner_husimi/loss_output.tex",
+        "start": 23,
+        "end": 35
+      },
+      {
+        "file": "wigner_husimi/coherent_uniform.tex",
+        "start": 20,
+        "end": 28
+      }
+    ],
+    "dependencies": [],
+    "checks": [
+      "N01",
+      "N02",
+      "N06"
+    ],
+    "novelty": "standard",
+    "meaning": "固定 Husimi 幅度、Wigner 相空间和二倍负质量的约定。",
+    "limitations": "Husimi 的 Bargmann 自变量为 ᾱ，Wigner 自变量为 2ᾱ，两处记 z 时含义由积分决定。"
+  },
+  {
+    "id": "T202",
+    "title": "真空损耗的 Wigner 核和真空交叉项",
+    "status": "SOURCE_PROVED",
+    "statement": "Kη 将输入有符号 Wigner 测度按 z→√ηz+√(1−η)G 推送，其中 G∼γ。Kη 保持质量、固定 γ、压缩全变差；|n⟩⟨0| 乘 η^(n/2)；LηLκ=Lηκ。",
+    "hypotheses": "单模，ℏ=1；真空环境；η 为功率透射率；α=(x+ip)/√2；dμ=d²α/π；W=2Tr(ρΠ_α)；Wigner 变量 z=2ᾱ；dγ=e^(−|z|²/2)d²z/(2π)。 0≤η≤1，Wigner 输入为有限有符号测度时，可直接使用全变差压缩。",
+    "sources": [
+      {
+        "file": "wigner_husimi/loss_cutoff.tex",
+        "start": 54,
+        "end": 63
+      },
+      {
+        "file": "wigner_husimi/loss_output.tex",
+        "start": 63,
+        "end": 76
+      },
+      {
+        "file": "wigner_husimi/loss_output.tex",
+        "start": 101,
+        "end": 105
+      },
+      {
+        "file": "wigner_husimi/loss_output.tex",
+        "start": 161,
+        "end": 165
+      }
+    ],
+    "dependencies": [
+      "T201",
+      "Ivan–Sabapathy–Simon, arXiv:1012.4266, Sec. IV"
+    ],
+    "checks": [
+      "N03",
+      "N04",
+      "F01 (n≤8)"
+    ],
+    "novelty": "established channel identities",
+    "meaning": "分离通道作用、相空间尺度和近无损的主项。",
+    "limitations": "η=0 为 G 独立于输入，η=1 为恒等核；混态输入若 Wigner 不在 L¹，使用 T220/T221 中的算符证法。"
+  },
+  {
+    "id": "T203",
+    "title": "纯态中心化、Orlicz 尾及相对紧性",
+    "status": "SOURCE_PROVED",
+    "statement": "中心化后 v≤Cd，且 J_h=∫ψ(|h|)dγ=O(d)，ψ(r)=√(1+r²)−1；(∫E|h|dγ)²≤J_h(J_h+2γ(E))。任意 d_j→0 序列，h_j/√d_j 具有 A 范数强收敛子列。",
+    "hypotheses": "单模，ℏ=1；真空环境；η 为功率透射率；α=(x+ip)/√2；dμ=d²α/π；W=2Tr(ρΠ_α)；Wigner 变量 z=2ᾱ；dγ=e^(−|z|²/2)d²z/(2π)。 纯态且 A(f)=∫|f|dγ<∞；物理态为 |f⟩⟨f|/m(f)，m(f)=∫|f|²e^(−|z|²)d²z/π。 位移至输入相干重叠最大点后除以真空系数，f=1+h，h(0)=h′(0)=0；d=D(1+h)，v=m(h)，d_in=d/(1+v)；极限 d→0 等价于 d_in→0。",
+    "sources": [
+      {
+        "file": "wigner_husimi/loss_cutoff.tex",
+        "start": 45,
+        "end": 52
+      },
+      {
+        "file": "wigner_husimi/coherent_uniform.tex",
+        "start": 48,
+        "end": 72
+      }
+    ],
+    "dependencies": [
+      "T201",
+      "Frank–Nicola–Tilli, arXiv:2307.14089v3, Thm. 3 proof Eq. (36)"
+    ],
+    "checks": [
+      "N06",
+      "O01"
+    ],
+    "novelty": "reused from lossless boundary proof",
+    "meaning": "给出对任意允许纯输入的尾和紧性。",
+    "limitations": "均值不等式、Montel 及高斯尾拼接由解析论证证明。"
+  },
+  {
+    "id": "T204",
+    "title": "纯输入的损耗负部一致线性化",
+    "status": "SOURCE_PROVED",
+    "statement": "令 Iη(h)=2∫[−1−2Re h(√ηz)]₊dγ。中心化后 Nη(1+h)=Iη(h)+o(d)，误差在 η∈[0,1] 与全部允许中心化输入上一致。",
+    "hypotheses": "单模，ℏ=1；真空环境；η 为功率透射率；α=(x+ip)/√2；dμ=d²α/π；W=2Tr(ρΠ_α)；Wigner 变量 z=2ᾱ；dγ=e^(−|z|²/2)d²z/(2π)。 纯态且 A(f)=∫|f|dγ<∞；物理态为 |f⟩⟨f|/m(f)，m(f)=∫|f|²e^(−|z|²)d²z/π。 位移至输入相干重叠最大点后除以真空系数，f=1+h，h(0)=h′(0)=0；d=D(1+h)，v=m(h)，d_in=d/(1+v)；极限 d→0 等价于 d_in→0。",
+    "sources": [
+      {
+        "file": "wigner_husimi/loss_cutoff.tex",
+        "start": 54,
+        "end": 68
+      },
+      {
+        "file": "wigner_husimi/coherent_uniform.tex",
+        "start": 72,
+        "end": 79
+      }
+    ],
+    "dependencies": [
+      "T202",
+      "T203",
+      "coherent_uniform.tex:72 polarized Wigner bound"
+    ],
+    "checks": [],
+    "novelty": "channel extension of lossless linearization",
+    "meaning": "固定盘无负部，盘外由紧性统一删除对角项。",
+    "limitations": "原文第 68 行误差界补因子 2；o(d) 与其他常数不受影响。"
+  },
+  {
+    "id": "T205",
+    "title": "主负区避开一个对数半径圆盘",
+    "status": "SOURCE_PROVED",
+    "statement": "若 Re h(w)<−1/2，记 ℓ=log(1/d)，则 |w|²/2≥b(ℓ)=ℓ−log(1+ℓ)−C，C 与允许输入无关。",
+    "hypotheses": "单模，ℏ=1；真空环境；η 为功率透射率；α=(x+ip)/√2；dμ=d²α/π；W=2Tr(ρΠ_α)；Wigner 变量 z=2ᾱ；dγ=e^(−|z|²/2)d²z/(2π)。 纯态且 A(f)=∫|f|dγ<∞；物理态为 |f⟩⟨f|/m(f)，m(f)=∫|f|²e^(−|z|²)d²z/π。 位移至输入相干重叠最大点后除以真空系数，f=1+h，h(0)=h′(0)=0；d=D(1+h)，v=m(h)，d_in=d/(1+v)；极限 d→0 等价于 d_in→0。",
+    "sources": [
+      {
+        "file": "wigner_husimi/loss_cutoff.tex",
+        "start": 70,
+        "end": 81
+      }
+    ],
+    "dependencies": [
+      "T203"
+    ],
+    "checks": [
+      "O04"
+    ],
+    "novelty": "candidate technical contribution, priority provisional",
+    "meaning": "对 ψ∘|h| 使用半径 (1+|w|)^−1 的次平均；保住交叉指数和 cutoff 临界斜率中的系数 1。",
+    "limitations": "该定位针对真空干涉负区；对完整 Wigner 需 T204。"
+  },
+  {
+    "id": "T206",
+    "title": "衰减权比较",
+    "status": "CHECKED",
+    "statement": "0<η≤1 时，换元 w=√ηz 的密度因子是 η^−1 exp[−(η^−1−1)|w|²/2]；因此 Iη≤η^−1 exp[−(η^−1−1)b(ℓ)]I₁。",
+    "hypotheses": "单模，ℏ=1；真空环境；η 为功率透射率；α=(x+ip)/√2；dμ=d²α/π；W=2Tr(ρΠ_α)；Wigner 变量 z=2ᾱ；dγ=e^(−|z|²/2)d²z/(2π)。 纯态且 A(f)=∫|f|dγ<∞；物理态为 |f⟩⟨f|/m(f)，m(f)=∫|f|²e^(−|z|²)d²z/π。 位移至输入相干重叠最大点后除以真空系数，f=1+h，h(0)=h′(0)=0；d=D(1+h)，v=m(h)，d_in=d/(1+v)；极限 d→0 等价于 d_in→0。",
+    "sources": [
+      {
+        "file": "wigner_husimi/loss_cutoff.tex",
+        "start": 83,
+        "end": 90
+      }
+    ],
+    "dependencies": [
+      "T205"
+    ],
+    "checks": [
+      "N05",
+      "C06"
+    ],
+    "novelty": "change of variables plus T205",
+    "meaning": "交叉上界的 e^(−λ) 来源。",
+    "limitations": "η=0 直接用真空，不使用换元；固定损耗结论所需 I₁/d 有界由 T203。"
+  },
+  {
+    "id": "T207",
+    "title": "Q03 固定透射率下的输入缺陷效率",
+    "status": "SOURCE_PROVED",
+    "statement": "B(δ,η)=sup_{0<d_in≤δ} Nη/D(f)。对每个固定 η∈[0,1)，lim_{δ↓0} B(δ,η)=0。",
+    "hypotheses": "单模，ℏ=1；真空环境；η 为功率透射率；α=(x+ip)/√2；dμ=d²α/π；W=2Tr(ρΠ_α)；Wigner 变量 z=2ᾱ；dγ=e^(−|z|²/2)d²z/(2π)。 纯态且 A(f)=∫|f|dγ<∞；物理态为 |f⟩⟨f|/m(f)，m(f)=∫|f|²e^(−|z|²)d²z/π。 输入缺陷分母；η 先固定。",
+    "sources": [
+      {
+        "file": "wigner_husimi/loss_cutoff.tex",
+        "start": 20,
+        "end": 27
+      },
+      {
+        "file": "wigner_husimi/loss_cutoff.tex",
+        "start": 83,
+        "end": 88
+      }
+    ],
+    "dependencies": [
+      "T201",
+      "T203",
+      "T204",
+      "T206"
+    ],
+    "checks": [
+      "N05",
+      "O02"
+    ],
+    "novelty": "candidate result, priority provisional",
+    "meaning": "任意严格损耗均消除纯输入的非零相干边界效率。",
+    "limitations": "η=0 时分母为输入缺陷，定义域有非相干态，B=0；无损 η=1 的纯态边界极限为 2/π。"
+  },
+  {
+    "id": "T208",
+    "title": "Q04 交叉函数上界",
+    "status": "SOURCE_PROVED",
+    "statement": "在给定联合路径下，limsup B(δ,η)≤(2/π)e^(−λ)，上界对整个缺陷邻域统一。",
+    "hypotheses": "单模，ℏ=1；真空环境；η 为功率透射率；α=(x+ip)/√2；dμ=d²α/π；W=2Tr(ρΠ_α)；Wigner 变量 z=2ᾱ；dγ=e^(−|z|²/2)d²z/(2π)。 纯态且 A(f)=∫|f|dγ<∞；物理态为 |f⟩⟨f|/m(f)，m(f)=∫|f|²e^(−|z|²)d²z/π。 δ↓0，η→1，(1−η)log(1/δ)→λ∈[0,∞]，e^(−∞)=0。",
+    "sources": [
+      {
+        "file": "wigner_husimi/loss_cutoff.tex",
+        "start": 83,
+        "end": 94
+      },
+      {
+        "file": "wigner_husimi/coherent_uniform.tex",
+        "start": 30,
+        "end": 39
+      },
+      {
+        "file": "wigner_husimi/coherent_uniform.tex",
+        "start": 176,
+        "end": 194
+      }
+    ],
+    "dependencies": [
+      "T204",
+      "T205",
+      "T206",
+      "coherent_uniform.tex:30–35,176–194 lossless sharp upper"
+    ],
+    "checks": [
+      "N05",
+      "N06",
+      "C06"
+    ],
+    "novelty": "candidate theorem ingredient, priority provisional",
+    "meaning": "d_in≤δ 推出 ℓ≥Lδ−O(δ)，由 b 单调性处理实际输入缺陷远小于 δ 的情况。",
+    "limitations": "2/π 上界依赖纯态无损定理；λ=∞ 以 b(Lδ)/Lδ→1 处理，不需要近似乘积的有限有界性。"
+  },
+  {
+    "id": "T209",
+    "title": "Q04 偶数 Fock 两能级饱和构造",
+    "status": "SOURCE_PROVED",
+    "statement": "t→0，k=ceil(log(1/t)+log(1/t)^(3/4))，h_t=t z^(2k)/(2^k k!)。中心化本身成立；d_in=2t+o(t)，Nη/D=(2/π)η^k+o(1) 且余项关于 η∈[0,1] 一致。对每个固定 j≥1，归一化态的 ⟨n̂^j⟩→0。令 t=δ/3 给出有限 λ 的交叉下界。",
+    "hypotheses": "单模，ℏ=1；真空环境；η 为功率透射率；α=(x+ip)/√2；dμ=d²α/π；W=2Tr(ρΠ_α)；Wigner 变量 z=2ᾱ；dγ=e^(−|z|²/2)d²z/(2π)。 纯态且 A(f)=∫|f|dγ<∞；物理态为 |f⟩⟨f|/m(f)，m(f)=∫|f|²e^(−|z|²)d²z/π。 δ↓0，η→1，(1−η)log(1/δ)→λ∈[0,∞]，e^(−∞)=0。",
+    "sources": [
+      {
+        "file": "wigner_husimi/loss_cutoff.tex",
+        "start": 98,
+        "end": 123
+      }
+    ],
+    "dependencies": [
+      "T201",
+      "T202",
+      "coherent_uniform.tex:72 polarized Wigner bound"
+    ],
+    "checks": [
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "C05"
+    ],
+    "novelty": "candidate explicit extremizing family, priority provisional",
+    "meaning": "倾斜 Gamma 径向概率把 |h| 质量集中在高于干涉阈值的区域，保留角均值 2/π。",
+    "limitations": "λ=∞ 时下界仅需非负性；固定阶光子矩小不等于统一光子数硬截断。"
+  },
+  {
+    "id": "T210",
+    "title": "Q04 输入缺陷的精确交叉极限",
+    "status": "SOURCE_PROVED",
+    "statement": "B(δ,η)→(2/π)e^(−λ)。",
+    "hypotheses": "单模，ℏ=1；真空环境；η 为功率透射率；α=(x+ip)/√2；dμ=d²α/π；W=2Tr(ρΠ_α)；Wigner 变量 z=2ᾱ；dγ=e^(−|z|²/2)d²z/(2π)。 纯态且 A(f)=∫|f|dγ<∞；物理态为 |f⟩⟨f|/m(f)，m(f)=∫|f|²e^(−|z|²)d²z/π。 δ↓0，η→1，(1−η)log(1/δ)→λ∈[0,∞]，e^(−∞)=0。",
+    "sources": [
+      {
+        "file": "wigner_husimi/loss_cutoff.tex",
+        "start": 28,
+        "end": 32
+      },
+      {
+        "file": "wigner_husimi/loss_cutoff.tex",
+        "start": 90,
+        "end": 94
+      },
+      {
+        "file": "wigner_husimi/loss_cutoff.tex",
+        "start": 118,
+        "end": 123
+      }
+    ],
+    "dependencies": [
+      "T208",
+      "T209"
+    ],
+    "checks": [
+      "C05",
+      "C06"
+    ],
+    "novelty": "candidate principal novel result; no exact precedent identified in local check",
+    "meaning": "联合损耗–相干尺度的输入分母锐常数，含 λ=0,∞。",
+    "limitations": "依赖无损纯态上界；不覆盖以输出缺陷约束的路径和混态输入的锐常数。"
+  },
+  {
+    "id": "T211",
+    "title": "输入缺陷的两个迭代极限",
+    "status": "SOURCE_PROVED",
+    "statement": "固定 δ>0，lim_{η↑1}B(δ,η)=B(δ,1)。lim_{η↑1}lim_{δ↓0}B=0，lim_{δ↓0}lim_{η↑1}B=2/π。",
+    "hypotheses": "单模，ℏ=1；真空环境；η 为功率透射率；α=(x+ip)/√2；dμ=d²α/π；W=2Tr(ρΠ_α)；Wigner 变量 z=2ᾱ；dγ=e^(−|z|²/2)d²z/(2π)。 纯态且 A(f)=∫|f|dγ<∞；物理态为 |f⟩⟨f|/m(f)，m(f)=∫|f|²e^(−|z|²)d²z/π。 W_f∈L¹ 由双线性 Wigner 界给出。",
+    "sources": [
+      {
+        "file": "wigner_husimi/loss_cutoff.tex",
+        "start": 96,
+        "end": 96
+      },
+      {
+        "file": "wigner_husimi/coherent_uniform.tex",
+        "start": 30,
+        "end": 35
+      }
+    ],
+    "dependencies": [
+      "T202",
+      "T207",
+      "lossless coherent boundary"
+    ],
+    "checks": [],
+    "novelty": "corollary",
+    "meaning": "表明固定损耗结果不对 η↑1 一致。",
+    "limitations": "固定 δ 的连续性用近上确界态和 L¹ 压缩，无需上确界取到。"
+  },
+  {
+    "id": "T212",
+    "title": "截断扰动的 Gamma 径向支配",
+    "status": "SOURCE_PROVED",
+    "statement": "若 h≠0 是次数≤M 的扰动，F(r)=Eθ ψ(|h(re^{iθ})|)，则 F(r)/r^(2M) 非增。∫_{u≥b}ψ(|h|)dγ≤J_h Pr[Y≥b]，其中 u=|z|²/2，Y∼Gamma(M+1,1)。",
+    "hypotheses": "单模，ℏ=1；真空环境；η 为功率透射率；α=(x+ip)/√2；dμ=d²α/π；W=2Tr(ρΠ_α)；Wigner 变量 z=2ᾱ；dγ=e^(−|z|²/2)d²z/(2π)。 纯态且 A(f)=∫|f|dγ<∞；物理态为 |f⟩⟨f|/m(f)，m(f)=∫|f|²e^(−|z|²)d²z/π。 位移至输入相干重叠最大点后除以真空系数，f=1+h，h(0)=h′(0)=0；d=D(1+h)，v=m(h)，d_in=d/(1+v)；极限 d→0 等价于 d_in→0。 M 是输入在 Weyl 中心化后的 Bargmann 次数截断，L=log(1/δ)；0<d_in≤δ；M=0,1 的正缺陷集合为空，非负效率上确界约定为 0。",
+    "sources": [
+      {
+        "file": "wigner_husimi/loss_cutoff.tex",
+        "start": 125,
+        "end": 136
+      }
+    ],
+    "dependencies": [
+      "T203"
+    ],
+    "checks": [
+      "O01"
+    ],
+    "novelty": "candidate technical contribution, priority provisional",
+    "meaning": "反序多项式和高斯权将任意形状的截断尾替换为一个 Gamma 尾。",
+    "limitations": "符号检查仅覆盖标量次调和，Gamma 单调似然比次序用纸笔验证。"
+  },
+  {
+    "id": "T213",
+    "title": "Q06 中心化截止斜率小于 1 时效率消失",
+    "status": "SOURCE_PROVED",
+    "statement": "若 limsup M/log(1/δ)<1，则 B_M(δ,1)→0。",
+    "hypotheses": "单模，ℏ=1；真空环境；η 为功率透射率；α=(x+ip)/√2；dμ=d²α/π；W=2Tr(ρΠ_α)；Wigner 变量 z=2ᾱ；dγ=e^(−|z|²/2)d²z/(2π)。 纯态且 A(f)=∫|f|dγ<∞；物理态为 |f⟩⟨f|/m(f)，m(f)=∫|f|²e^(−|z|²)d²z/π。 M 是输入在 Weyl 中心化后的 Bargmann 次数截断，L=log(1/δ)；0<d_in≤δ；M=0,1 的正缺陷集合为空，非负效率上确界约定为 0。 无损。",
+    "sources": [
+      {
+        "file": "wigner_husimi/loss_cutoff.tex",
+        "start": 34,
+        "end": 34
+      },
+      {
+        "file": "wigner_husimi/loss_cutoff.tex",
+        "start": 125,
+        "end": 137
+      }
+    ],
+    "dependencies": [
+      "T204",
+      "T205",
+      "T212"
+    ],
+    "checks": [
+      "C13"
+    ],
+    "novelty": "candidate cutoff threshold result, priority provisional",
+    "meaning": "Gamma 阈值与均值间保持 Ω(log(1/δ)) 的间隙，Chebyshev 尾一致消失。",
+    "limitations": "不包含 M/log(1/δ)→1 的边界。"
+  },
+  {
+    "id": "T214",
+    "title": "Q06 中间截止的显式两能级下界",
+    "status": "SOURCE_PROVED",
+    "statement": "若 M/L→c∈(1,2)，liminf B_M(δ,1)≥G(c)=2^(2/c)/B(1/2,1−1/c)>0。采用 h=(z/√(2U))^(2k) 而取 2k≤M，可在指定 c 达到该族极限。G(1+)=0，G(2−)=2/π。",
+    "hypotheses": "单模，ℏ=1；真空环境；η 为功率透射率；α=(x+ip)/√2；dμ=d²α/π；W=2Tr(ρΠ_α)；Wigner 变量 z=2ᾱ；dγ=e^(−|z|²/2)d²z/(2π)。 纯态且 A(f)=∫|f|dγ<∞；物理态为 |f⟩⟨f|/m(f)，m(f)=∫|f|²e^(−|z|²)d²z/π。 M 是输入在 Weyl 中心化后的 Bargmann 次数截断，L=log(1/δ)；0<d_in≤δ；M=0,1 的正缺陷集合为空，非负效率上确界约定为 0。 无损。",
+    "sources": [
+      {
+        "file": "wigner_husimi/loss_cutoff.tex",
+        "start": 139,
+        "end": 162
+      }
+    ],
+    "dependencies": [
+      "T201",
+      "coherent_uniform.tex:72 polarized Wigner bound"
+    ],
+    "checks": [
+      "C04",
+      "C07",
+      "C08",
+      "C09",
+      "C10",
+      "C11"
+    ],
+    "novelty": "candidate lower-bound profile, priority provisional",
+    "meaning": "径向边界 u=U+s 形成 Mellin 比值；取内侧辅助斜率再连续逼近可遵守实际 M。",
+    "limitations": "公式给的是构造值和全类下界；没有范围 1<c<2 的匹配上界。"
+  },
+  {
+    "id": "T215",
+    "title": "Q06 中心化截止斜率至少 2 恢复锐值",
+    "status": "SOURCE_PROVED",
+    "statement": "若 liminf M/log(1/δ)≥2，则 B_M(δ,1)→2/π。",
+    "hypotheses": "单模，ℏ=1；真空环境；η 为功率透射率；α=(x+ip)/√2；dμ=d²α/π；W=2Tr(ρΠ_α)；Wigner 变量 z=2ᾱ；dγ=e^(−|z|²/2)d²z/(2π)。 纯态且 A(f)=∫|f|dγ<∞；物理态为 |f⟩⟨f|/m(f)，m(f)=∫|f|²e^(−|z|²)d²z/π。 M 是输入在 Weyl 中心化后的 Bargmann 次数截断，L=log(1/δ)；0<d_in≤δ；M=0,1 的正缺陷集合为空，非负效率上确界约定为 0。 无损。",
+    "sources": [
+      {
+        "file": "wigner_husimi/loss_cutoff.tex",
+        "start": 34,
+        "end": 34
+      },
+      {
+        "file": "wigner_husimi/loss_cutoff.tex",
+        "start": 154,
+        "end": 162
+      },
+      {
+        "file": "wigner_husimi/coherent_uniform.tex",
+        "start": 30,
+        "end": 35
+      }
+    ],
+    "dependencies": [
+      "T214",
+      "lossless coherent boundary"
+    ],
+    "checks": [
+      "C11"
+    ],
+    "novelty": "candidate logarithmic sufficiency, priority provisional",
+    "meaning": "从 c′<2 的构造取 c′↑2，包含 M/L→2 即使从下接近。",
+    "limitations": "恢复锐值的最优斜率仅确定在 [1,2]；最简逃逸族需要约 2L 且有次阶超额。"
+  },
+  {
+    "id": "T216",
+    "title": "混态输出缺陷控制输入真空泄漏",
+    "status": "SOURCE_PROVED",
+    "statement": "令 T=max q_σ，ρ 位移使输出重叠最大点在原点，p₀=⟨0|ρ|0⟩。则 T=Σ(1−η)^n p_n，η(1−p₀)≤1−T≤Cd。输入纯化缩放写 e+h，m(h)=(1−p₀)/p₀=Oη(d)，输出纯化为 E₀+H，X=Eγ‖E₀+H‖−1=√((1+d)/p₀)−1。",
+    "hypotheses": "单模，ℏ=1；真空环境；η 为功率透射率；α=(x+ip)/√2；dμ=d²α/π；W=2Tr(ρΠ_α)；Wigner 变量 z=2ᾱ；dγ=e^(−|z|²/2)d²z/(2π)。 ρ 为任意正迹一算符，包括纯与混态；σ=Lηρ；有限正输出缺陷 d=D(σ) 才取比值。 固定 η>0，d 足够小。",
+    "sources": [
+      {
+        "file": "wigner_husimi/loss_output.tex",
+        "start": 59,
+        "end": 79
+      }
+    ],
+    "dependencies": [
+      "T201",
+      "T202",
+      "Frank–Nicola–Tilli, arXiv:2307.14089v3, Thm. 3 proof Eq. (36)"
+    ],
+    "checks": [
+      "N07",
+      "F03"
+    ],
+    "novelty": "adaptation of quantitative Wehrl and attenuation dilation",
+    "meaning": "直接由输出异相数据控制输入真空外质量，不依赖输入缺陷有限。",
+    "limitations": "输出最大化点的输入原像按 1/√η 缩放；未用输入 h′(0)=0。"
+  },
+  {
+    "id": "T217",
+    "title": "向量 Orlicz 控制与 Wigner 对角尾",
+    "status": "SOURCE_PROVED",
+    "statement": "J_H=∫ψ(‖H‖)dγ≤2√2 X；A_H≤Cη√d，A_{H,L}≤Cη√d(√d+e^(−L²/4))。输出扰动对角量 ∫_{|z|>S}|W_H|d²z≤4 A_H A_{H,S/2}。",
+    "hypotheses": "单模，ℏ=1；真空环境；η 为功率透射率；α=(x+ip)/√2；dμ=d²α/π；W=2Tr(ρΠ_α)；Wigner 变量 z=2ᾱ；dγ=e^(−|z|²/2)d²z/(2π)。 ρ 为任意正迹一算符，包括纯与混态；σ=Lηρ；有限正输出缺陷 d=D(σ) 才取比值。 固定 η>0，d 足够小。",
+    "sources": [
+      {
+        "file": "wigner_husimi/loss_output.tex",
+        "start": 81,
+        "end": 97
+      },
+      {
+        "file": "wigner_husimi/loss_output.tex",
+        "start": 124,
+        "end": 132
+      },
+      {
+        "file": "wigner_husimi/coherent_uniform.tex",
+        "start": 199,
+        "end": 209
+      }
+    ],
+    "dependencies": [
+      "T216"
+    ],
+    "checks": [
+      "O01",
+      "O03",
+      "N01",
+      "O08"
+    ],
+    "novelty": "vector extension of scalar tails",
+    "meaning": "环境和纯化 Hilbert 空间一次处理。",
+    "limitations": "端点换元保留 α=(u+v)/2 的 1/4 与 parity 因子 2；Bargmann 相干振幅的切尾变量不额外除以 2。"
+  },
+  {
+    "id": "T218",
+    "title": "环境取值产生固定损耗的额外高斯衰减",
+    "status": "CHECKED",
+    "statement": "对 0<l<1 且 b(l)>0，∫_{|z|>S}ψ(|w|)dγ≤l^−2 e^(−b(l)S²)J_H，b(l)=(1−l²)/2−η(1−l)²/(1−η)。最优 l=2η/(1+η)，bη=(1−η)/(2(1+η))>0。",
+    "hypotheses": "单模，ℏ=1；真空环境；η 为功率透射率；α=(x+ip)/√2；dμ=d²α/π；W=2Tr(ρΠ_α)；Wigner 变量 z=2ᾱ；dγ=e^(−|z|²/2)d²z/(2π)。 ρ 为任意正迹一算符，包括纯与混态；σ=Lηρ；有限正输出缺陷 d=D(σ) 才取比值。 0<η<1。",
+    "sources": [
+      {
+        "file": "wigner_husimi/loss_output.tex",
+        "start": 100,
+        "end": 122
+      }
+    ],
+    "dependencies": [
+      "T216",
+      "T217"
+    ],
+    "checks": [
+      "O05",
+      "O06",
+      "O07"
+    ],
+    "novelty": "candidate inequality, priority provisional",
+    "meaning": "Wigner 干涉可在内缩系统变量处读取，通过环境评估的代价由高斯权支付。",
+    "limitations": "b(l)>0 等价于 l>(3η−1)/(1+η)，不能对任意 l∈(0,1) 赋正号。"
+  },
+  {
+    "id": "T219",
+    "title": "固定损耗下输出缺陷效率与超线性速率",
+    "status": "SOURCE_PROVED",
+    "statement": "对任意固定 0<η<1，sup_{0<d≤δ}N(σ)/d→0。若 1/2<η<1，存在依赖 η 的 C,d₀>0，0<d<d₀ 时 N(σ)≤C d^(1+min{1/16,(1−η)/(2(1+η))})。",
+    "hypotheses": "单模，ℏ=1；真空环境；η 为功率透射率；α=(x+ip)/√2；dμ=d²α/π；W=2Tr(ρΠ_α)；Wigner 变量 z=2ᾱ；dγ=e^(−|z|²/2)d²z/(2π)。 ρ 为任意正迹一算符，包括纯与混态；σ=Lηρ；有限正输出缺陷 d=D(σ) 才取比值。",
+    "sources": [
+      {
+        "file": "wigner_husimi/loss_output.tex",
+        "start": 37,
+        "end": 51
+      },
+      {
+        "file": "wigner_husimi/loss_output.tex",
+        "start": 100,
+        "end": 138
+      },
+      {
+        "file": "wigner_husimi/loss_output.tex",
+        "start": 142,
+        "end": 149
+      }
+    ],
+    "dependencies": [
+      "T216",
+      "T217",
+      "T218",
+      "T220"
+    ],
+    "checks": [
+      "O05",
+      "O08"
+    ],
+    "novelty": "candidate independent result, priority provisional",
+    "meaning": "用输出可观测的 Husimi 缺陷，连同混态输入，得到比值为零的锐边界值。",
+    "limitations": "幂次只是可用上界；η=0 输出分母域为空；η=1 的 2/π 在这里仅引用纯态结果。"
+  },
+  {
+    "id": "T220",
+    "title": "位移宇称核与半透射 Husimi 恒等式",
+    "status": "SOURCE_PROVED",
+    "statement": "η>0，W_σ(α)=2Tr[ρD(α/√η)(1−2η)^n̂D(α/√η)†]；η=1/2 时 W_σ(α)=2q_ρ(√2α)，其中 0^0 表示真空特征值 1。η≤1/2 的所有输出 Wigner 非负。",
+    "hypotheses": "单模，ℏ=1；真空环境；η 为功率透射率；α=(x+ip)/√2；dμ=d²α/π；W=2Tr(ρΠ_α)；Wigner 变量 z=2ᾱ；dγ=e^(−|z|²/2)d²z/(2π)。 ρ 为任意正迹一算符，包括纯与混态；σ=Lηρ；有限正输出缺陷 d=D(σ) 才取比值。 本条不限缺陷有限。",
+    "sources": [
+      {
+        "file": "wigner_husimi/loss_output.tex",
+        "start": 141,
+        "end": 149
+      }
+    ],
+    "dependencies": [
+      "T201",
+      "T202",
+      "Mogilevtsev et al., Phys. Rev. A 79, 053832 (2009), Eq. (31)"
+    ],
+    "checks": [
+      "F01/F02 (n≤8)",
+      "N01"
+    ],
+    "novelty": "established exact precedent",
+    "meaning": "半损耗将 Wigner 变成输入 Husimi 的缩放。",
+    "limitations": "超过半透射时普适正性失败另见 T223；η=0 的定义单独用真空。"
+  },
+  {
+    "id": "T221",
+    "title": "固定损耗的绝对 Wigner 范数上界",
+    "status": "SOURCE_PROVED",
+    "statement": "1/2<η<1 时 ‖W_σ‖₁≤η/(1−η)，N(σ)≤(2η−1)/(1−η)，对输入能量无约束。",
+    "hypotheses": "单模，ℏ=1；真空环境；η 为功率透射率；α=(x+ip)/√2；dμ=d²α/π；W=2Tr(ρΠ_α)；Wigner 变量 z=2ᾱ；dγ=e^(−|z|²/2)d²z/(2π)。 ρ 为任意正迹一算符，包括纯与混态；σ=Lηρ；有限正输出缺陷 d=D(σ) 才取比值。 本条不限缺陷有限。",
+    "sources": [
+      {
+        "file": "wigner_husimi/loss_output.tex",
+        "start": 151,
+        "end": 159
+      }
+    ],
+    "dependencies": [
+      "T220",
+      "displaced number-state resolution of identity"
+    ],
+    "checks": [
+      "F04"
+    ],
+    "novelty": "direct channel estimate; sharpness and priority unclaimed",
+    "meaning": "通过绝对宇称谱的 Tonelli 级数为远离相干边界的缺陷提供控制。",
+    "limitations": "发散上界不能推出 η=1 的绝对可积性；本条未主张常数最优。"
+  },
+  {
+    "id": "T222",
+    "title": "半透射以上有一段全局 Wigner–Husimi 比较",
+    "status": "SOURCE_PROVED",
+    "statement": "存在 η₀>1/2，使任意 0≤η≤η₀ 和任意迹一输入有 ‖W_σ‖₁≤1+D(σ)。有限相等仅在相干输出发生。近半透射处 sup_{0<d<∞}N/d≤C[(2η−1)/(1−η)]^(1/17)。",
+    "hypotheses": "单模，ℏ=1；真空环境；η 为功率透射率；α=(x+ip)/√2；dμ=d²α/π；W=2Tr(ρΠ_α)；Wigner 变量 z=2ᾱ；dγ=e^(−|z|²/2)d²z/(2π)。 ρ 为任意正迹一算符，包括纯与混态；σ=Lηρ；有限正输出缺陷 d=D(σ) 才取比值。 D=∞ 时按扩展实数处理。",
+    "sources": [
+      {
+        "file": "wigner_husimi/loss_output.tex",
+        "start": 53,
+        "end": 57
+      },
+      {
+        "file": "wigner_husimi/loss_output.tex",
+        "start": 161,
+        "end": 174
+      }
+    ],
+    "dependencies": [
+      "T219",
+      "T220",
+      "T221",
+      "Frank–Nicola–Tilli Eq. (36)"
+    ],
+    "checks": [
+      "F04",
+      "O09"
+    ],
+    "novelty": "candidate new attenuator-output class beyond Wigner-positive range; priority provisional",
+    "meaning": "利用输出像嵌套低损耗参考态类和全局 Wigner 范数，证明半透射后仍存在普适严格比较区间。",
+    "limitations": "η₀ 非显式且最优范围未知；不宣称覆盖所有透射率。"
+  },
+  {
+    "id": "T223",
+    "title": "逃向无穷远的小缺陷负盘和精确正性阈值",
+    "status": "SOURCE_PROVED",
+    "statement": "对 1/2<η≤1，输入 (|0⟩+ε|1⟩)/√(1+ε²) 的 Wigner 负区是圆心 −1/(ε√η)、半径 √((2η−1)/η) 的开盘，且 d_out→0 随 ε→0。对 0<η<1 其输出始终混合，有任意小的正缺陷。普适 Wigner 正性阈值恰为 η=1/2。",
+    "hypotheses": "单模，ℏ=1；真空环境；η 为功率透射率；α=(x+ip)/√2；dμ=d²α/π；W=2Tr(ρΠ_α)；Wigner 变量 z=2ᾱ；dγ=e^(−|z|²/2)d²z/(2π)。 纯态迹一输入 ε>0；输出允许混态。",
+    "sources": [
+      {
+        "file": "wigner_husimi/loss_output.tex",
+        "start": 176,
+        "end": 194
+      }
+    ],
+    "dependencies": [
+      "T201",
+      "T220"
+    ],
+    "checks": [
+      "F05",
+      "F06"
+    ],
+    "novelty": "standard threshold; simple quantitative witness",
+    "meaning": "负性存活与局部比值趋零并存。",
+    "limitations": "阈值是否存在负性不同于 T222 的全局不等式最大透射率。"
+  },
+  {
+    "id": "T224",
+    "title": "联合损耗及中心化截止的可推直接推论",
+    "status": "SOURCE_PROVED",
+    "statement": "增设 B_M(δ,η)。在 T210 的路径上，若 limsup M/L<1 或 λ=∞，B_M→0；若 M/L→c∈(1,2)，liminf B_M≥e^(−λ)G(c)，limsup B_M≤(2/π)e^(−λ)；若 liminf M/L≥2，B_M→(2/π)e^(−λ)。",
+    "hypotheses": "单模，ℏ=1；真空环境；η 为功率透射率；α=(x+ip)/√2；dμ=d²α/π；W=2Tr(ρΠ_α)；Wigner 变量 z=2ᾱ；dγ=e^(−|z|²/2)d²z/(2π)。 纯态且 A(f)=∫|f|dγ<∞；物理态为 |f⟩⟨f|/m(f)，m(f)=∫|f|²e^(−|z|²)d²z/π。 M 是输入在 Weyl 中心化后的 Bargmann 次数截断，L=log(1/δ)；0<d_in≤δ；M=0,1 的正缺陷集合为空，非负效率上确界约定为 0。 δ↓0，η→1，(1−η)log(1/δ)→λ∈[0,∞]，e^(−∞)=0。",
+    "sources": [
+      {
+        "file": "wigner_husimi/loss_cutoff.tex",
+        "start": 83,
+        "end": 94
+      },
+      {
+        "file": "wigner_husimi/loss_cutoff.tex",
+        "start": 139,
+        "end": 162
+      }
+    ],
+    "dependencies": [
+      "T202",
+      "T210",
+      "T213",
+      "T214",
+      "T215"
+    ],
+    "checks": [
+      "N05",
+      "C12"
+    ],
+    "novelty": "audit-derived consequence, pending manuscript scope and priority",
+    "meaning": "利用中间截止构造的径向边界，衰减在这层的密度权趋 e^(−λ)。",
+    "limitations": "本条是在审计中补证的直接推论，原笔记没有联合陈述。c=1 与中间范围匹配上界仍未判定。"
+  },
+  {
+    "id": "T225",
+    "title": "无条件的高斯衰减系数为正",
+    "status": "REJECTED",
+    "statement": "若将 loss_output.tex 第 119 行读作所有 l∈(0,1) 都有 b(l)>0，命题为假。",
+    "hypotheses": "单模，ℏ=1；真空环境；η 为功率透射率；α=(x+ip)/√2；dμ=d²α/π；W=2Tr(ρΠ_α)；Wigner 变量 z=2ᾱ；dγ=e^(−|z|²/2)d²z/(2π)。 0<η<1，0<l<1。",
+    "sources": [
+      {
+        "file": "wigner_husimi/loss_output.tex",
+        "start": 107,
+        "end": 122
+      }
+    ],
+    "dependencies": [
+      "T218"
+    ],
+    "checks": [
+      "O06",
+      "O07"
+    ],
+    "novelty": "scope correction",
+    "meaning": "η=3/4、l=1/2 给 b(l)=−3/8。",
+    "limitations": "加入 b(l)>0 条件；最优 l 与下游定理保持有效。"
+  },
+  {
+    "id": "T226",
+    "title": "把输入缺陷交叉公式直接改成输出缺陷",
+    "status": "REJECTED",
+    "statement": "现有证明无法通过替换 D(ρ) 为 D(Lηρ) 把 T210 推为输出缺陷定理。",
+    "hypotheses": "单模，ℏ=1；真空环境；η 为功率透射率；α=(x+ip)/√2；dμ=d²α/π；W=2Tr(ρΠ_α)；Wigner 变量 z=2ᾱ；dγ=e^(−|z|²/2)d²z/(2π)。 η→1 同时 δ↓0，约束为输出缺陷。",
+    "sources": [
+      {
+        "file": "wigner_husimi/loss_output.tex",
+        "start": 35,
+        "end": 51
+      },
+      {
+        "file": "wigner_husimi/loss_output.tex",
+        "start": 196,
+        "end": 196
+      },
+      {
+        "file": "wigner_husimi/loss_cutoff.tex",
+        "start": 20,
+        "end": 32
+      }
+    ],
+    "dependencies": [
+      "T210",
+      "T219"
+    ],
+    "checks": [
+      "N06",
+      "N07",
+      "O05"
+    ],
+    "novelty": "scope correction",
+    "meaning": "主项和可允许邻域对应不同态；T219 的指数随 η↑1 退化。",
+    "limitations": "拒绝无证明的转用；实际最优输出缺陷交叉函数仍开放。"
+  }
+]

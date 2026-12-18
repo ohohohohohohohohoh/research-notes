@@ -1,0 +1,2155 @@
+[
+ {
+  "path": "amoeba_shape_union_finite_min.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "amoeba_union_counterexample.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "beam_splitter_zeros/__pycache__/check_six_zero_certificate.cpython-312.pyc",
+  "type": ".pyc",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "beam_splitter_zeros/arxiv_metadata.txt",
+  "type": ".txt",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "beam_splitter_zeros/arxiv_source.tar.gz",
+  "type": ".gz",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "beam_splitter_zeros/authors.tex",
+  "type": ".tex",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "beam_splitter_zeros/CERTIFICATES.txt",
+  "type": ".txt",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "beam_splitter_zeros/check_five_zero_certificate.py",
+  "type": ".py",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "beam_splitter_zeros/check_joint_local_primes.py",
+  "type": ".py",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "beam_splitter_zeros/check_six_zero_certificate.py",
+  "type": ".py",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "beam_splitter_zeros/check_three_zero_bound.py",
+  "type": ".py",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "beam_splitter_zeros/cubic_factors.tsv",
+  "type": ".tsv",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "beam_splitter_zeros/extensions.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "beam_splitter_zeros/five_zero_obstruction.pdf",
+  "type": ".pdf",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "beam_splitter_zeros/five_zero_obstruction.tex",
+  "type": ".tex",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "beam_splitter_zeros/five_zero_obstruction.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "beam_splitter_zeros/interference_zeros.pdf",
+  "type": ".pdf",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "beam_splitter_zeros/interference_zeros.tex",
+  "type": ".tex",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "beam_splitter_zeros/joint_local_certificates.zip",
+  "type": ".zip",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "beam_splitter_zeros/joint_local_obstruction.pdf",
+  "type": ".pdf",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "beam_splitter_zeros/joint_local_obstruction.tex",
+  "type": ".tex",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "beam_splitter_zeros/joint_local_obstruction.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "beam_splitter_zeros/LICENSE-code.txt",
+  "type": ".txt",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "beam_splitter_zeros/manuscript.pdf",
+  "type": ".pdf",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "beam_splitter_zeros/manuscript.tex",
+  "type": ".tex",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "beam_splitter_zeros/manuscript_discriminant21.pdf",
+  "type": ".pdf",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "beam_splitter_zeros/priority_review.txt",
+  "type": ".txt",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "beam_splitter_zeros/quartic_basis.m",
+  "type": ".m",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "beam_splitter_zeros/quartic_integral.py",
+  "type": ".py",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "beam_splitter_zeros/quartic_model.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "beam_splitter_zeros/quartic_proof.pdf",
+  "type": ".pdf",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "beam_splitter_zeros/quartic_proof.tex",
+  "type": ".tex",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "beam_splitter_zeros/six_zero_obstruction.pdf",
+  "type": ".pdf",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "beam_splitter_zeros/six_zero_obstruction.tex",
+  "type": ".tex",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "beam_splitter_zeros/six_zero_obstruction.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "beam_splitter_zeros/supplement.zip",
+  "type": ".zip",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "beam_splitter_zeros/three_zero_bound.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "beam_splitter_zeros/verify.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "chern_shell14.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "garage_brief/brief.py",
+  "type": ".py",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "garage_brief/brief.sqlite3",
+  "type": ".sqlite3",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "garage_brief/dist/index.html",
+  "type": ".html",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "garage_brief/questions.json",
+  "type": ".json",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "garage_brief/reader.html",
+  "type": ".html",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "garage_brief/README.md",
+  "type": ".md",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "garage_brief/sources.json",
+  "type": ".json",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "garage_brief/test_brief.py",
+  "type": ".py",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "garage_brief/topics.json",
+  "type": ".json",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "garage_brief/更新简报.cmd",
+  "type": ".cmd",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "optical_bounds/optical_bounds.tex",
+  "type": ".tex",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "optical_bounds/verify.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "output/pdf/单点缺陷束缚态的维数阈值.pdf",
+  "type": ".pdf",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "output/pdf/定向发射极限与光子蒸馏上界.pdf",
+  "type": ".pdf",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/CONJECTURES.md",
+  "type": ".md",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/COUNTEREXAMPLES.md",
+  "type": ".md",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/CROSS_DOMAIN.md",
+  "type": ".md",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/__pycache__/mix_final_cells.cpython-312.pyc",
+  "type": ".pyc",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/__pycache__/round2_bounds.cpython-312.pyc",
+  "type": ".pyc",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/__pycache__/round2_cells.cpython-312.pyc",
+  "type": ".pyc",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/common_additive.md",
+  "type": ".md",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/core_verify.txt",
+  "type": ".txt",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/core_verify.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/correlation_notes.md",
+  "type": ".md",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/correlation_verify.txt",
+  "type": ".txt",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/correlation_verify.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/counter_verify.txt",
+  "type": ".txt",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/counter_verify.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/cross_checks.txt",
+  "type": ".txt",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/cross_checks.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/forbidden_bodies.png",
+  "type": ".png",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/geometry_prior_art.md",
+  "type": ".md",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/grid_hex.md",
+  "type": ".md",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/grid_hex_verify.out.txt",
+  "type": ".txt",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/grid_hex_verify.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/grid_notes.md",
+  "type": ".md",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/grid_verify.out.txt",
+  "type": ".txt",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/grid_verify.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/limit_geometry.md",
+  "type": ".md",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/mix_audit.md",
+  "type": ".md",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/mix_audit_faces.out.txt",
+  "type": ".txt",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/mix_audit_faces.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/mix_audit_roots.out.txt",
+  "type": ".txt",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/mix_audit_roots.py",
+  "type": ".py",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/mix_branch_derive.txt",
+  "type": ".txt",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/mix_branch_derive.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/mix_branch_notes.md",
+  "type": ".md",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/mix_branch_verify.txt",
+  "type": ".txt",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/mix_branch_verify.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/mix_cells.py",
+  "type": ".py",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/mix_cells_U1.jsonl",
+  "type": ".jsonl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/mix_cells_U2.jsonl",
+  "type": ".jsonl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/mix_cells_U3.jsonl",
+  "type": ".jsonl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/mix_counter_fixed_cells.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/mix_counter_fixed_data.py",
+  "type": ".py",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/mix_counter_fixed_verify.txt",
+  "type": ".txt",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/mix_counter_fixed_verify.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/mix_counter_grid.json",
+  "type": ".json",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/mix_counter_grid.txt",
+  "type": ".txt",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/mix_counter_notes.md",
+  "type": ".md",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/mix_counter_search.py",
+  "type": ".py",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/mix_counter_verify.txt",
+  "type": ".txt",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/mix_counter_verify.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/mix_crossover.svg",
+  "type": ".svg",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/mix_final_cells.py",
+  "type": ".py",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/mix_final_cells.txt",
+  "type": ".txt",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/mix_final_cells.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/mix_final_recheck.txt",
+  "type": ".txt",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/mix_final_recheck.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/mix_global.md",
+  "type": ".md",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/mix_optics.txt",
+  "type": ".txt",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/mix_optics.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/mix_orbits_build.out.txt",
+  "type": ".txt",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/mix_orbits_build.py",
+  "type": ".py",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/mix_orbits_face_intervals.csv",
+  "type": ".csv",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/mix_orbits_faces.out.txt",
+  "type": ".txt",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/mix_orbits_faces.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/mix_orbits_notes.md",
+  "type": ".md",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/mix_orbits_U1.csv",
+  "type": ".csv",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/mix_orbits_U2.csv",
+  "type": ".csv",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/mix_orbits_U3.csv",
+  "type": ".csv",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/mix_orbits_U3_IV.csv",
+  "type": ".csv",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/mix_plot.py",
+  "type": ".py",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/mix_structure.md",
+  "type": ".md",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/mix_structure.out.txt",
+  "type": ".txt",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/mix_structure.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/mix_type1_notes.md",
+  "type": ".md",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/mix_type1_pending.txt",
+  "type": ".txt",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/mix_type1_verify.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/mix_type1_winner.txt",
+  "type": ".txt",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/mix_type1_winner.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/mix_type2.md",
+  "type": ".md",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/mix_type2_farkas.json",
+  "type": ".json",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/mix_type2_farkas.out.txt",
+  "type": ".txt",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/mix_type2_farkas.py",
+  "type": ".py",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/mix_type2_farkas.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/mix_type2_geometry.out.txt",
+  "type": ".txt",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/mix_type2_geometry.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/mix_type2_verify.out.txt",
+  "type": ".txt",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/mix_type2_verify.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/mix_type3.md",
+  "type": ".md",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/mix_type3.py",
+  "type": ".py",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/mix_type3_cells.json",
+  "type": ".json",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/mix_type3_output.txt",
+  "type": ".txt",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/mix_type3_verify.txt",
+  "type": ".txt",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/mix_type3_verify.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/mix_z3.py",
+  "type": ".py",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/mix_z3.txt",
+  "type": ".txt",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/mix_z3_notes.md",
+  "type": ".md",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/packing_global_faces.csv",
+  "type": ".csv",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/packing_global_faces.out.txt",
+  "type": ".txt",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/packing_global_faces.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/packing_global_notes.md",
+  "type": ".md",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/packing_local_notes.md",
+  "type": ".md",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/packing_local_verify.txt",
+  "type": ".txt",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/packing_local_verify.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/packing_search_notes.md",
+  "type": ".md",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/packing_search_numeric.py",
+  "type": ".py",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/packing_search_numeric.txt",
+  "type": ".txt",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/packing_search_verify.txt",
+  "type": ".txt",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/packing_search_verify.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/plot_forbidden_bodies.py",
+  "type": ".py",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/round2_audit.md",
+  "type": ".md",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/round2_bounds.md",
+  "type": ".md",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/round2_bounds.py",
+  "type": ".py",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/round2_bounds_U1.jsonl",
+  "type": ".jsonl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/round2_bounds_U1.txt",
+  "type": ".txt",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/round2_bounds_U1_verify.txt",
+  "type": ".txt",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/round2_bounds_U2.jsonl",
+  "type": ".jsonl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/round2_bounds_U2.txt",
+  "type": ".txt",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/round2_bounds_U2_verify.txt",
+  "type": ".txt",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/round2_bounds_U3.jsonl",
+  "type": ".jsonl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/round2_bounds_U3.txt",
+  "type": ".txt",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/round2_bounds_U3_verify.txt",
+  "type": ".txt",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/round2_cells.py",
+  "type": ".py",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/round2_cells_U1_0_921.jsonl",
+  "type": ".jsonl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/round2_cells_U2_0_5186.jsonl",
+  "type": ".jsonl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/round2_cells_U3_0_3612.jsonl",
+  "type": ".jsonl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/round2_counter_evolution.txt",
+  "type": ".txt",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/round2_counter_evolution_checked.txt",
+  "type": ".txt",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/round2_counter_notes.md",
+  "type": ".md",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/round2_counter_search.py",
+  "type": ".py",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/round2_counter_search.txt",
+  "type": ".txt",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/round2_counter_verify.txt",
+  "type": ".txt",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/round2_counter_verify.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/round2_equality_cells.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/round2_equality_data.py",
+  "type": ".py",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/round2_equality_notes.md",
+  "type": ".md",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/round2_equality_verify.txt",
+  "type": ".txt",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/round2_equality_verify.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/round2_final_cells.py",
+  "type": ".py",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/round2_final_cells.txt",
+  "type": ".txt",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/round2_final_cells.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/round2_global_proof.md",
+  "type": ".md",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/round2_optics_check.txt",
+  "type": ".txt",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/round2_optics_check.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/round2_orbits_actions.json",
+  "type": ".json",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/round2_orbits_build.out.txt",
+  "type": ".txt",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/round2_orbits_build.py",
+  "type": ".py",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/round2_orbits_notes.md",
+  "type": ".md",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/round2_orbits_U1.csv",
+  "type": ".csv",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/round2_orbits_U2.csv",
+  "type": ".csv",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/round2_orbits_U3.csv",
+  "type": ".csv",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/round2_orbits_U3_IV.csv",
+  "type": ".csv",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/round2_orbits_verify.out.txt",
+  "type": ".txt",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/round2_orbits_verify.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/round2_source.md",
+  "type": ".md",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/round2_source_faces.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/round2_type1.txt",
+  "type": ".txt",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/round2_type1.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/round2_type1_notes.md",
+  "type": ".md",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/round2_type2.md",
+  "type": ".md",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/round2_type2.out.txt",
+  "type": ".txt",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/round2_type2.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/round2_type2_1_5186.wlout",
+  "type": ".wlout",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/round2_type2_farkas.json",
+  "type": ".json",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/round2_type2_farkas.out.txt",
+  "type": ".txt",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/round2_type2_farkas.py",
+  "type": ".py",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/round2_type2_farkas.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/round2_type2_strong.out.txt",
+  "type": ".txt",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/round2_type2_strong.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/round2_type3.md",
+  "type": ".md",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/round2_type3.py",
+  "type": ".py",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/round2_type3_cases.csv",
+  "type": ".csv",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/round2_type3_output.txt",
+  "type": ".txt",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/round2_type3_verify.txt",
+  "type": ".txt",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/round2_type3_verify.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/round2_type3_verify_all.txt",
+  "type": ".txt",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/scaling_check.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/scaling_check_output.txt",
+  "type": ".txt",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/scaling_notes.md",
+  "type": ".md",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/sharp_notes.md",
+  "type": ".md",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/sharp_review.md",
+  "type": ".md",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/sharp_verify.txt",
+  "type": ".txt",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/sharp_verify.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/uniq_branch_replay.txt",
+  "type": ".txt",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/uniq_contact_configs.py",
+  "type": ".py",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/uniq_contact_configs.txt",
+  "type": ".txt",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/uniq_contact_notes.md",
+  "type": ".md",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/uniq_contact_verify.txt",
+  "type": ".txt",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/uniq_contact_verify.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/uniq_counter_arithmetic.json",
+  "type": ".json",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/uniq_counter_arithmetic.py",
+  "type": ".py",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/uniq_counter_arithmetic.txt",
+  "type": ".txt",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/uniq_counter_notes.md",
+  "type": ".md",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/uniq_counter_spectrum.py",
+  "type": ".py",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/uniq_counter_spectrum.txt",
+  "type": ".txt",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/uniq_counter_verify.txt",
+  "type": ".txt",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/uniq_counter_verify.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/uniq_deform.md",
+  "type": ".md",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/uniq_deform_verify.out.txt",
+  "type": ".txt",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/uniq_deform_verify.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/uniq_endpoint_replay.txt",
+  "type": ".txt",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/uniq_global.md",
+  "type": ".md",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/uniq_perturb_contacts.md",
+  "type": ".md",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/uniq_perturb_contacts.txt",
+  "type": ".txt",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/uniq_perturb_contacts.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/uniq_rigidity.txt",
+  "type": ".txt",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/uniq_rigidity.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/uniq_select_hulls.txt",
+  "type": ".txt",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/uniq_select_hulls.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/uniq_select_notes.md",
+  "type": ".md",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/uniq_sources.md",
+  "type": ".md",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/uniq_sources.out.txt",
+  "type": ".txt",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/uniq_sources.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/uniq_special.md",
+  "type": ".md",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/uniq_special_cells.out.txt",
+  "type": ".txt",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/uniq_special_cells.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/uniq_special_geometry.out.txt",
+  "type": ".txt",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/experiments/uniq_special_geometry.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/FAILURES.md",
+  "type": ".md",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/LITERATURE.md",
+  "type": ".md",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/MANUSCRIPT.md",
+  "type": ".md",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/PROBLEM_GRAPH.md",
+  "type": ".md",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/PROOFS.md",
+  "type": ".md",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "phase_unwrapping/RESEARCH_STATE.md",
+  "type": ".md",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "renewal_transport/__pycache__/finite_time.cpython-312.pyc",
+  "type": ".pyc",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "renewal_transport/finite_time.py",
+  "type": ".py",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "renewal_transport/open_chain.py",
+  "type": ".py",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "renewal_transport/renewal_transport.tex",
+  "type": ".tex",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "renewal_transport/verify.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "renewal_transport/退相干时钟与非互易输运.pdf",
+  "type": ".pdf",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "skin_bridge_intensity.png",
+  "type": ".png",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "structured_light/frame_limit.pdf",
+  "type": ".pdf",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "structured_light/frame_limit.tex",
+  "type": ".tex",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "structured_light/verify.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "thermal_cpa/bath_crosstalk.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "thermal_cpa/brightness.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "thermal_cpa/crosstalk.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "thermal_cpa/crosstalk_figure.pdf",
+  "type": ".pdf",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "thermal_cpa/crosstalk_figure.py",
+  "type": ".py",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "thermal_cpa/crosstalk_note.pdf",
+  "type": ".pdf",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "thermal_cpa/crosstalk_note.tex",
+  "type": ".tex",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "thermal_cpa/crosstalk_numerics.py",
+  "type": ".py",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "thermal_cpa/crosstalk_reproduction.zip",
+  "type": ".zip",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "thermal_cpa/pair_coupler.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "thermal_cpa/research_note.pdf",
+  "type": ".pdf",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "thermal_cpa/research_note.tex",
+  "type": ".tex",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "thermal_cpa/threshold_bound.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "thermal_cpa/verify.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "thermal_cpa/weak_crosstalk.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "verify_chern_bound.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "verify_defect_thresholds.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "verify_skin_bridge.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": false
+ },
+ {
+  "path": "wigner_husimi/__pycache__/midpoint_certificate.cpython-312.pyc",
+  "type": ".pyc",
+  "topic_hits": [],
+  "in_freeze": true
+ },
+ {
+  "path": "wigner_husimi/__pycache__/squeeze_orbits.cpython-312.pyc",
+  "type": ".pyc",
+  "topic_hits": [],
+  "in_freeze": true
+ },
+ {
+  "path": "wigner_husimi/coherent_cutoff.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": true
+ },
+ {
+  "path": "wigner_husimi/coherent_multimode.pdf",
+  "type": ".pdf",
+  "topic_hits": [
+   "husimi",
+   "wigner–husimi",
+   "wehrl"
+  ],
+  "in_freeze": true
+ },
+ {
+  "path": "wigner_husimi/coherent_multimode.tex",
+  "type": ".tex",
+  "topic_hits": [
+   "husimi",
+   "wigner–husimi",
+   "wehrl"
+  ],
+  "in_freeze": true
+ },
+ {
+  "path": "wigner_husimi/coherent_multimode.wl",
+  "type": ".wl",
+  "topic_hits": [
+   "husimi"
+  ],
+  "in_freeze": true
+ },
+ {
+  "path": "wigner_husimi/coherent_uniform.pdf",
+  "type": ".pdf",
+  "topic_hits": [
+   "husimi",
+   "wigner–husimi",
+   "gagatsos",
+   "wehrl",
+   "wigner 负"
+  ],
+  "in_freeze": true
+ },
+ {
+  "path": "wigner_husimi/coherent_uniform.tex",
+  "type": ".tex",
+  "topic_hits": [
+   "husimi",
+   "wigner–husimi",
+   "gagatsos",
+   "wehrl",
+   "wigner 负"
+  ],
+  "in_freeze": true
+ },
+ {
+  "path": "wigner_husimi/coherent_uniform.wl",
+  "type": ".wl",
+  "topic_hits": [
+   "husimi"
+  ],
+  "in_freeze": true
+ },
+ {
+  "path": "wigner_husimi/coherent_uniform_check.py",
+  "type": ".py",
+  "topic_hits": [],
+  "in_freeze": true
+ },
+ {
+  "path": "wigner_husimi/escape_check.py",
+  "type": ".py",
+  "topic_hits": [],
+  "in_freeze": true
+ },
+ {
+  "path": "wigner_husimi/escape_variation.pdf",
+  "type": ".pdf",
+  "topic_hits": [
+   "husimi",
+   "gagatsos",
+   "wehrl",
+   "wigner 负"
+  ],
+  "in_freeze": true
+ },
+ {
+  "path": "wigner_husimi/escape_variation.tex",
+  "type": ".tex",
+  "topic_hits": [
+   "husimi",
+   "gagatsos",
+   "wehrl",
+   "wigner 负"
+  ],
+  "in_freeze": true
+ },
+ {
+  "path": "wigner_husimi/escape_variation.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": true
+ },
+ {
+  "path": "wigner_husimi/global_half.pdf",
+  "type": ".pdf",
+  "topic_hits": [
+   "husimi",
+   "gagatsos",
+   "wehrl",
+   "wigner 负"
+  ],
+  "in_freeze": true
+ },
+ {
+  "path": "wigner_husimi/global_half.tex",
+  "type": ".tex",
+  "topic_hits": [
+   "husimi",
+   "gagatsos",
+   "wehrl",
+   "wigner 负"
+  ],
+  "in_freeze": true
+ },
+ {
+  "path": "wigner_husimi/global_half.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": true
+ },
+ {
+  "path": "wigner_husimi/half_order_search.py",
+  "type": ".py",
+  "topic_hits": [],
+  "in_freeze": true
+ },
+ {
+  "path": "wigner_husimi/loss_cutoff.pdf",
+  "type": ".pdf",
+  "topic_hits": [
+   "husimi",
+   "wehrl",
+   "wigner 负"
+  ],
+  "in_freeze": true
+ },
+ {
+  "path": "wigner_husimi/loss_cutoff.tex",
+  "type": ".tex",
+  "topic_hits": [
+   "husimi",
+   "wehrl",
+   "wigner 负"
+  ],
+  "in_freeze": true
+ },
+ {
+  "path": "wigner_husimi/loss_cutoff.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": true
+ },
+ {
+  "path": "wigner_husimi/loss_output.pdf",
+  "type": ".pdf",
+  "topic_hits": [
+   "husimi",
+   "wigner–husimi",
+   "gagatsos",
+   "wehrl",
+   "wigner 负"
+  ],
+  "in_freeze": true
+ },
+ {
+  "path": "wigner_husimi/loss_output.tex",
+  "type": ".tex",
+  "topic_hits": [
+   "husimi",
+   "wigner–husimi",
+   "gagatsos",
+   "wehrl",
+   "wigner 负"
+  ],
+  "in_freeze": true
+ },
+ {
+  "path": "wigner_husimi/loss_output.wl",
+  "type": ".wl",
+  "topic_hits": [],
+  "in_freeze": true
+ },
+ {
+  "path": "wigner_husimi/midpoint.pdf",
+  "type": ".pdf",
+  "topic_hits": [
+   "husimi",
+   "gagatsos"
+  ],
+  "in_freeze": true
+ },
+ {
+  "path": "wigner_husimi/midpoint.tex",
+  "type": ".tex",
+  "topic_hits": [
+   "husimi",
+   "gagatsos"
+  ],
+  "in_freeze": true
+ },
+ {
+  "path": "wigner_husimi/midpoint.wl",
+  "type": ".wl",
+  "topic_hits": [
+   "husimi"
+  ],
+  "in_freeze": true
+ },
+ {
+  "path": "wigner_husimi/midpoint_certificate.py",
+  "type": ".py",
+  "topic_hits": [],
+  "in_freeze": true
+ },
+ {
+  "path": "wigner_husimi/midpoint_polygon.py",
+  "type": ".py",
+  "topic_hits": [],
+  "in_freeze": true
+ },
+ {
+  "path": "wigner_husimi/midpoint_quadratic.py",
+  "type": ".py",
+  "topic_hits": [],
+  "in_freeze": true
+ },
+ {
+  "path": "wigner_husimi/photon_variation.pdf",
+  "type": ".pdf",
+  "topic_hits": [
+   "husimi",
+   "gagatsos",
+   "wehrl",
+   "wigner 负"
+  ],
+  "in_freeze": true
+ },
+ {
+  "path": "wigner_husimi/photon_variation.tex",
+  "type": ".tex",
+  "topic_hits": [
+   "husimi",
+   "gagatsos",
+   "wehrl",
+   "wigner 负"
+  ],
+  "in_freeze": true
+ },
+ {
+  "path": "wigner_husimi/photon_variation.wl",
+  "type": ".wl",
+  "topic_hits": [
+   "husimi"
+  ],
+  "in_freeze": true
+ },
+ {
+  "path": "wigner_husimi/proof.pdf",
+  "type": ".pdf",
+  "topic_hits": [
+   "husimi",
+   "gagatsos",
+   "wigner 负"
+  ],
+  "in_freeze": true
+ },
+ {
+  "path": "wigner_husimi/proof.tex",
+  "type": ".tex",
+  "topic_hits": [
+   "husimi",
+   "gagatsos",
+   "wigner 负"
+  ],
+  "in_freeze": true
+ },
+ {
+  "path": "wigner_husimi/squeeze_endpoints.npz",
+  "type": ".npz",
+  "topic_hits": [],
+  "in_freeze": true
+ },
+ {
+  "path": "wigner_husimi/squeeze_orbits.py",
+  "type": ".py",
+  "topic_hits": [],
+  "in_freeze": true
+ },
+ {
+  "path": "wigner_husimi/squeeze_seeds.py",
+  "type": ".py",
+  "topic_hits": [],
+  "in_freeze": true
+ },
+ {
+  "path": "wigner_husimi/structured_far.py",
+  "type": ".py",
+  "topic_hits": [],
+  "in_freeze": true
+ },
+ {
+  "path": "wigner_husimi/verify.wl",
+  "type": ".wl",
+  "topic_hits": [
+   "husimi",
+   "gagatsos"
+  ],
+  "in_freeze": true
+ }
+]

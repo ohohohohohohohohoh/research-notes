@@ -1,0 +1,39 @@
+15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)
+PASS arbitrary gamma radial moment, variance one
+PASS Bargmann radial moment, variance one half
+PASS centered angular second variation gives exact Fock weight
+PASS centered Taylor coefficients through degree 10
+PASS zero first derivative need not give global center
+PASS centered and raw cutoff radii for N=2 differ
+PASS centered lowest mode exponent weights differ from raw weights
+PASS centered negative disk first term with complex perturbation
+PASS near vacuum small Hilbert perturbation gives true maximizing origin
+PASS tilted Poisson tail exponent for lab-frame construction
+PASS range of inverse-root exponent for all integer cutoffs
+PASS even Rice coefficient by Vandermonde weighted convolution
+PASS odd Rice coefficient symmetry after Vandermonde
+Wallis parity 0 difference = InputForm[(49 + 60*k + 24*k^2)/(4*(1 + 2*k)^2*(3 + 2*k)*(1 + 4*k + 8*k^2)*(13 + 20*k + 8*k^2))]
+PASS positive Wallis recurrence, parity 0
+Wallis parity 1 difference = InputForm[(2 + 3*k)/(16*(1 + k)*(2 + k)*(1 + 2*k)^2*(3 + 2*k)^2)]
+PASS positive Wallis recurrence, parity 1
+PASS strict single photon gap above 2/pi and 2/3
+PASS exact complex coefficient curvature kernel
+PASS finite-dimensional denominator and outer tail constant multiplication
+PASS monomial amplitude to Hilbert-norm growth, even n=2 k
+PASS Gaussian channel conditional variance and coherent rectangle exponent
+PASS unique half-transmission sign boundary on the real channel interval
+PASS fixed-loss Wigner symbol rectangle coefficients through degree four
+PASS Mellin positive part integral for a,x>0 and q>1
+PASS angular beta integral for 1<q<2
+PASS centered intermediate-monomial endpoint c approaches 1 from above
+PASS centered intermediate-monomial endpoint c approaches 2 from below
+PASS Fock monomial large-deviation exponent strictly dominates one
+PASS vacuum-and-number channel attenuation in joint limit
+PASS product ratio upper-bound algebra for two nonnegative defects
+PASS beta profile derivatives at q=1 for Mellin overshoot
+PASS Mellin overshoot Abel coefficient from beta continuation
+PASS large-amplitude angular negativity slope
+PASS exact angle integral of a cosine negative part
+PASS Stirling radius expansion with bounded ceiling shift
+PASS Mellin radial exponent first order under sqrt-log tuning
+passed=35; failed=0

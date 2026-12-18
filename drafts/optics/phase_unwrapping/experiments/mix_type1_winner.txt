@@ -1,0 +1,15 @@
+determinant square completion = True
+sum coefficient on the entire contact range = True
+scalar derivative = True
+negative derivative on [-2,0] = True
+strict increase of derivative factor on [0,2] = True
+positive derivative factor at 1/4 = True
+positive determinant on [0,1/4] = True
+scalar minimizer lies in (0,1/4) = True
+scalar minimizer solves the stationary equation = True
+endpoint r=1 = True
+six scaled contact plane identities = True
+six contacts and three extra admissibility vectors over the whole subfamily = True
+Stationary scalar: (2*(2 - r))/(12 - 5*r + Sqrt[144 - 96*r + 13*r^2])
+Original-coordinate determinant: 3 - r + (diff^2*(12 - 5*r)*r)/4 + (diff*(-2 + r)*r)/2 + (diff^3*r^2)/2
+All exact U1 winning-orbit checks passed.

@@ -1,0 +1,25 @@
+> **早期草稿说明。** 页码、版本状态与待办事项保留当时记录。请以[当前稿件导读](README.md)和[修订报告](FINAL_REVISION_REPORT.md)为准。
+
+# Scope, limitations, and companion-paper plan
+
+## Exact domain of the three main results
+
+| Result | Demonstrated domain & quantifiers | Boundaries & exclusions |
+|---|---|---|
+| Result I: Universal coherent boundary ($2/\pi$) | The quantitative bound holds for normalized pure states in $\mathcal{F}^1_s$ (finite half-order Husimi defect, no energy or Fock cutoff) for any fixed finite mode number $s\ge 1$, including entangled states. | Constants $K_s$ and neighborhood radius $\delta_s$ depend on $s$; no uniform-in-$s$ claim is made. Corollary S4 establishes the same limiting coefficient for arbitrary lossless density operators, including rank-two witnesses. The global conjecture remains open. |
+| Result II (input defect): Loss crossover $C(\lambda)=(2/\pi)e^{-\lambda}$ | Single-mode pure inputs $\rho$, vacuum-port pure loss $\mathcal{L}_\eta$, numerator $\mathcal{N}(\mathcal{L}_\eta\rho)$, denominator $\mathcal{D}(\rho)\le\delta$, with $\delta\downarrow 0$, $\eta\uparrow 1$, and $(1-\eta)\ln(1/\delta)\to\lambda\in[0,\infty]$. | Proved only for pure inputs constrained by input defect. Must **not** be applied without proof to output-defect scaling or general mixed inputs. Non-vacuum (thermal/squeezed) environments and multimode loss require separate analysis. |
+| Result II (output defect): Fixed-loss vanishing | Single-mode arbitrary trace-one (possibly mixed) inputs $\rho$, $\sigma=\mathcal{L}_\eta\rho$, $0<\mathcal{D}(\sigma)\le\delta$ at fixed $0<\eta<1$. Exact Wigner positivity for $0\le\eta\le 1/2$; power bound $\mathcal{N}(\sigma)\le C_\eta\mathcal{D}(\sigma)^{1+a_\eta}$ for $1/2<\eta<1$. Corollary S2: there is $\eta_0>1/2$ such that every (possibly mixed) output with $0\le\eta\le\eta_0$ globally satisfies $\mathcal{N}(\sigma)\le\mathcal{D}(\sigma)$, with equality at finite defect iff $\sigma$ is coherent. | Constants $C_\eta$ and neighborhoods depend on $\eta$; exponent $a_\eta$ is sufficient, not claimed optimal. Domain is empty at $\eta=0$. Joint crossover as $\eta\uparrow 1$ remains open. The value of $\eta_0$ is not computed; Corollary S2 does not address the lossless ($\eta=1$) global conjecture. |
+| Result III: Centered Fock truncation | Single-mode lossless pure states admitting a global maximum of $q_\psi$ whose displacement to the origin lies in $\mathrm{span}\{\ket{0},\dots,\ket{M}\}$. | Distinct from fixed laboratory-origin Fock truncation. The intermediate formula $2^{2/c}/\mathrm{B}(1/2,1-1/c)$ on $1<c<2$ is a **constructive lower bound**, not the full-space optimum. Endpoint $c=1$, optimum on $(1,2)$, and minimal full-recovery slope in $[1,2]$ are open. Soft energy/tail cutoffs are not covered. |
+| Numerics & operational meaning | Analytic cuts (Fig. 1), 244 verified finite-cat evaluations with analytic phase/quantile bounds plus floating-point margin (Fig. 2), and analytic cutoff curve (Fig. 3). | Fig. 2 reaches $\mathcal{D}_{\rm in}\simeq 3.8\times 10^{-445}$ and uses ordinary double precision for special functions (not directed-rounding interval arithmetic). No finite-sample heterodyne estimator, hardware noise model, or verified experimental preparation advantage is claimed. |
+
+## Companion long-paper plan
+
+The 4-page PRL Letter focuses on the three physically unified results (universal $2/\pi$ boundary, loss-induced singular crossover, and centered logarithmic Fock cutoff), plus the below-threshold global output bound (Corollary S2, $\eta_0>1/2$), while the 10-page [Supplemental Material](supplement.pdf) (Secs. S1–S3; latest build at [reproducibility/build/supplement.pdf](supplement.pdf)) supplies their complete self-contained proofs.
+
+Several substantial technical results audited in [the theorem registry](theorem_registry.md) (especially [audit_parts/reserve.md](audit_parts/reserve.md)) are deliberately held back for a potential **companion mathematical-physics article** (e.g., for *Journal of Mathematical Physics*, *Communications in Mathematical Physics*, or *Physical Review A*):
+
+1. **Global half-order variational landscape:** Reformulations of the full single-mode conjecture $\mathcal{N}\le\mathcal{D}$, degree-513 variations exceeding the single-photon ratio $R_1=(4e^{-1/2}-2)/(\pi/2-1)$, and concentration-compactness / packet-splitting behavior away from the coherent boundary.
+2. **Fixed-origin vs. centered Fock spaces:** Sharp power-law suppression rates at fixed laboratory degree $M$ (controlled by nearest Husimi zeros) versus the centered logarithmic transition.
+3. **Finite-degree certificates & high-degree asymptotics:** Bernstein/midpoint integer-certified bounds across low even degrees, nonresonant high-degree Laguerre asymptotics, and nonanalytic squeezed-vacuum boundary-layer responses.
+
+Before any companion paper is drafted, human investigators must independently verify all reserve items still tagged `SOURCE_PROVED` in [theorem_registry.md](theorem_registry.md), bridge any uncertified intermediate degree ranges, and perform an institutional literature check.

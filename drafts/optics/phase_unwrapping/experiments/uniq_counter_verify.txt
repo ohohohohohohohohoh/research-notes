@@ -1,0 +1,9 @@
+15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)
+determinant and trace-square identities: True
+triple determinant ceiling: Max[4*(2 - c), 3*(2 - c)^2]; side facet polynomials: {4, 4, 2*(-2 + c), 2*(-2 + c)}
+integral side section area: 8 - 3*c; Jacobian: 1/2; determinant bound: 4 - (3*c)/2
+layered shell witness count: 6
+reference contact count: 6; strictly separated others: 56
+body group/stabilizer/orbit: {24, 4, 6}
+normalized positive cap contact directions: {{1, -2, -1}, {1, -1, -2}, {1, -1, 1}, {1, 1, -1}, {1, 1, 2}, {1, 2, 1}}
+all uniqueness counterchecks pass: True

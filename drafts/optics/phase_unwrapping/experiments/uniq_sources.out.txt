@@ -1,0 +1,6 @@
+No. 19 is an integer change of basis to test set I: True
+No. 20 maps the index-two superlattice generators to integer vectors: True
+Inverse images of all new unit vectors are in that superlattice: True
+No. 20 contact vectors become test set II, with the possible test set III contact: True
+No. 8 determinant under one-coordinate compression: True
+No. 9 determinant after replacement of one contact pair: True

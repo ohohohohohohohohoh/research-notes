@@ -1,0 +1,2 @@
+Certified all 896 closed parameter intervals.
+Uniform LHS-to-RHS additive slack on [0,14] exceeds 0.385

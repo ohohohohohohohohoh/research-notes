@@ -1,0 +1,1876 @@
+[
+  {
+    "id": "T401",
+    "title": "数态半阶严格界",
+    "status": "SOURCE_PROVED",
+    "statement": "对 n∈ℕ₀，W_n=(1/2)∫₀∞e^(−u/2)|L_n(u)|du，B_n=2^nΓ(1+n/2)^2/n!。W_n≤B_n，n≥1 严格，n=0 等号。",
+    "assumptions": "加权 Cauchy–Schwarz、Laguerre 三项递推。u 的 Wigner/Husimi 两种径向代换见正文；无截断依赖。",
+    "space": "单模光学波函数／Hilbert 密度算符；适用细节见假设。",
+    "normalization": "单模 ℏ=1、[x,p]=i，α=(x+ip)/√2，Q=⟨α|ρ|α⟩/(2π)，∫W=∫Q=1（归一化态），W=∫|W|，B=(∫√Q)^2/(8π)。",
+    "pure_mixed": "纯态或其辅助数学对象，交叉核可取两个纯态",
+    "modes": 1,
+    "defect": "N=W−m，D=B−m；如取 R=N/D 必须 D>0。只作 W−B 比较时不需要取商。",
+    "cutoff": "单个 n，定理覆盖 n≥0。",
+    "limit_order": "无额外取极限次序，或已在陈述与假设给出。",
+    "proof_source": [
+      "proof.tex:59-100"
+    ],
+    "dependencies": [],
+    "symbolic_numerical_evidence": {
+      "programs": [
+        "verify.wl"
+      ],
+      "execution_logs": [
+        "verification_logs/reserve_audit/verify.txt"
+      ],
+      "assessment": "证明见原文；配套符号/数值组件已复跑。",
+      "numeric_detail": ""
+    },
+    "preliminary_novelty": "在已有猜想下给出该整族证明。",
+    "physical_scope": "加权 Cauchy–Schwarz、Laguerre 三项递推。u 的 Wigner/Husimi 两种径向代换见正文；无截断依赖。"
+  },
+  {
+    "id": "T402",
+    "title": "数态四阶矩与奇偶递推证书",
+    "status": "CHECKED",
+    "statement": "M₄(n)=∫u⁴e^(−u)L_n(u)²du=70n⁴+140n³+170n²+100n+24。W_n≤U_n，其中 U_n²=π(3M₄)^(1/4)/(6√2)；B_(n+2)/B_n=(n+2)/(n+1)，(n+2)^8M₄(n)−(n+1)^8M₄(n+2)=2(2n+3)P(n)，P 各系数正；故 U_n/B_n 沿两奇偶序列下降。",
+    "assumptions": "T401 证明用四次权；P 系数从低次为 500,3054,8065,11664,10179,5562,1878,360,30。",
+    "space": "单模光学波函数／Hilbert 密度算符；适用细节见假设。",
+    "normalization": "单模 ℏ=1、[x,p]=i，α=(x+ip)/√2，Q=⟨α|ρ|α⟩/(2π)，∫W=∫Q=1（归一化态），W=∫|W|，B=(∫√Q)^2/(8π)。",
+    "pure_mixed": "纯态或其辅助数学对象，交叉核可取两个纯态",
+    "modes": 1,
+    "defect": "N=W−m，D=B−m；如取 R=N/D 必须 D>0。只作 W−B 比较时不需要取商。",
+    "cutoff": "任意数态 n。",
+    "limit_order": "无额外取极限次序，或已在陈述与假设给出。",
+    "proof_source": [
+      "proof.tex:69-98"
+    ],
+    "dependencies": [
+      "T401"
+    ],
+    "symbolic_numerical_evidence": {
+      "programs": [
+        "verify.wl"
+      ],
+      "execution_logs": [
+        "verification_logs/reserve_audit/verify.txt"
+      ],
+      "assessment": "本轮所列程序重跑通过；全称证明所需解析桥见原文。",
+      "numeric_detail": ""
+    },
+    "preliminary_novelty": "方法与代数证书。",
+    "physical_scope": "T401 证明用四次权；P 系数从低次为 500,3054,8065,11664,10179,5562,1878,360,30。"
+  },
+  {
+    "id": "T403",
+    "title": "真空与单光子相干叠加及其混合",
+    "status": "SOURCE_PROVED",
+    "statement": "任意单模 span{|0⟩,|1⟩} 内纯态及支撑于此的混态满足 W≤B，只有真空等号。除真空，按相位可写 (R|0⟩+|1⟩)/√(1+R²)，R≥0；归一化的比较等价于 E|U²−1|<(EU)², U=|R+X+iY|。",
+    "assumptions": "T404, T405；系数逐项正，R=0 包含纯单光子，真空需另取。",
+    "space": "单模光学波函数／Hilbert 密度算符；适用细节见假设。",
+    "normalization": "单模 ℏ=1、[x,p]=i，α=(x+ip)/√2，Q=⟨α|ρ|α⟩/(2π)，∫W=∫Q=1（归一化态），W=∫|W|，B=(∫√Q)^2/(8π)。",
+    "pure_mixed": "含纯态及文中所述混合/谱传递",
+    "modes": 1,
+    "defect": "N=W−m，D=B−m；如取 R=N/D 必须 D>0。只作 W−B 比较时不需要取商。",
+    "cutoff": "最高 n=1。",
+    "limit_order": "无额外取极限次序，或已在陈述与假设给出。",
+    "proof_source": [
+      "proof.tex:36-40,103-148"
+    ],
+    "dependencies": [
+      "T404",
+      "T405"
+    ],
+    "symbolic_numerical_evidence": {
+      "programs": [
+        "verify.wl"
+      ],
+      "execution_logs": [
+        "verification_logs/reserve_audit/verify.txt"
+      ],
+      "assessment": "证明见原文；配套符号/数值组件已复跑。",
+      "numeric_detail": ""
+    },
+    "preliminary_novelty": "对既有猜想的新特例。",
+    "physical_scope": "T404, T405；系数逐项正，R=0 包含纯单光子，真空需另取。"
+  },
+  {
+    "id": "T404",
+    "title": "同类态的位移旋转、概率混合与等号",
+    "status": "SOURCE_PROVED",
+    "statement": "W 凸、B 凹。数态或真空—单光子纯态各自位移、相位旋转，再作任意概率混合，仍有 W≤B；包含所有 Fock 对角态。两端有限时等号恰为单一相干态。扩展实数约定用于无限积分。",
+    "assumptions": "Cauchy–Schwarz 给 Σp_i B_i≤B_ρ，连续分解同理；有限等号要求所有分量逐个取等且 Q_i 几乎处处相同，Husimi 信息完备。",
+    "space": "单模光学波函数／Hilbert 密度算符；适用细节见假设。",
+    "normalization": "单模 ℏ=1、[x,p]=i，α=(x+ip)/√2，Q=⟨α|ρ|α⟩/(2π)，∫W=∫Q=1（归一化态），W=∫|W|，B=(∫√Q)^2/(8π)。",
+    "pure_mixed": "含纯态及文中所述混合/谱传递",
+    "modes": 1,
+    "defect": "N=W−m，D=B−m；如取 R=N/D 必须 D>0。只作 W−B 比较时不需要取商。",
+    "cutoff": "无预设统一 cutoff；所指对象的具体次数或空间见命题与假设。",
+    "limit_order": "无额外取极限次序，或已在陈述与假设给出。",
+    "proof_source": [
+      "proof.tex:33-56,98-100"
+    ],
+    "dependencies": [],
+    "symbolic_numerical_evidence": {
+      "programs": [],
+      "execution_logs": [],
+      "assessment": "证明见所列原文。",
+      "numeric_detail": ""
+    },
+    "preliminary_novelty": "凸性机制为原文已知；混合类等号随特例。",
+    "physical_scope": "Cauchy–Schwarz 给 Σp_i B_i≤B_ρ，连续分解同理；有限等号要求所有分量逐个取等且 Q_i 几乎处处相同，Husimi 信息完备。"
+  },
+  {
+    "id": "T405",
+    "title": "莱斯系数与 Wallis 比较",
+    "status": "CHECKED",
+    "statement": "设 λ=R²/2，A=(1+λ)I₀(λ/2)+λI₁(λ/2)，H=∫₀¹(1−v)e^(−v/2)I₀(√(2λv))dv。 (EU)²=(π/2)e^(−λ)A²，E|U²−1|=1+2λ+e^(−λ)H；h₂k=(8k²+4k+1)c_k²，h₂k₊₁=2(2k+1)²c_k²，0≤b_j≤1/[2^j j!(j+1)(j+2)]，c_k=4^(−k)binom(2k,k)。D_j/h_j 各奇偶子序列严格增至 π/2，D_j=2j+1+1/[4(j+1)]。",
+    "assumptions": "h_j=j![λ^j]A²，b_j=j![λ^j]H；Bessel 级数、Vandermonde、Wallis 渐近。对 j=0 单独比较。",
+    "space": "单模 Bargmann–Fock 空间、复多项式或所指的平面辅助核。",
+    "normalization": "Z=X+iY（X,Y 独立 N(0,1)），A=E|f(Z)|，B=A²，m=∫|f|²e^(−|z|²)d²z/π；对归一化态 m=1，未归一化按范数平方齐次。",
+    "pure_mixed": "纯态或其辅助数学对象，交叉核可取两个纯态",
+    "modes": 1,
+    "defect": "N=W−m，D=B−m；如取 R=N/D 必须 D>0。只作 W−B 比较时不需要取商。",
+    "cutoff": "无预设统一 cutoff；所指对象的具体次数或空间见命题与假设。",
+    "limit_order": "无额外取极限次序，或已在陈述与假设给出。",
+    "proof_source": [
+      "proof.tex:115-146"
+    ],
+    "dependencies": [],
+    "symbolic_numerical_evidence": {
+      "programs": [
+        "verify.wl"
+      ],
+      "execution_logs": [
+        "verification_logs/reserve_audit/verify.txt"
+      ],
+      "assessment": "本轮所列程序重跑通过；全称证明所需解析桥见原文。",
+      "numeric_detail": ""
+    },
+    "preliminary_novelty": "子类证明所用精确恒等式。",
+    "physical_scope": "h_j=j![λ^j]A²，b_j=j![λ^j]H；Bessel 级数、Vandermonde、Wallis 渐近。对 j=0 单独比较。"
+  },
+  {
+    "id": "T406",
+    "title": "所有高于半阶的真空近邻反例",
+    "status": "SOURCE_PROVED",
+    "statement": "固定 0<t<1，ψ_(d,t)=(|0⟩+t|d/√2⟩)/√(1+t²+2te^(−d²/4))。先 d→∞，log W→log(1+4t/[π(1+t²)])；Δ_η→二点概率 (1,t²)/(1+t²) 的 Rényi 熵，η=1 用 Shannon，η=∞ 用最大权重。故每个固定 η>1/2（含∞）存在 t 足够小、随后 d 有限但足够大，使 log W>Δ_η；纯态迹距离≤t。半阶时 Δ 的首项是 2t。",
+    "assumptions": "W 包中心 0,d/2,d；|cos| 周期平均 2/π；Husimi 分半平面支配收敛。η∈(0,∞)∖{1} 的极限为 [log(1+t^(2η))−ηlog(1+t²)]/(1−η)。η=1 为 log(1+t²)−t²log(t²)/(1+t²)，η=∞ 为 log(1+t²)。",
+    "space": "单模光学波函数／Hilbert 密度算符；适用细节见假设。",
+    "normalization": "单模 ℏ=1、[x,p]=i，α=(x+ip)/√2，Q=⟨α|ρ|α⟩/(2π)，∫W=∫Q=1（归一化态），W=∫|W|，B=(∫√Q)^2/(8π)。",
+    "pure_mixed": "纯态或其辅助数学对象，交叉核可取两个纯态",
+    "modes": 1,
+    "defect": "log W 对比相应阶数的真空归一化 Rényi 熵增",
+    "cutoff": "无预设统一 cutoff；所指对象的具体次数或空间见命题与假设。",
+    "limit_order": "固定 t、η 先 d→∞，再选小 t；存在性回取大而有限 d。",
+    "proof_source": [
+      "proof.tex:42,151-185"
+    ],
+    "dependencies": [],
+    "symbolic_numerical_evidence": {
+      "programs": [
+        "verify.wl"
+      ],
+      "execution_logs": [
+        "verification_logs/reserve_audit/verify.txt"
+      ],
+      "assessment": "证明见原文；配套符号/数值组件已复跑。",
+      "numeric_detail": ""
+    },
+    "preliminary_novelty": "原文提过失效机制，此处以有序极限给出严格证明及迹距离。",
+    "physical_scope": "W 包中心 0,d/2,d；|cos| 周期平均 2/π；Husimi 分半平面支配收敛。η∈(0,∞)∖{1} 的极限为 [log(1+t^(2η))−ηlog(1+t²)]/(1−η)。η=1 为 log(1+t²)−t²log(t²)/(1+t²)，η=∞ 为 log(1+t²)。"
+  },
+  {
+    "id": "T407",
+    "title": "高阶有限低能量见证",
+    "status": "CHECKED",
+    "statement": "固定纯态参数 η=3/4,d=12,t=1/100，Z₀=1+t²+2te^(−36)。W≥[1+t²+t−(1+t²+4t)erfc(3)]/Z₀，Δ_3/4≤4log[(1+t^(3/2)+(t+√t)e^(−12))/Z₀^(3/4)]。因此 log W>0.0098>0.0041>Δ_3/4，⟨N⟩=72t²/Z₀<0.0072。",
+    "assumptions": "最近中心分区、|cos|≥cos²、振幅幂的分项。参数全有限。依赖 T406 标准化。",
+    "space": "单模光学波函数／Hilbert 密度算符；适用细节见假设。",
+    "normalization": "单模 ℏ=1、[x,p]=i，α=(x+ip)/√2，Q=⟨α|ρ|α⟩/(2π)，∫W=∫Q=1（归一化态），W=∫|W|，B=(∫√Q)^2/(8π)。",
+    "pure_mixed": "纯态或其辅助数学对象，交叉核可取两个纯态",
+    "modes": 1,
+    "defect": "log W 对比相应阶数的真空归一化 Rényi 熵增",
+    "cutoff": "无预设统一 cutoff；所指对象的具体次数或空间见命题与假设。",
+    "limit_order": "d=12、t=.01、η=.75 均固定。",
+    "proof_source": [
+      "proof.tex:187-196"
+    ],
+    "dependencies": [
+      "T406"
+    ],
+    "symbolic_numerical_evidence": {
+      "programs": [
+        "verify.wl"
+      ],
+      "execution_logs": [
+        "verification_logs/reserve_audit/verify.txt"
+      ],
+      "assessment": "本轮所列程序重跑通过；全称证明所需解析桥见原文。",
+      "numeric_detail": ""
+    },
+    "preliminary_novelty": "明确有限参数见证。",
+    "physical_scope": "最近中心分区、|cos|≥cos²、振幅幂的分项。参数全有限。依赖 T406 标准化。"
+  },
+  {
+    "id": "T408",
+    "title": "任意单模态的仿射普适界",
+    "status": "SOURCE_PROVED",
+    "statement": "任意单模密度算符，B<∞ 时 W≤(4/π)B+2(2log2−1)/π，W/B≤(2+4log2)/π=1.519162173…；B→∞ 的比值 limsup≤4/π。B=∞ 以扩展实数理解。上确界仍只定位在 [1,1.519162173…]。",
+    "assumptions": "纯态的位移宇称实部、|cos|绝对收敛 Fourier 级数、T409、T404；相干态给下界 1。",
+    "space": "单模光学波函数／Hilbert 密度算符；适用细节见假设。",
+    "normalization": "单模 ℏ=1、[x,p]=i，α=(x+ip)/√2，Q=⟨α|ρ|α⟩/(2π)，∫W=∫Q=1（归一化态），W=∫|W|，B=(∫√Q)^2/(8π)。",
+    "pure_mixed": "含纯态及文中所述混合/谱传递",
+    "modes": 1,
+    "defect": "N=W−m，D=B−m；如取 R=N/D 必须 D>0。只作 W−B 比较时不需要取商。",
+    "cutoff": "无预设统一 cutoff；所指对象的具体次数或空间见命题与假设。",
+    "limit_order": "只对 B→∞ 的推论取极限。",
+    "proof_source": [
+      "global_half.tex:19-68,129-130"
+    ],
+    "dependencies": [
+      "T409",
+      "T404"
+    ],
+    "symbolic_numerical_evidence": {
+      "programs": [
+        "global_half.wl"
+      ],
+      "execution_logs": [
+        "verification_logs/reserve_audit/global_half.txt"
+      ],
+      "assessment": "证明见原文；配套符号/数值组件已复跑。",
+      "numeric_detail": ""
+    },
+    "preliminary_novelty": "较 Gagatsos 的 2B 改进的普适界。",
+    "physical_scope": "纯态的位移宇称实部、|cos|绝对收敛 Fourier 级数、T409、T404；相干态给下界 1。"
+  },
+  {
+    "id": "T409",
+    "title": "保留相位的宇称界及 Fourier 谐波控制",
+    "status": "SOURCE_PROVED",
+    "statement": "c(u)=L(u)e^{iθ(u)}, S=∫L dμ, B=S²/4，v=2z−u，σ=Im(ūv)。W≤(1/2)∬L(u)L(v)|cos(θ(u)−θ(v)−σ)|dμdμ。令 h_k=Le^{2ikθ}，K_kh(u)=∫e^{2ikσ}h(v)dμ(v)，则 ||K_kh||₂=||h||₂/k，余弦谐波积分模≤1/k，Σ_{k≥1}1/[k(4k²−1)]=2log2−1。",
+    "assumptions": "单模纯态；dμ=d²z/π。逐对先取模会牺牲固定中点的相消。",
+    "space": "单模光学波函数／Hilbert 密度算符；适用细节见假设。",
+    "normalization": "单模 ℏ=1、[x,p]=i，α=(x+ip)/√2，Q=⟨α|ρ|α⟩/(2π)，∫W=∫Q=1（归一化态），W=∫|W|，B=(∫√Q)^2/(8π)。",
+    "pure_mixed": "纯态或其辅助数学对象，交叉核可取两个纯态",
+    "modes": 1,
+    "defect": "N=W−m，D=B−m；如取 R=N/D 必须 D>0。只作 W−B 比较时不需要取商。",
+    "cutoff": "无预设统一 cutoff；所指对象的具体次数或空间见命题与假设。",
+    "limit_order": "无额外取极限次序，或已在陈述与假设给出。",
+    "proof_source": [
+      "global_half.tex:31-68"
+    ],
+    "dependencies": [],
+    "symbolic_numerical_evidence": {
+      "programs": [
+        "global_half.wl"
+      ],
+      "execution_logs": [
+        "verification_logs/reserve_audit/global_half.txt"
+      ],
+      "assessment": "证明见原文；配套符号/数值组件已复跑。",
+      "numeric_detail": ""
+    },
+    "preliminary_novelty": "仿射普适界的核心技术。",
+    "physical_scope": "单模纯态；dμ=d²z/π。逐对先取模会牺牲固定中点的相消。"
+  },
+  {
+    "id": "T410",
+    "title": "独立态双线性系数一的反例",
+    "status": "REJECTED",
+    "statement": "对 a>0,a≠1 及 f_a=(a/π)^(1/4)e^(−ax²/2), f_(1/a)，交叉 Wigner 的 L¹ 除以 √(B_a B_(1/a)) 为 √[2(a²+1)]/(a+1)>1；故该双线性推广错误。各态单独仍满足原猜想。",
+    "assumptions": "归一化单模中心压缩真空，Gaussian 积分；a=1 等号。",
+    "space": "单模光学波函数／Hilbert 密度算符；适用细节见假设。",
+    "normalization": "单模 ℏ=1、[x,p]=i，α=(x+ip)/√2，Q=⟨α|ρ|α⟩/(2π)，∫W=∫Q=1（归一化态），W=∫|W|，B=(∫√Q)^2/(8π)。",
+    "pure_mixed": "纯态或其辅助数学对象，交叉核可取两个纯态",
+    "modes": 1,
+    "defect": "N=W−m，D=B−m；如取 R=N/D 必须 D>0。只作 W−B 比较时不需要取商。",
+    "cutoff": "无预设统一 cutoff；所指对象的具体次数或空间见命题与假设。",
+    "limit_order": "无额外取极限次序，或已在陈述与假设给出。",
+    "proof_source": [
+      "global_half.tex:70-76"
+    ],
+    "dependencies": [],
+    "symbolic_numerical_evidence": {
+      "programs": [
+        "global_half.wl"
+      ],
+      "execution_logs": [
+        "verification_logs/reserve_audit/global_half.txt"
+      ],
+      "assessment": "反例或明确限制见原文。",
+      "numeric_detail": ""
+    },
+    "preliminary_novelty": "反例仅打破推广。",
+    "physical_scope": "归一化单模中心压缩真空，Gaussian 积分；a=1 等号。"
+  },
+  {
+    "id": "T411",
+    "title": "有限纯态的高斯多项式等价式",
+    "status": "CHECKED",
+    "statement": "P(z)=Σ_{n=0}^N c_n z^n/√n!，Z=X+iY，X,Y 独立 N(0,1)。W=E|Σ_{j=0}^N(−1)^j|P^(j)(Z)|²/j!|，B=(E|P(Z)|)²，未归一化依范数平方齐次。",
+    "assumptions": "Bargmann 振幅及生成核 exp(sw+t w̄−st)，w=2 z̄；以无量纲坐标计算。",
+    "space": "单模 Bargmann–Fock 空间、复多项式或所指的平面辅助核。",
+    "normalization": "Z=X+iY（X,Y 独立 N(0,1)），A=E|f(Z)|，B=A²，m=∫|f|²e^(−|z|²)d²z/π；对归一化态 m=1，未归一化按范数平方齐次。",
+    "pure_mixed": "纯态或其辅助数学对象，交叉核可取两个纯态",
+    "modes": 1,
+    "defect": "N=W−m，D=B−m；如取 R=N/D 必须 D>0。只作 W−B 比较时不需要取商。",
+    "cutoff": "任意有限 N。",
+    "limit_order": "无额外取极限次序，或已在陈述与假设给出。",
+    "proof_source": [
+      "global_half.tex:79-88"
+    ],
+    "dependencies": [],
+    "symbolic_numerical_evidence": {
+      "programs": [
+        "global_half.wl"
+      ],
+      "execution_logs": [
+        "verification_logs/reserve_audit/global_half.txt"
+      ],
+      "assessment": "本轮所列程序重跑通过；全称证明所需解析桥见原文。",
+      "numeric_detail": ""
+    },
+    "preliminary_novelty": "光学猜想的精确有限维表达。",
+    "physical_scope": "Bargmann 振幅及生成核 exp(sw+t w̄−st)，w=2 z̄；以无量纲坐标计算。"
+  },
+  {
+    "id": "T412",
+    "title": "严格反例的 Fejér 截断与混态传递",
+    "status": "SOURCE_PROVED",
+    "statement": "对 A(f)<∞ 的纯态，f_N=Σ_{n≤N}(1−n/(N+1))c_n z^n/√n! 同时在 A 和 Hilbert 范数收敛；||W(g,f)||₁≤2A(g)A(f)，故 W,B,N,D、以及 D>0 时 R 收敛。任意固定 c 的严格 N−cD>0 在足够高有限纯态截断保留；c≥0 的纯态统一界经谱混合成立。对 f=H²，H 的高斯 L² 泰勒截断 H_N 给 A(H_N²−H²)→0，同时在 Bargmann 收敛。",
+    "assumptions": "S(f)=∫|⟨u|f⟩|dμ=2A(f)。卷积旋转强连续；严格不等式可传递，取等唯一性须独立证明。",
+    "space": "单模 Bargmann–Fock 空间、复多项式或所指的平面辅助核。",
+    "normalization": "Z=X+iY（X,Y 独立 N(0,1)），A=E|f(Z)|，B=A²，m=∫|f|²e^(−|z|²)d²z/π；对归一化态 m=1，未归一化按范数平方齐次。",
+    "pure_mixed": "含纯态及文中所述混合/谱传递",
+    "modes": 1,
+    "defect": "N=W−m，D=B−m；如取 R=N/D 必须 D>0。只作 W−B 比较时不需要取商。",
+    "cutoff": "Fejér cutoff M，可任意趋无穷。",
+    "limit_order": "先固定 f，再 M→∞；反例按严格差值传回足够高截断。",
+    "proof_source": [
+      "global_half.tex:90-95",
+      "photon_variation.tex:155-173",
+      "escape_variation.tex:19-32"
+    ],
+    "dependencies": [],
+    "symbolic_numerical_evidence": {
+      "programs": [],
+      "execution_logs": [],
+      "assessment": "证明见所列原文。",
+      "numeric_detail": ""
+    },
+    "preliminary_novelty": "多项式稠密与平方子类稠密精确化。",
+    "physical_scope": "S(f)=∫|⟨u|f⟩|dμ=2A(f)。卷积旋转强连续；严格不等式可传递，取等唯一性须独立证明。"
+  },
+  {
+    "id": "T413",
+    "title": "每个固定光子截止的真空严格邻域",
+    "status": "SOURCE_PROVED",
+    "statement": "固定 N≥1 与归一化纯态，δ=√(1−|c₀|²)。若 δ>0 足够小，W−1=O_N(e^(−b_N δ^(−2/N)))，B−1≥c_Nδ^(2N+2)，所以 W<B。常数依 N。",
+    "assumptions": "原多项式正区半径 a_Nδ^(−1/N)；定量 Wehrl + 相干态泊松尾。若相干态离真空大于 δ/2，强度≥δ²/4，用泊松尾关于强度单调补足正文的一项下界。",
+    "space": "单模光学波函数／Hilbert 密度算符；适用细节见假设。",
+    "normalization": "单模 ℏ=1、[x,p]=i，α=(x+ip)/√2，Q=⟨α|ρ|α⟩/(2π)，∫W=∫Q=1（归一化态），W=∫|W|，B=(∫√Q)^2/(8π)。",
+    "pure_mixed": "纯态或其辅助数学对象，交叉核可取两个纯态",
+    "modes": 1,
+    "defect": "N=W−m，D=B−m；如取 R=N/D 必须 D>0。只作 W−B 比较时不需要取商。",
+    "cutoff": "固定 N。",
+    "limit_order": "固定 N≥1，δ↓0。",
+    "proof_source": [
+      "global_half.tex:97-100"
+    ],
+    "dependencies": [],
+    "symbolic_numerical_evidence": {
+      "programs": [
+        "global_half.wl"
+      ],
+      "execution_logs": [
+        "verification_logs/reserve_audit/global_half.txt"
+      ],
+      "assessment": "证明见原文；配套符号/数值组件已复跑。",
+      "numeric_detail": ""
+    },
+    "preliminary_novelty": "固定 cutoff 的局部安全区。",
+    "physical_scope": "原多项式正区半径 a_Nδ^(−1/N)；定量 Wehrl + 相干态泊松尾。若相干态离真空大于 δ/2，强度≥δ²/4，用泊松尾关于强度单调补足正文的一项下界。"
+  },
+  {
+    "id": "T414",
+    "title": "分离相干束的早期充分条件",
+    "status": "SOURCE_PROVED",
+    "statement": "对任意有限相干叠加，D=min_{i≠j}|α_i−α_j|，Aₛ=Σ|c_j|，χ=Σ|c_j|²/Aₛ²。W≤Aₛ²[χ+(1−χ)κ_D]，κ_D≤(2/π)(1+e^(−2D²))；√B≥Aₛ(1−P_D)，P_D=Σ_{ℓ≥1}(2ℓ+3)²e^(−ℓ²D²/8)。D≥8且 χ≤0.9 时 W/B<1；任固定 χ<1 有足够大的 D。",
+    "assumptions": "二维盘堆积 + Husimi 包络重叠 + 高斯相位 Fourier；任意复相位和重合中点允许。这里是旧充分条件，需与主稿较强覆盖去重。",
+    "space": "单模光学波函数／Hilbert 密度算符；适用细节见假设。",
+    "normalization": "单模 ℏ=1、[x,p]=i，α=(x+ip)/√2，Q=⟨α|ρ|α⟩/(2π)，∫W=∫Q=1（归一化态），W=∫|W|，B=(∫√Q)^2/(8π)。",
+    "pure_mixed": "纯态或其辅助数学对象，交叉核可取两个纯态",
+    "modes": 1,
+    "defect": "N=W−m，D=B−m；如取 R=N/D 必须 D>0。只作 W−B 比较时不需要取商。",
+    "cutoff": "无预设统一 cutoff；所指对象的具体次数或空间见命题与假设。",
+    "limit_order": "D≥8 为有限充分条件；另一句是固定 χ<1 后 D→∞。",
+    "proof_source": [
+      "global_half.tex:103-125"
+    ],
+    "dependencies": [],
+    "symbolic_numerical_evidence": {
+      "programs": [
+        "global_half.wl"
+      ],
+      "execution_logs": [
+        "verification_logs/reserve_audit/global_half.txt"
+      ],
+      "assessment": "证明见原文；配套符号/数值组件已复跑。",
+      "numeric_detail": ""
+    },
+    "preliminary_novelty": "前序有限分离定理。",
+    "physical_scope": "二维盘堆积 + Husimi 包络重叠 + 高斯相位 Fourier；任意复相位和重合中点允许。这里是旧充分条件，需与主稿较强覆盖去重。"
+  },
+  {
+    "id": "T415",
+    "title": "有限 Hermite 空间的半阶数值搜索",
+    "status": "NUMERIC_ONLY",
+    "statement": "用零填充 STFT、Adam 搜索 W/B，报告前 28 或 60 个 Hermite 基函数、自由/奇/偶/去真空四类共 44 个起点，终点用双精度较大更细网格复算。",
+    "assumptions": "只保留数值流程；报告未给具体端点，目录无该搜索的端点文件；脚本默认 dimension=28、batch=12 等并不自动复现全套。真空附近比值受离散误差影响。",
+    "space": "单模光学波函数／Hilbert 密度算符；适用细节见假设。",
+    "normalization": "单模 ℏ=1、[x,p]=i，α=(x+ip)/√2，Q=⟨α|ρ|α⟩/(2π)，∫W=∫Q=1（归一化态），W=∫|W|，B=(∫√Q)^2/(8π)。",
+    "pure_mixed": "纯态或其辅助数学对象，交叉核可取两个纯态",
+    "modes": 1,
+    "defect": "N=W−m，D=B−m；如取 R=N/D 必须 D>0。只作 W−B 比较时不需要取商。",
+    "cutoff": "维数 28 或 60。",
+    "limit_order": "无额外取极限次序，或已在陈述与假设给出。",
+    "proof_source": [
+      "global_half.tex:127-130",
+      "half_order_search.py:14-111"
+    ],
+    "dependencies": [],
+    "symbolic_numerical_evidence": {
+      "programs": [],
+      "execution_logs": [],
+      "assessment": "浮点搜索或求积，仅作为数值证据。",
+      "numeric_detail": "未定位能复算历史 44 个起点的端点或输出。"
+    },
+    "preliminary_novelty": "数值探索。",
+    "physical_scope": "只保留数值流程；报告未给具体端点，目录无该搜索的端点文件；脚本默认 dimension=28、batch=12 等并不自动复现全套。真空附近比值受离散误差影响。"
+  },
+  {
+    "id": "T416",
+    "title": "半阶原猜想和统一缺陷常数",
+    "status": "CONJECTURE",
+    "statement": "一般单模 W≤B、其有限多项式等价式对任意次数和系数、以及更强的普适 R≤c<1，均仍开放。等号仅相干态为原猜想的一部分。",
+    "assumptions": "不要把 R>R1、双线性/逐点变体反例、有限搜索、或局部控制当作推翻/证明。",
+    "space": "单模光学波函数／Hilbert 密度算符；适用细节见假设。",
+    "normalization": "单模 ℏ=1、[x,p]=i，α=(x+ip)/√2，Q=⟨α|ρ|α⟩/(2π)，∫W=∫Q=1（归一化态），W=∫|W|，B=(∫√Q)^2/(8π)。",
+    "pure_mixed": "含纯态及文中所述混合/谱传递",
+    "modes": 1,
+    "defect": "N=W−m，D=B−m；如取 R=N/D 必须 D>0。只作 W−B 比较时不需要取商。",
+    "cutoff": "无预设统一 cutoff；所指对象的具体次数或空间见命题与假设。",
+    "limit_order": "无额外取极限次序，或已在陈述与假设给出。",
+    "proof_source": [
+      "proof.tex:33-34,198",
+      "global_half.tex:129-130",
+      "photon_variation.tex:146-152",
+      "escape_variation.tex:263-273"
+    ],
+    "dependencies": [],
+    "symbolic_numerical_evidence": {
+      "programs": [],
+      "execution_logs": [],
+      "assessment": "档案未证。",
+      "numeric_detail": ""
+    },
+    "preliminary_novelty": "文献原猜想及档案所提加强问题。",
+    "physical_scope": "不要把 R>R1、双线性/逐点变体反例、有限搜索、或局部控制当作推翻/证明。"
+  },
+  {
+    "id": "T417",
+    "title": "单光子固定多项式方向的二阶变分",
+    "status": "SOURCE_PROVED",
+    "statement": "对任固定多项式 q=Σc_n z^n/√n!，实 t→0，取 c₁=0，F=N−R₁D。F(z+tq)=t²[K₀|c₀+c̄₂/√2|²+Σ_{n≥3}K_n|c_n|²]+o_q(t²)，R 的二次项再除 d₀=π/2−1；K_n=H_n−R₁J_n，H_n=−(−1)^n∫₀¹e^(−u/2)L_n(u)du+e^(−1/2)(n−1)²/n!，J_n=(π/4)2^(−n)binom(2n,n)−1。K₀≈−0.0201990345，K₃≈−0.2931658126，n≥4 有 K_n<−0.59。完整核为复缩放和位移切向 q=αz²−ᾱ 的实张成。",
+    "assumptions": "固定有限次数，多项式尾可控，原点的 1/|z| 局部可积，u=1 的变号边界由隐函数处理；无跨次数统一余项。T428 的上升方向说明固定方向与全空间结论不同。",
+    "space": "单模 Bargmann–Fock 空间、复多项式或所指的平面辅助核。",
+    "normalization": "Z=X+iY（X,Y 独立 N(0,1)），A=E|f(Z)|，B=A²，m=∫|f|²e^(−|z|²)d²z/π；对归一化态 m=1，未归一化按范数平方齐次。",
+    "pure_mixed": "纯态或其辅助数学对象，交叉核可取两个纯态",
+    "modes": 1,
+    "defect": "N=W−m，D=B−m；如取 R=N/D 必须 D>0。只作 W−B 比较时不需要取商。",
+    "cutoff": "任意固定有限 q。",
+    "limit_order": "先固定 q（含次数），实 t→0。",
+    "proof_source": [
+      "photon_variation.tex:15-37"
+    ],
+    "dependencies": [
+      "T428"
+    ],
+    "symbolic_numerical_evidence": {
+      "programs": [
+        "photon_variation.wl"
+      ],
+      "execution_logs": [
+        "verification_logs/reserve_audit/photon_variation.txt"
+      ],
+      "assessment": "证明见原文；配套符号/数值组件已复跑。",
+      "numeric_detail": ""
+    },
+    "preliminary_novelty": "局部二阶结构，非全局结论。",
+    "physical_scope": "固定有限次数，多项式尾可控，原点的 1/|z| 局部可积，u=1 的变号边界由隐函数处理；无跨次数统一余项。T428 的上升方向说明固定方向与全空间结论不同。"
+  },
+  {
+    "id": "T418",
+    "title": "513 次多项式严格超过单光子比值且低于一",
+    "status": "CHECKED",
+    "statement": "P=z+768^(−256)z^513 有 R₁<R(P)<1；直接有 N(P)−R₁D(P)>83e^(−384)。设 U=768,n=513，遗漏对角项负部损失归一化上界 L<1（实际约 5.90×10^(−140)）， annulus 主正增益 G>320，分母代价的上界 <236。",
+    "assumptions": "纯态有限 Fock 支撑 {1,513}，非归一化齐次；对两阈值用独立有限超越比较，避免双精度比值相减。T417 的固定方向局部负性没有被否定。",
+    "space": "单模 Bargmann–Fock 空间、复多项式或所指的平面辅助核。",
+    "normalization": "Z=X+iY（X,Y 独立 N(0,1)），A=E|f(Z)|，B=A²，m=∫|f|²e^(−|z|²)d²z/π；对归一化态 m=1，未归一化按范数平方齐次。",
+    "pure_mixed": "纯态或其辅助数学对象，交叉核可取两个纯态",
+    "modes": 1,
+    "defect": "N=W−m，D=B−m；如取 R=N/D 必须 D>0。只作 W−B 比较时不需要取商。",
+    "cutoff": "支撑 n=1,513。",
+    "limit_order": "n=513、U=768 固定，无极限。",
+    "proof_source": [
+      "photon_variation.tex:40-70"
+    ],
+    "dependencies": [
+      "T417"
+    ],
+    "symbolic_numerical_evidence": {
+      "programs": [
+        "photon_variation.wl"
+      ],
+      "execution_logs": [
+        "verification_logs/reserve_audit/photon_variation.txt"
+      ],
+      "assessment": "本轮所列程序重跑通过；全称证明所需解析桥见原文。",
+      "numeric_detail": ""
+    },
+    "preliminary_novelty": "严格否定单光子全局最大命题；未跨原阈值。",
+    "physical_scope": "纯态有限 Fock 支撑 {1,513}，非归一化齐次；对两阈值用独立有限超越比较，避免双精度比值相减。T417 的固定方向局部负性没有被否定。"
+  },
+  {
+    "id": "T419",
+    "title": "平方整函数和位移单光子的保真度间隙",
+    "status": "SOURCE_PROVED",
+    "statement": "任归一化 Bargmann 整函数平方 P，sup_α|⟨D(α)1|P⟩|²≤1−e^(−1)。若 |c₁|²>1−r²e^(−r²)，在 |z|=r 上 Rouché 给恰一零（重数计），与平方矛盾，取 r=1。",
+    "assumptions": "归一化平面 Fock 空间，Weyl 位移保平方（平移及无零指数因子）；一般 squeeze 不一定保平方。",
+    "space": "单模 Bargmann–Fock 空间、复多项式或所指的平面辅助核。",
+    "normalization": "Z=X+iY（X,Y 独立 N(0,1)），A=E|f(Z)|，B=A²，m=∫|f|²e^(−|z|²)d²z/π；对归一化态 m=1，未归一化按范数平方齐次。",
+    "pure_mixed": "纯态或其辅助数学对象，交叉核可取两个纯态",
+    "modes": 1,
+    "defect": "N=W−m，D=B−m；如取 R=N/D 必须 D>0。只作 W−B 比较时不需要取商。",
+    "cutoff": "无预设统一 cutoff；所指对象的具体次数或空间见命题与假设。",
+    "limit_order": "无额外取极限次序，或已在陈述与假设给出。",
+    "proof_source": [
+      "photon_variation.tex:102-104,128-132"
+    ],
+    "dependencies": [],
+    "symbolic_numerical_evidence": {
+      "programs": [
+        "photon_variation.wl"
+      ],
+      "execution_logs": [
+        "verification_logs/reserve_audit/photon_variation.txt"
+      ],
+      "assessment": "证明见原文；配套符号/数值组件已复跑。",
+      "numeric_detail": ""
+    },
+    "preliminary_novelty": "结构性可观测约束；锐性未知。",
+    "physical_scope": "归一化平面 Fock 空间，Weyl 位移保平方（平移及无零指数因子）；一般 squeeze 不一定保平方。"
+  },
+  {
+    "id": "T420",
+    "title": "平方类内有限多项式无局部极大",
+    "status": "SOURCE_PROVED",
+    "statement": "令 P=H²，H 首一、d≥1，D(P)>0。U=2n、η=U^((d−n)/2)，Hφ=H+ηe^(iφ)z^n、Pφ=Hφ²。充分大 n 存在相位 φ 使 R(Pφ)>R(P)，A(Pφ−P)→0。平均负部增益 ≳_H U^(2d)e^(−n)，分母代价 O_d(√n U^d e^(−n))。",
+    "assumptions": "n>2d；相位平均保持全空间原有负部，环带内一阶谐波制造增益、二阶趋零；保平方截断见 T412。上确界未知。",
+    "space": "单模 Bargmann–Fock 空间、复多项式或所指的平面辅助核。",
+    "normalization": "Z=X+iY（X,Y 独立 N(0,1)），A=E|f(Z)|，B=A²，m=∫|f|²e^(−|z|²)d²z/π；对归一化态 m=1，未归一化按范数平方齐次。",
+    "pure_mixed": "纯态或其辅助数学对象，交叉核可取两个纯态",
+    "modes": 1,
+    "defect": "N=W−m，D=B−m；如取 R=N/D 必须 D>0。只作 W−B 比较时不需要取商。",
+    "cutoff": "基点与扰动都有限，次数不预设统一上界。",
+    "limit_order": "固定 H、d，令 n→∞；相位由平均选择。",
+    "proof_source": [
+      "photon_variation.tex:106-124,169-173"
+    ],
+    "dependencies": [
+      "T412"
+    ],
+    "symbolic_numerical_evidence": {
+      "programs": [
+        "photon_variation.wl"
+      ],
+      "execution_logs": [
+        "verification_logs/reserve_audit/photon_variation.txt"
+      ],
+      "assessment": "证明见原文；配套符号/数值组件已复跑。",
+      "numeric_detail": ""
+    },
+    "preliminary_novelty": "平方子类的逃逸改进，与一般有限态定理相互补充。",
+    "physical_scope": "n>2d；相位平均保持全空间原有负部，环带内一阶谐波制造增益、二阶趋零；保平方截断见 T412。上确界未知。"
+  },
+  {
+    "id": "T421",
+    "title": "偶宇称纯态的位移单光子保真度间隙",
+    "status": "CHECKED",
+    "statement": "对任何归一化偶态（含其Gaussian压缩），与任意 D(α)|1⟩ 的保真度≤max_{v≥0}(1+(4v−1)e^(−2v))/2=(1+2e^(−3/2))/2<0.724，v=|α|²。",
+    "assumptions": "偶投影+Cauchy–Schwarz，压缩保宇称；不同于仅平方态的更强 T419。",
+    "space": "单模光学波函数／Hilbert 密度算符；适用细节见假设。",
+    "normalization": "单模 ℏ=1、[x,p]=i，α=(x+ip)/√2，Q=⟨α|ρ|α⟩/(2π)，∫W=∫Q=1（归一化态），W=∫|W|，B=(∫√Q)^2/(8π)。",
+    "pure_mixed": "纯态或其辅助数学对象，交叉核可取两个纯态",
+    "modes": 1,
+    "defect": "N=W−m，D=B−m；如取 R=N/D 必须 D>0。只作 W−B 比较时不需要取商。",
+    "cutoff": "无预设统一 cutoff；所指对象的具体次数或空间见命题与假设。",
+    "limit_order": "无额外取极限次序，或已在陈述与假设给出。",
+    "proof_source": [
+      "photon_variation.tex:127-132"
+    ],
+    "dependencies": [
+      "T419"
+    ],
+    "symbolic_numerical_evidence": {
+      "programs": [
+        "photon_variation.wl"
+      ],
+      "execution_logs": [
+        "verification_logs/reserve_audit/photon_variation.txt"
+      ],
+      "assessment": "本轮所列程序重跑通过；全称证明所需解析桥见原文。",
+      "numeric_detail": ""
+    },
+    "preliminary_novelty": "数值种子的物理分离证书。",
+    "physical_scope": "偶投影+Cauchy–Schwarz，压缩保宇称；不同于仅平方态的更强 T419。"
+  },
+  {
+    "id": "T422",
+    "title": "四种偶宇称远距种子搜索",
+    "status": "NUMERIC_ONLY",
+    "statement": "66 个种子：带相位高斯梳 12、旋转对称光子数叠加 18、Kerr 偶态 12、H² 24。|log u|≤2、|v|≤3。步长 .070/.035 最大终点依次 .64426/.64423、.72646/.72641、.67978/.67962、.72295/.72288。",
+    "assumptions": "环和 Kerr 各截到 n=45；H 取次数 3,5,8,11 及相应固定宇称；梳与压缩结果在连续波函数网格上算。零填充 STFT，组最佳才用 .035。",
+    "space": "单模光学波函数／Hilbert 密度算符；适用细节见假设。",
+    "normalization": "单模 ℏ=1、[x,p]=i，α=(x+ip)/√2，Q=⟨α|ρ|α⟩/(2π)，∫W=∫Q=1（归一化态），W=∫|W|，B=(∫√Q)^2/(8π)。",
+    "pure_mixed": "纯态或其辅助数学对象，交叉核可取两个纯态",
+    "modes": 1,
+    "defect": "N=W−m，D=B−m；如取 R=N/D 必须 D>0。只作 W−B 比较时不需要取商。",
+    "cutoff": "环及 Kerr 最高 45，随机 H 次数 3,5,8,11，其他为连续波函数。",
+    "limit_order": "无额外取极限次序，或已在陈述与假设给出。",
+    "proof_source": [
+      "photon_variation.tex:134-144",
+      "structured_far.py:11-66"
+    ],
+    "dependencies": [],
+    "symbolic_numerical_evidence": {
+      "programs": [],
+      "execution_logs": [],
+      "assessment": "浮点搜索或求积，仅作为数值证据。",
+      "numeric_detail": "历史搜索结果；未重新优化全部 66 种。"
+    },
+    "preliminary_novelty": "实证范围有意远离单光子轨道。",
+    "physical_scope": "环和 Kerr 各截到 n=45；H 取次数 3,5,8,11 及相应固定宇称；梳与压缩结果在连续波函数网格上算。零填充 STFT，组最佳才用 .035。"
+  },
+  {
+    "id": "T423",
+    "title": "数态混合无次数限制的缺陷常数",
+    "status": "SOURCE_PROVED",
+    "statement": "任意单模 Fock 对角态或任意位移数态的概率混合，有 W−1≤c(B−1)，c=max{U₁/B₁,U₂/B₂}=0.9673105158…<1。",
+    "assumptions": "由 T401–T404，n≥1 时 (W_n−1)/(B_n−1)≤U_n/B_n；谱外任意位移及积分混合同样成立（有限右端时非平凡）。",
+    "space": "单模光学波函数／Hilbert 密度算符；适用细节见假设。",
+    "normalization": "单模 ℏ=1、[x,p]=i，α=(x+ip)/√2，Q=⟨α|ρ|α⟩/(2π)，∫W=∫Q=1（归一化态），W=∫|W|，B=(∫√Q)^2/(8π)。",
+    "pure_mixed": "含纯态及文中所述混合/谱传递",
+    "modes": 1,
+    "defect": "N=W−m，D=B−m；如取 R=N/D 必须 D>0。只作 W−B 比较时不需要取商。",
+    "cutoff": "无预设统一 cutoff；所指对象的具体次数或空间见命题与假设。",
+    "limit_order": "无额外取极限次序，或已在陈述与假设给出。",
+    "proof_source": [
+      "photon_variation.tex:146-152",
+      "proof.tex:59-100"
+    ],
+    "dependencies": [
+      "T401",
+      "T404"
+    ],
+    "symbolic_numerical_evidence": {
+      "programs": [
+        "verify.wl"
+      ],
+      "execution_logs": [
+        "verification_logs/reserve_audit/verify.txt"
+      ],
+      "assessment": "证明见原文；配套符号/数值组件已复跑。",
+      "numeric_detail": ""
+    },
+    "preliminary_novelty": "较数态 W≤B 更强但针对同一子类。",
+    "physical_scope": "由 T401–T404，n≥1 时 (W_n−1)/(B_n−1)≤U_n/B_n；谱外任意位移及积分混合同样成立（有限右端时非平凡）。"
+  },
+  {
+    "id": "T424",
+    "title": "重根奇次延伸所需的圆平均界",
+    "status": "SOURCE_PROVED",
+    "statement": "对 p=n/2、m=⌊p⌋、w∈ℂ,r≥0，Eθ|w+re^(iθ)|^(2p)≥Σ_{j=0}^m binom(p,j)²|w|^(2p−2j)r^(2j)，n 偶等号。代入 w=(M−a)²,r=|D_gauss|² 得重根多项式缺陷系数下界，w_{n,j}=binom(n/2,j)²/binom(n,2j)=c_j c_(p−j)/c_p，c_s=Γ(s+1/2)/(√πΓ(s+1))。",
+    "assumptions": "对奇次磨光后迭代圆均值 Laplacian 公式，第 m+1 次 Laplacian 为非负可积奇性 ∝|w|^(−1)，无点质量；T439–T444。",
+    "space": "单模 Bargmann–Fock 空间、复多项式或所指的平面辅助核。",
+    "normalization": "Z=X+iY（X,Y 独立 N(0,1)），A=E|f(Z)|，B=A²，m=∫|f|²e^(−|z|²)d²z/π；对归一化态 m=1，未归一化按范数平方齐次。",
+    "pure_mixed": "纯态或其辅助数学对象，交叉核可取两个纯态",
+    "modes": 1,
+    "defect": "N=W−m，D=B−m；如取 R=N/D 必须 D>0。只作 W−B 比较时不需要取商。",
+    "cutoff": "无预设统一 cutoff；所指对象的具体次数或空间见命题与假设。",
+    "limit_order": "无额外取极限次序，或已在陈述与假设给出。",
+    "proof_source": [
+      "photon_variation.tex:178-193"
+    ],
+    "dependencies": [
+      "T439",
+      "T444"
+    ],
+    "symbolic_numerical_evidence": {
+      "programs": [
+        "photon_variation.wl"
+      ],
+      "execution_logs": [
+        "verification_logs/reserve_audit/photon_variation.txt"
+      ],
+      "assessment": "证明见原文；配套符号/数值组件已复跑。",
+      "numeric_detail": ""
+    },
+    "preliminary_novelty": "把偶次精确公式推进到奇次下界。",
+    "physical_scope": "对奇次磨光后迭代圆均值 Laplacian 公式，第 m+1 次 Laplacian 为非负可积奇性 ∝|w|^(−1)，无点质量；T439–T444。"
+  },
+  {
+    "id": "T425",
+    "title": "所有整数的大次数位移一致极限",
+    "status": "SOURCE_PROVED",
+    "statement": "lim_{n→∞} sup_{a∈ℂ} R((z−a)^n)=8Γ(3/4)²/π^(5/2)=0.6867250604…<1，含奇偶；故所有充分大 n 严格成立。",
+    "assumptions": "T424、T442–T444。外部依赖 Aptekarev–Tulyakov 2015 Laguerre L^p 渐近，参数 α=0,p_paper=1/2,β=k，仅限固定 k；增长 k 另证。a=0 给匹配下界。没有显式 n₀。",
+    "space": "单模 Bargmann–Fock 空间、复多项式或所指的平面辅助核。",
+    "normalization": "Z=X+iY（X,Y 独立 N(0,1)），A=E|f(Z)|，B=A²，m=∫|f|²e^(−|z|²)d²z/π；对归一化态 m=1，未归一化按范数平方齐次。",
+    "pure_mixed": "纯态或其辅助数学对象，交叉核可取两个纯态",
+    "modes": 1,
+    "defect": "N=W−m，D=B−m；如取 R=N/D 必须 D>0。只作 W−B 比较时不需要取商。",
+    "cutoff": "每个 n 为有限次数，n 无界。",
+    "limit_order": "固定指标和增长指标分段，最终 n→∞ 前对 a 取全复平面上确界。",
+    "proof_source": [
+      "photon_variation.tex:187-198",
+      "midpoint.tex:135-187"
+    ],
+    "dependencies": [
+      "T424",
+      "T442",
+      "T444"
+    ],
+    "symbolic_numerical_evidence": {
+      "programs": [
+        "midpoint.wl"
+      ],
+      "execution_logs": [
+        "verification_logs/reserve_audit/midpoint.txt"
+      ],
+      "assessment": "证明见原文；配套符号/数值组件已复跑。",
+      "numeric_detail": ""
+    },
+    "preliminary_novelty": "统一根位置的渐近，奇次为后续延伸。",
+    "physical_scope": "T424、T442–T444。外部依赖 Aptekarev–Tulyakov 2015 Laguerre L^p 渐近，参数 α=0,p_paper=1/2,β=k，仅限固定 k；增长 k 另证。a=0 给匹配下界。没有显式 n₀。"
+  },
+  {
+    "id": "T426",
+    "title": "重根从 1 到 64 的统一严格覆盖",
+    "status": "CHECKED",
+    "statement": "对每个整数 2≤n≤64 及所有 a∈ℂ，W((z−a)^n)<B((z−a)^n)。n=1 由 T445。 n=3,5 的直接逐项证书不够，另乘 e^λ，用精确 Rice 半整数矩卷积覆盖小指标、二项卷积正枢轴和单调性覆盖剩余。",
+    "assumptions": "有理符号根隔离、向外取整负部积分、全 k 尾界；奇次负环由 y=0 开始。n>64 到 n₀ 的任意根位置尚未统一验证。",
+    "space": "单模 Bargmann–Fock 空间、复多项式或所指的平面辅助核。",
+    "normalization": "Z=X+iY（X,Y 独立 N(0,1)），A=E|f(Z)|，B=A²，m=∫|f|²e^(−|z|²)d²z/π；对归一化态 m=1，未归一化按范数平方齐次。",
+    "pure_mixed": "纯态或其辅助数学对象，交叉核可取两个纯态",
+    "modes": 1,
+    "defect": "N=W−m，D=B−m；如取 R=N/D 必须 D>0。只作 W−B 比较时不需要取商。",
+    "cutoff": "最高次数 64。",
+    "limit_order": "固定有限次数范围，全部 a 与无穷 k 系数均覆盖。",
+    "proof_source": [
+      "photon_variation.tex:200",
+      "midpoint_certificate.py:20-174"
+    ],
+    "dependencies": [
+      "T445"
+    ],
+    "symbolic_numerical_evidence": {
+      "programs": [
+        "midpoint_certificate.py"
+      ],
+      "execution_logs": [
+        "verification_logs/reserve_audit/midpoint_certificate.txt"
+      ],
+      "assessment": "本轮所列程序重跑通过；全称证明所需解析桥见原文。",
+      "numeric_detail": "本轮 --extended 通过，4183 条主要有限索引，外加尾界与低奇次二重级数。"
+    },
+    "preliminary_novelty": "有限但覆盖连续参数、兼容无限泊松指标的证书。",
+    "physical_scope": "有理符号根隔离、向外取整负部积分、全 k 尾界；奇次负环由 y=0 开始。n>64 到 n₀ 的任意根位置尚未统一验证。"
+  },
+  {
+    "id": "T427",
+    "title": "固定次数的负二阶性质推广至全空间",
+    "status": "REJECTED",
+    "statement": "反例 q=e^(3z²/8)，对任意足够小实 ε≠0，R(z+εq)→R₁，且 [R−R₁]/ε²→+∞。全空间固定物理方向不能照搬 T417 的有限多项式二次式。",
+    "assumptions": "β=3/4，ε=L e^(−βL²/2)，|Re z|≈L 负带；对角误差 O(ε²)；ε↦−ε 不变。由 T428 可替代并加强。",
+    "space": "单模 Bargmann–Fock 空间、复多项式或所指的平面辅助核。",
+    "normalization": "Z=X+iY（X,Y 独立 N(0,1)），A=E|f(Z)|，B=A²，m=∫|f|²e^(−|z|²)d²z/π；对归一化态 m=1，未归一化按范数平方齐次。",
+    "pure_mixed": "纯态或其辅助数学对象，交叉核可取两个纯态",
+    "modes": 1,
+    "defect": "N=W−m，D=B−m；如取 R=N/D 必须 D>0。只作 W−B 比较时不需要取商。",
+    "cutoff": "无预设统一 cutoff；所指对象的具体次数或空间见命题与假设。",
+    "limit_order": "固定 β=3/4 与 q，ε→0（L→∞）。",
+    "proof_source": [
+      "photon_variation.tex:73-99",
+      "escape_variation.tex:89-104"
+    ],
+    "dependencies": [
+      "T417",
+      "T428"
+    ],
+    "symbolic_numerical_evidence": {
+      "programs": [
+        "photon_variation.wl"
+      ],
+      "execution_logs": [
+        "verification_logs/reserve_audit/photon_variation.txt"
+      ],
+      "assessment": "反例或明确限制见原文。",
+      "numeric_detail": ""
+    },
+    "preliminary_novelty": "固定非多项式方向反例。",
+    "physical_scope": "β=3/4，ε=L e^(−βL²/2)，|Re z|≈L 负带；对角误差 O(ε²)；ε↦−ε 不变。由 T428 可替代并加强。"
+  },
+  {
+    "id": "T428",
+    "title": "任意压缩真空方向的非解析首项",
+    "status": "SOURCE_PROVED",
+    "statement": "固定实 1/2<β<1，q=e^(βz²/2)，f=z+εq，ε∈ℂ。取|ε|=Le^(−βL²/2)的大根 L→∞，令 p=1/β，Kβ=β[2(1−β)]^p Γ((1+p)/2)/(π(1−β)Γ(1+p/2))。R(f)−R₁=(Kβ/d₀)Le^(−L²/2)(1+Oβ(1/L))∼(Kβ/d₀)|ε|^p[(2/β)log(1/|ε|)]^((1−p)/2)，余项对 arg ε 一致。",
+    "assumptions": "位移宇称实部、z↦−z 配对、精确 t=(x²−L²)/2 换元、阈值 Mellin 积分后余弦幂平均；ΔA=O(e^(−L²/2))；q 物理可归一化。β=1/2 对角误差不同阶，β=1 失去 Bargmann 可积性。",
+    "space": "单模 Bargmann–Fock 空间、复多项式或所指的平面辅助核。",
+    "normalization": "Z=X+iY（X,Y 独立 N(0,1)），A=E|f(Z)|，B=A²，m=∫|f|²e^(−|z|²)d²z/π；对归一化态 m=1，未归一化按范数平方齐次。",
+    "pure_mixed": "纯态或其辅助数学对象，交叉核可取两个纯态",
+    "modes": 1,
+    "defect": "N=W−m，D=B−m；如取 R=N/D 必须 D>0。只作 W−B 比较时不需要取商。",
+    "cutoff": "无预设统一 cutoff；所指对象的具体次数或空间见命题与假设。",
+    "limit_order": "固定 β∈(1/2,1)，|ε|↓0，L 为大解；arg ε 一致。",
+    "proof_source": [
+      "escape_variation.tex:89-156"
+    ],
+    "dependencies": [],
+    "symbolic_numerical_evidence": {
+      "programs": [
+        "escape_variation.wl"
+      ],
+      "execution_logs": [
+        "verification_logs/reserve_audit/escape_variation.txt"
+      ],
+      "assessment": "证明见原文；配套符号/数值组件已复跑。",
+      "numeric_detail": ""
+    },
+    "preliminary_novelty": "非解析增长系数，不能省对数因子。",
+    "physical_scope": "位移宇称实部、z↦−z 配对、精确 t=(x²−L²)/2 换元、阈值 Mellin 积分后余弦幂平均；ΔA=O(e^(−L²/2))；q 物理可归一化。β=1/2 对角误差不同阶，β=1 失去 Bargmann 可积性。"
+  },
+  {
+    "id": "T429",
+    "title": "非解析首项的有限参数严格证书",
+    "status": "CHECKED",
+    "statement": "β=3/4、L=10^6、S=Le^(−L²/2)时，任意相位有 .6820<(R−R₁)/S<.6826。β=3/5,2/3,3/4,9/10 对 Kβ/d₀ 分别得有理外包 [.54738,.54755]、[.59865,.59883]、[.68219,.68239]、[.91628,.91652]。",
+    "assumptions": "误差来自紧区及对角、两积分上界 50/L 和 700/L²、非恒定 Fourier 模和分母误差；使用精确 Machin π、整数根、8192 区间左右 Riemann 和。",
+    "space": "单模 Bargmann–Fock 空间、复多项式或所指的平面辅助核。",
+    "normalization": "Z=X+iY（X,Y 独立 N(0,1)），A=E|f(Z)|，B=A²，m=∫|f|²e^(−|z|²)d²z/π；对归一化态 m=1，未归一化按范数平方齐次。",
+    "pure_mixed": "纯态或其辅助数学对象，交叉核可取两个纯态",
+    "modes": 1,
+    "defect": "N=W−m，D=B−m；如取 R=N/D 必须 D>0。只作 W−B 比较时不需要取商。",
+    "cutoff": "无预设统一 cutoff；所指对象的具体次数或空间见命题与假设。",
+    "limit_order": "L=10^6 的有限 s 证书，夹逼覆盖全相位。",
+    "proof_source": [
+      "escape_variation.tex:124-164,246-261",
+      "escape_check.py:11-86,113-175"
+    ],
+    "dependencies": [],
+    "symbolic_numerical_evidence": {
+      "programs": [
+        "escape_check.py",
+        "escape_variation.wl"
+      ],
+      "execution_logs": [
+        "verification_logs/reserve_audit/escape_check.txt",
+        "verification_logs/reserve_audit/escape_variation.txt"
+      ],
+      "assessment": "本轮所列程序重跑通过；全称证明所需解析桥见原文。",
+      "numeric_detail": ""
+    },
+    "preliminary_novelty": "有严格误差的有限演示；普通双精度能失真。",
+    "physical_scope": "误差来自紧区及对角、两积分上界 50/L 和 700/L²、非恒定 Fourier 模和分母误差；使用精确 Machin π、整数根、8192 区间左右 Riemann 和。"
+  },
+  {
+    "id": "T430",
+    "title": "压缩边界层的可选浮点求积",
+    "status": "NUMERIC_ONLY",
+    "statement": "β=3/4，L=8,16,32，逃逸分子/S 的细网格估计 .460986,.411223,.395259，解析极限 .389448；β=.9 得 .906912,.670611,.568635，极限 .523076。",
+    "assumptions": "数值只积分逃逸交叉部分，排除原点附近的变号和对角项；不是完整 R，也没有严格网格误差。",
+    "space": "单模 Bargmann–Fock 空间、复多项式或所指的平面辅助核。",
+    "normalization": "Z=X+iY（X,Y 独立 N(0,1)），A=E|f(Z)|，B=A²，m=∫|f|²e^(−|z|²)d²z/π；对归一化态 m=1，未归一化按范数平方齐次。",
+    "pure_mixed": "纯态或其辅助数学对象，交叉核可取两个纯态",
+    "modes": 1,
+    "defect": "N=W−m，D=B−m；如取 R=N/D 必须 D>0。只作 W−B 比较时不需要取商。",
+    "cutoff": "无预设统一 cutoff；所指对象的具体次数或空间见命题与假设。",
+    "limit_order": "固定各 β 的有限 L 网格诊断，解析极限另见 T428。",
+    "proof_source": [
+      "escape_variation.tex:259-261",
+      "escape_check.py:142-175"
+    ],
+    "dependencies": [],
+    "symbolic_numerical_evidence": {
+      "programs": [],
+      "execution_logs": [
+        "verification_logs/reserve_audit/escape_quadrature.txt"
+      ],
+      "assessment": "浮点搜索或求积，仅作为数值证据。",
+      "numeric_detail": ""
+    },
+    "preliminary_novelty": "换元/收敛诊断。",
+    "physical_scope": "数值只积分逃逸交叉部分，排除原点附近的变号和对角项；不是完整 R，也没有严格网格误差。"
+  },
+  {
+    "id": "T431",
+    "title": "任意固定非真空有限 Fock 多项式可严格上升",
+    "status": "SOURCE_PROVED",
+    "statement": "固定 P=p_d z^d+⋯、d≥1，U=3n/2，g=U^((d−n)/2)e^(iφ)z^n。常数 c_P,C_P>0,n₀(P)，对 n≥n₀、所有 φ 有 ΔN≥c_P U^d e^(−U/2), |ΔD|≤C_P U^(d/2)e^(−U/2)，A(g)→0，故 R(P+g)>R(P)。任意位移等价有限 Fock 支撑态也无局部最大；若非恒定有限态恰 W=B，附近将存在严格反例。",
+    "assumptions": "F¹ 中的全空间可增次数扰动，归一化后 Hilbert 和迹距离也近。环带 u=U+h；交叉首项 (1−n/u)^d；固定盘、对角与 Husimi 线性项分别用超指数、Stirling、根因子 Laurent 系数压低。",
+    "space": "单模 Bargmann–Fock 空间、复多项式或所指的平面辅助核。",
+    "normalization": "Z=X+iY（X,Y 独立 N(0,1)），A=E|f(Z)|，B=A²，m=∫|f|²e^(−|z|²)d²z/π；对归一化态 m=1，未归一化按范数平方齐次。",
+    "pure_mixed": "纯态或其辅助数学对象，交叉核可取两个纯态",
+    "modes": 1,
+    "defect": "N=W−m，D=B−m；如取 R=N/D 必须 D>0。只作 W−B 比较时不需要取商。",
+    "cutoff": "基点有限，新次数任意足够大。",
+    "limit_order": "固定 P，n→∞，对任 φ 一致。",
+    "proof_source": [
+      "escape_variation.tex:19-84"
+    ],
+    "dependencies": [],
+    "symbolic_numerical_evidence": {
+      "programs": [
+        "escape_variation.wl"
+      ],
+      "execution_logs": [
+        "verification_logs/reserve_audit/escape_variation.txt"
+      ],
+      "assessment": "证明见原文；配套符号/数值组件已复跑。",
+      "numeric_detail": ""
+    },
+    "preliminary_novelty": "严格扩展单光子逃逸见证到任意局部多项式。",
+    "physical_scope": "F¹ 中的全空间可增次数扰动，归一化后 Hilbert 和迹距离也近。环带 u=U+h；交叉首项 (1−n/u)^d；固定盘、对角与 Husimi 线性项分别用超指数、Stirling、根因子 Laurent 系数压低。"
+  },
+  {
+    "id": "T432",
+    "title": "非对称复系数环带的严格有限诊断",
+    "status": "CHECKED",
+    "statement": "P=z²+(1+i)z+2i，n=2^20，U=3n/2，h∈[14,15]，固定相对相位余弦≤−3/4 时 (T_P+2Re C(g,P))/u²<−1.70067。",
+    "assumptions": "精确有理下界/误差；保存实际外包严格余量 [1.70067,1.70068]。只检查去掉扰动自项的该环带，非完整 R。",
+    "space": "单模 Bargmann–Fock 空间、复多项式或所指的平面辅助核。",
+    "normalization": "Z=X+iY（X,Y 独立 N(0,1)），A=E|f(Z)|，B=A²，m=∫|f|²e^(−|z|²)d²z/π；对归一化态 m=1，未归一化按范数平方齐次。",
+    "pure_mixed": "纯态或其辅助数学对象，交叉核可取两个纯态",
+    "modes": 1,
+    "defect": "N=W−m，D=B−m；如取 R=N/D 必须 D>0。只作 W−B 比较时不需要取商。",
+    "cutoff": "无预设统一 cutoff；所指对象的具体次数或空间见命题与假设。",
+    "limit_order": "n=2^20 固定，h 在完整实区间。",
+    "proof_source": [
+      "escape_variation.tex:86",
+      "escape_check.py:97-110"
+    ],
+    "dependencies": [],
+    "symbolic_numerical_evidence": {
+      "programs": [
+        "escape_check.py"
+      ],
+      "execution_logs": [
+        "verification_logs/reserve_audit/escape_check.txt"
+      ],
+      "assessment": "本轮所列程序重跑通过；全称证明所需解析桥见原文。",
+      "numeric_detail": ""
+    },
+    "preliminary_novelty": "可复核非对称环带实例。",
+    "physical_scope": "精确有理下界/误差；保存实际外包严格余量 [1.70067,1.70068]。只检查去掉扰动自项的该环带，非完整 R。"
+  },
+  {
+    "id": "T433",
+    "title": "全空间缺陷比的有限先验上界",
+    "status": "SOURCE_PROVED",
+    "statement": "M=sup_{f∈F¹,D>0} R(f)≤32(1+1/κ)<∞，κ>0 是定量 Wehrl 导出的常数。位移至最大相干重叠并缩放 f=1+h、h(0)=0，有 D≥κm(h)、N≤32(D+m(h))；纯态上确界和混合态一致。",
+    "assumptions": "定量广义 Wehrl 定理取 −√u；次调和比较 H=E(√(1+|h|²)−1)≤2√2(A(f)−1)；真空交叉估计。D→0 仍可控，远弱于阈值 1。",
+    "space": "单模 Bargmann–Fock 空间、复多项式或所指的平面辅助核。",
+    "normalization": "Z=X+iY（X,Y 独立 N(0,1)），A=E|f(Z)|，B=A²，m=∫|f|²e^(−|z|²)d²z/π；对归一化态 m=1，未归一化按范数平方齐次。",
+    "pure_mixed": "含纯态及文中所述混合/谱传递",
+    "modes": 1,
+    "defect": "N=W−m，D=B−m；如取 R=N/D 必须 D>0。只作 W−B 比较时不需要取商。",
+    "cutoff": "无预设统一 cutoff；所指对象的具体次数或空间见命题与假设。",
+    "limit_order": "无额外取极限次序，或已在陈述与假设给出。",
+    "proof_source": [
+      "escape_variation.tex:166-192"
+    ],
+    "dependencies": [],
+    "symbolic_numerical_evidence": {
+      "programs": [
+        "escape_variation.wl"
+      ],
+      "execution_logs": [
+        "verification_logs/reserve_audit/escape_variation.txt"
+      ],
+      "assessment": "证明见原文；配套符号/数值组件已复跑。",
+      "numeric_detail": ""
+    },
+    "preliminary_novelty": "首次在本档消除弱界除 D 的退化奇性。",
+    "physical_scope": "定量广义 Wehrl 定理取 −√u；次调和比较 H=E(√(1+|h|²)−1)≤2√2(A(f)−1)；真空交叉估计。D→0 仍可控，远弱于阈值 1。"
+  },
+  {
+    "id": "T434",
+    "title": "位移后的 F¹ 紧性判据与条件存在",
+    "status": "SOURCE_PROVED",
+    "statement": "齐次规一 A(f_j)=1，给定逐项 Weyl 位移后的序列，F¹ 相对紧当且仅当 lim_{s→∞} sup_j∫_{|z|>s}|f_j|dγ=0。若某极大化序列有这种紧化且 liminf D>0，则存在纯态极大者，任何位移都具有无限 Fock 支撑。",
+    "assumptions": "Montel + 径向尾一致可积；T431 排除有限支撑赢家。最优序列两条件能否同时满足、最优者存在性均开放。",
+    "space": "单模 Bargmann–Fock 空间、复多项式或所指的平面辅助核。",
+    "normalization": "Z=X+iY（X,Y 独立 N(0,1)），A=E|f(Z)|，B=A²，m=∫|f|²e^(−|z|²)d²z/π；对归一化态 m=1，未归一化按范数平方齐次。",
+    "pure_mixed": "纯态或其辅助数学对象，交叉核可取两个纯态",
+    "modes": 1,
+    "defect": "N=W−m，D=B−m；如取 R=N/D 必须 D>0。只作 W−B 比较时不需要取商。",
+    "cutoff": "无预设统一 cutoff；所指对象的具体次数或空间见命题与假设。",
+    "limit_order": "逐项选位移后，先对 j 取 sup，再 s→∞。",
+    "proof_source": [
+      "escape_variation.tex:194-198,263-271"
+    ],
+    "dependencies": [
+      "T431"
+    ],
+    "symbolic_numerical_evidence": {
+      "programs": [],
+      "execution_logs": [],
+      "assessment": "证明见所列原文。",
+      "numeric_detail": ""
+    },
+    "preliminary_novelty": "条件性极值论。",
+    "physical_scope": "Montel + 径向尾一致可积；T431 排除有限支撑赢家。最优序列两条件能否同时满足、最优者存在性均开放。"
+  },
+  {
+    "id": "T435",
+    "title": "固定波包的远距分裂公式",
+    "status": "SOURCE_PROVED",
+    "statement": "固定 f,g∈F¹（复振幅计入），L 沿固定实方向趋∞，f_L=D_L f+D_−L g。若极限分母正，lim R=[N(f)+N(g)+2q₀||W(f,g)||₁]/[D(f)+D(g)+2A(f)A(g)]，q₀=2/π。固定有限多个分量且所有自中心与无序中点两两分离时，对自项和无序交叉项求和。",
+    "assumptions": "Wigner 三包络 L¹ 分离；相位乘积可积时 Riemann–Lebesgue，以 |cos| Fourier 系列得到 q₀；双色振幅 overlap 消失。宽度固定，不能让位移与改变形状同时取极限。",
+    "space": "单模 Bargmann–Fock 空间、复多项式或所指的平面辅助核。",
+    "normalization": "Z=X+iY（X,Y 独立 N(0,1)），A=E|f(Z)|，B=A²，m=∫|f|²e^(−|z|²)d²z/π；对归一化态 m=1，未归一化按范数平方齐次。",
+    "pure_mixed": "纯态或其辅助数学对象，交叉核可取两个纯态",
+    "modes": 1,
+    "defect": "N=W−m，D=B−m；如取 R=N/D 必须 D>0。只作 W−B 比较时不需要取商。",
+    "cutoff": "无预设统一 cutoff；所指对象的具体次数或空间见命题与假设。",
+    "limit_order": "固定有限数量、形状与权重，L→∞。",
+    "proof_source": [
+      "escape_variation.tex:201-211"
+    ],
+    "dependencies": [],
+    "symbolic_numerical_evidence": {
+      "programs": [
+        "escape_variation.wl"
+      ],
+      "execution_logs": [
+        "verification_logs/reserve_audit/escape_variation.txt"
+      ],
+      "assessment": "证明见原文；配套符号/数值组件已复跑。",
+      "numeric_detail": ""
+    },
+    "preliminary_novelty": "形状任意的分裂公式。",
+    "physical_scope": "Wigner 三包络 L¹ 分离；相位乘积可积时 Riemann–Lebesgue，以 |cos| Fourier 系列得到 q₀；双色振幅 overlap 消失。宽度固定，不能让位移与改变形状同时取极限。"
+  },
+  {
+    "id": "T436",
+    "title": "分裂的同型、相干束及阈值判据",
+    "status": "SOURCE_PROVED",
+    "statement": "其中一束相干时 ||W(f,g)||₁=A(f)A(g)。同型时交叉比 q₀ W/B，与原 R 加权平均；R>q₀ 时严格下降、R≤q₀ 时极限≤q₀。若两个自项已满足 W≤B，G_i=B_i−W_i，J=q₀||W(f,g)||₁−A(f)A(g)，调正相对幅度可跨 1 当且仅当 J>√(G_fG_g)。固定比例相干分裂或同形分裂不实现 M>R₁>q₀。",
+    "assumptions": "T435。两平权相干束分裂无法 Weyl 紧化却 R→q₀；先分离再令一束幅 t↓0 可选对角而强趋真空且 R→q₀，不能在 D=0 连续延拓 R。多束固定相干猫态，B→A_s², W→S+q₀(A_s²−S), m→S，R→q₀。",
+    "space": "单模 Bargmann–Fock 空间、复多项式或所指的平面辅助核。",
+    "normalization": "Z=X+iY（X,Y 独立 N(0,1)），A=E|f(Z)|，B=A²，m=∫|f|²e^(−|z|²)d²z/π；对归一化态 m=1，未归一化按范数平方齐次。",
+    "pure_mixed": "纯态或其辅助数学对象，交叉核可取两个纯态",
+    "modes": 1,
+    "defect": "N=W−m，D=B−m；如取 R=N/D 必须 D>0。只作 W−B 比较时不需要取商。",
+    "cutoff": "无预设统一 cutoff；所指对象的具体次数或空间见命题与假设。",
+    "limit_order": "固定形状先分离，再可选 t↓0 的对角序列。",
+    "proof_source": [
+      "escape_variation.tex:210-213",
+      "midpoint.tex:238"
+    ],
+    "dependencies": [
+      "T435"
+    ],
+    "symbolic_numerical_evidence": {
+      "programs": [
+        "escape_variation.wl"
+      ],
+      "execution_logs": [
+        "verification_logs/reserve_audit/escape_variation.txt"
+      ],
+      "assessment": "证明见原文；配套符号/数值组件已复跑。",
+      "numeric_detail": ""
+    },
+    "preliminary_novelty": "分裂约束及真实质量分裂/缺陷退化例。",
+    "physical_scope": "T435。两平权相干束分裂无法 Weyl 紧化却 R→q₀；先分离再令一束幅 t↓0 可选对角而强趋真空且 R→q₀，不能在 D=0 连续延拓 R。多束固定相干猫态，B→A_s², W→S+q₀(A_s²−S), m→S，R→q₀。"
+  },
+  {
+    "id": "T437",
+    "title": "假定极大态存在的驻点与 Wigner 零集",
+    "status": "SOURCE_PROVED",
+    "statement": "若 f 实现 M 且 D>0，则对任意 h∈F¹ 和任意实 σ、|σ|≤1、σ=sgn W_f 于非零处，Re∫σW(h,f)=M A(f) Re∫h f̄/|f| dγ +(1−M)Re⟨f,h⟩。因而 W_f≠0 几乎处处。",
+    "assumptions": "用支持函数最大化可微二次型，选 h,ih 与可数 Fock 基；f 整函数零点可忽略，W_f 的零集若正测度会给同一非零宇称向量被全基正交。",
+    "space": "单模 Bargmann–Fock 空间、复多项式或所指的平面辅助核。",
+    "normalization": "Z=X+iY（X,Y 独立 N(0,1)），A=E|f(Z)|，B=A²，m=∫|f|²e^(−|z|²)d²z/π；对归一化态 m=1，未归一化按范数平方齐次。",
+    "pure_mixed": "纯态或其辅助数学对象，交叉核可取两个纯态",
+    "modes": 1,
+    "defect": "N=W−m，D=B−m；如取 R=N/D 必须 D>0。只作 W−B 比较时不需要取商。",
+    "cutoff": "无预设统一 cutoff；所指对象的具体次数或空间见命题与假设。",
+    "limit_order": "无额外取极限次序，或已在陈述与假设给出。",
+    "proof_source": [
+      "escape_variation.tex:215-220"
+    ],
+    "dependencies": [],
+    "symbolic_numerical_evidence": {
+      "programs": [],
+      "execution_logs": [],
+      "assessment": "证明见所列原文。",
+      "numeric_detail": ""
+    },
+    "preliminary_novelty": "条件必要，与存在性分开。",
+    "physical_scope": "用支持函数最大化可微二次型，选 h,ih 与可数 Fock 基；f 整函数零点可忽略，W_f 的零集若正测度会给同一非零宇称向量被全基正交。"
+  },
+  {
+    "id": "T438",
+    "title": "强收敛的多尺度严格上升与光子矩",
+    "status": "SOURCE_PROVED",
+    "statement": "任固定非常数 P₀、足够小 δ，可依次将 T431 用于完整前缀，取 n_j 严格递增及 a_j=A(g_j)<δ2^(−j)，得 R(P_j) 严格上升，P_j→f∈F¹、R(f)>R(P₀)，f 无限 Fock 支撑；可使所有有限阶光子矩有限。设 a=Σa_j≤A₀=A(P₀)，W(f)−B(f)≤W₀−B₀+6A₀a+a²。",
+    "assumptions": "绝对可和控制所有对角 2Σa_j²、交叉 4Σ_{i<j}a_i a_j、基态交叉 4A₀a。P₀=z、a≤1/64 时 gap G>0.02693 且所有中间态及极限 R<0.98328（是上界）。预算一：n≥64、n≥4d log(2n) 给 a_j≤e^(−n/4)。预算二：从 768^(−256)z^513 出发，递增奇数，以前一首系数为基，|λ_j/λ_(j−1)|=(3n_j/2)^((n_(j−1)−n_j)/2)，则 a_j/a_(j−1)≤(2/3)^((n_j−n_(j−1))/2)，总尾≤3a_513<1/64。",
+    "space": "单模 Bargmann–Fock 空间、复多项式或所指的平面辅助核。",
+    "normalization": "Z=X+iY（X,Y 独立 N(0,1)），A=E|f(Z)|，B=A²，m=∫|f|²e^(−|z|²)d²z/π；对归一化态 m=1，未归一化按范数平方齐次。",
+    "pure_mixed": "纯态或其辅助数学对象，交叉核可取两个纯态",
+    "modes": 1,
+    "defect": "N=W−m，D=B−m；如取 R=N/D 必须 D>0。只作 W−B 比较时不需要取商。",
+    "cutoff": "各前缀有限，极限支撑无限。",
+    "limit_order": "每步 n_j 按完整前缀重选，之后 j→∞。",
+    "proof_source": [
+      "escape_variation.tex:223-242"
+    ],
+    "dependencies": [
+      "T431"
+    ],
+    "symbolic_numerical_evidence": {
+      "programs": [
+        "escape_check.py",
+        "escape_variation.wl"
+      ],
+      "execution_logs": [
+        "verification_logs/reserve_audit/escape_check.txt",
+        "verification_logs/reserve_audit/escape_variation.txt"
+      ],
+      "assessment": "证明见原文；配套符号/数值组件已复跑。",
+      "numeric_detail": ""
+    },
+    "preliminary_novelty": "多尺度严格构造、无统一跨步收敛率或系数一突破。",
+    "physical_scope": "绝对可和控制所有对角 2Σa_j²、交叉 4Σ_{i<j}a_i a_j、基态交叉 4A₀a。P₀=z、a≤1/64 时 gap G>0.02693 且所有中间态及极限 R<0.98328（是上界）。预算一：n≥64、n≥4d log(2n) 给 a_j≤e^(−n/4)。预算二：从 768^(−256)z^513 出发，递增奇数，以前一首系数为基，|λ_j/λ_(j−1)|=(3n_j/2)^((n_(j−1)−n_j)/2)，则 a_j/a_(j−1)≤(2/3)^((n_j−n_(j−1))/2)，总尾≤3a_513<1/64。"
+  },
+  {
+    "id": "T439",
+    "title": "中点缺陷的精确恒等与负部等价",
+    "status": "SOURCE_PROVED",
+    "statement": "设 M,D_gauss 独立 CN(1)，Z∼CN(2)。E_D[P(m+D)P(m−D)]=P(m)^2，E T_P(Z)=E|P(M)|²；于是 G_P(m)=E_D|P(m+D)P(m−D)|−|P(m)|²≥0，D(P)=E_M G_P(M)，原命题精确等价 2E(−T_P)_+≤E_M G_P(M)。",
+    "assumptions": "复密度 CN(v) 为 e^(−|z|²/v)/(πv)；中点角均值；Wigner 高斯生成核。任复多项式，不依归一化。",
+    "space": "单模 Bargmann–Fock 空间、复多项式或所指的平面辅助核。",
+    "normalization": "Z=X+iY（X,Y 独立 N(0,1)），A=E|f(Z)|，B=A²，m=∫|f|²e^(−|z|²)d²z/π；对归一化态 m=1，未归一化按范数平方齐次。",
+    "pure_mixed": "纯态或其辅助数学对象，交叉核可取两个纯态",
+    "modes": 1,
+    "defect": "N=W−m，D=B−m；如取 R=N/D 必须 D>0。只作 W−B 比较时不需要取商。",
+    "cutoff": "无预设统一 cutoff；所指对象的具体次数或空间见命题与假设。",
+    "limit_order": "无额外取极限次序，或已在陈述与假设给出。",
+    "proof_source": [
+      "midpoint.tex:17-40"
+    ],
+    "dependencies": [],
+    "symbolic_numerical_evidence": {
+      "programs": [
+        "midpoint.wl"
+      ],
+      "execution_logs": [
+        "verification_logs/reserve_audit/midpoint.txt"
+      ],
+      "assessment": "证明见原文；配套符号/数值组件已复跑。",
+      "numeric_detail": ""
+    },
+    "preliminary_novelty": "精确保留中点相关性。",
+    "physical_scope": "复密度 CN(v) 为 e^(−|z|²/v)/(πv)；中点角均值；Wigner 高斯生成核。任复多项式，不依归一化。"
+  },
+  {
+    "id": "T440",
+    "title": "逐中点比较被二次式反驳",
+    "status": "REJECTED",
+    "statement": "P=z² 给 G=2，T=|z|⁴−4|z|²+2。把左端换成 M 密度后为 4e^(−|m|²)(−T_P(2m))_+。当 |m|²=1/2 值为 8e^(−1/2)>2，邻近开环带亦失败；全积分对此态仍满足猜想。",
+    "assumptions": "在中点而非积分层面失败，T439；二次穷举无关。",
+    "space": "单模 Bargmann–Fock 空间、复多项式或所指的平面辅助核。",
+    "normalization": "Z=X+iY（X,Y 独立 N(0,1)），A=E|f(Z)|，B=A²，m=∫|f|²e^(−|z|²)d²z/π；对归一化态 m=1，未归一化按范数平方齐次。",
+    "pure_mixed": "纯态或其辅助数学对象，交叉核可取两个纯态",
+    "modes": 1,
+    "defect": "N=W−m，D=B−m；如取 R=N/D 必须 D>0。只作 W−B 比较时不需要取商。",
+    "cutoff": "无预设统一 cutoff；所指对象的具体次数或空间见命题与假设。",
+    "limit_order": "无额外取极限次序，或已在陈述与假设给出。",
+    "proof_source": [
+      "midpoint.tex:42-45"
+    ],
+    "dependencies": [
+      "T439"
+    ],
+    "symbolic_numerical_evidence": {
+      "programs": [
+        "midpoint.wl"
+      ],
+      "execution_logs": [
+        "verification_logs/reserve_audit/midpoint.txt"
+      ],
+      "assessment": "反例或明确限制见原文。",
+      "numeric_detail": ""
+    },
+    "preliminary_novelty": "已证分析策略障碍。",
+    "physical_scope": "在中点而非积分层面失败，T439；二次穷举无关。"
+  },
+  {
+    "id": "T441",
+    "title": "平方多项式及重根族的精确缺陷系数",
+    "status": "SOURCE_PROVED",
+    "statement": "P=H²，H(m+t)H(m−t)=Σ_j q_(2j)(m)t^(2j)，则 G=Σ_{j≥1}(2j)!|q_(2j)|²。特别 n=2m、P=(z−a)^n、λ=|a|²/2，T=n!L_n(|z−a|²)，D/n!=Σ_{j=1}^m w_j L_(n−2j)(−2λ)，w_j=binom(m,j)²/binom(n,2j)。设 h_(n,k)=∫₀∞ e^(−y)y^k/k!(−L_n(2y))_+dy，A_(n,k)=Σ w_j Σ_{l≤min(k,n−2j)}2^l binom(n−2j,l)binom(k,l)。e^λN/n!、e^λD/n! 的 λ^k/k! 系数是 2h 和 A。",
+    "assumptions": "整偶次平方，无奇重根，后者只下界见 T424；复 Gaussian 正交和非中心指数—泊松混合；A_(n,k)>0 且随 k 不减。",
+    "space": "单模 Bargmann–Fock 空间、复多项式或所指的平面辅助核。",
+    "normalization": "Z=X+iY（X,Y 独立 N(0,1)），A=E|f(Z)|，B=A²，m=∫|f|²e^(−|z|²)d²z/π；对归一化态 m=1，未归一化按范数平方齐次。",
+    "pure_mixed": "纯态或其辅助数学对象，交叉核可取两个纯态",
+    "modes": 1,
+    "defect": "N=W−m，D=B−m；如取 R=N/D 必须 D>0。只作 W−B 比较时不需要取商。",
+    "cutoff": "无预设统一 cutoff；所指对象的具体次数或空间见命题与假设。",
+    "limit_order": "无额外取极限次序，或已在陈述与假设给出。",
+    "proof_source": [
+      "midpoint.tex:48-81"
+    ],
+    "dependencies": [
+      "T424"
+    ],
+    "symbolic_numerical_evidence": {
+      "programs": [
+        "midpoint.wl"
+      ],
+      "execution_logs": [
+        "verification_logs/reserve_audit/midpoint.txt"
+      ],
+      "assessment": "证明见原文；配套符号/数值组件已复跑。",
+      "numeric_detail": ""
+    },
+    "preliminary_novelty": "精确系数产生连续 a 的证书。",
+    "physical_scope": "整偶次平方，无奇重根，后者只下界见 T424；复 Gaussian 正交和非中心指数—泊松混合；A_(n,k)>0 且随 k 不减。"
+  },
+  {
+    "id": "T442",
+    "title": "原始偶次证书及任意偶次数的大位移",
+    "status": "CHECKED",
+    "statement": "对 n=2,4,…,40 及全复 a 严格 W<B；有限 853 个主要系数 2h/A<0.73，之后的无穷尾严格小于 1。任偶 n≥2 如 |a|>2√n+√(4n+2log2) 则严格 W<B，即使超出有限证书。二次重根也有手工证，k=0 负部期望 .72898926…，k≥1 至多 4√2/(3e)<1。",
+    "assumptions": "根隔离与单位位移矩阵元 |e^(−y)L_n(2y)|≤1；阈值尾界 2(2n)^(k+1)/(k+1)!；Jacobi 根界与 Gaussian 尾给大位移。T426 后续扩大范围。",
+    "space": "单模 Bargmann–Fock 空间、复多项式或所指的平面辅助核。",
+    "normalization": "Z=X+iY（X,Y 独立 N(0,1)），A=E|f(Z)|，B=A²，m=∫|f|²e^(−|z|²)d²z/π；对归一化态 m=1，未归一化按范数平方齐次。",
+    "pure_mixed": "纯态或其辅助数学对象，交叉核可取两个纯态",
+    "modes": 1,
+    "defect": "N=W−m，D=B−m；如取 R=N/D 必须 D>0。只作 W−B 比较时不需要取商。",
+    "cutoff": "原证书最高 40；大位移分支无统一 cutoff。",
+    "limit_order": "固定次数，所有根位置和无穷 k；大位移独立适用所有偶次。",
+    "proof_source": [
+      "midpoint.tex:57-108",
+      "midpoint_certificate.py:20-174"
+    ],
+    "dependencies": [
+      "T426"
+    ],
+    "symbolic_numerical_evidence": {
+      "programs": [
+        "midpoint_certificate.py",
+        "midpoint.wl"
+      ],
+      "execution_logs": [
+        "verification_logs/reserve_audit/midpoint_original.txt",
+        "verification_logs/reserve_audit/midpoint.txt"
+      ],
+      "assessment": "本轮所列程序重跑通过；全称证明所需解析桥见原文。",
+      "numeric_detail": "本轮默认模式通过，853 条有限系数及 20 个尾段。"
+    },
+    "preliminary_novelty": "偶次连续 a 的早期严格全覆盖及通用大位移补充分区。",
+    "physical_scope": "根隔离与单位位移矩阵元 |e^(−y)L_n(2y)|≤1；阈值尾界 2(2n)^(k+1)/(k+1)!；Jacobi 根界与 Gaussian 尾给大位移。T426 后续扩大范围。"
+  },
+  {
+    "id": "T443",
+    "title": "偶数重根大次数的位移一致常数",
+    "status": "SOURCE_PROVED",
+    "statement": "lim_{n→∞, n偶} sup_a R((z−a)^n)=C₀=8Γ(3/4)²/π^(5/2)。固定 k，b_(n,k)=2h/A→C_k=4 Beta(k+3/4,3/4)/(π²c_k)，C₀=C₁，其后严格下降；a=0 给匹配下界。",
+    "assumptions": "T441、T444，Beta–binomial 反正弦权、固定 k 的文献 Laguerre 渐近；任何根位的 R 是 b 的正权平均。无有效起点，T425 覆盖奇偶。",
+    "space": "单模 Bargmann–Fock 空间、复多项式或所指的平面辅助核。",
+    "normalization": "Z=X+iY（X,Y 独立 N(0,1)），A=E|f(Z)|，B=A²，m=∫|f|²e^(−|z|²)d²z/π；对归一化态 m=1，未归一化按范数平方齐次。",
+    "pure_mixed": "纯态或其辅助数学对象，交叉核可取两个纯态",
+    "modes": 1,
+    "defect": "N=W−m，D=B−m；如取 R=N/D 必须 D>0。只作 W−B 比较时不需要取商。",
+    "cutoff": "偶 n 无界。",
+    "limit_order": "先 sup_a，再令偶 n→∞。",
+    "proof_source": [
+      "midpoint.tex:135-187"
+    ],
+    "dependencies": [
+      "T441",
+      "T444",
+      "T425"
+    ],
+    "symbolic_numerical_evidence": {
+      "programs": [
+        "midpoint.wl"
+      ],
+      "execution_logs": [
+        "verification_logs/reserve_audit/midpoint.txt"
+      ],
+      "assessment": "证明见原文；配套符号/数值组件已复跑。",
+      "numeric_detail": ""
+    },
+    "preliminary_novelty": "位移一致的奇偶早期版本。",
+    "physical_scope": "T441、T444，Beta–binomial 反正弦权、固定 k 的文献 Laguerre 渐近；任何根位的 R 是 b 的正权平均。无有效起点，T425 覆盖奇偶。"
+  },
+  {
+    "id": "T444",
+    "title": "Laguerre 增长指标的统一端点控制",
+    "status": "SOURCE_PROVED",
+    "statement": "A_(n,k)≳(2n)^k/k!√[n/(k+1)]（1≤k≤6n）。μ_n(dt)=4n e^(−4nt)L_n(4nt)²dt 弱收敛到 [0,1] 反正弦分布；两段 Cauchy–Schwarz 给 2h≤[(2n)^k/k!][2√n/√(2k+1)]((1−δ)^(k+1/2)+√μ_n([1−δ,1]))。由此 k(n)→∞ 时 b→0（k≤6n），k≥6n 用阶乘尾（偶次 b≤2(e/3)^(k+1)）。",
+    "assumptions": "Jacobi 固定长度路径矩、紧支撑矩确定性；c_j≥c/√(j+1)。先 n→∞ 再 δ↓0；奇次常数差异见 T424/425，仍有统一正下界。",
+    "space": "单模 Bargmann–Fock 空间、复多项式或所指的平面辅助核。",
+    "normalization": "Z=X+iY（X,Y 独立 N(0,1)），A=E|f(Z)|，B=A²，m=∫|f|²e^(−|z|²)d²z/π；对归一化态 m=1，未归一化按范数平方齐次。",
+    "pure_mixed": "纯态或其辅助数学对象，交叉核可取两个纯态",
+    "modes": 1,
+    "defect": "N=W−m，D=B−m；如取 R=N/D 必须 D>0。只作 W−B 比较时不需要取商。",
+    "cutoff": "Laguerre 指标 n、泊松指标 k 可无界。",
+    "limit_order": "对增长 k 先 n→∞，再 δ↓0；k≥6n 独立估计。",
+    "proof_source": [
+      "midpoint.tex:147-187",
+      "photon_variation.tex:192-193"
+    ],
+    "dependencies": [
+      "T424"
+    ],
+    "symbolic_numerical_evidence": {
+      "programs": [
+        "midpoint.wl"
+      ],
+      "execution_logs": [
+        "verification_logs/reserve_audit/midpoint.txt"
+      ],
+      "assessment": "证明见原文；配套符号/数值组件已复跑。",
+      "numeric_detail": ""
+    },
+    "preliminary_novelty": "关键排除随次数发散系数，不能由固定 k 渐近替代。",
+    "physical_scope": "Jacobi 固定长度路径矩、紧支撑矩确定性；c_j≥c/√(j+1)。先 n→∞ 再 δ↓0；奇次常数差异见 T424/425，仍有统一正下界。"
+  },
+  {
+    "id": "T445",
+    "title": "一次多项式比值的最大者",
+    "status": "SOURCE_PROVED",
+    "statement": "对 b≠0、a∈ℂ，R(b(z−a))≤R₁=(4e^(−1/2)−2)/(π/2−1)=0.7465406115…，等号恰 a=0；T405 给 j≥1 的系数 B_j/D_j<4/[2^j j!(j+2)]≤2/3<R₁，j=0 恰 R₁。",
+    "assumptions": "纯单模，一次 Bargmann 多项式和其整体缩放；莱斯系数正权平均。与全空间最大假设和压缩酉轨道是不同集合。",
+    "space": "单模 Bargmann–Fock 空间、复多项式或所指的平面辅助核。",
+    "normalization": "Z=X+iY（X,Y 独立 N(0,1)），A=E|f(Z)|，B=A²，m=∫|f|²e^(−|z|²)d²z/π；对归一化态 m=1，未归一化按范数平方齐次。",
+    "pure_mixed": "纯态或其辅助数学对象，交叉核可取两个纯态",
+    "modes": 1,
+    "defect": "N=W−m，D=B−m；如取 R=N/D 必须 D>0。只作 W−B 比较时不需要取商。",
+    "cutoff": "最高 n=1。",
+    "limit_order": "无额外取极限次序，或已在陈述与假设给出。",
+    "proof_source": [
+      "midpoint.tex:190-208"
+    ],
+    "dependencies": [
+      "T405"
+    ],
+    "symbolic_numerical_evidence": {
+      "programs": [
+        "midpoint.wl",
+        "verify.wl"
+      ],
+      "execution_logs": [
+        "verification_logs/reserve_audit/midpoint.txt",
+        "verification_logs/reserve_audit/verify.txt"
+      ],
+      "assessment": "证明见原文；配套符号/数值组件已复跑。",
+      "numeric_detail": ""
+    },
+    "preliminary_novelty": "比之前严格 W<B 更强的类内极值。",
+    "physical_scope": "纯单模，一次 Bargmann 多项式和其整体缩放；莱斯系数正权平均。与全空间最大假设和压缩酉轨道是不同集合。"
+  },
+  {
+    "id": "T446",
+    "title": "Gaussian 单光子轨道上压缩严格降低比值",
+    "status": "SOURCE_PROVED",
+    "statement": "对单光子作 Weyl 位移、旋转和实压缩 r（τ=tanh r），W 不变；B_r=(π/2)cosh r[Eθ√(1+τcos2θ)]²≥(π/4)(1+cosh r)，故 r≠0 时 R<R₁，r=0 取等。",
+    "assumptions": "压缩单光子 Bargmann 函数 (1−τ²)^(3/4)z e^(τz²/2)，几何角平均；纯态，无截止。",
+    "space": "单模 Bargmann–Fock 空间、复多项式或所指的平面辅助核。",
+    "normalization": "Z=X+iY（X,Y 独立 N(0,1)），A=E|f(Z)|，B=A²，m=∫|f|²e^(−|z|²)d²z/π；对归一化态 m=1，未归一化按范数平方齐次。",
+    "pure_mixed": "纯态或其辅助数学对象，交叉核可取两个纯态",
+    "modes": 1,
+    "defect": "N=W−m，D=B−m；如取 R=N/D 必须 D>0。只作 W−B 比较时不需要取商。",
+    "cutoff": "无预设统一 cutoff；所指对象的具体次数或空间见命题与假设。",
+    "limit_order": "无额外取极限次序，或已在陈述与假设给出。",
+    "proof_source": [
+      "midpoint.tex:195,210-216"
+    ],
+    "dependencies": [],
+    "symbolic_numerical_evidence": {
+      "programs": [
+        "midpoint.wl"
+      ],
+      "execution_logs": [
+        "verification_logs/reserve_audit/midpoint.txt"
+      ],
+      "assessment": "证明见原文；配套符号/数值组件已复跑。",
+      "numeric_detail": ""
+    },
+    "preliminary_novelty": "独立的 Gaussian 酉轨道极值。",
+    "physical_scope": "压缩单光子 Bargmann 函数 (1−τ²)^(3/4)z e^(τz²/2)，几何角平均；纯态，无截止。"
+  },
+  {
+    "id": "T447",
+    "title": "任意偶二次多项式的严格比较",
+    "status": "CHECKED",
+    "statement": "对 A+Bz²，非零 B 时 W<B，常数态取等。归约 P=z²−b，b≥0。b∈[0,14] 的 896 组参数闭区间给首一多项式 B−W>0.385；b≥14 解析比较：B−b²−2≥2−32e^(−7)>80e^(−4)≥2J，J=E[4u−2−(u−b)²−2bu(1−cosθ)]_+。",
+    "assumptions": "u∼Exp(mean 2)；角均值下界 L+l²/(4L)，L=max(u,b),l=min；有限盒宽 1/64，角 64 格，向外舍入；仅偶二次，不含线性和二次同时存在的一般情形。",
+    "space": "单模 Bargmann–Fock 空间、复多项式或所指的平面辅助核。",
+    "normalization": "Z=X+iY（X,Y 独立 N(0,1)），A=E|f(Z)|，B=A²，m=∫|f|²e^(−|z|²)d²z/π；对归一化态 m=1，未归一化按范数平方齐次。",
+    "pure_mixed": "纯态或其辅助数学对象，交叉核可取两个纯态",
+    "modes": 1,
+    "defect": "N=W−m，D=B−m；如取 R=N/D 必须 D>0。只作 W−B 比较时不需要取商。",
+    "cutoff": "最高 n=2。",
+    "limit_order": "完整 b≥0 的二段证据，无极限。",
+    "proof_source": [
+      "midpoint.tex:111-127",
+      "midpoint_quadratic.py:12-68"
+    ],
+    "dependencies": [],
+    "symbolic_numerical_evidence": {
+      "programs": [
+        "midpoint_quadratic.py",
+        "midpoint.wl"
+      ],
+      "execution_logs": [
+        "verification_logs/reserve_audit/midpoint_quadratic.txt",
+        "verification_logs/reserve_audit/midpoint.txt"
+      ],
+      "assessment": "本轮所列程序重跑通过；全称证明所需解析桥见原文。",
+      "numeric_detail": "本轮有理区间证书通过全部 896 个区间，加性严格余量>0.385。"
+    },
+    "preliminary_novelty": "零点互异的完整子类结果。",
+    "physical_scope": "u∼Exp(mean 2)；角均值下界 L+l²/(4L)，L=max(u,b),l=min；有限盒宽 1/64，角 64 格，向外舍入；仅偶二次，不含线性和二次同时存在的一般情形。"
+  },
+  {
+    "id": "T448",
+    "title": "多边形零点的平方族数值试探",
+    "status": "NUMERIC_ONLY",
+    "statement": "对 P=(b+z^d/√(2^d d!))²、d=1,…,16、每个 61 个 b 的试网格，取角积分解析及径向数值积分；细网格最大 R≈.7294，无数值严格违反。",
+    "assumptions": "离散参数、径向求积误差是诊断，无全类严谨界。",
+    "space": "单模 Bargmann–Fock 空间、复多项式或所指的平面辅助核。",
+    "normalization": "Z=X+iY（X,Y 独立 N(0,1)），A=E|f(Z)|，B=A²，m=∫|f|²e^(−|z|²)d²z/π；对归一化态 m=1，未归一化按范数平方齐次。",
+    "pure_mixed": "纯态或其辅助数学对象，交叉核可取两个纯态",
+    "modes": 1,
+    "defect": "N=W−m，D=B−m；如取 R=N/D 必须 D>0。只作 W−B 比较时不需要取商。",
+    "cutoff": "最高多项式次数 32。",
+    "limit_order": "无额外取极限次序，或已在陈述与假设给出。",
+    "proof_source": [
+      "midpoint.tex:129-130",
+      "midpoint_polygon.py:12-71"
+    ],
+    "dependencies": [],
+    "symbolic_numerical_evidence": {
+      "programs": [],
+      "execution_logs": [
+        "verification_logs/reserve_audit/midpoint_polygon.txt"
+      ],
+      "assessment": "浮点搜索或求积，仅作为数值证据。",
+      "numeric_detail": "本轮复跑粗/细网格最大 .7294276684/.7293569451；粗最大位于 d=1,b≈.03585，细最大在 d=1,b=0。该点独立自适应求积 .72898926，网格最大会偏高。"
+    },
+    "preliminary_novelty": "未证的多零点扩张。",
+    "physical_scope": "离散参数、径向求积误差是诊断，无全类严谨界。"
+  },
+  {
+    "id": "T449",
+    "title": "STFT 约定及连续 Gaussian 窗口搜索等价",
+    "status": "SOURCE_PROVED",
+    "statement": "g_{u,v}(x)=(u/π)^(1/4)e^(−(u+iv)x²/2)，以 dq dp/(2π) 的窗变换 V_gf，固定归一化 f 上 sqrt(B)=||V_gf||₁/2，W=||V_(Πf)f||₁/2；改变 u>0,v∈ℝ 表示单模压缩方向和强度（位移和最终旋转可略）。",
+    "assumptions": "W 依辛变换不变；固定波函数上优化分母，无重投影；FFT 代码是这两个连续恒等式的采样近似。",
+    "space": "单模光学波函数／Hilbert 密度算符；适用细节见假设。",
+    "normalization": "单模 ℏ=1、[x,p]=i，α=(x+ip)/√2，Q=⟨α|ρ|α⟩/(2π)，∫W=∫Q=1（归一化态），W=∫|W|，B=(∫√Q)^2/(8π)。",
+    "pure_mixed": "纯态或其辅助数学对象，交叉核可取两个纯态",
+    "modes": 1,
+    "defect": "N=W−m，D=B−m；如取 R=N/D 必须 D>0。只作 W−B 比较时不需要取商。",
+    "cutoff": "无预设统一 cutoff；所指对象的具体次数或空间见命题与假设。",
+    "limit_order": "无额外取极限次序，或已在陈述与假设给出。",
+    "proof_source": [
+      "midpoint.tex:219-224",
+      "squeeze_orbits.py:24-38",
+      "half_order_search.py:29-42"
+    ],
+    "dependencies": [],
+    "symbolic_numerical_evidence": {
+      "programs": [],
+      "execution_logs": [],
+      "assessment": "证明见所列原文。",
+      "numeric_detail": ""
+    },
+    "preliminary_novelty": "数值归一化与方法。",
+    "physical_scope": "W 依辛变换不变；固定波函数上优化分母，无重投影；FFT 代码是这两个连续恒等式的采样近似。"
+  },
+  {
+    "id": "T450",
+    "title": "Gaussian 窗口搜索的 32 个固定种子",
+    "status": "NUMERIC_ONLY",
+    "statement": "18 个不对称复多项式种子（3,5,7）、6 猫态、4 个完整三次相位波函数及对应 4 个 n≤15 投影，|log u|≤2,|v|≤4。代表圆窗→优化 R：奇猫 .7262→.7451，γ=.5 填充 .4397→.6356，γ=.85 .3940→.6595，γ=.85 投影 .4407→.6072。",
+    "assumptions": "源脚本默认复算 .080；笔记称部分另用 .025 加细，仓内没有这些网格输出。仅有限种子和有界窗口。",
+    "space": "单模光学波函数／Hilbert 密度算符；适用细节见假设。",
+    "normalization": "单模 ℏ=1、[x,p]=i，α=(x+ip)/√2，Q=⟨α|ρ|α⟩/(2π)，∫W=∫Q=1（归一化态），W=∫|W|，B=(∫√Q)^2/(8π)。",
+    "pure_mixed": "纯态或其辅助数学对象，交叉核可取两个纯态",
+    "modes": 1,
+    "defect": "N=W−m，D=B−m；如取 R=N/D 必须 D>0。只作 W−B 比较时不需要取商。",
+    "cutoff": "含 n≤15 的投影，另含完整波函数。",
+    "limit_order": "无额外取极限次序，或已在陈述与假设给出。",
+    "proof_source": [
+      "midpoint.tex:226-235",
+      "squeeze_orbits.py:41-50,78-92"
+    ],
+    "dependencies": [],
+    "symbolic_numerical_evidence": {
+      "programs": [],
+      "execution_logs": [],
+      "assessment": "浮点搜索或求积，仅作为数值证据。",
+      "numeric_detail": "历史数值；未重新优化全部 32 种。"
+    },
+    "preliminary_novelty": "数值诊断窗形可能重要。",
+    "physical_scope": "源脚本默认复算 .080；笔记称部分另用 .025 加细，仓内没有这些网格输出。仅有限种子和有界窗口。"
+  },
+  {
+    "id": "T451",
+    "title": "联合系数及压缩搜索的 36 个端点和假阳性",
+    "status": "NUMERIC_ONLY",
+    "statement": "3,5,7 次各 12 起点，优化复系数和 |r|≤1.4；粗网格最高 .75042，独立 STFT 复算三组实际最好约 .74639,.74633,.74622，均低于 R₁。",
+    "assumptions": "保存的 npz 可复算 .060，组最佳再用 .030。粗扫描用 float32 及分母护栏；.75042 属分辨率假阳性，且即便跨 R₁ 也不会即刻跨 1。",
+    "space": "单模光学波函数／Hilbert 密度算符；适用细节见假设。",
+    "normalization": "单模 ℏ=1、[x,p]=i，α=(x+ip)/√2，Q=⟨α|ρ|α⟩/(2π)，∫W=∫Q=1（归一化态），W=∫|W|，B=(∫√Q)^2/(8π)。",
+    "pure_mixed": "纯态或其辅助数学对象，交叉核可取两个纯态",
+    "modes": 1,
+    "defect": "N=W−m，D=B−m；如取 R=N/D 必须 D>0。只作 W−B 比较时不需要取商。",
+    "cutoff": "初态多项式最高 3,5,7；压缩后不再截止。",
+    "limit_order": "复算固定端点；先 .060，后 .030 精化，不是数学极限。",
+    "proof_source": [
+      "midpoint.tex:236",
+      "squeeze_seeds.py:12-77",
+      "squeeze_orbits.py:53-74",
+      "squeeze_endpoints.npz"
+    ],
+    "dependencies": [],
+    "symbolic_numerical_evidence": {
+      "programs": [],
+      "execution_logs": [
+        "verification_logs/reserve_audit/squeeze_endpoint_recheck.txt"
+      ],
+      "assessment": "浮点搜索或求积，仅作为数值证据。",
+      "numeric_detail": "本轮组最好 .060/.030 值为 (0.7463902786,0.7463927719)、(0.7463296744,0.7463277691)、(0.7462239572,0.7462207048)。"
+    },
+    "preliminary_novelty": "搜索失败排查，不能推断全局最大。",
+    "physical_scope": "保存的 npz 可复算 .060，组最佳再用 .030。粗扫描用 float32 及分母护栏；.75042 属分辨率假阳性，且即便跨 R₁ 也不会即刻跨 1。"
+  },
+  {
+    "id": "T452",
+    "title": "非共振高次扰动的精确分子分母首项",
+    "status": "SOURCE_PROVED",
+    "statement": "固定 P 的次数 d≥0、首项模 v>0、1<s<2，U=sn，g=U^((d−n)/2)e^(iφ)z^n，k=(1−1/s)^d，M_s^ang=Γ((s+1)/2)/(√πΓ(1+s/2))。ΔN/(U^d e^(−U/2))→HN=v²(2k/v)^s M_s^ang/(s−1)，ΔA/(U^(d/2)e^(−U/2))→HA=v^(1−s)Γ(1−s/2)Γ((s−1)/2)/[2sΓ(s/2)Γ((3−s)/2)]，ΔD 同分母 →2A(P)HA。相位一致。",
+    "assumptions": "固定 P,s，n→∞；环带 h=u−U 的主部及指数尾，经阈值 Mellin；径向两次分部积分将 ∫[E|1+re^(iθ)|−1]r^(−s−1)dr 化成 (2πs²)⁻¹∫ℝ² |y|^(−s)|e₁+y|^(−1)d²y，Gamma 高斯卷积。s=1 共振项消失；s=2 属不同尾秩。",
+    "space": "单模 Bargmann–Fock 空间、复多项式或所指的平面辅助核。",
+    "normalization": "Z=X+iY（X,Y 独立 N(0,1)），A=E|f(Z)|，B=A²，m=∫|f|²e^(−|z|²)d²z/π；对归一化态 m=1，未归一化按范数平方齐次。",
+    "pure_mixed": "纯态或其辅助数学对象，交叉核可取两个纯态",
+    "modes": 1,
+    "defect": "N=W−m，D=B−m；如取 R=N/D 必须 D>0。只作 W−B 比较时不需要取商。",
+    "cutoff": "n 无界，新扰动每一项仍有限。",
+    "limit_order": "固定 P 和 1<s<2，再 n→∞，相位一致。",
+    "proof_source": [
+      "escape_variation.tex:276-321"
+    ],
+    "dependencies": [],
+    "symbolic_numerical_evidence": {
+      "programs": [
+        "escape_variation.wl"
+      ],
+      "execution_logs": [
+        "verification_logs/reserve_audit/escape_variation.txt"
+      ],
+      "assessment": "证明见原文；配套符号/数值组件已复跑。",
+      "numeric_detail": ""
+    },
+    "preliminary_novelty": "对全相空间积分给精确渐近等号，强于单环带下界。",
+    "physical_scope": "固定 P,s，n→∞；环带 h=u−U 的主部及指数尾，经阈值 Mellin；径向两次分部积分将 ∫[E|1+re^(iθ)|−1]r^(−s−1)dr 化成 (2πs²)⁻¹∫ℝ² |y|^(−s)|e₁+y|^(−1)d²y，Gamma 高斯卷积。s=1 共振项消失；s=2 属不同尾秩。"
+  },
+  {
+    "id": "T453",
+    "title": "真空方向退化的连续极限比",
+    "status": "SOURCE_PROVED",
+    "statement": "若 P 非零常数，T452 的比值给 lim_{n→∞}R(P+g)=V(s)=2^sΓ((3−s)/2)/(√πΓ(1−s/2))。V 在 1<s<2 严格递减，s↓1→2/π、s↑2→0，值域 (0,2/π)。s=3/2 独立有理证书 [0.53926,0.53943]。",
+    "assumptions": "每个 s 先固定；P+g 强趋同一相干态，D→0；不能将 s 同时推向端点。积分展开用二项平方与 r↔1/r，自 J=80 截断尾≤1/(4J²)。",
+    "space": "单模 Bargmann–Fock 空间、复多项式或所指的平面辅助核。",
+    "normalization": "Z=X+iY（X,Y 独立 N(0,1)），A=E|f(Z)|，B=A²，m=∫|f|²e^(−|z|²)d²z/π；对归一化态 m=1，未归一化按范数平方齐次。",
+    "pure_mixed": "纯态或其辅助数学对象，交叉核可取两个纯态",
+    "modes": 1,
+    "defect": "N=W−m，D=B−m；如取 R=N/D 必须 D>0。只作 W−B 比较时不需要取商。",
+    "cutoff": "n 无界且各态有限。",
+    "limit_order": "固定 s 再 n→∞；V(s) 的端点另按 s 的一侧极限。",
+    "proof_source": [
+      "escape_variation.tex:323-339",
+      "escape_check.py:59-73"
+    ],
+    "dependencies": [
+      "T452"
+    ],
+    "symbolic_numerical_evidence": {
+      "programs": [
+        "escape_variation.wl",
+        "escape_check.py"
+      ],
+      "execution_logs": [
+        "verification_logs/reserve_audit/escape_variation.txt",
+        "verification_logs/reserve_audit/escape_check.txt"
+      ],
+      "assessment": "证明见原文；配套符号/数值组件已复跑。",
+      "numeric_detail": ""
+    },
+    "preliminary_novelty": "缺陷比无连续相干延拓的一族严格例。",
+    "physical_scope": "每个 s 先固定；P+g 强趋同一相干态，D→0；不能将 s 同时推向端点。积分展开用二项平方与 r↔1/r，自 J=80 截断尾≤1/(4J²)。"
+  },
+  {
+    "id": "T454",
+    "title": "远距任意形状纯高斯束的锐缺陷上界",
+    "status": "SOURCE_PROVED",
+    "statement": "固定有限个单模纯 Gaussian 波包 g_i（含固定复权），至少两个非零。中心最小两两分离→∞ 时，limsup R(Σ D_{a_i(L)}g_i)≤C_G=8Γ(3/4)²/π^(5/2)=.6867250604…<.69<R₁；C_G 为所有这类极限之上确界。",
+    "assumptions": "相同干涉中点允许，上界用每对三角不等式；锐性取 x_j=1/m、η_j=r e^(2πij/m)、中心 L3^j，先固定 m,r 令 L→∞，再 r↑1，最后 m→∞，可取可归一化对角序列。宽度固定，强重叠或异形非高斯未覆盖。",
+    "space": "单模光学波函数／Hilbert 密度算符；适用细节见假设。",
+    "normalization": "单模 ℏ=1、[x,p]=i，α=(x+ip)/√2，Q=⟨α|ρ|α⟩/(2π)，∫W=∫Q=1（归一化态），W=∫|W|，B=(∫√Q)^2/(8π)。",
+    "pure_mixed": "纯态或其辅助数学对象，交叉核可取两个纯态",
+    "modes": 1,
+    "defect": "N=W−m，D=B−m；如取 R=N/D 必须 D>0。只作 W−B 比较时不需要取商。",
+    "cutoff": "无预设统一 cutoff；所指对象的具体次数或空间见命题与假设。",
+    "limit_order": "上界固定 m 和形状再分离；锐性严格按 L→∞、r↑1、m→∞。",
+    "proof_source": [
+      "escape_variation.tex:342-397"
+    ],
+    "dependencies": [],
+    "symbolic_numerical_evidence": {
+      "programs": [
+        "escape_variation.wl",
+        "escape_check.py"
+      ],
+      "execution_logs": [
+        "verification_logs/reserve_audit/escape_variation.txt",
+        "verification_logs/reserve_audit/escape_check.txt"
+      ],
+      "assessment": "证明见原文；配套符号/数值组件已复跑。",
+      "numeric_detail": ""
+    },
+    "preliminary_novelty": "比逐对粗估 2√2/π 更强的锐分裂界；数值同高阶 Fock 常数。",
+    "physical_scope": "相同干涉中点允许，上界用每对三角不等式；锐性取 x_j=1/m、η_j=r e^(2πij/m)、中心 L3^j，先固定 m,r 令 L→∞，再 r↑1，最后 m→∞，可取可归一化对角序列。宽度固定，强重叠或异形非高斯未覆盖。"
+  },
+  {
+    "id": "T455",
+    "title": "压缩态核、圆周能量与对角补偿",
+    "status": "SOURCE_PROVED",
+    "statement": "固定高斯圆盘参数 η、ζ，K(η,ζ)=|1−η̄ζ|^(1/2)，x_i=A(g_i)；m_i=x_i²K(η_i,η_i)、||W(g_i,g_j)||₁=x_ix_jK(η_i,η_j)。令 H 是圆周 |u−v|^(1/2) 关于 Poisson 测度的双延拓，则 K≤H，任意圆周概率 ν 能量≤c_○=√2Γ(3/4)/(√πΓ(5/4))，且 H(z,z)≥c_○K(z,z)。故 off-diagonal Σ x_ix_j K≤c_○[(Σx_i)²−Σm_i]。",
+    "assumptions": "Gaussian 同变换、Bargmann 重叠；圆周能量来自 e^(−t|u−v|²) 的非负 Fourier 系数；对角由 Möbius 变换和单调积分比较。C_G=(2/π)c_○。",
+    "space": "单模光学波函数／Hilbert 密度算符；适用细节见假设。",
+    "normalization": "单模 ℏ=1、[x,p]=i，α=(x+ip)/√2，Q=⟨α|ρ|α⟩/(2π)，∫W=∫Q=1（归一化态），W=∫|W|，B=(∫√Q)^2/(8π)。",
+    "pure_mixed": "纯态或其辅助数学对象，交叉核可取两个纯态",
+    "modes": 1,
+    "defect": "N=W−m，D=B−m；如取 R=N/D 必须 D>0。只作 W−B 比较时不需要取商。",
+    "cutoff": "无预设统一 cutoff；所指对象的具体次数或空间见命题与假设。",
+    "limit_order": "定值核比较，无截断。",
+    "proof_source": [
+      "escape_variation.tex:350-395"
+    ],
+    "dependencies": [],
+    "symbolic_numerical_evidence": {
+      "programs": [
+        "escape_variation.wl",
+        "escape_check.py"
+      ],
+      "execution_logs": [
+        "verification_logs/reserve_audit/escape_variation.txt",
+        "verification_logs/reserve_audit/escape_check.txt"
+      ],
+      "assessment": "证明见原文；配套符号/数值组件已复跑。",
+      "numeric_detail": ""
+    },
+    "preliminary_novelty": "锐常数机制，补偿实际物理质量。",
+    "physical_scope": "Gaussian 同变换、Bargmann 重叠；圆周能量来自 e^(−t|u−v|²) 的非负 Fourier 系数；对角由 Möbius 变换和单调积分比较。C_G=(2/π)c_○。"
+  },
+  {
+    "id": "T456",
+    "title": "单光子是全态最大者的候选",
+    "status": "REJECTED",
+    "statement": "候选 R(f)≤R₁ 对全部单模纯态失败。T418 是有限明确反例；T427、T428 固定物理方向上升；T431 再排除任意非恒定有限 Fock 支撑。T445–T446 的比值极大仅在两个指定类成立。",
+    "assumptions": "混态上确界不能比纯态高（T433），故同样不能修复候选。",
+    "space": "单模 Bargmann–Fock 空间、复多项式或所指的平面辅助核。",
+    "normalization": "Z=X+iY（X,Y 独立 N(0,1)），A=E|f(Z)|，B=A²，m=∫|f|²e^(−|z|²)d²z/π；对归一化态 m=1，未归一化按范数平方齐次。",
+    "pure_mixed": "含纯态及文中所述混合/谱传递",
+    "modes": 1,
+    "defect": "N=W−m，D=B−m；如取 R=N/D 必须 D>0。只作 W−B 比较时不需要取商。",
+    "cutoff": "无预设统一 cutoff；所指对象的具体次数或空间见命题与假设。",
+    "limit_order": "无额外取极限次序，或已在陈述与假设给出。",
+    "proof_source": [
+      "photon_variation.tex:40-99",
+      "escape_variation.tex:19-46,89-104",
+      "midpoint.tex:190-236"
+    ],
+    "dependencies": [
+      "T418",
+      "T427",
+      "T428",
+      "T431",
+      "T445",
+      "T446",
+      "T433"
+    ],
+    "symbolic_numerical_evidence": {
+      "programs": [
+        "photon_variation.wl",
+        "escape_variation.wl"
+      ],
+      "execution_logs": [
+        "verification_logs/reserve_audit/photon_variation.txt",
+        "verification_logs/reserve_audit/escape_variation.txt"
+      ],
+      "assessment": "反例或明确限制见原文。",
+      "numeric_detail": ""
+    },
+    "preliminary_novelty": "可靠的失效边界。",
+    "physical_scope": "混态上确界不能比纯态高（T433），故同样不能修复候选。"
+  },
+  {
+    "id": "T457",
+    "title": "逃逸和极值路线尚未完成的边界",
+    "status": "CONJECTURE",
+    "statement": "未证一般异形非高斯分裂筛除、强重叠多尺度的锐控制、最优 F¹ 序列可紧化且 D 有正下界、M 最优者存在/不存在、平方子类最优值，以及重根 64 到未显式 n₀ 的全位移桥。",
+    "assumptions": "T413 cutoff 常数和 T431 多步常数均允许依参数，无统一极限；从单步上升直接相加不足。真空和压缩的端点见 T428、T453。",
+    "space": "单模 Bargmann–Fock 空间、复多项式或所指的平面辅助核。",
+    "normalization": "Z=X+iY（X,Y 独立 N(0,1)），A=E|f(Z)|，B=A²，m=∫|f|²e^(−|z|²)d²z/π；对归一化态 m=1，未归一化按范数平方齐次。",
+    "pure_mixed": "纯态或其辅助数学对象，交叉核可取两个纯态",
+    "modes": 1,
+    "defect": "N=W−m，D=B−m；如取 R=N/D 必须 D>0。只作 W−B 比较时不需要取商。",
+    "cutoff": "无预设统一 cutoff；所指对象的具体次数或空间见命题与假设。",
+    "limit_order": "无额外取极限次序，或已在陈述与假设给出。",
+    "proof_source": [
+      "escape_variation.tex:194-220,263-273,347-348,397",
+      "photon_variation.tex:124,152,200"
+    ],
+    "dependencies": [
+      "T413",
+      "T431",
+      "T428",
+      "T453"
+    ],
+    "symbolic_numerical_evidence": {
+      "programs": [],
+      "execution_logs": [],
+      "assessment": "档案未证。",
+      "numeric_detail": ""
+    },
+    "preliminary_novelty": "明确开放边界，不当作完成结论。",
+    "physical_scope": "T413 cutoff 常数和 T431 多步常数均允许依参数，无统一极限；从单步上升直接相加不足。真空和压缩的端点见 T428、T453。"
+  },
+  {
+    "id": "T458",
+    "title": "相干统一定理配套证书及临界值诊断",
+    "status": "CHECKED",
+    "statement": "有理数外包 0.63661977<2/π<0.63661978、0.74654<R₁<0.74655、差>0.1099，Green 前因子 <237，奇调和平方和余项的严格夹逼包含 π²/8。",
+    "assumptions": "仅为有理数检查；临界值的独立浮点对照另见 T460。",
+    "space": "单模光学波函数／Hilbert 密度算符；适用细节见假设。",
+    "normalization": "单模 ℏ=1、[x,p]=i，α=(x+ip)/√2，Q=⟨α|ρ|α⟩/(2π)，∫W=∫Q=1（归一化态），W=∫|W|，B=(∫√Q)^2/(8π)。",
+    "pure_mixed": "纯态或其辅助数学对象，交叉核可取两个纯态",
+    "modes": 1,
+    "defect": "N=W−m，D=B−m；如取 R=N/D 必须 D>0。只作 W−B 比较时不需要取商。",
+    "cutoff": "无预设统一 cutoff；所指对象的具体次数或空间见命题与假设。",
+    "limit_order": "无额外取极限次序，或已在陈述与假设给出。",
+    "proof_source": [
+      "coherent_uniform_check.py:6-75"
+    ],
+    "dependencies": [
+      "T460"
+    ],
+    "symbolic_numerical_evidence": {
+      "programs": [
+        "coherent_uniform_check.py"
+      ],
+      "execution_logs": [
+        "verification_logs/reserve_audit/coherent_uniform_check.txt"
+      ],
+      "assessment": "本轮所列程序重跑通过；全称证明所需解析桥见原文。",
+      "numeric_detail": "本轮有理断言通过。"
+    },
+    "preliminary_novelty": "伴随审计证据。",
+    "physical_scope": "仅为有理数检查；临界值的独立浮点对照另见 T460。"
+  },
+  {
+    "id": "T459",
+    "title": "逃逸机制的失败变体",
+    "status": "REJECTED",
+    "statement": "用 |ΔA|≤A(g) 无法分辨增益；仅对相位平均不能保证指定相位；U=n 固定宽环的 (1−n/u)^d 主项消失；固定盘二阶导漏逃逸主项；先把 cos 在正部中取均值会改系数；仅 Hilbert 有界不能推出 F¹ 紧性；逐对 ||W(f,g)||₁≤A(f)A(g) 对异压缩已失败。",
+    "assumptions": "T410、T428、T431、T434–T436、T452。标记为不成立的推广或不足的策略，各自仍有其限定可用范围。",
+    "space": "单模 Bargmann–Fock 空间、复多项式或所指的平面辅助核。",
+    "normalization": "Z=X+iY（X,Y 独立 N(0,1)），A=E|f(Z)|，B=A²，m=∫|f|²e^(−|z|²)d²z/π；对归一化态 m=1，未归一化按范数平方齐次。",
+    "pure_mixed": "纯态或其辅助数学对象，交叉核可取两个纯态",
+    "modes": 1,
+    "defect": "N=W−m，D=B−m；如取 R=N/D 必须 D>0。只作 W−B 比较时不需要取商。",
+    "cutoff": "无预设统一 cutoff；所指对象的具体次数或空间见命题与假设。",
+    "limit_order": "无额外取极限次序，或已在陈述与假设给出。",
+    "proof_source": [
+      "escape_variation.tex:263-271"
+    ],
+    "dependencies": [
+      "T410",
+      "T428",
+      "T431",
+      "T434",
+      "T436",
+      "T452"
+    ],
+    "symbolic_numerical_evidence": {
+      "programs": [],
+      "execution_logs": [],
+      "assessment": "反例或明确限制见原文。",
+      "numeric_detail": ""
+    },
+    "preliminary_novelty": "方便综述追踪失败路线和修正。",
+    "physical_scope": "T410、T428、T431、T434–T436、T452。标记为不成立的推广或不足的策略，各自仍有其限定可用范围。"
+  },
+  {
+    "id": "T460",
+    "title": "相干统一定理的临界值坐标对照",
+    "status": "NUMERIC_ONLY",
+    "statement": "同一临界值以物理坐标与逆映射坐标各作浮点求积，结果 25.218471003 与 25.218471002，差 4.9×10^(−10)。",
+    "assumptions": "数值诊断，未主张临界系数的数学误差边界；对应 coherent_uniform.tex 主审查。",
+    "space": "单模光学波函数／Hilbert 密度算符；适用细节见假设。",
+    "normalization": "单模 ℏ=1、[x,p]=i，α=(x+ip)/√2，Q=⟨α|ρ|α⟩/(2π)，∫W=∫Q=1（归一化态），W=∫|W|，B=(∫√Q)^2/(8π)。",
+    "pure_mixed": "纯态或其辅助数学对象，交叉核可取两个纯态",
+    "modes": 1,
+    "defect": "N=W−m，D=B−m；如取 R=N/D 必须 D>0。只作 W−B 比较时不需要取商。",
+    "cutoff": "无预设统一 cutoff；所指对象的具体次数或空间见命题与假设。",
+    "limit_order": "无额外取极限次序，或已在陈述与假设给出。",
+    "proof_source": [
+      "coherent_uniform_check.py:34-75"
+    ],
+    "dependencies": [],
+    "symbolic_numerical_evidence": {
+      "programs": [
+        "coherent_uniform_check.py"
+      ],
+      "execution_logs": [
+        "verification_logs/reserve_audit/coherent_uniform_check.txt"
+      ],
+      "assessment": "浮点搜索或求积，仅作为数值证据。",
+      "numeric_detail": "本轮复现 4.9e−10 浮点差。"
+    },
+    "preliminary_novelty": "伴随诊断。",
+    "physical_scope": "数值诊断，未主张临界系数的数学误差边界；对应 coherent_uniform.tex 主审查。"
+  }
+]

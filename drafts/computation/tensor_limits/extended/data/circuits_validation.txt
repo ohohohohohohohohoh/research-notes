@@ -1,0 +1,20 @@
+15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)
+A. Recurrent matrix gradients with one scalar observation
+PASS RNN derivative
+PASS GRU exact U,Z,R sensitivities including L factor
+PASS GRU limiting columns
+PASS GRU odd in second input
+PASS GRU remaining odd in first input
+PASS LSTM four matrix derivatives
+PASS LSTM rewrite on the scalar probe
+PASS opposite infinities eliminate constant
+PASS coefficient extraction
+PASS analytic tail variable
+tail coefficients {-2, 4, -1/2*Sech[1/2]^2}
+PASS distinct exponential tails
+B. First and second step gate counts and scalar readout
+PASS scalar gate totals
+PASS asymptotic ratio
+PASS width 256 illustrative bound
+r=256 lower, upper, ratios {{65537, 196609, 262145}, {132863, 398591, 531967}, {2.027297557105146711`9., 2.0273283522117502251`9., 2.0292853191935760743`9.}}
+DONE 14 circuit checks

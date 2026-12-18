@@ -1,0 +1,382 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{xeCJK,amsmath,amssymb,xcolor}
+\usepackage[margin=22mm,top=20mm,bottom=21mm]{geometry}
+\usepackage[unicode,colorlinks=true,urlcolor=blue!55!black,linkcolor=blue!55!black]{hyperref}
+\setCJKmainfont[BoldFont=Microsoft YaHei Bold]{SimSun}
+\setCJKmonofont{SimSun}
+\definecolor{ink}{HTML}{20435A}
+\newcommand{\head}[1]{\par\medskip{\Large\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\sub}[1]{\par\smallskip\textbf{#1}\quad}
+\newcommand{\C}{\mathbb C}\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}\newcommand{\F}{\mathcal F}
+\newcommand{\D}{\mathcal D}\newcommand{\N}{\mathcal N}
+\newcommand{\rd}{\mathrm d}\newcommand{\re}{\operatorname{Re}}\newcommand{\im}{\operatorname{Im}}
+\newcommand{\vol}{\rd V}\newcommand{\area}{\rd^2\zeta}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}\linespread{1.10}
+\setlength{\emergencystretch}{2em}
+\hypersetup{pdftitle={多模相干态附近 Wigner–Husimi 比值的锐常数}}
+\begin{document}
+{\LARGE\bfseries\color{ink}多模相干态附近 Wigner–Husimi 比值的锐常数}\par
+{\large 复直线切片、有限半径的齐次矩与多束相干叠加}\par
+研究记录\quad 2026 年 12 月 2 日
+
+\head{1\quad 定理与归一化}
+固定模数 $M\in\{1,2,\ldots\}$，取 $\hbar=1$。Bargmann 坐标 $z\in\C^M$ 无量纲，
+$|z|^2=\sum_j|z_j|^2$，$\vol$ 为 $2M$ 维 Lebesgue 测度。定义
+\[
+ \rd\gamma_M(z)=\rho_M(z)\vol(z)=\frac{e^{-|z|^2/2}}{(2\pi)^M}\vol(z),
+ \qquad \rd\mu(z)=\frac{\vol(z)}{\pi^M}.
+\]
+对任意整函数 $f\in\F^1_M=\{f:A(f)<\infty\}$ 写
+\begin{align*}
+ A(f)&=\int |f|\,\rd\gamma_M,&m(f)&=\int |f|^2 e^{-|z|^2}\rd\mu,\\
+ \D(f)&=A(f)^2-m(f),&\N(f)&=\|W_f\|_1-m(f).
+\end{align*}
+$W_f$ 的积分为 $m(f)$，在 $\D(f)>0$ 时定义 $R(f)=\N(f)/\D(f)$。
+非零倍数与相空间位移均保持 $R$。$\sqrt{m}\le A$，非零态中恰有相干态满足 $\D=0$。
+
+\sub{定理} 令 $B_M(\delta)=\sup\{R(f): A(f)=1,\ 0<\D(f)\le\delta\}$。则
+\[
+ \boxed{\displaystyle \lim_{\delta\downarrow0} B_M(\delta)=\frac2\pi .}
+\]
+更精确地，存在只依赖 $M$ 的 $C_M<\infty$ 和 $0<\delta_M<1$，使
+\begin{equation}
+ \frac2\pi\ \le\ B_M(\delta)\ \le\ \frac2\pi+\frac{C_M}{\log(1/\delta)}
+ \qquad(0<\delta<\delta_M).
+ \label{eq:main}
+\end{equation}
+上确界遍及全部多模纯态，包括有模式间纠缠的态。若一个序列趋近此边界并达到极限比值，
+在每项的最大相干重叠处中心化成 $1+h$ 后，$h/\sqrt{\D(1+h)}\to0$ 于 $\F^1_M$。
+
+\sub{维数怎样进入证明} 真空与扰动的 Wigner 交叉项只看一个复数 $h(z)$。
+将物理空间沿 $\zeta\mapsto\zeta\omega$ 切片，函数值平面上的圆平均仍给出 $1/\pi$；
+切片半径的平方除以二服从形状参数为 $M$ 的 Gamma 分布。第 3、4 节据此重新估计
+切片势的曲率，第 5 节用总次数至少为二的齐次矩吸收对角项。第 6 节构造覆盖全部
+$M$ 个位移方向的锐序列。
+
+\sub{与全局问题的联系} 第一模单光子和其余各模真空的张量积给出
+$R_1=(4e^{-1/2}-2)/(\pi/2-1)>2/\pi$，因为附加真空同时保持 $A,m,\|W\|_1$。
+故每个固定模数的全局极大化序列在 $A=1$ 下必有 $\liminf\D>0$。
+全局上确界的数值、取到性及模数趋于无穷时的统一邻域是另外的问题。
+
+\newpage
+\head{2\quad 最大相干重叠、振幅尾与 Wigner 尾}
+记 $K_a(w)=\exp(\bar a\cdot w-|a|^2/2)$，$c_f(a)=\langle K_a,f\rangle
+=e^{-|a|^2/2}f(a)$，内积对第二个变量线性。设 $T(f)=\sup_a |c_f(a)|^2$。
+Frank、Nicola、Tilli 的定理 3 与备注 12 给出某个 $\kappa_M>0$ 使
+\begin{equation}
+ \D(f)\ \ge\ \kappa_M\big(m(f)-T(f)\big).
+ \label{eq:wehrl}
+\end{equation}
+具体地，对 $m=1$ 取凸函数 $\Phi(s)=-\sqrt{s}$，其 Husimi 积分为 $-2^M A$，
+真空值为 $-2^M$。纯态投影到最近相干投影的迹范数距离平方为 $4(1-T)$。
+乘以 $A+1\ge2$ 再用齐次性即得 \eqref{eq:wehrl}。先用于多项式即给出
+$\sqrt m\le A$；用公共相位旋转 $f(e^{i\theta}z)$ 的 Fejér 平均在 $A$ 范数逼近，
+即可把嵌入延拓到 $\F^1_M$。$c_f$ 在无穷远趋零，因为 Hilbert 范数的多项式逼近
+给出 $c_f$ 的一致逼近，故非零态的 $T$ 可取到。
+
+对 $A(f)=1$ 设 $D_0=\D(f)$，则 $T\ge 1-(1+\kappa_M^{-1})D_0$。
+将最大点移至原点，再除以原点函数值，写作 $1+h$。最大点的 $2M$ 个实一阶条件给出
+\[
+ h(0)=0,\quad \partial_j h(0)=0\ (1\le j\le M),\qquad
+ d:=\D(1+h)=D_0/T,\qquad m(h)\le d/\kappa_M .
+\]
+最后一式用 $m(1+h)=1+m(h)$ 以及中心化后 $T(1+h)=1$。
+
+令 $x=A(1+h)-1$，$\Psi(w)=\sqrt{1+|w|^2}-1$，$H=\int\Psi(h)\rd\gamma_M$。
+沿每条复直线作次调和均值，$x\ge0$。在值平面 $\Delta|1+w|=1/|1+w|$，
+$\Delta\Psi=(2+|w|^2)/(1+|w|^2)^{3/2}$，故 $|1+w|-\Psi(w)/(2\sqrt2)$ 次调和。
+同一均值公式及 Cauchy--Schwarz 给出
+\begin{align}
+ 2x+x^2&=d+m(h),\qquad H\le 2\sqrt2\,x=O_M(d),\nonumber\\
+ \int\min(|h|^2,|h|)\rd\gamma_M&\le(1+\sqrt2)H,\qquad
+ \left(\int_E |h|\rd\gamma_M\right)^2\le H\big(H+2\gamma_M(E)\big).
+ \label{eq:tail}
+\end{align}
+集合界来自 $|h|^2=\Psi(h)(\Psi(h)+2)$。记 $A_L(h)=\int_{|z|>L}|h|\rd\gamma_M$。
+由 $\E_{\gamma_M}e^{|z|^2/4}=2^M$ 及再生核点值界 $|c_h|\le\sqrt{m(h)}$ 得
+\begin{equation}
+ A_L(h)\le C_M\sqrt d\,(\sqrt d+e^{-L^2/8}),\qquad
+ m(h;|z|>L)\le 2^M\sqrt{m(h)}\,A_L(h).
+ \label{eq:amp}
+\end{equation}
+这里 $m(h;E)$ 表示 $m$ 在 $E$ 上的积分。以下 $C_M$ 可逐式增大。
+
+取 Wigner 坐标为位移中心的两倍。位移宇称 $\Pi_{z/2}f(w)=K_z(w) f(z-w)$ 给出
+\begin{equation}
+ W_f(z)=(2\pi)^{-M}\langle f,\Pi_{z/2}f\rangle,\qquad
+ W_{1+h}=\rho_M(1+2\re h)+W_h .
+ \label{eq:wigner}
+\end{equation}
+宇称酉性给出 $|W_h|\le (2\pi)^{-M}m(h)$。插入相干态恒等分解
+$\int |K_u\rangle\langle K_u|\rd\mu(u)=I$，利用 $\Pi_{z/2}K_u$ 与 $K_{z-u}$
+仅差相位，换元 $v=z-u$。于是尾积分至多为
+$2^{-M}\iint_{|u+v|>L}|c_h(u)c_h(v)|\rd\mu(u)\rd\mu(v)$，从而
+\begin{equation}
+ \int_{|z|>L}|W_h|\vol\le 2^{M+1} A(h)A_{L/2}(h).
+ \label{eq:wig-tail}
+\end{equation}
+同一计算给出极化界 $\|W(f,g)\|_1\le 2^M A(f)A(g)$，故分子、分母均在 $\F^1_M$ 连续。
+
+\newpage
+\head{3\quad 用正确的径向分布切复直线}
+取 $\omega$ 为复单位球面上的均匀方向，记其概率测度为 $\rd\tau$。
+切片 $p_\omega(\zeta)=h(\zeta\omega)$ 全纯。下式中 $u=|\zeta|^2/2$，
+$q_M$ 是相对于切片平面面积的概率密度：
+\begin{equation}
+ q_M(\zeta)=\frac{e^{-u}u^{M-1}}{2\pi\Gamma(M)},\qquad
+ \int F(z)\,\rd\gamma_M(z)=\int\!\int_\C F(\zeta\omega)q_M(\zeta)\area\,\rd\tau(\omega).
+ \label{eq:slice}
+\end{equation}
+这是极坐标分解：$u\sim\mathrm{Gamma}(M,1)$，而 $e^{i\theta}\omega$ 仍为均匀方向。
+对所有非负可测或绝对可积的 $F$ 成立。$\omega$ 在球面取平均已包含公共相位，因此额外
+的切片角须取概率平均。仅 $M=1$ 时 $q_M$ 是原稿的平面高斯。
+
+设 $s$ 是切片随机半径，$T_M(u)=\Pr(s>\sqrt{2u})
+=e^{-u}\sum_{j=0}^{M-1}u^j/j!$。切片上的 Jensen 势为
+\begin{equation}
+ G_M(r)=\frac{1}{2\pi}\E_s\log^+(s/r)
+       =\frac1{4\pi}\int_{u}^{\infty}\frac{T_M(y)}{y}\,\rd y,\qquad u=r^2/2 .
+ \label{eq:kernel}
+\end{equation}
+其原点通量为 $-1$，$\Delta_\zeta G_M=q_M-\delta_0$。对次调和函数 $V$，径向平均
+Jensen 公式给出 $\int G_M\,\Delta V=\int Vq_M\,\area - V(0)$，在本文的多项式增长
+情形各项有限；对 $|p|^2$ 也可用非负积分取极限。此处的拉普拉斯只作用在切片平面。
+
+\sub{外区大小} 取 $S\ge S_M:=\max(2,2\sqrt{M-1})$。当 $r\ge S$ 时，令 $m=M-1$，
+则 $u\ge 2m$。若 $m\ge1$，多项式 $\sum_{j=0}^m y^j/j!$ 自最高项向下相邻之比
+至多为 $m/y\le1/2$。$m=0$ 时此和即为 $1$。对 $y\ge u$，又有
+$(y/u)^m\le e^{(y-u)/2}$，代入 \eqref{eq:kernel} 得
+\begin{equation}
+ G_M(r)\le \frac{2q_M(r)}u=\frac{4q_M(r)}{r^2}.
+ \label{eq:Ksize}
+\end{equation}
+
+\sub{外区对数曲率} 将 $y=u+v$ 代入 \eqref{eq:kernel}。$G_M$ 是下列正函数
+对 $v\ge0$ 的积分及对 $j=0,\ldots,M-1$ 的求和，公因子为 $1/(4\pi)$：
+\[
+ F_{j,v}(u)=\frac{e^{-u-v}(u+v)^{j-1}}{j!},\qquad
+ \Delta_\zeta\log F_{j,v}=-2+\frac{2(j-1)v}{(u+v)^2}\ge-\frac52\quad(u\ge1).
+\]
+这里 $\Delta_\zeta=2\partial_u+2u\partial_u^2$，且 $v/(u+v)^2\le1/(4u)$。
+以 $F_{j,v}$ 归一作权，$\Delta\log G_M$ 等于各 $\Delta\log F_{j,v}$ 的平均加上
+各 $\nabla\log F_{j,v}$ 的方差，故同样 $\ge-5/2$。外区中积分求导由 $v$ 的指数尾控制。
+
+取 $\sigma(s)$ 在 $s\le1$ 时为零、在 $s\ge2$ 时为一；中间为
+$10v^3-15v^4+6v^5,\ v=s-1$。置 $k=G_M\,\sigma(r/S)^2$，则 $0\le k\le G_M$ 且
+\begin{equation}
+ -k\Delta\log k\le Q:=\frac{52}{S^2}\,q_M\,\mathbf1_{r>S}\quad(k>0).
+ \label{eq:curv}
+\end{equation}
+事实上 $|\sigma'|\le2,\ |\sigma''|\le15$，在过渡带 $|\Delta\sigma(r/S)|\le17/S^2$。
+利用 $-\sigma^2\Delta\log\sigma^2=2|\nabla\sigma|^2-2\sigma\Delta\sigma$，损失至多为
+$(5/2+42/S^2)G_M$，再用 \eqref{eq:Ksize}。该曲率界的数值系数与 $M$ 无关；
+外区开始的半径依赖 $M$。
+
+\newpage
+\head{4\quad 值平面上的圆平均}
+先对多项式切片 $p$ 证明。写 $b_0=-1/2$，$b_\theta=-(1+e^{2i\theta})/2$，
+$0\le\theta<\pi$。对 $b\ne0$ 置
+\[
+ \ell_b(w)=(\re(\bar b w)/|b|-|b|)_+,\qquad
+ J_\lambda(b)=\int_\C\lambda\,\Delta_\zeta(\ell_b\circ p).
+\]
+由 $p(0)=0$ 得 $J_{G_M}(b)=\int\ell_b(p)q_M\,\area$。恒零切片的贡献为零。\par
+投影公式 $\int_0^\pi|\re(e^{-i\theta}w)|\,\rd\theta=2|w|$ 给出
+$\int_0^\pi\ell_{b_\theta}(w)\rd\theta=|1+w|-1-\re w$。切点 $b_\theta=0$ 可略去。故
+\begin{align}
+ 4J_{G_M}(b_0)&=2\int(-1-2\re p)_+q_M\,\area,\nonumber\\
+ \int_0^\pi J_\lambda(b_\theta)\rd\theta
+ &=\int_\C\lambda\,\frac{|p'|^2}{|1+p|}\area,\qquad \lambda=k,\ G_M .
+ \label{eq:circle}
+\end{align}
+$1+p$ 零点处的模函数拉普拉斯无原子，右端密度局部可积。
+
+\sub{引理} 对第 3 节的 $k$ 及所有上述 $p$，有
+\begin{equation}
+ J_k(b_0)\le\frac1\pi\int_0^\pi J_k(b_\theta)\,\rd\theta+
+ \frac{373}{S^2}\int_{|\zeta|>S}\min(|p|^2,|p|)q_M\,\area .
+ \label{eq:circle-bound}
+\end{equation}
+证明沿用单模原稿的值平面变换，下面给出权函数进入估计的位置。令
+$B_t=p/(1+it)$。$\Delta\ell_b$ 为过 $b$、垂直于 $b$ 的直线弧长。
+解析换元给出 $J_k(b)=\int_\R V_t(b)\rd t$，
+$V_t(b)=|b|\sum_{B_t(\zeta)=b}k(\zeta)$，原像按重数计。$|b|$ 来自直线
+$w=b(1+it)$ 的弧长元。对支撑在 $\C\setminus\{0\}$ 的非负光滑检验函数 $\varphi$，
+面积公式、分部积分及 \eqref{eq:curv} 给出
+\[
+ \int V_t\,\Delta\varphi\,\rd^2 b=\int\Delta(|B_t|k)\,\varphi(B_t)\area
+ \ \ge-\int |B_t|Q\,\varphi(B_t)\area .
+\]
+因为 $\log|B_t|$ 在检验区域调和，$\Delta(|B_t|k)$ 中的对数梯度平方非负。
+在 $k=0$ 处由 $C^2$ 非负性取下界。这一分布证明包括所有临界值。
+
+在 $t$ 上积分，再用圆盘 Green 核比较 $J_k(b_0)$ 和其半径 $1/2$ 的圆周平均。
+可先比较半径 $\varepsilon<a<1/2$ 的两圆，用截断对数核，依次令
+$\varepsilon\downarrow0,\ a\uparrow1/2$。$J_k=\int(\Delta k)\ell_b(p)\area$ 在 $b\ne0$
+连续，且 $0\le J_k\le J_{G_M}\le\int |p|q_M\area$；因此边界切点不妨碍支配收敛。
+推前误差在避开零的紧集上局部有限，因为 $|B_t|\ge c>0$ 蕴含
+$|t|\le |p|/c$，而 $Q$ 有高斯尾。Green 误差至多是
+$(2\pi)^{-1}\int Q I(p)\area$，其中
+\[
+ I(w)=|w|\int_\R\frac{1}{|1+it|}
+       \log^+\frac{|1+it|}{|1+it+2w|}\,\rd t
+       \ \le\ 45\min(|w|^2,|w|).
+\]
+为核对最后一界，置 $r=|w|,\ a_t=|1+it|$。$a_t\le r$ 时为零；
+$a_t>4r$ 时被积函数至多为 $4r^2/(1+t^2)$；中间段积分至多为
+$\int\log^+(4r/|t+2\im w|)\rd t=8r$。$r\le1/4$ 时只需远段；
+$1/4<r\le1$ 时两段共至多 $4\pi r^2+8r$；$r\ge1$ 时远段有 $|t|>3r$，
+其贡献至多 $8r/3$。由 $52\cdot45/(2\pi)<373$ 得 \eqref{eq:circle-bound}。
+
+\newpage
+\head{5\quad 内区齐次矩与定量上界}
+第 4 节中的 $p'$ 是复直线导数。记其在内区保留的能量为
+\[
+ E_S(h)=\int\!\int_{|\zeta|\le S}G_M(|\zeta|)\,|p_\omega'(\zeta)|^2
+                \area\,\rd\tau(\omega).
+\]
+对固定 $s>0$，圆盘 Jensen 公式应用于 $|p|^2$，由 $\Delta|p|^2=4|p'|^2$ 有
+\[
+ \frac1{2\pi}\int_{|\zeta|\le s}\log(s/|\zeta|)|p'(\zeta)|^2\area
+ =\frac14\int_0^{2\pi}|p(se^{i\theta})|^2\frac{\rd\theta}{2\pi}.
+\]
+此处 $p(0)=0$。在 \eqref{eq:kernel} 的正积分中只保留随机半径 $s\le S$ 的贡献。
+再按 $\omega$ 积分，并按总次数写 $h=\sum_{k\ge2} H_k$，得到
+\begin{equation}
+ E_S(h)\ge\frac14\int_{|z|\le S}|h(z)|^2\rd\gamma_M
+   =\sum_{k\ge2}2^{k-2}m(H_k;|z|\le S/\sqrt2)
+   \ge m(h;|z|\le S/\sqrt2).
+ \label{eq:interior}
+\end{equation}
+等式用 $z=\sqrt2\,w$ 和公共相位正交性。所有混合单项式均按总次数计入，例如
+$z_1z_2$ 与 $z_1^2$ 的系数同为 $2^{2-2}=1$。当 $S\uparrow\infty$，
+第一步成为等式，因为 Jensen 积分的全部随机半径均包含在内。
+
+取 $S^2=\log(1/d)/8$，$d$ 足够小使 $S\ge S_M$。再生核给出
+$\sup_{|z|\le2S}|h(z)|\le \eta:=\kappa_M^{-1/2} d^{1/4}$。
+故对充分小的 $d$，$\eta<1/4$ 且 $2\eta+e^{S^2/2}m(h)<1$。
+由 \eqref{eq:wigner}，$W_{1+h}$ 与 $\rho_M(1+2\re h)$ 在 $|z|\le S$ 均为正。
+在外区用负部的 Lipschitz 性、\eqref{eq:amp} 和 \eqref{eq:wig-tail} 得
+\begin{equation}
+ \left|\N(1+h)-2\int(-1-2\re h)_+\rd\gamma_M\right|
+ \le 2\int_{|z|>S}|W_h|\vol
+ \le C_M d(\sqrt d+e^{-S^2/32}).
+ \label{eq:linear}
+\end{equation}
+在 $|\zeta|\le2S$ 上，$\re p_\omega>-1/2$，故圆心的直线测度在该盘为零，
+$J_{G_M}(b_0)=J_k(b_0)$。圆周一侧 $k=0$ 于 $|\zeta|\le S$，
+其余部分 $k\le G_M$。对 \eqref{eq:circle-bound} 取方向平均，用
+\eqref{eq:circle}、\eqref{eq:tail} 及 $\int\!\int_0^\pi J_{G_M}(b_\theta)\rd\theta\,\rd\tau=x$，得
+\begin{equation}
+ \N(1+h)\le\frac4\pi\left(x-\frac{E_S(h)}{1+\eta}\right)
+       +C_M d\left(S^{-2}+\sqrt d+e^{-S^2/32}\right).
+ \label{eq:master}
+\end{equation}
+由 \eqref{eq:interior}、\eqref{eq:amp}，
+$E_S(h)\ge m(h)-C_M d(\sqrt d+e^{-S^2/16})$。代入 \eqref{eq:master}，用
+$2x\le d+m(h)$、$m(h)\le d/\kappa_M$ 和 $e^{-S^2/32}=d^{1/256}$，得到
+\begin{equation}
+ \boxed{\displaystyle
+ R(1+h)\le\frac2\pi\left(1-\frac{m(h)}d\right)
+    +C_M\left(\frac1{\log(1/d)}+d^{1/256}\right).}
+ \label{eq:quantitative}
+\end{equation}
+多项式约化可在最后解除：中心化后的公共相位 Fejér 平均保留零一次项和最大点，
+因为每个旋转均有 $|(1+h)(e^{i\theta}z)|\le e^{|z|^2/2}$。其 $A$ 范数收敛，第 2 节的
+极化界故允许在 \eqref{eq:quantitative} 中取极限。最后 $T\to1$，$d=D_0/T$，
+且 $d^{1/256}=O(1/\log(1/d))$，即得 \eqref{eq:main} 的上界。
+
+\newpage
+\head{6\quad 同时使用全部模式的锐序列}
+单模锐序列与 $M-1$ 个真空作张量积已给出下界。还有一族相干叠加，位移差张成
+整个 $\C^M$。取标准基 $e_j$，$a_0=0$，$a_j=L e_j$，$c_0=1$，
+$c_j=t>0$（$1\le j\le M$），并令
+\[
+ f_{t,L}=\sum_{j=0}^M c_j K_{a_j},\qquad L>0.
+\]
+固定 $t$ 令 $L\to\infty$。相干重叠模为 $e^{-|a_i-a_j|^2/2}$，故
+$m(f_{t,L})\to1+Mt^2$。$|K_{a_j}(z)|\rho_M(z)=\rho_M(z-a_j)$，
+各束振幅中心分离，故 $A(f_{t,L})\to1+Mt$。严格地，可在各中心取半径为中心最小距离
+三分之一的互不相交球；其他束在该球的质量和各束在自己球外的质量均趋零。
+
+为算 Wigner 绝对积分，从 \eqref{eq:wigner} 得到单对相干态的精确矩阵元
+\begin{equation}
+ (2\pi)^{-M}\langle K_a,\Pi_{z/2}K_b\rangle
+ =\rho_M(z-a-b)
+  \exp\!\big(i\,\im[(\bar b-\bar a)\cdot z-\bar b\cdot a]\big).
+ \label{eq:cross}
+\end{equation}
+每个对角项位于 $2a_i$，每对非对角项合成一个位于 $a_i+a_j$ 的实余弦条纹。
+这些无序对（含重复指标）的中心全异，两两距离至少为 $L$。把每项截到各自的球上，
+它们的绝对积分即可相加，误差由有限个平移高斯的尾控制。非对角项频率向量的长度
+为 $|a_i-a_j|\to\infty$；余弦绝对值的均值为 $2/\pi$。例如展开 $|\cos|$ 的
+绝对收敛傅里叶级数，每个非零频率项的高斯积分趋零。这给出
+\begin{align*}
+ P_M(t)&=\sum_{i<j}c_i c_j= Mt+\tbinom{M}{2}t^2,\\
+ \|W_{f_{t,L}}\|_1&\longrightarrow 1+Mt^2+\frac4\pi P_M(t),\\
+ \D(f_{t,L})&\longrightarrow (1+Mt)^2-(1+Mt^2)=2 P_M(t).
+\end{align*}
+因此对于每个 $t>0$，先分离各束得到的比值极限就是 $2/\pi$。归一成
+$A=1$ 后，分母极限为 $2P_M(t)/(1+Mt)^2>0$，再令 $t\downarrow0$ 即趋于零。
+逐项取充分大的 $L$，便得到分母为正的锐序列，亦给出每个 $\delta>0$ 的
+$B_M(\delta)\ge2/\pi$。两次极限的顺序保证各束的分离误差相对分母可忽略。
+
+当 $M\ge2$ 时，该例在每个非平凡的给定模式二分割上均纠缠。事实上在分割 $A|B$
+下，它具有 $u_A\otimes 1_B+1_A\otimes v_B$ 的形式，且 $u_A,v_B$ 均为非常数；
+两边各自对应的两个局部向量线性无关，故 Schmidt 秩为二。甚至经无源模式旋转也
+不能把它化成一个活动模式加若干真空：常方向导数 $\partial_v f_{t,L}$ 恒为零将要求
+$\sum_j v_j e^{Lz_j}=0$ 对所有 $z$ 成立，因此 $v=0$。这说明下界亦可由真正
+沿多个独立方向分离的纯态达到极限。
+
+\sub{锐值与邻域} 在上界中，$1/\pi$ 来自函数值平面上一条圆周的平均，
+系数 $4$ 来自真空交叉项，分母的一阶系数为 $2$。在下界中，同一个常数直接
+等于每对远离波包的绝对干涉条纹均值。上界中所需的 $S_M$、稳定性常数
+$\kappa_M$ 和 Wigner 尾的 $2^{M+1}$ 则解释了为何这里的邻域按固定模数给出。
+
+\newpage
+\head{7\quad 切向极限与计算核查}
+考虑中心化序列 $1+h_j$，$d_j=\D(1+h_j)\downarrow0$，令 $g_j=h_j/\sqrt{d_j}$。
+有 $m(g_j)\le \kappa_M^{-1}$，故在每个固定球上由再生核界和 Montel 定理可取局部
+一致收敛子列。$\limsup_j A_L(g_j)\le C_M e^{-L^2/8}$，故子列实为 $\F^1_M$ 强收敛，
+也在 Hilbert 范数强收敛。记极限为 $g$，则 $g(0)=\partial_jg(0)=0$
+（所有 $j$）。在 \eqref{eq:tail} 中令 $h=h_j$，对 $\Psi(h_j)/d_j$ 应用 Fatou，
+得 $\int |g|^2\rd\gamma_M<\infty$。
+
+还可保留切向极限的全部次数信息。在 \eqref{eq:master} 的证明中先固定 $S\ge S_M$，
+此时取 $\eta_j=\kappa_M^{-1/2}\sqrt{d_j}\,e^{2S^2}\to0$。局部一致收敛亦给出
+各切片导数在 $|\zeta|\le S$、全体 $\omega$ 上一致收敛；$G_M$ 原点的对数奇性可积。
+故 $E_S(h_j)/d_j\to E_S(g)$。用 $2x_j/d_j\to1+m(g)$，先令 $j\to\infty$，
+再令 $S\to\infty$。由第 5 节的完整 Jensen 等式得
+\begin{equation}
+ \limsup_j R(1+h_j)\le
+ \frac2\pi\left(1+m(g)-\frac12\int|g|^2\rd\gamma_M\right)
+ \le\frac2\pi\big(1-m(g)\big).
+ \label{eq:tangent}
+\end{equation}
+这里极限沿所取子列，非多项式情形可在固定 $S$ 下先作 Fejér 逼近。
+最后一式由 $\int|g|^2\rd\gamma_M=\sum_{k\ge2}2^k m(H_k(g))\ge4m(g)$ 得到。
+若原序列 $R\to2/\pi$，每个强子列极限都只能是 $g=0$，从而整列
+$g_j\to0$ 于 $\F^1_M$。这比扰动本身趋零更强：任何保留下来的非零归一化切向
+分量都会使比值与锐值之间出现严格间隔。
+
+\sub{可复现的符号计算} 在本目录运行
+\begin{center}\texttt{wolframscript -file coherent\_multimode.wl}\end{center}
+本机 Wolfram 15.0.1 给出 \texttt{Passed 22/22}。例如令 $u=r^2/2$、
+$n=M$、$k$ 为齐次次数，脚本对任意正整数 $n$ 检查密度归一化、势在原点的通量、
+对数曲率下界、截断导数界，以及
+\begin{align*}
+ \int_0^\infty r^{2k}\frac{2^{1-n}r^{2n-1}e^{-r^2/2}}{\Gamma(n)}\rd r
+   &=2^k\frac{\Gamma(n+k)}{\Gamma(n)},\\
+ k^2\int_0^s r^{2k-1}\log(s/r)\rd r&=s^{2k}/4\qquad (k>0,\ s>0).
+\end{align*}
+还逐实坐标化简了 \eqref{eq:cross} 的包络和相位，核查了 \eqref{eq:linear} 的移动半径
+指数及 $M+1$ 束下界的常数。原稿脚本 \texttt{coherent\_uniform.wl} 的 19 项亦通过。
+面积换元、切点处的极限、紧性和锐序列的分离极限使用正文的分析证明。
+
+\sub{依据} 单模起点为同目录 \texttt{coherent\_uniform.tex}，尤其是其第 3--5 节的
+值平面直线积分。外部的定量 Wehrl 输入取自 R.\,L. Frank、F. Nicola、P. Tilli，
+\emph{The generalized Wehrl entropy bound in quantitative form}，
+\href{https://arxiv.org/pdf/2307.14089}{定理 3 与备注 12（高维推广）}。
+本文的多模 Wigner--Husimi 边界估计由第 2--6 节推得。
+\end{document}

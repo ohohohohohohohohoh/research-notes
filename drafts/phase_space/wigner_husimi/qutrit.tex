@@ -1,0 +1,192 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{xeCJK,amsmath,amssymb,xcolor,booktabs}
+\usepackage[margin=21mm,top=18mm,bottom=20mm]{geometry}
+\setCJKmainfont[BoldFont=Microsoft YaHei Bold]{SimSun}
+\setCJKmonofont{SimSun}
+\definecolor{ink}{HTML}{20435A}
+\newcommand{\head}[1]{\par\medskip{\Large\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\D}{\mathcal D}\newcommand{\N}{\mathcal N}
+\newcommand{\E}{\mathbb E}\newcommand{\C}{\mathbb C}\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}\newcommand{\ph}{R_{\!1}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}\linespread{1.12}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+{\LARGE\bfseries\color{ink}三维 Fock 截断的全局锐常数}\par
+{\large 两光子截断中只有纯单光子使 Wigner–Husimi 比值达到最大}\par
+研究记录\quad 2026 年 12 月 2 日
+
+\head{1\quad 定理与等号}
+取单模、$\hbar=1$，$z=x+iy$ 为无量纲 Bargmann 变量，$\dd\gamma=e^{-|z|^2/2}\dd x\dd y/(2\pi)$。任意纯态写成非零多项式 $P=a+bz+cz^2$，三个系数可为复数；对应光子振幅为 $(a,b,\sqrt2\,c)$。允许非归一表示。记
+\[
+ m=|a|^2+|b|^2+2|c|^2,\quad A=\E_\gamma |P|,\quad
+ T_P=|P|^2-|P'|^2+2|c|^2,\quad
+ \D=A^2-m,\quad \N=2\E_\gamma(-T_P)_+ .
+\]
+有 $\E_\gamma T_P=m$，故 $\N=\|W_P\|_1-m$。$\D>0$ 时取 $R=\N/\D$；三维子空间内非零常数态恰有 $\D=0$。
+
+\textbf{定理。} 对全部上述纯态，
+\[
+ \boxed{\quad \N(P)\le\ph\,\D(P),\qquad
+ \max_{\D(P)>0}R(P)=\ph=\frac{4e^{-1/2}-2}{\pi/2-1}
+      =0.746540611505462\ldots<1 .\quad}
+\]
+比值的等号恰为 $P=bz$、$b\ne0$，即归一化至整体相位后的 $\lvert1\rangle$。真空在齐次不等式两侧均为零。对 $P=z$，$T_P=r^2-1$，$\N= \int_0^1(1-u)e^{-u/2}\dd u=4e^{-1/2}-2$，$\D=\pi/2-1$，已给出下界。
+
+\textbf{全局证明如何拼合。} 利用非零复缩放、旋转 $z\mapsto e^{i\theta}z$ 及系数共轭，按模最大的系数选下表的一张坐标图。每张图均取 $0\le B,Y\le1$、$-1\le X\le1$。最大系数并列、其他系数为零及实边界均被覆盖。表中是各类验收条件通过的闭盒数。
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+系数 $(a,b,c)$&线性下界&中点下界&真空邻域&单光子邻域&合计\\
+\midrule
+$(1,B,X+iY)$ &5514&1180&63&0&6757\\
+$(B,1,X+iY)$ &24305&0&0&799&25104\\
+$(X+iY,B,1)$ &1395&0&0&0&1395\\
+\bottomrule
+\end{tabular}
+\end{center}
+普通盒验证 $R<0.74654<\ph$；真空盒由第 2 节处理。单光子盒完全包含于 $b=1,\ |a|,|c|\le21/200$，第 4--6 节证明该邻域内除单光子外均严格小于 $\ph$。因此既不需要用小数分辨等号，也不依赖从网格样点外推极值。
+
+\newpage
+\head{2\quad 系数盒上的两个分母下界}
+记盒内三个实坐标的半宽为 $h_i$，沿第 $i$ 轴的多项式增量取单位方向 $e_i$。它是 $1,z,z^2$ 之一或其 $i=\sqrt{-1}$ 倍。对任一盒内点 $P$，在各轴两端独立取值，使所得随机顶点 $V$ 的均值等于 $P$，各轴方差 $\sigma_i\le h_i^2$。极化二次型得到
+\[
+ -T_P=-\E_V T_V+\sum_i\sigma_i T_{e_i},\qquad
+ \N(P)\le \E_V n(V),\quad
+ n(V)=2\E_\gamma\left[-T_V+\sum_i h_i^2(T_{e_i})_+\right]_+ . \tag{1}
+\]
+所有估计均用于完整闭盒。取实线性泛函 $\ell$ 满足 $|\ell(P)|\le A(P)$。令 $s<0.74654$ 为程序使用的二进制数。对每个顶点检查
+\[
+ s\big(\ell(V)^2-m(V)\big)>
+ n(V)+s\sum_i h_i^2\big(\ell(e_i)^2-m(e_i)\big)_+.             \tag{2}
+\]
+利用 $\E_V\ell(V)^2=\ell(P)^2+\sum_i\sigma_i\ell(e_i)^2$ 及 $m$ 的相同恒等式，可得 $\N(P)<s\D(P)$。$\ell$ 的选择见第 3 节。
+
+\textbf{中点下界。} 设 $M,U$ 是独立复高斯，密度均为 $e^{-|w|^2}/\pi$。$M+U,M-U$ 独立且具有分布 $\gamma$。置 $J=PP''-(P')^2$。固定 $M$ 时
+\[
+ L=P(M+U)P(M-U)=P(M)^2+J(M)U^2+c^2U^4 .
+\]
+取单位相位使 $\eta P(M)^2$ 非负，$\D=\E(|L|-\Rea(\eta L))$。在 $U$ 的圆周上对 $(\Ima(\eta L))^2/(2\sup |L|)$ 作角平均，得分母下界 $\tfrac14\E[|J(M)|^2|U|^4/(|P(M)|^2+|J(M)||U|^2+|c|^2|U|^4)]$。Cauchy--Schwarz 及 $\E|U|^2=1,\ \E|U|^4=2$ 遂给出
+\[
+ \D\ge \frac{j^2}{4(m+j+2|c|^2)},\quad
+ j=\E|J(M)|\ge\max\{|2ac-b^2|,\sqrt\pi\,|bc|,2|c|^2\}.       \tag{3}
+\]
+最后三项分别取自 $J$ 的三个角傅里叶系数。右侧的分式随 $j$ 递增，可以用整个盒上 $j$ 的下界以及 $m,|c|$ 的上界代入。若所得值乘 $s$ 超过全部顶点的 $n(V)$，该盒也通过。
+
+\textbf{真空盒。} 取 $a=1$、$\lambda=\max(|b|,\sqrt{|c|})\le1/16$。原稿第 14 节的齐次下界为 $\D\ge e^{-6}Q/(12m)$，其中 $Q=|2c-b^2|^2+2|bc|^2+4|c|^4/3$。若 $|c|\ge |b|^2$，用第一项；否则按 $|c|<|b|^2/4$ 与其补集分别用第一、二项，得 $Q\ge\lambda^6/8$。$\lambda>0$ 时，在 $r\le1/(2\lambda)$ 上有 $|P|\ge1/4\ge|P'|$。盘外用 $(-T)_+\le |P'|^2$ 积分，得 $\N\le9\lambda^2e^{-1/(8\lambda^2)}$。因 $m\le2$，故 $R\le1728 e^6\lambda^{-4}e^{-1/(8\lambda^2)}<1/2$。$\lambda=0$ 即真空。
+
+\newpage
+\head{3\quad 高斯积分的单侧认证}
+在方框 $[-8,8]^2$ 的矩形单元 $C$ 上精确包围 $v_j=\int_C z^j\dd\gamma$，$j=0,1,2$。选 $|\eta_C|\le1$ 使 $\eta_C\sum P_j v_j$ 在盒中心近于非负实数，取 $\ell(P)=\sum_C\Rea(\eta_C\sum_j P_jv_j)$，三角不等式保证 $|\ell|\le A$。单光子附近另用 $r\le8$ 的极坐标单元，以 $e^{-i\theta}z^j$ 替换 $z^j$，所得实线性泛函同样有效。
+
+对 (1) 的积分，每个坐标用四次 Bernstein 基 $B_i^4(t)=\binom4i t^i(1-t)^{4-i}$。若多项式 $H$ 的系数为 $H_{ij}$，基函数非负且和为一，故 $H_+\le\sum (H_{ij})_+ B_i^4 B_j^4$。先对各方向的 $(T_{e_i})_+$ 使用此界，再对外层正部使用一次。矩形中的 $T$ 总次数不超过四；程序按 $[x,x+h]$ 中单项式 $z^p$ 的系数
+\[
+ \sum_{l=0}^{\min(i,p)}\binom pl\,\frac{\binom il}{\binom4l}\,x^{p-l}h^l
+\]
+组装矩阵。能在整个物理单元上直接证得 (1) 被积函数为零时跳过该单元。
+
+在极坐标图，每个象限旋转到 $0\le\theta\le\pi/2$，取 $v=\tan(\theta/2)$。用正因子 $(1+v^2)^2$ 乘 $T$ 后，变量 $v,r$ 分别至多四次。三个角分子为 $(1+v^2)^2$、$1-v^4+i(2v+2v^3)$、$1-6v^2+v^4+i(4v-4v^3)$；积分权为 $r e^{-r^2/2}\dd r\,\dd v/[\pi(1+v^2)^3]$。若一列径向控制系数变号，在该径向区间以 de Casteljau 二分八次，得到正、负部对均匀测度的上界 $U_+,U_-$。把它们乘径向权上界后，可取正部上界与“有符号积分加负部上界”中较小者。这一步在穿过负区边界的窄环上保留了相消。
+
+两种坐标遗漏的区域都在 $r\ge8$ 内。记 $v_j$ 为所有相应单项式方向的 $h_i^2$ 之和，$j=0,1,2$。由 $|P'|^2\le2|b|^2+8|c|^2r^2$，(1) 的尾积分上界为
+\[
+ 2e^{-32}\big(2|b|^2+528|c|^2+v_0+66v_1+4362v_2\big).
+\]
+各一维 Gaussian 矩由分部积分生成。$\int_0^x e^{-r^2/2}\dd r$ 保留从 $k=0$ 到 $256$ 的积分 Taylor 项，误差不超过下一项；$0\le x\le8$ 时从第 256 项起绝对值递减。角有理函数的积分由 $\arctan v$ 和有理原函数给出。程序以 90 位区间运算生成积分权并检查其符号和转换误差。
+
+每个坐标图从两个单位立方体开始，每次将未通过的闭盒分成八个闭子盒。三张图的最大细分深度依次为 $10,9,4$。穷尽后共有 $33256$ 个叶盒。边、面及顶点与盒内使用同一组不等式。浮点误差的支付方式和复算入口见末页。
+
+\newpage
+\head{4\quad 单光子邻域的零点坐标}
+在 $P=a+z+cz^2$、$|a|,|c|\le21/200$ 中，Rouché 定理在 $|z|=1/9$ 内给出唯一零点 $d$，因为 $|a|+|c|/81<1/9$。除以 $P'(d)$ 后可写成 $(z-d)[1+\tilde t(z-d)]$，其中 $|\tilde t|=|c/(1+2cd)|<1/9$。同时旋转平面与复缩放，使 $\tilde t=t\ge0$，仍将旋转后的零点记为 $d$。平移积分变量 $w=z-d=re^{i\theta}$ 时保留高斯权的变化。令 $h=\max(t,|d|)\le1/9$。$h=0$ 即单光子；以下取 $h>0$，写 $t=hT,\ d=h(X+iY)$，于是
+\[
+ 0\le T\le1,\quad X^2+Y^2\le1,\quad \max(T^2,X^2+Y^2)=1 .
+\]
+定义 $F=e^{|d|^2}(\N-\ph\D)$。要在整个邻域证明 $F<0$。在 $w$ 坐标，
+\[
+ H_t(r,k)=r^2-1+2tr(r^2-2)k+t^2(r^4-4r^2+2),\qquad k=\cos\theta
+\]
+是 Wigner 多项式。写 $L=X\cos\theta+Y\sin\theta$，记 $\langle\cdot\rangle$ 为角平均。用复参数 $\zeta$ 替换 $h$；实数 $h$ 时，主负区对 $e^{|d|^2}\N$ 的贡献为解析函数在 $\zeta=h$ 的值，
+\[
+ G(\zeta)=e^{\zeta^2(X^2+Y^2)/2}
+ \left\langle 2\int_0^{r_*(\zeta,k)}
+ [-H_{\zeta T}(r,k)]\,r e^{-r^2/2-\zeta rL}\dd r\right\rangle .
+                                                               \tag{4}
+\]
+这里 $r_*$ 是靠近 $1$ 的唯一根。确切地，在 $|r-1|=1/2$ 上有
+\[
+ |r^2-1|>\tfrac25 |r(r^2-2)|+\tfrac1{25}|r^4-4r^2+2|.
+\]
+脚本在 $r=1+(x+iy)/2,\ x^2+y^2=1$ 上平方两次并验证两次平方所需的正号。故 $|\zeta|\le1/5$ 时，Rouché 定理给出一个计重为一的根；它依赖 $\zeta$ 全纯，且 $|r_*|<3/2$。沿直线段作复积分可得 $|G|<70$。同时变 $\zeta$ 的符号与 $\theta\mapsto\theta+\pi$ 可见 $G$ 为偶函数。因此 $28$ 次之后的 Taylor 余项至多为
+\[
+ 70(5h)^{30}/(1-(5h)^2)<0.015\,h^4.                           \tag{5}
+\]
+
+实参数时，$0\le r\le1/2$ 上 $H_t<0$；$t>0$ 时，在 $3/2\le r\le B=3/(4t)$ 上 $H_t>0$。两条均可对 $k\in[-1,1],\,0<t\le1/9$ 作实多项式判定。中间区间只有上述单根。$r\ge B$ 的其余负部用 $(-H_t)_+\le(1+2tr)^2$ 控制。因 $hr\le r^2/50$，其对 $F$ 的贡献至多为 $15e^{-27/(100t^2)}$，由积分 $4e^{h^2/2}\int_B^\infty (1+4t^2r^2)re^{-12r^2/25}\dd r$ 即得。$t=0$ 时此尾部为零。
+
+\newpage
+\head{5\quad 漏掉的高阶项及负区边界的移动}
+置 $D=X+iY,\ d=hD$。直接平移可得
+\[
+ A_\sharp=e^{|d|^2/2} A
+    =\E_\gamma |w|\,|1+tw|e^{-\Rea(\bar d w)} .
+\]
+在 $|w|<1/t$ 用原点值为 $1$ 的平方根支，圆周平均是
+$|\sqrt{1+tw}\,e^{-\bar d w/2}|^2$ 的角平均，每一项非负。保留前三级并用全半径矩
+$\E |w|^{2j+1}=\sqrt{\pi/2}(2j+1)!!$，给出下界
+\[
+ A_\sharp\ge\sqrt{\pi/2}\,(1+h^2 a_2+h^4 a_4)-100e^{-1/(4h^2)},
+\quad
+ a_2=\tfrac34 |T-\bar D|^2,\quad
+ a_4=15|-T^2/8-T\bar D/4+\bar D^2/8|^2 .
+\]
+尾部用 $\int_{1/h}^\infty(r^2+h^2 r^4+h^4r^6/4)e^{-r^2/2}\dd r$ 控制。上式主项小于 $2$；平方后舍掉非负高次项，损失至多 $400e^{-1/(4h^2)}$。它与第 4 节的远处负部合计小于 $0.005 h^4$。另有
+\[
+ m=|d|^2|1-td|^2+|1-2td|^2+2t^2
+   =1+h^2 m_2+h^4m_4+h^6m_6 .
+\]
+这里 $|m_2|\le7,\ |m_4|\le6,\ |m_6|\le1$。$m e^{|d|^2}$ 中六次及以上各项绝对值之和至多 $(1/6+7/2+6+1)e^{h^2}h^6<0.135 h^4$。
+
+\textbf{怎样复算 (4) 的前 28 阶。} 令 $u=r^2$，暂不乘外因子 $e^{h^2|D|^2/2}$。固定角度，对正部的常数和一次变分在 $0\le u\le1$ 上积分；所需矩为
+$\int_0^1 u^j e^{-u/2}\dd u=2^{j+1}j![1-e^{-1/2}\sum_{i=0}^j(2^i i!)^{-1}]$。
+高阶边界项可用 $(x+y)_+$ 在 $y=0$ 的第 $k\ge2$ 阶分布导数 $\delta^{(k-2)}(x)$ 计算。这里 $x=1-u$，$y$ 由 $t$ 的一次与二次扰动组成。该运算可先给两种扰动独立的实参数，对含简单移动端点的积分求导，再代回；测试函数只需支撑于 $u=1$ 的邻域。$\int f(u)\delta^{(k-2)}(1-u)\dd u=f^{(k-2)}(1)$。
+
+一次扰动取 $l$ 次，二次扰动取 $b$ 次，指数 $e^{-h\sqrt u L}$ 取 $j$ 次。令 $k=l+b\ge2$，总次数 $l+2b+j$ 为偶数。$T^{l+2b}(\cos\theta)^l L^j$ 对应的系数是
+\[
+ \frac{(-1)^{j+l+b}2^l(k-2)!\,e^{-1/2}}{j!\,l!\,b!}
+ [v^{k-2}]e^{-v/2}(1+v)^{(j+l)/2}(v-1)^l(v^2-2v-1)^b .       \tag{6}
+\]
+角积分时，$D^i\bar D^{j-i}$ 的权为 $2^{-l-j}\binom ji\binom l{(l+j)/2-i}$，越界指标取零。乘回 (4) 的外因子并合并同类项后再对系数取绝对值。$|D|,T\le1$，有理数程序将六至二十八次项之和界在 $0.015799 h^4$ 以内。这里 $e^{-1/2}$ 用交错级数相邻两项包围。Wolfram 脚本另用隐式端点级数直接积分，独立核对了二阶及四阶边界项。
+
+\newpage
+\head{6\quad 统一的四阶余量与取等态}
+把上述结果代入 $F=e^{|d|^2}\N-\ph(A_\sharp^2-e^{|d|^2}m)$。常数项由单光子恰好取等而消失。记二、四阶的系数分别为 $F_2,F_4$。直接化简给出
+\[
+ F_2=K_0((T-X)^2+Y^2),\qquad
+ K_0=3e^{-1/2}-2-\ph(\pi/4-1)<-1/50 .
+\]
+四阶的一个有理多项式上界是 $F_4\le U+10^{-4}$，其中 $v=Y^2$，
+\begin{align*}
+ 10^6 U={}&-564870 T^4+288116T^3X-219804T^2X^2+68312T^2v\\
+          &+75746TX(X^2+v)-18937(X^2+v)^2 .
+\end{align*}
+式 (6)、第 5 节的 $a_2,a_4$ 和精确质量式给出四阶的九个实单项式。程序将每个精确系数与上述有理系数的差严格包围在 $(-10^{-5},10^{-5})$；各单项式模至多为一。对 $0\le T\le1,\ v\ge0,\ X^2+v\le1$ 且 $T=1$ 或 $X^2+v=1$，Mathematica 的实量词消去返回
+\[
+ -\tfrac{81}{50}((T-X)^2+v)+U+10^{-4}< -0.23 .
+\]
+因 $1/h^2\ge81$，得到 $h^2 F_2+h^4 F_4<-0.23h^4$。计入六至二十八次主负区、解析尾项、质量尾项以及两项高斯尾部的上界，最终
+\[
+ F<[-0.23+0.016+0.015+0.135+0.005]h^4=-0.059h^4<0
+ \qquad(0<h\le1/9).                                            \tag{7}
+\]
+这也说明为何仅算二阶变分不足：当 $D=T$ 时二阶项为零，(7) 仍然严格。唯一留下的 $h=0$ 对应 $t=d=0$，也就是纯单光子。其他系数图由第 1 节的有限覆盖排除。
+
+\textbf{复算与数值误差。} 在本目录依次运行
+\begin{verbatim}
+wolframscript -file qutrit.wl
+python qutrit_local.py
+python qutrit_certificate.py
+\end{verbatim}
+第一项用 Wolfram 15.0.1 完成 18 组核验；第二项用精确分数计算 (6)，输出六至二十八次余项上界 $0.015798269 h^4$ 和解析余项上界 $0.014594524 h^4$；第三项使用 NumPy、Numba 与 mpmath，重建第 1 节的三张覆盖。可加 \texttt{--chart 0}、\texttt{1} 或 \texttt{2} 分开复算。
+
+覆盖使用 IEEE binary64 且关闭快速数学优化。一维 Bernstein 幂系数先用有理数计算，积分权转换误差经区间检验至多为相对 $4\cdot10^{-16}$ 加绝对 $10^{-65}$。空间多项式的控制系数在取正部前加 $2\cdot10^{-9}$；快速符号排除亦留同等余量。按展开式逐项取绝对值，矩形用 $|x|,|y|\le8+1/2$，极坐标用 $r\le8$、角分子的幂系数绝对值和，系数及方差项总幅度小于 $10^5$，每条乘加路径少于 100 步，误差小于 $10^5\gamma_{100}<2\cdot10^{-9}$，其中 $\gamma_n=n2^{-53}/(1-n2^{-53})$。相消的径向补积分另付 $2\cdot10^{-13}$ 乘总绝对幅度。非负积分的累加上推 $10^{-10}$；每行至多 $512\cdot25$ 项，之后至多再加 512 行。线性泛函分行累加，$\sum_C|\int_C z^j e^{i\phi}\dd\gamma|\le\E|z|^j\le2$，方向和顶点分别预留 $2\cdot10^{-11}$ 与 $10^{-10}$。所有支撑相位均逐个检查模平方。表中没有未判定的盒。
+\end{document}

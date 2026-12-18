@@ -1,0 +1,6 @@
+Wolfram Language 15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)
+Orbit feasibility and all affine determinant conditions: 1517/1517
+Feasible open-interval orbits: 21
+Physical determinant: -4*(1 + (-1 + a)*a) and completed square verified: True
+One fixed physical basis witnesses determinant 3 for all 0<r<=1/2: True
+Shear comparator (finite search bound, short-vector residues, gap): {True, True, True}; short coefficient pairs: {{-1, 0}, {-1, 1}, {0, -1}, {0, 1}, {1, -1}, {1, 0}}

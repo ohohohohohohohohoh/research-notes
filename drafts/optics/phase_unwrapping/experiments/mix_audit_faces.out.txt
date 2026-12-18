@@ -1,0 +1,6 @@
+15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)
+All 14 adjacent-face equivalences over the entire closed parameter interval: {True, True, True, True, True, True, True, True, True, True, True, True, True, True}
+Homogeneous cubic coefficient of 3r-r^2: True
+Endpoint vertices with different r can certify an open-parameter point: True
+At r=0 all column axial coordinates and comparison vanish: True
+On each positive-parameter line segment a uniform positive Minkowski gap applies: True

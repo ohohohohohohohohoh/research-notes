@@ -1,0 +1,201 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{xeCJK,amsmath,amssymb,xcolor}
+\setCJKmainfont[BoldFont=Microsoft YaHei Bold]{SimSun}
+\setCJKmonofont{SimSun}
+\usepackage[margin=22mm,top=19mm,bottom=20mm]{geometry}
+\newcommand{\head}[1]{\par\medskip{\Large\bfseries\color{blue!40!black}#1}\par\smallskip}
+\newcommand{\E}{\mathbb E}\newcommand{\W}{\mathcal W}\newcommand{\B}{\mathcal B}
+\newcommand{\D}{\mathcal D}\newcommand{\N}{\mathcal N}\newcommand{\dd}{\,\mathrm d}
+\newcommand{\pos}[1]{\bigl(#1\bigr)_+}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}\linespread{1.10}
+\begin{document}
+{\LARGE\bfseries\color{blue!40!black}单光子的二阶变分与一个严格反例}\par
+高斯多项式不等式研究笔记\quad 2026 年 11 月 27 日
+
+\head{固定多项式方向的二阶定理}
+取 $\hbar=1$，$Z=X+iY$，$X,Y$ 独立服从 $N(0,1)$，$u=|Z|^2$ 的密度为 $e^{-u/2}/2$。记 $T_P=\sum_j(-1)^j|P^{(j)}|^2/j!$，
+$\N=2\E(-T_P)_+$，$\B=(\E|P(Z)|)^2$，$\D=\B-\|P\|_F^2$，其中 $\|P\|_F^2$ 是 Bargmann 范数平方，等于 $\E T_P$。当 $\D>0$ 时 $R=\N/\D$。单光子 $P=z$ 的值为 $R_1=(4s-2)/d_0$，$s=e^{-1/2}$，$d_0=\pi/2-1$。
+
+取实参数 $t$，任意有限复扰动 $q=\sum c_n z^n/\sqrt{n!}$。整体复数缩放不改变 $R$，先在 $c_1=0$ 的坐标中计算。对 $F=\N-R_1\D$ 有
+\[
+ F(z+tq)=t^2\left[
+ K_0|c_0+\overline{c_2}/\sqrt2|^2+
+ \sum_{n\ge3}K_n|c_n|^2\right]+o_q(t^2).
+\]
+其中 $K_n=H_n-R_1 J_n$，系数为
+\[
+ H_n=-(-1)^n\int_0^1 e^{-u/2}L_n(u)\dd u+s(n-1)^2/n!,
+ \qquad J_n=\tfrac{\pi}{4}2^{-n}\binom{2n}{n}-1.
+\]
+$K_0=-0.0201990345\ldots$，$K_3=-0.2931658126\ldots$；所有 $n\ge4$ 有 $K_n\le1+9s/24-R_1J_4<-0.59$。这里用了 $|e^{-u/2}L_n(u)|\le1$，并分别比较 $(n-1)^2/n!$ 与 $J_n$ 的相邻项。$R$ 的二次系数再除以 $d_0$。核恰为复缩放和位移切向量 $q=\alpha z^2-\bar\alpha$ 的实线性张成；位移在整个态空间精确保持比值。
+
+\textbf{变分的来源。} 写 $T_{z+tq}=u-1+t b+t^2T_q$，
+$b=2\Re(\bar z q-q')$。负部的二次系数为
+$-2\E[\mathbf1_{u<1}T_q]+\E[\delta(u-1)b^2]$。在圆周 $u=1$ 上角平均，只有频率相反的 $n=0,2$ 发生交叉。另有
+$[t^2]\B=(\E |Z|)\E[(\Im(e^{-i\theta}q))^2/|Z|]$。两项相减，得到上式。舍去 $c_1$ 等价于把态除以 $1+tc_1$；其他方向一阶导数全为零，故不改变二次系数。
+
+上述展开确为普通实变分。$\B$ 的二阶差商由常数倍 $|q|^2/|z|$ 支配，原点局部可积。对 $\N$，在 $u=1$ 的紧环带用隐函数定理移动边界；固定环带外，仅在随 $t\to0$ 逃向无穷远的区域才可能出现额外变号。固定次数时，在 $2\le u\le |t|^{-\eta}$ 取充分小的 $\eta>0$ 即由最高次幂界保证原符号，外侧高斯尾小于任意 $|t|$ 的幂。此证明不提供跨次数的一致余项。
+
+\newpage
+\head{有限多项式严格超过单光子}
+令 $n=513$，$U=768$，$m=(n-1)/2=256$，$\lambda=U^{-m}$。取
+\[
+ \boxed{\quad P(z)=z+\lambda z^{513},\qquad R_1<R(P)<1.\quad}
+\]
+写 $h=u-U$，$b=(u/U)^m$，$\theta$ 为均匀角。删去扰动的对角项后，Wigner 多项式为 $T_*=u-1+2(u-n)b\cos\theta$；完整式另加 $\lambda^2(-1)^n n!L_n(u)$。任一半径上由凸性，
+$\E_\theta(-T_*)_+\ge(1-u)_+$。
+
+当 $h\ge3$ 时，仅积 $\cos\theta\le-1/2$ 的角扇区。它的相对面积为 $1/3$，在该集合上 $-\cos\theta$ 对全圆概率的积分为 $\sqrt3/(2\pi)$。用 $\sqrt3/\pi>1/2$、$u-n\ge U-n$，再将 $b$ 的二项式只保留前九项。得到 $\N_*-\N(z)\ge e^{-U/2}G$，其中
+\[
+ G=\int_3^\infty e^{-h/2}
+ \left[\frac{U-n}{2}\sum_{j=0}^{8}\binom mj(h/U)^j
+ -\frac{U+h-1}{3}\right]\dd h>320 .
+\]
+被积下界允许为负。恢复对角项至多损失 $e^{-U/2}L$，由普适弱界 $\W\le2\B$ 可取
+$L=4e^{U/2}\lambda^2 2^n\Gamma(1+n/2)^2<1$。其实际量级为 $5.90\times10^{-140}$。
+
+令 $\Delta A=\E|P|-\E|Z|$。角平均给出
+$0\le \E_\theta|1+b e^{i\theta}|-1\le\min(b^2/2,b)$。在 $u\le U$ 用第一项，在 $u\ge U$ 用第二项，均使用 $\log(u/U)\le(u-U)/U$。故
+\[
+ 0\le\Delta A\le e^{-U/2}A,\qquad
+ A=\sqrt U\left[\frac{1}{4((n-1)/U-1/2)}+\frac1{1-n/U}\right].
+\]
+于是 $e^{U/2}R_1[\D(P)-\D(z)]\le R_1(2\sqrt{\pi/2}A+e^{-U/2}A^2)<236$。合并即得
+\[
+ \N(P)-R_1\D(P)>83e^{-384}>0.
+\]
+这些比较只涉及有限有理和、指数、$\pi$ 和半整数阶 Gamma 函数。
+
+\textbf{原阈值的核查。} 分母至少 $d_0-\lambda^2 n!$。令 $M_j=\E|Z|^j=2^{j/2}\Gamma(1+j/2)$，则分子至多
+$4s-2+4\lambda(M_{n+1}+nM_{n-1})+e^{-U/2}L$。用同一个脚本严格比较，上式小于分母下界。由此分清了两个阈值。直接拿普通浮点数算两个接近 $0.74654$ 的比值会漏掉严格差异。
+
+\newpage
+\head{完整单模空间有一个固定的上升方向}
+令 $\beta=3/4$，$q(z)=e^{\beta z^2/2}$。这是具有有限 Bargmann 范数和有限 Husimi 振幅积分的压缩真空方向。对实数 $\epsilon>0$，考虑 $P_\epsilon=z+\epsilon q$。归一化不改变比值。下证
+\[
+ R(P_\epsilon)\longrightarrow R_1,\qquad
+ \frac{R(P_\epsilon)-R_1}{\epsilon^2}\longrightarrow+\infty .
+\]
+因此全空间中连沿单条固定物理方向的有限负二阶导数也不能断言。
+
+用参数 $L\to\infty$ 写 $\epsilon=L e^{-\beta L^2/2}$，它遍历充分小的正 $\epsilon$。去掉扰动对角项后的 Wigner 多项式为
+\[
+ T_*=|z|^2-1+
+   2\epsilon\Re[(\bar z-\beta z)e^{\beta z^2/2}].
+\]
+该表达式可由相干核与单光子的矩阵元直接导出。在 $z,-z$ 间平均，负部处处不减。取 $x=L+h/L$，$6\le h\le7$，$|y|\le1$。对每个 $x$，满足 $\cos(\beta xy)\le-0.8$ 的 $y$ 集合有统一正测度，因为其间包含越来越多完整周期。在这个集合，
+$\epsilon |q|\ge L\exp(6\beta-\beta/2)$，且
+$\Re[(\bar z-\beta z)e^{i\beta xy}]\le-0.8(1-\beta)x+(1+\beta)|y|$。
+从而 $T_*\le-cL^2$，其中 $c>0$。矩形的高斯质量量级是 $e^{-L^2/2}/L$；矩形与其反射可整体取出，其外继续用配对凸性。因此
+$\N(P_\epsilon)-\N(z)\ge c'Le^{-L^2/2}-O(\epsilon^2)$。对角误差有限，因为 $q$ 是高斯态。
+
+同一配对在 Husimi 端给出
+\[
+ 0\le\Delta A\le\E\min\left(\epsilon |q|,\,
+                   \epsilon^2|q|^2/(2|Z|)\right)=O(e^{-L^2/2}).
+\]
+具体地，$|x|\ge L$ 用第一项和一维高斯尾界。$L/2\le|x|\le L$ 用第二项及 $1/|z|\le 2/L$，再用 $\int_{L/2}^L e^{(\beta-1/2)x^2}\dd x=O(e^{(\beta-1/2)L^2}/L)$。在 $|x|<L/2$，原点附近的 $1/|z|$ 可积，其余积分指数级更小。因此分母增量至多 $O(e^{-L^2/2})$。由于 $\epsilon^2=L^2e^{-\beta L^2}=o(e^{-L^2/2})$，上升量除以 $\epsilon^2$ 发散；连续性见第 6 页。奇偶性给出 $R(P_{-\epsilon})=R(P_\epsilon)$。
+
+\textbf{物理含义。} 单光子负区的原边界在 $|z|=1$；本页的增益来自 $|z|\simeq L$ 的新负区。对固定多项式忽略该高斯尾是严格可行的。对这个仍可归一化的固定方向，同一忽略会改变二阶结论。
+
+\newpage
+\head{任意平方多项式：零点约束与严格改进}
+\textbf{保真度上界。} 对任意归一化的整函数平方 $P$，与任何位移单光子的保真度至多 $1-e^{-1}$。写 $P=c_1z+g$，$g\perp z$。在 $|z|=r$ 上，
+$|g(z)|\le\sqrt{1-|c_1|^2}\sqrt{e^{r^2}-r^2}$。若 $|c_1|^2>1-r^2e^{-r^2}$，Rouché 定理迫使盘内恰有一个零点（计重数），与平方矛盾。取 $r=1$。位移乘上的无零点指数因子也有整函数平方根，故可在位移后应用同一界。
+
+\textbf{平方类内没有非常数有限多项式局部最大点。} 设 $P=H^2$、$d=\deg H\ge1$、$\D(P)>0$。由齐次性设 $H$ 首一。对整数 $n>2d$，取 $U=2n$，$\eta=U^{(d-n)/2}$，
+\[
+  H_\phi=H+\eta e^{i\phi}z^n,\qquad P_\phi=H_\phi^2=P+V_\phi .
+\]
+记 $S=\E|H|^2$。正交性给出 $\sqrt{\B(P_\phi)}=S+\eta^2 2^n n!$，增量为 $O_d(\sqrt n\, U^d e^{-n})$。因 $V_\phi\perp P$，这也给出 $\D(P_\phi)-\D(P)$ 的同阶上界。且 $\E|V_\phi|\to0$，故扰动态在相干振幅范数中趋于原态。
+
+为下界估计负部，先删去 $T_{V_\phi}$。它对 $\N$ 的影响至多 $4(\E|V_\phi|)^2=o(e^{-n})$，因为
+\[
+ \E|V_\phi|\le C_H\eta\,\E[(1+|Z|^d)|Z|^n]+\eta^2\E|Z|^{2n},
+\]
+用第 2 页的 $M_j$ 和 Stirling 公式，右端平方至多为多项式因子乘
+$e^{-(1+\log2)n}+e^{-2n}$。剩下两项交叉干涉对 $\phi$ 的平均为零，利用负部凸性，在任一位置平均后的负部不会减少。
+
+具体写 $C(A,B)=\sum_j (-1)^jA^{(j)}\overline{B^{(j)}}/j!$。固定两个首一多项式 $K,P$，设 $p=\deg P$。在 $u=|z|^2=2n+h$、有界 $h$ 上，逐项展开导数得到
+\[
+ \frac{C(z^kK,P)}{z^{k+\deg K}\bar z^p}
+ =(1-k/u)^p+O_{P,K,h}(n^{-1/2}),\qquad k=n,\ 2n .
+\]
+这是有限和：只保留两多项式最高次项，用 $(k+\deg K)_{\underline j}=k^j+O(k^{j-1})$，低一次项已多出 $O(1/|z|)$。对 $k=n,K=H,p=2d$，首项趋于 $2^{-2d}$；对 $k=2n,K=1$，首项趋于零。又 $T_P/U^{2d}\to1$，$\eta |z|^{n-d}\to e^{h/4}$。故取固定但足够大的 $h_0$，在 $h_0\le h\le h_0+1$ 上，第一谐波可在相对测度有正下界的 $\phi$ 集合中产生 $\le-c U^{2d}$ 的负值，第二谐波一致为 $o(U^{2d})$。环带质量量级为 $e^{-n}$。这给出平均负部增益 $\gtrsim_H U^{2d}e^{-n}$，严格超过分母代价的量级。于是对所有充分大的 $n$ 总有相位使 $R(P_\phi)>R(P)$。这说明有限平方不能实现平方类上确界；上确界的数值仍未知。
+
+\newpage
+\head{远离单光子的搜索与次数无关的子类上界}
+取偶宇称归一化种子。所有位移单光子 $D(\alpha)|1\rangle$ 的偶宇称概率都不超过
+\[
+ \max_{v\ge0}\{1+(4v-1)e^{-2v}\}/2=(1+2e^{-3/2})/2<0.724,\qquad v=|\alpha|^2.
+\]
+所以这些种子和整条位移单光子轨道有严格保真度间隙。压缩保持宇称，因而该判据同样适用于搜索后的态。对于一般压缩后的平方种子，这里只用宇称判据；第 4 页的更小上界适用于保留平方结构时。
+
+\textbf{数值结果。} 对 66 个种子逐个优化复高斯窗口 $g(x)\propto e^{-(u+iv)x^2/2}$，范围 $|\log u|\le2,|v|\le3$，用独立网格复算。表列各组最大终点，属于有限采样。
+\[
+\begin{array}{lrrr}
+ \text{种子族}&\text{个数}&R\ (\Delta x=0.07)&R\ (\Delta x=0.035)\\\hline
+ \text{带复相位的有限高斯梳}&12&0.64426&0.64423\\
+ \text{旋转对称光子数叠加（最高 45 光子）}&18&0.72646&0.72641\\
+ \text{带 Kerr 相位的偶态（同一截断）}&12&0.67978&0.67962\\
+ \text{具有确定宇称的随机因子 }H\text{ 所成的 }H^2&24&0.72295&0.72288
+\end{array}
+\]
+优化在较粗网格完成，所有终点在 $0.07$ 复算，再在 $0.035$ 上复算每组的最佳者。时频计算用零填充，自窗口（反射信号）的短时傅里叶变换给 $\W$，高斯窗口给 $\B$；完整参数、随机种子及波函数见 \texttt{structured\_far.py}。这些结果只覆盖所列态和窗口。
+
+\textbf{无次数限制的一族。} 对任意位移数态的概率混合，以及 Fock 对角态，有
+\[
+ \W-1\le c(\B-1),\qquad c=0.9673105158\ldots<1 .
+\]
+具体取 $c=\max(U_1/B_1,U_2/B_2)$，其中
+$B_n=2^n\Gamma(1+n/2)^2/n!$，$U_n^2=\pi(3M_4(n))^{1/4}/(6\sqrt2)$，
+$M_4=70n^4+140n^3+170n^2+100n+24$。由拉盖尔正交性和加权 Cauchy--Schwarz，$\W_n\le U_n$；检查 $(n+2)^8M_4(n)>(n+1)^8M_4(n+2)$ 后，$U_n/B_n$ 在奇、偶子列上分别递减（完整计算见同目录 \texttt{proof.tex} 第 2 页）。故 $n\ge1$ 时 $R_n\le U_n/B_n\le c$，真空直接取等于 $\W=\B=1$。位移保持两端；$\W$ 的凸性与 $\B$ 的凹性给出混合结论。这个 $c$ 的适用范围没有包含任意光子数相干叠加。对所有态统一的 $c<1$ 仍待证明或反驳。
+
+\newpage
+\head{Fejér 逼近与严格反例的传递}
+设纯态的 Bargmann 函数为 $f(z)=\sum_{n\ge0}c_n z^n/\sqrt{n!}$，$\sum|c_n|^2<\infty$，且 $A(f)=\E|f(Z)|<\infty$。定义
+\[
+ f_M(z)=\sum_{j=0}^{M}\left(1-\frac{j}{M+1}\right)c_j z^j/\sqrt{j!}.
+\]
+这等于用标准 Fejér 核 $K_M(\theta)=|\sum_{j=0}^M e^{ij\theta}|^2/(M+1)$ 对 $f(e^{i\theta}z)$ 作归一化圆周平均。旋转在高斯 $L^1$ 中强连续：先对紧支撑连续函数用支配收敛，再用稠密性与旋转等距。核非负、积分为一、远离原点的质量趋零，所以 $A(f_M-f)\to0$；Bargmann Hilbert 范数由各系数的支配收敛也收敛。
+
+对任意 $f,g$，在位移宇称矩阵元插入相干态恒等分解，取模并在中点、差变量间换元，得交叉 Wigner 的界
+$\|W(f,g)\|_1\le 2 A(f)A(g)$。将两个秩一算符的差拆开即有
+\[
+ \|W_{f_M}-W_f\|_1\le2A(f_M-f)\,[A(f_M)+A(f)]\longrightarrow0.
+\]
+因此 $\B,\N,\D$ 都收敛；若 $\D(f)>0$，则 $R(f_M)\to R(f)$。任意固定 $c$ 的线性形式 $\N-c\D$ 无需除以 $\D$ 即连续，故正的严格违反可以传回有限多项式。相干态 $\D=0$ 时，只使用线性形式，不对 $0/0$ 延拓。有限 $\B$ 的混合态沿谱分解使用同一凸性、凹性：对纯态全体成立的线性界自动传给混合态。等号的唯一性需单独论证。
+
+平方类也有保平方的逼近。若 $f=H^2$、$H$ 整且 $A(f)<\infty$，取 $H$ 在高斯 $L^2(Z)$ 中的泰勒截断 $H_M$，由单项式正交完备有 $H_M\to H$。Cauchy--Schwarz 给出
+\[
+ A(H_M^2-H^2)\le\|H_M-H\|_{L^2(Z)}\|H_M+H\|_{L^2(Z)}\to0.
+\]
+Bargmann 范数也收敛（$\|g\|_F\le A(g)$，即广义 Wehrl 不等式的齐次形式）。如此实现平方类内部的极限传递。
+
+\textbf{文献与本结果的关系。} Gagatsos，arXiv:2611.30969，第 II、V 节给出光学猜想与弱界。Frank、Nicola、Tilli，arXiv:2307.14089，定理 3 控制偏离相干态的 Husimi 熵损失；本问题的基点为单光子，并且还需控制逃向远处的 Wigner 负区。时频的窗口互换用于数值计算，Bargmann 零点计数用于第 4 页；半经典拉盖尔渐近用于下一页。在这些引用中没有使用文献来断言单光子是全局最大态。
+
+\newpage
+\head{重根多项式推广到奇数次数}
+取 $P=(z-a)^n$，$p=n/2$，$m=\lfloor p\rfloor$。对任意 $w\in\mathbb C$、$r\ge0$，
+\[
+ \E_\theta |w+r e^{i\theta}|^{2p}\ge
+    \sum_{j=0}^m\binom pj^2 |w|^{2p-2j}r^{2j}.
+\]
+偶数 $n$ 时角正交给出等号。奇数 $n$ 时，在分布意义下
+$\Delta^j |w|^{2p}=4^j(p_{\underline j})^2 |w|^{2p-2j}$ 对 $j\le m+1$ 成立，最后的幂次为 $-1$，在平面局部可积，穿过原点时无点质量。对非负光滑磨光核卷积后，反复使用圆平均 $M_r$ 的公式 $M_r f=f+\int_0^r t\log(r/t)M_t\Delta f\dd t$。前 $m$ 项给上述系数，余项非负，再取磨光极限。
+
+代 $w=(M-a)^2$、$r=|D|^2$（$M,D$ 独立圆复高斯、方差 1），即得先前偶数次余量公式的逐项下界。写 $b_{n,k}=2h_{n,k}/A_{n,k}$，定义沿用 \texttt{midpoint.tex} 第 2 页，但负部取 $[-(-1)^n L_n(2y)]_+$，权重改为
+\[
+ w_{n,j}=\binom{n/2}j^2/\binom n{2j}=c_j c_{p-j}/c_p,\qquad
+ c_s=\Gamma(s+1/2)/(\sqrt\pi\,\Gamma(s+1)).
+\]
+对所有 $a$，$R(P)\le\sup_k b_{n,k}$。对固定 $k$，与偶数次完全相同的极限为
+$C_k=4\,{\rm B}(k+3/4,3/4)/(\pi^2c_k)$。分子来自 Aptekarev--Tulyakov（2015）定理 1，参数 $\alpha=0$, $p_{\rm paper}=1/2$, $\beta=k$。分母权重给出相同的反正弦极限：将 $c_{p-j}/c_{m-j}$ 与 $c_p/c_m$ 比较，Stirling 公式给出前一个比值在 $m-j\to\infty$ 时趋一、在剩下有限个端点上有界；这些端点的归一化质量趋零。$k\to\infty,\ k\le6n$ 时，下界 $w_{n,j}\gtrsim(j+1)^{-1/2}$ 在 $1\le j\le\max(1,\lfloor n/[8(k+1)]\rfloor)$ 上依旧成立；拉盖尔平方测度端点无原子的论证未变。$k\ge6n$ 时用阶乘尾界，$A_{n,k}$ 由 $j=m$ 项统一正下界控制。结合 $C_k\le C_0$ 与 $a=0$ 的数态匹配下界，得
+\[
+ \lim_{n\to\infty}\sup_{a\in\mathbb C}R((z-a)^n)
+   =8\Gamma(3/4)^2/\pi^{5/2}<1 ,
+\]
+极限现含两种奇偶性。故所有充分大整数次数都满足原猜想。
+
+\textbf{显式有限覆盖。} 运行 \texttt{midpoint\_certificate.py --extended}，得到 $2\le n\le64$ 的所有位移均严格成立；$n=1$ 已有解析证明。奇数的负环带从 $y=0$ 起。$n=3,5$ 的第一次系数比较不足，另乘 $e^\lambda$，$\lambda=|a|^2/2$，用精确 Rice 矩 $\Gamma(j+1+n/2)/j!$ 的卷积下界覆盖小指标。大指标利用一个正的二项卷积项压过前面有限个负项的绝对值。证书中的初始根估计使用浮点数，其后比较全为整数或有理数。不显式的渐近起点与 $64$ 之间还没有完整覆盖。
+\end{document}

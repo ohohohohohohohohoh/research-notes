@@ -1,0 +1,24 @@
+15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)
+PASS Qwen independent singleton module
+PASS Qwen one layer illustrative bytes
+PASS Marian independent module
+PASS Qwen rank witnesses
+PASS two-group independence in a mixed Hessian
+PASS reads/writes and temporal distance
+PASS mixed gate count lower bound rational ratio
+PASS compressed public key lengths
+PASS exact scalar vs high dimensional ratios
+PASS ring D=P=1,w=2 exact matrix rank
+PASS private gate signs
+PASS grouped cost units
+PASS capacity and peak
+PASS partition reconstruction
+PASS fractional gaps
+id/unconstrained, fit/unconstrained, cap/unconstrained, balanced/cap, fractional reduction {3.10917159763313609467455621301775147929`10., 1.00251479289940828402366863905325443787`10., 2.94615384615384615384615384615384615385`10., 1.00632657160072303675436834705764209681`10., 0.67837092016366923589304405747454562755`10.}
+KiB per token in row order {56.44482421875`10., 18.154296875`10., 18.199951171875`10., 53.4853515625`10., 53.82373046875`10.}
+PASS greedy integer radius witness
+PASS history bytes per token and total
+PASS joint equal-cost example
+PASS positive affine gate-price monotonicity
+equal unit prices, retained+read+write+gates ratio at most 1.33296765805298228506419632699496180725`10.
+DONE 19 metric checks

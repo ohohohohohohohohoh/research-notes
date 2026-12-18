@@ -1,0 +1,110 @@
+\documentclass[UTF8,11pt,a4paper,fontset=windows]{ctexart}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,tikz,hyperref}
+\definecolor{ink}{HTML}{193C47}
+\definecolor{teal}{HTML}{007B76}
+\definecolor{rust}{HTML}{AC4B2A}
+\hypersetup{colorlinks=true,urlcolor=teal,pdftitle={退相干时钟的尾部如何选择非互易输运速度}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\head}[1]{{\LARGE\bfseries\color{ink}#1}\par}
+\newcommand{\subh}[1]{\par\smallskip{\large\bfseries\color{teal}#1}\par}
+\newcommand{\ii}{\mathrm i}\newcommand{\ee}{\mathrm e}
+\newcommand{\dd}{\mathrm d}\newcommand{\av}{\mathbb E}
+\newcommand{\src}[2]{\href{#1}{#2}}
+\pagestyle{plain}\raggedbottom
+\begin{document}
+\head{退相干时钟的尾部如何选择非互易输运速度}
+两束光在相同的一维晶格中传播。两种退相干时钟具有相同的平均脉冲间隔、间隔方差和无偏扩散系数。打开很弱的非互易耦合后，把各次实验的光子计数合并：第一种时钟的长时漂移随偏置降至零；第二种时钟的漂移趋近无噪声能带的最大群速度。这个差异来自传播期间偶尔出现的长无脉冲时段。
+
+\subh{怎样定义和测量}
+取格距与 $\hbar$ 为 1，初始激发位于格点 0。Hatano--Nelson 链的向右、向左跃迁分别为 $J\ee^g,J\ee^{-g}$，$J>0$ 有频率单位，$g$ 为实无量纲偏置。每次外部脉冲对位置完全退相干，保持当时的格点概率；各间隔独立同分布，从一次新间隔起计。两种时钟为指数分布（速率 $\Gamma>0$）与逆伽马分布（形状 3、尺度 $2/\Gamma$）。两者都有 $\av\tau=1/\Gamma$、$\av\tau^2=2/\Gamma^2$ 和 $D=2J^2/\Gamma$。每次输入同样的光强，逐格合并原始输出，再求重心 $\bar x$；同一时序下需实现退相干通道的统计平均。
+
+对 $g>0$，先取无限链的长时极限，速度（格点/单位时间）分别为
+\[
+ v_{\rm exp}=\frac{4J^2\sinh(2g)}
+ {\sqrt{\Gamma^2+16J^2\sinh^2g}},\qquad v_{\rm tail}=2J\cosh g .
+\]
+负偏置令速度反号。恰好 $g=0$ 时，两者的重心均为零。在固定观测时间先取 $g\to0$ 时，两者速度也都回到零。
+\begin{center}
+\begin{tikzpicture}[x=12.7cm,y=1.08cm]
+  \foreach \a in {0,0.25,0.5} {
+    \draw[gray!25] (\a,0)--(\a,2.4);
+    \node[below,font=\small] at (\a,0){$\a$};}
+  \foreach \y in {0,1,2} {
+    \draw[gray!25] (0,\y)--(.52,\y);
+    \node[left,font=\small] at (0,\y){$\y$};}
+  \draw[thick,teal,domain=0:.5,samples=100] plot (\x,{4*sinh(2*\x)/sqrt(1+16*sinh(\x)^2)});
+  \draw[thick,rust,domain=0:.5,samples=80] plot (\x,{2*cosh(\x)});
+  \fill[teal] (0,0) circle (2pt);
+  \draw[rust,fill=white,thick] (0,2) circle (2.2pt);
+  \node[right,rust,font=\small] at (.5,2.29){长尾时钟};
+  \node[right,teal,font=\small] at (.5,1.96){泊松时钟};
+\end{tikzpicture}\par
+{\small 正偏置的长时理论曲线。横轴 $g$，纵轴 $v/J$，$\Gamma=J$。}
+\end{center}
+
+\subh{有限链上要看到多大的信号}
+对开放链取 $g=0.25$、$\Gamma=J$、$Jt=15$，中央格点入射。加均匀振幅损耗 $\kappa=2J\sinh g$ 使连续传播被动。有限链独立计算结果如下；$S$ 为理想保留光强比例，$\bar x/t$ 为有限时间平均速度，表中按 $J$ 归一化。
+\begin{center}
+\begin{tabular}{@{}rcccc@{}}\toprule
+格点数 & $S$（指数） & $S$（逆伽马） & $\bar x/(Jt)$（指数） & $\bar x/(Jt)$（逆伽马）\\ \midrule
+49 & $8.43\,10^{-5}$ & $8.34\,10^{-5}$ & 1.291 & 1.354\\
+65 & $1.03\,10^{-4}$ & $1.96\,10^{-4}$ & 1.396 & 1.693\\
+81 & $1.03\,10^{-4}$ & $2.01\,10^{-4}$ & 1.397 & 1.710\\ \bottomrule
+\end{tabular}
+\end{center}
+81 点的重心差约 $4.69$ 格。等效入射 $10^6$ 个光子、探测效率为 1 时，期望保留计数约 103 和 201。暗计数、额外损耗和有限噪声时序采样会影响可分辨度。这是模型预言，尚无实测数据。
+
+\newpage
+\head{为什么极少的安静时段能决定集合漂移}
+\subh{无脉冲概率给出的上下界}
+记 $P_0(x,t)$ 为去掉偏置和均匀损耗后、已对所有时序平均的位置分布，定义 $Z(s,t)=\sum_x\ee^{sx}P_0(x,t)$，$s\in\mathbb R$。虚规范变换 $|x\rangle\mapsto\ee^{gx}|x\rangle$ 与位置退相干对易。因此原始合并强度为 $\ee^{-2\kappa t+2gx}P_0(x,t)$，有
+\[
+ \bar x_g(t)=\left.\partial_s\log Z(s,t)\right|_{s=2g}.
+\]
+记 $q(s)=4J|\sinh(s/2)|$。长度为 $u$ 的一次完整相干传播段具有矩母函数 $I_0(q(s)u)$：对复化的 Bloch 波数用 Parseval 等式，动量平均为修正贝塞尔函数 $I_0$。每次完全退相干后，从当时各位置的非相干混合重新传播，位移分布卷积。给定间隔序列，各段（含末段）的矩母函数因而相乘。由 $I_0(y)\le \ee^y$ 及无脉冲历史本身就有正权重，
+\[
+ \underbrace{\Pr(\tau>t)I_0(qt)}_{\text{整段无脉冲}}
+ \ \le Z(s,t)\le \underbrace{\ee^{qt}}_{\text{所有时序的共同上界}} .
+\]
+当 $t^{-1}\log\Pr(\tau>t)\to0$，且 $s\ne0$ 时，$I_0(qt)\sim\ee^{qt}/\sqrt{2\pi qt}$。两界指数率相同，故 $\lim t^{-1}\log Z=q$。有限时间对数矩母函数是凸函数；在 $q$ 可微处，由左右差商夹逼，导数也趋于 $q'$。于是 $g>0$ 的集合漂移为 $2J\cosh g$。逆伽马例满足 $\Pr(\tau>t)\sim4/[3(\Gamma t)^3]$。在最小被动损耗下，其总光强的指数衰减率为零；仅无脉冲事件的贡献就有 $t^{-7/2}$ 量级。实验采集若一直复用少数固定时序，这个集合极限可能无法显现。
+
+\subh{为何泊松时钟得到另一支}
+从第一个脉冲分解，等待时间密度 $w$、生存函数 $\Psi$ 给出精确更新方程
+\[
+ Z(s,t)=\Psi(t)I_0(qt)+\int_0^t w(u)I_0(qu)Z(s,t-u)\,\dd u .
+\]
+指数时钟 $w=\Gamma\ee^{-\Gamma u}$ 时，拉普拉斯变换为
+\[
+ \widehat Z(s,p)=\frac{1}{\sqrt{(p+\Gamma)^2-q^2}-\Gamma},
+ \qquad p>\sqrt{\Gamma^2+q^2}-\Gamma .
+\]
+最右简单极点 $\lambda=\sqrt{\Gamma^2+q^2}-\Gamma$ 严格位于分支点右侧，其正留数给出长时指数率。在 $s=2g$ 求 $\lambda'$ 得第一页结果。无偏时，每个完整传播段的方差为 $2J^2u^2$，各段中心均为零。有限二阶矩的更新报酬定理给出 $\lim\operatorname{Var}(x)/(2t)=J^2\av\tau^2/\av\tau$；未结束的末段对该极限的贡献为零。因而两种时钟可具有相同的无偏扩散和不同的微偏响应。
+
+\subh{怎样检验这个解释}
+将每个逆伽马等待时间截为 $\min(\tau,\tau_c)$。在无限链 $g=0.25,\ \Gamma=J,\ Jt=20$，$\bar x/(Jt)$ 随 $J\tau_c=5,10,15,\infty$ 依次为 $1.25,1.47,1.65,1.88$。直接截断也会改变间隔矩。另做一个保留两阶矩的有界对照：让 $J\tau=1/2,3$ 的概率分别为 $4/5,1/5$。在同一观测时刻，这个时钟给出 $1.32$，泊松时钟给出 $1.41$，原始逆伽马时钟给出 $1.88$。
+
+\newpage
+\head{单能带推广、与已有工作的关系}
+\subh{超出最近邻链的结论}
+在无限均匀的一维单轨道链上，允许任意有限程厄米跃迁。令 $E(k)$ 为实轴上取实值的非平坦色散，按 $E(k)=\sum_\ell h_\ell\ee^{-\ii k\ell}$ 定义傅里叶方向，$h_{-\ell}=h_\ell^*$。初态固定在单个格点。脉冲允许是任意有位置对角 Kraus 算子的保迹通道，时序及其分布与偏置无关。令
+\[
+ C(s)=2\max_{k\in[-\pi,\pi]}\Im E(k+\ii s/2),\qquad
+ Z_{\rm free}(s,t)=\int_{-\pi}^{\pi}\frac{\dd k}{2\pi}
+ \exp\!\big[2t\Im E(k+\ii s/2)\big].
+\]
+一次相干段加权传播算子在动量空间呈标量对角，算子范数平方为 $\exp[C(s)t]$。位置对角通道与指数权重对易并保持加权后的正算子迹。于是任意时序的加权迹至多为 $\exp[C(s)t]$；不需要不同脉冲间隔独立。若整段无脉冲的概率为 $\Psi_0(t)$，则
+\[
+ \Psi_0(t) Z_{\rm free}(s,t)\le Z(s,t)\le \exp[C(s)t].
+\]
+连续色散的拉普拉斯原理给出自由段的指数率 $C(s)$。在无脉冲概率满足 $\log\Psi_0(t)=o(t)$ 时，含噪链共享这一完整增长率；在 $C$ 的可微处，集合输运速度等于 $C'(2g)$。由均匀展开 $2\Im E(k+\ii s/2)=sE'(k)+O(s^3)$，增长率在零点的两个单侧斜率分别为 $\max_k E'(k)$ 和 $\min_k E'(k)$（从正侧和负侧趋近）。这是关于体输运的结论。有限开放样品须在边界返回前观测；此定理也未断言有噪声通道的全体本征模出现新的边界相变。
+
+\subh{与最接近的物理和数学结果怎样衔接}
+Wang、Xiao、Longhi、Xue 在光子量子行走中实验研究了退相位、振幅阻尼和损耗顺序；Longhi 已研究完全退相干下的趋肤输运。另有 PRL 研究储库自能随频率变化所致的非马尔可夫 Hatano--Nelson 物理。这里控制和比较的是外部位置退相干的时间间隔分布，核心可检验量是等扩散制备的微偏速度差。\src{https://doi.org/10.1038/s41467-026-78483-z}{Wang 等，Nature Communications}；\src{https://doi.org/10.1038/s41377-024-01438-w}{Longhi，Light: Science \& Applications}；\src{https://doi.org/10.1103/wsvz-mstf}{Quantum Non-Markovian Hatano--Nelson Model}。
+
+随机等待时间下的量子行走和更新过程的大偏差转变都有先例。上面的思路借用了“整段无更新事件给出指数下界”，并用单能带的复动量范数证明这个下界恰与上界吻合。对既有文献的核对未覆盖所有时间相关噪声和随机传播研究，本笔记不作首发认定。\src{https://arxiv.org/abs/0710.1320}{Romanelli，随机测量量子行走}；\src{https://arxiv.org/abs/1610.08842}{Harris 与 Touchette，更新过程的大偏差相变}；\src{https://arxiv.org/abs/2408.02108}{无噪声晶格动力学的指数尾界}。
+
+\subh{复算}
+\texttt{verify.wl} 用 Mathematica 15.0.1 核验倾斜色散、贝塞尔核的级数系数、泊松极点、速度和等待时间矩。\texttt{finite\_time.py} 计算无限链更新方程和截断对照；未截断结果使用 $J\Delta t=0.01,0.005$ 复核。\texttt{open\_chain.py} 独立构造有限链传播矩阵，按最后一个脉冲的时刻积分；81 点结果在 $J\Delta t=0.05,0.025$ 两个网格上的速度差都小于 $5\times10^{-5}J$。极限与单能带推广依赖上述解析论证。
+\end{document}

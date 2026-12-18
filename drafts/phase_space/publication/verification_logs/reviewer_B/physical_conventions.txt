@@ -1,0 +1,14 @@
+15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)
+one-mode Husimi vacuum measure  True
+one-mode half-order vacuum amplitude  True
+phase-space Jacobian z=2 conjugate alpha  True
+one-mode Wigner vacuum measure  True
+trace-one/A-one defects  True
+trace-one separated-cat limit defect  True
+binomial displaced parity origin (n=0 through 12)  True
+coherent satellite mean photon number  True
+one-photon output trace  True
+one-photon output Wigner completion  True
+one-photon output Husimi completion  True
+purification tail exponent at maximizing dilation  True
+centered cutoff construction endpoints  True

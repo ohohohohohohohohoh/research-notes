@@ -1,0 +1,20 @@
+Scaled section inclusion: True
+Volume derivative along the active side: True
+Attainment, region 1: True
+Maximum, region 1: True
+Attainment, region 2: True
+Maximum, region 2: True
+Attainment, region 3: True
+Maximum, region 3: True
+Lipschitz constant 9 from scale comparison: True
+Volume lower bound expression: True
+Shifted-layer covolume: True
+All planar points with gauge below 3/2: True
+Nonzero first-shell points have nonzero axial residue: True
+Second planar shell remains outside the shrunken section: True
+Prism and pure-drift comparison slopes: True
+Interior algebraic candidate matches both endpoint values: True
+U1 candidate one-sided derivatives (lambda): {-13/6, (-755 + 83*Sqrt[61])/54}
+Endpoint derivative intervals are disjoint: True
+U1 candidate strict convexity proved exactly: True
+U1 candidate obeys the universal local comparison: True

@@ -1,0 +1,10 @@
+15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)
+family determinant: (2 + pp)*(1 - pp + 4*pp^2)
+rational examples:
+0 -> <|determinant -> 2, coefficient bounds -> {2, 2, 2}, candidate count -> 124, minimum gauge -> 1, contacts -> {{-1, 0, 0}, {-1, 0, 1}, {-1, 1, 0}, {-1, 1, 1}, {0, -1, 0}, {0, -1, 1}, {0, 0, -1}, {0, 0, 1}, {0, 1, -1}, {0, 1, 0}, {1, -1, -1}, {1, -1, 0}, {1, 0, -1}, {1, 0, 0}}|>
+1/16 -> <|determinant -> 2013/1024, coefficient bounds -> {1, 2, 2}, candidate count -> 74, minimum gauge -> 1, contacts -> {{-1, 0, 0}, {-1, 0, 1}, {-1, 1, 0}, {0, -1, 0}, {0, -1, 1}, {0, 0, -1}, {0, 0, 1}, {0, 1, -1}, {0, 1, 0}, {1, -1, 0}, {1, 0, -1}, {1, 0, 0}}|>
+1/15 -> <|determinant -> 6634/3375, coefficient bounds -> {1, 2, 2}, candidate count -> 74, minimum gauge -> 1, contacts -> {{-1, 0, 0}, {-1, 0, 1}, {-1, 1, 0}, {0, -1, 0}, {0, -1, 1}, {0, 0, -1}, {0, 0, 1}, {0, 1, -1}, {0, 1, 0}, {1, -1, 0}, {1, 0, -1}, {1, 0, 0}}|>
+uniform basis coefficient bounds: True
+uniform admissibility on 0 <= p <= 1/8: True
+minimum in this one-parameter family: {(901 - 61*Sqrt[61])/216, {pp -> (-7 + Sqrt[61])/12}}
+decimal approximation: {1.965623934118954, {pp -> 0.06752080632555449}}

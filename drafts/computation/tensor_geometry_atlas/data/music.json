@@ -1,0 +1,65 @@
+{
+  "sample_rate": 48000,
+  "grain_length": 1152,
+  "bins": [
+    6,
+    17,
+    28
+  ],
+  "step": 2,
+  "midi": [
+    62,
+    66,
+    69,
+    71,
+    74
+  ],
+  "phrases": {
+    "A": {
+      "recovered": [
+        0,
+        1,
+        2,
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "margin": 41.75802495984657,
+      "pair_pcm_hashes": [
+        "c8b904909d5fb4cfe2ec0b15803e41db40045db726f3fd4747f7249efa1d21f0",
+        "c8cfba8f4a52a2d7966596e7e4ec70a707948d161abf3b91f6c527fea04d9845",
+        "7c6523ce72456c0eb5ead8e07a4170aa89fce03368cf76e22777e2edb99d0d0a"
+      ]
+    },
+    "B": {
+      "recovered": [
+        3,
+        1,
+        0,
+        2,
+        1,
+        3,
+        2,
+        4
+      ],
+      "margin": 41.75802495984657,
+      "pair_pcm_hashes": [
+        "c8b904909d5fb4cfe2ec0b15803e41db40045db726f3fd4747f7249efa1d21f0",
+        "c8cfba8f4a52a2d7966596e7e4ec70a707948d161abf3b91f6c527fea04d9845",
+        "7c6523ce72456c0eb5ead8e07a4170aa89fce03368cf76e22777e2edb99d0d0a"
+      ]
+    }
+  },
+  "listening_seconds": [
+    0,
+    4.8,
+    5.2,
+    10.0,
+    10.8,
+    15.6,
+    16,
+    20.8
+  ]
+}

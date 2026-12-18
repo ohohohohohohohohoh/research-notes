@@ -1,0 +1,15 @@
+15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)
+optical determinant and constants: True
+section gauge from projected square: True
+section areas and body volume: True
+noncentral lateral face: True
+cube contraction and critical-determinant comparison factors: True
+change of reference-channel coordinates: True
+candidate lattice determinant: True
+six shortest transverse vectors and nonzero residue classes: True
+construction determinant and cyclic quotient generator: True
+construction exact lattice basis limits: True
+improved determinant and four shortest transverse vectors: True
+improved construction algebra and exact lattice basis limits: True
+exact finite positive-margin examples: True
+All checks passed.

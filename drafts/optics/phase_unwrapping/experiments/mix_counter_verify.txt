@@ -1,0 +1,13 @@
+15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)
+planar contact reduction: (u == 1 && v == 1 && w == -1) || (u == 1 && v == 1 && w == 2)
+planar contact basis change: {{1, 1}, {0, -1}}
+projected determinant residual: 0
+hinge vertex quadratics: {-6*x + 8*x^2 - 2*y - 8*x*y + 8*y^2, -8*x + 8*x^2 + 2*y - 8*x*y + 8*y^2, 2 - 10*x + 8*x^2 - 8*x*y + 8*y^2}
+three slope minima: {{-13/6, {x -> 7/12, y -> 5/12}}, {-13/6, {x -> 7/12, y -> 1/6}}, {-13/6, {x -> 5/6, y -> 5/12}}}
+single degenerate shear slope: {-2, {x -> 1/2}}
+shear {7/12, 1/6} equals base via {{1, 0}, {1, -1}} and {{1, 1}, {0, -1}}
+shear {5/6, 5/12} equals base via {{-1, 1}, {0, 1}} and {{-1, 0}, {1, 1}}
+slack derivatives at the limiting prism: {3, 1/4, 3/4, 3/4, 1/4, 1}
+branch derivative in lambda: -13/6
+uniform coefficient bound: True; tested pairs: 62; possible intruders: {}
+all mixed slope checks pass: True

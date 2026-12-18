@@ -1,0 +1,1 @@
+Checked with exact arithmetic: {'box_empty': 3427, 'equalities_empty': 183, 'witness': 2}

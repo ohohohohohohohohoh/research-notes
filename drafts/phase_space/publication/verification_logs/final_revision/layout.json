@@ -1,0 +1,533 @@
+{
+  "scope": "APS PRL core estimate, including internal-review disclosures and all captions",
+  "prose_including_captions": {
+    "wordcount_tex": 2157,
+    "texcount": {
+      "Words in text": 1575,
+      "Words in headers": 0,
+      "Words outside text (captions, etc.)": 108,
+      "Number of math inlines": 180
+    }
+  },
+  "body_without_captions": {
+    "wordcount_tex": 1955,
+    "texcount": {
+      "Words in text": 1575,
+      "Words in headers": 0,
+      "Words outside text (captions, etc.)": 0,
+      "Number of math inlines": 151
+    }
+  },
+  "caption_wordcount_increment": 202,
+  "displays": [
+    {
+      "environment": "align",
+      "labels": [
+        "eq:defs"
+      ],
+      "rows": 2,
+      "columns": 1,
+      "equivalent": 32
+    },
+    {
+      "environment": "align",
+      "labels": [
+        "eq:pure"
+      ],
+      "rows": 2,
+      "columns": 1,
+      "equivalent": 32
+    },
+    {
+      "environment": "equation",
+      "labels": [
+        "eq:loss"
+      ],
+      "rows": 1,
+      "columns": 1,
+      "equivalent": 16
+    },
+    {
+      "environment": "equation",
+      "labels": [
+        "eq:cut"
+      ],
+      "rows": 1,
+      "columns": 1,
+      "equivalent": 16
+    },
+    {
+      "environment": "equation",
+      "labels": [
+        "eq:linear"
+      ],
+      "rows": 1,
+      "columns": 1,
+      "equivalent": 16
+    },
+    {
+      "environment": "equation",
+      "labels": [
+        "eq:success"
+      ],
+      "rows": 1,
+      "columns": 1,
+      "equivalent": 16
+    }
+  ],
+  "display_equivalent": 128,
+  "figures": [
+    {
+      "figure": 1,
+      "file": "figures/fig1.pdf",
+      "include_options": "width=\\columnwidth",
+      "columns": 1,
+      "source_cropbox_bp": [
+        244.8,
+        315.36
+      ],
+      "aspect": 0.776255707762557,
+      "equivalent": 213.23529411764707,
+      "nominal_font_sizes_pt": [
+        7.0,
+        7.5,
+        8.0,
+        8.4,
+        8.8
+      ],
+      "sha256": "021e0ebada27a163d5dc58e013c90c74e2718870c51a62933485c55a732f2709",
+      "ink_bbox_bp": [
+        2.682,
+        5.292,
+        240.227993,
+        312.42599
+      ],
+      "placed_size_tex_pt": [
+        246.0,
+        316.92337
+      ]
+    },
+    {
+      "figure": 2,
+      "file": "figures/fig2.pdf",
+      "include_options": "width=\\columnwidth",
+      "columns": 1,
+      "source_cropbox_bp": [
+        244.8,
+        260.64
+      ],
+      "aspect": 0.9392265193370166,
+      "equivalent": 179.70588235294116,
+      "nominal_font_sizes_pt": [
+        4.97,
+        5.88,
+        6.16,
+        7.1,
+        7.6,
+        8.4,
+        8.8
+      ],
+      "sha256": "a3424065d4323fc72e35ee22ff1c7a5faf4468e23047924200569418a6ea6da6",
+      "ink_bbox_bp": [
+        3.924,
+        3.924,
+        240.029993,
+        252.305992
+      ],
+      "placed_size_tex_pt": [
+        246.0,
+        261.93211
+      ]
+    },
+    {
+      "figure": 3,
+      "file": "figures/fig3.pdf",
+      "include_options": "width=\\columnwidth",
+      "columns": 1,
+      "source_cropbox_bp": [
+        244.8,
+        183.6
+      ],
+      "aspect": 1.3333333333333335,
+      "equivalent": 132.5,
+      "nominal_font_sizes_pt": [
+        7.1,
+        7.8,
+        8.0,
+        8.3,
+        8.4,
+        8.8
+      ],
+      "sha256": "96dc84adaa8a50d9737daabde8d93915d360b79f44ba76463700d3107a0c2b27",
+      "ink_bbox_bp": [
+        2.97,
+        4.14,
+        242.330055,
+        180.593994
+      ],
+      "placed_size_tex_pt": [
+        246.0,
+        184.5102
+      ]
+    }
+  ],
+  "figure_equivalent": 525.4411764705883,
+  "table_equivalent": 0,
+  "estimated_total": 2810.4411764705883,
+  "prl_limit": 3750,
+  "headroom": 939.5588235294117,
+  "pdfs": {
+    "main": {
+      "file": "main.pdf",
+      "pages": 4,
+      "sha256": "35f1b2ad92fba2047f78e73040e8e8430ffb4ff29f353891c5aa15cfabe34295",
+      "page_details": [
+        {
+          "page": 1,
+          "size_bp": [
+            612.0,
+            792.0
+          ],
+          "links": 13,
+          "figure_files": [],
+          "invalid_internal_links": 0,
+          "figure_captions": [],
+          "question_mark_references": 0
+        },
+        {
+          "page": 2,
+          "size_bp": [
+            612.0,
+            792.0
+          ],
+          "links": 8,
+          "figure_files": [
+            "./figures/fig1.pdf",
+            "./figures/fig2.pdf"
+          ],
+          "invalid_internal_links": 0,
+          "figure_captions": [
+            "1",
+            "2"
+          ],
+          "question_mark_references": 0
+        },
+        {
+          "page": 3,
+          "size_bp": [
+            612.0,
+            792.0
+          ],
+          "links": 14,
+          "figure_files": [
+            "./figures/fig3.pdf"
+          ],
+          "invalid_internal_links": 0,
+          "figure_captions": [
+            "3"
+          ],
+          "question_mark_references": 0
+        },
+        {
+          "page": 4,
+          "size_bp": [
+            612.0,
+            792.0
+          ],
+          "links": 38,
+          "figure_files": [],
+          "invalid_internal_links": 0,
+          "figure_captions": [],
+          "question_mark_references": 0
+        }
+      ]
+    },
+    "supplement": {
+      "file": "supplement.pdf",
+      "pages": 13,
+      "sha256": "e46b24ef15503c02b9aa8b331ef366bf2596c8b74fe7b2c8130995993737b9d8",
+      "page_details": [
+        {
+          "page": 1,
+          "size_bp": [
+            612.0,
+            792.0
+          ],
+          "links": 1,
+          "figure_files": [],
+          "invalid_internal_links": 0,
+          "figure_captions": [],
+          "question_mark_references": 0
+        },
+        {
+          "page": 2,
+          "size_bp": [
+            612.0,
+            792.0
+          ],
+          "links": 4,
+          "figure_files": [],
+          "invalid_internal_links": 0,
+          "figure_captions": [],
+          "question_mark_references": 0
+        },
+        {
+          "page": 3,
+          "size_bp": [
+            612.0,
+            792.0
+          ],
+          "links": 8,
+          "figure_files": [],
+          "invalid_internal_links": 0,
+          "figure_captions": [],
+          "question_mark_references": 0
+        },
+        {
+          "page": 4,
+          "size_bp": [
+            612.0,
+            792.0
+          ],
+          "links": 2,
+          "figure_files": [],
+          "invalid_internal_links": 0,
+          "figure_captions": [],
+          "question_mark_references": 0
+        },
+        {
+          "page": 5,
+          "size_bp": [
+            612.0,
+            792.0
+          ],
+          "links": 16,
+          "figure_files": [],
+          "invalid_internal_links": 0,
+          "figure_captions": [],
+          "question_mark_references": 0
+        },
+        {
+          "page": 6,
+          "size_bp": [
+            612.0,
+            792.0
+          ],
+          "links": 7,
+          "figure_files": [],
+          "invalid_internal_links": 0,
+          "figure_captions": [],
+          "question_mark_references": 0
+        },
+        {
+          "page": 7,
+          "size_bp": [
+            612.0,
+            792.0
+          ],
+          "links": 14,
+          "figure_files": [],
+          "invalid_internal_links": 0,
+          "figure_captions": [],
+          "question_mark_references": 0
+        },
+        {
+          "page": 8,
+          "size_bp": [
+            612.0,
+            792.0
+          ],
+          "links": 5,
+          "figure_files": [],
+          "invalid_internal_links": 0,
+          "figure_captions": [],
+          "question_mark_references": 0
+        },
+        {
+          "page": 9,
+          "size_bp": [
+            612.0,
+            792.0
+          ],
+          "links": 3,
+          "figure_files": [],
+          "invalid_internal_links": 0,
+          "figure_captions": [],
+          "question_mark_references": 0
+        },
+        {
+          "page": 10,
+          "size_bp": [
+            612.0,
+            792.0
+          ],
+          "links": 9,
+          "figure_files": [],
+          "invalid_internal_links": 0,
+          "figure_captions": [],
+          "question_mark_references": 0
+        },
+        {
+          "page": 11,
+          "size_bp": [
+            612.0,
+            792.0
+          ],
+          "links": 6,
+          "figure_files": [],
+          "invalid_internal_links": 0,
+          "figure_captions": [],
+          "question_mark_references": 0
+        },
+        {
+          "page": 12,
+          "size_bp": [
+            612.0,
+            792.0
+          ],
+          "links": 9,
+          "figure_files": [],
+          "invalid_internal_links": 0,
+          "figure_captions": [],
+          "question_mark_references": 0
+        },
+        {
+          "page": 13,
+          "size_bp": [
+            612.0,
+            792.0
+          ],
+          "links": 11,
+          "figure_files": [],
+          "invalid_internal_links": 0,
+          "figure_captions": [],
+          "question_mark_references": 0
+        }
+      ]
+    }
+  },
+  "reference_checks": {
+    "main": {
+      "citations": [
+        "AlbarelliEtAl2018",
+        "Biagi2021",
+        "Booth2022",
+        "CahillGlauber1969Distribution",
+        "Deleglise2008",
+        "FrankNicolaTilli2023",
+        "Gagatsos2026",
+        "Gerrits2010",
+        "Hudson1974",
+        "IvanSabapathySimon2011",
+        "Lee1991",
+        "Lieb1978",
+        "LiebSolovej2014",
+        "LutkenhausBarnett1995",
+        "MariEisert2012",
+        "Ourjoumtsev2007",
+        "Royer1977",
+        "SupplementalMaterial",
+        "TakagiZhuang2018",
+        "Tan2020",
+        "Tong2022",
+        "Zaw2026"
+      ],
+      "compiled_bibitems": [
+        "AlbarelliEtAl2018",
+        "Biagi2021",
+        "Booth2022",
+        "CahillGlauber1969Distribution",
+        "Deleglise2008",
+        "FrankNicolaTilli2023",
+        "Gagatsos2026",
+        "Gerrits2010",
+        "Hudson1974",
+        "IvanSabapathySimon2011",
+        "Lee1991",
+        "Lieb1978",
+        "LiebSolovej2014",
+        "LutkenhausBarnett1995",
+        "MariEisert2012",
+        "Ourjoumtsev2007",
+        "Royer1977",
+        "SupplementalMaterial",
+        "TakagiZhuang2018",
+        "Tan2020",
+        "Tong2022",
+        "Zaw2026"
+      ],
+      "missing_bib_keys": [],
+      "missing_bbl_items": [],
+      "missing_labels": [],
+      "duplicate_labels": []
+    },
+    "supplement": {
+      "citations": [
+        "AlbarelliEtAl2018",
+        "FrankNicolaTilli2023",
+        "Gerrits2010",
+        "TakagiZhuang2018"
+      ],
+      "compiled_bibitems": [
+        "AlbarelliEtAl2018",
+        "FrankNicolaTilli2023",
+        "Gerrits2010",
+        "TakagiZhuang2018"
+      ],
+      "missing_bib_keys": [],
+      "missing_bbl_items": [],
+      "missing_labels": [],
+      "duplicate_labels": []
+    }
+  },
+  "compiler_messages": {
+    "main.log": [
+      {
+        "line": 255,
+        "text": "Package nameref Warning: The definition of \\label has changed!"
+      },
+      {
+        "line": 434,
+        "text": "Underfull \\hbox (badness 2050) in paragraph at lines 103--104"
+      },
+      {
+        "line": 440,
+        "text": "Underfull \\hbox (badness 1292) in paragraph at lines 68--76"
+      },
+      {
+        "line": 445,
+        "text": "Underfull \\hbox (badness 1077) in paragraph at lines 93--100"
+      },
+      {
+        "line": 450,
+        "text": "Underfull \\hbox (badness 3579) in paragraph at lines 105--110"
+      },
+      {
+        "line": 455,
+        "text": "Underfull \\hbox (badness 2293) in paragraph at lines 253--262"
+      }
+    ],
+    "main.blg": [
+      {
+        "line": 21,
+        "text": "Warning--jnrlst (dependency: not reversed) set 1"
+      },
+      {
+        "line": 32,
+        "text": "Warning--empty year in SupplementalMaterial"
+      }
+    ],
+    "supplement.log": [
+      {
+        "line": 250,
+        "text": "Package nameref Warning: The definition of \\label has changed!"
+      }
+    ],
+    "supplement.blg": [
+      {
+        "line": 21,
+        "text": "Warning--jnrlst (dependency: not reversed) set 1"
+      }
+    ]
+  }
+}

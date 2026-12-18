@@ -1,0 +1,25 @@
+kernel 15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)
+Mellin derivative and lower endpoint  True
+angular beta integral  True
+Gaussian Fourier mode  True
+cross parity kernel  True
+parity positive parts  True
+Jacobian scale  True
+leading ring symbol  True
+radial boundary scale  True
+subharmonic comparison radial Laplacian  True
+coherent-deficit scalar envelope  True
+identical-packet cross-ratio gap  True
+multiscale budget  True
+radial Riesz kernel Laplacian  True
+Schwinger radial convolution  True
+coherent degeneration  True
+coherent endpoints  True
+digamma anchor  True
+monomial coherent degeneration s=3/2  0.53935260118837935666793520887060938853`15.
+sharp packet energy  True
+automorphism on circle  True
+Gaussian pair crossing condition  True
+sharp separated Gaussian R  0.68672506038881789725511165353259553134`15.
+scaled ratio coefficients K/d0  {0.54746235136394207233994460824592842725`15., 0.59873974708786516563471770297116838754`15., 0.68228882717755229666877712383846801421`15., 0.91639612597662659251341894752052625765`15.}
+budget gap, ratio upper bound  {0.0269313469460347762653845539495118821`15., 0.9832746008826557049206365053620510833`15.}

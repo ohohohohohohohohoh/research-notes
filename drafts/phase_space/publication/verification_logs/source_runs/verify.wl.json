@@ -1,0 +1,18 @@
+{
+  "script": "verify.wl",
+  "argv": [
+    "wolframscript.exe",
+    "-file",
+    "verify.wl"
+  ],
+  "timeout_seconds": 180.0,
+  "started_utc": "2026-12-02T11:25:24.035974+00:00",
+  "stdout": "verify.wl.stdout.txt",
+  "stderr": "verify.wl.stderr.txt",
+  "environment_overrides": {},
+  "status": "OK",
+  "exit_code": 0,
+  "cwd": "./.source-run",
+  "elapsed_seconds": 7.25,
+  "finished_utc": "2026-12-02T11:25:31.305665+00:00"
+}

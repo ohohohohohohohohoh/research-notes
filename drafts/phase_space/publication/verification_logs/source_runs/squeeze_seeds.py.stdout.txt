@@ -1,0 +1,3 @@
+degree 3 coarse best 0.7495325207710266
+degree 5 coarse best 0.7504245042800903
+degree 7 coarse best 0.7497385144233704

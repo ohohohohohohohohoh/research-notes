@@ -1,0 +1,200 @@
+[
+  {
+    "id": "T101",
+    "title": "Quantitative Wehrl stability and centering",
+    "status": "CHECKED",
+    "statement": "Every fixed M >= 1 and f in F^1_M has sqrt(m(f)) <= A(f) and D(f) >= kappa_M (m(f)-T(f)), T(f)=max_a |<K_a,f>|^2. For f != 0, equality D=0 holds exactly for coherent multiples. At A(f)=1 with D0=D(f)>0, T>=1-(1+1/kappa_M)D0; centering at any maximum and dividing by the new constant coefficient yields 1+h with h(0)=grad_C h(0)=0, d=D0/T and m(h)<=d/kappa_M.",
+    "source": "single 21–28, 48–57; multi 24–36, 63–84",
+    "verification": "Frank–Nicola–Tilli Thm. 3 and Rem. 12; A28",
+    "novelty": "Published stability specialized to this normalization; centering is a direct consequence.",
+    "scope": "Common scope: dimensionless Bargmann coordinates, hbar=1, pure states, fixed M, F^1_M entire with A=int |f| dgamma_M, dgamma_M=(2 pi)^(-M)exp(-|z|^2/2)dV, m=int |f|^2 exp(-|z|^2)pi^(-M)dV, D=A^2-m, N=||W||_1-m, R=N/D for D>0. A=1 denotes projective normalization. With m=1 the scale-free defect is D/A^2. No photon cutoff; S denotes spatial localization, L denotes displacement or tail radius according to context.",
+    "audit_note": "publication/audit_parts/coherent.md#t101"
+  },
+  {
+    "id": "T102",
+    "title": "Centered amplitude control and compact directions",
+    "status": "CHECKED",
+    "statement": "For centered 1+h and d=D(1+h)>0, set x=A(1+h)-1 and H=int(sqrt(1+|h|^2)-1) dgamma_M. Then 2x+x^2=d+m(h), H<=2 sqrt(2)x=O_M(d), int min(|h|^2,|h|) <=(1+sqrt(2))H and (int_E|h|)^2<=H(H+2 gamma_M(E)). For L>=0, A_L(h)<=C_M sqrt(d)(sqrt(d)+exp(-L^2/8)), improved to exp(-L^2/4) at M=1; m(h;|z|>L)<=2^M sqrt(m(h)) A_L(h). For d_j->0 the normalized h_j/sqrt(d_j) are relatively compact in F^1_M and all limits g lie in L^2(gamma_M), with no total degrees 0 or 1.",
+    "source": "single 59–72, 199–205; multi 86–103, 338–344",
+    "verification": "T101; A24–A26",
+    "novelty": "Auxiliary estimates in local notes.",
+    "scope": "Common scope: dimensionless Bargmann coordinates, hbar=1, pure states, fixed M, F^1_M entire with A=int |f| dgamma_M, dgamma_M=(2 pi)^(-M)exp(-|z|^2/2)dV, m=int |f|^2 exp(-|z|^2)pi^(-M)dV, D=A^2-m, N=||W||_1-m, R=N/D for D>0. A=1 denotes projective normalization. With m=1 the scale-free defect is D/A^2. No photon cutoff; S denotes spatial localization, L denotes displacement or tail radius according to context.",
+    "audit_note": "publication/audit_parts/coherent.md#t102"
+  },
+  {
+    "id": "T103",
+    "title": "Parity, Wigner tails and linearization",
+    "status": "CHECKED",
+    "statement": "For h,f,g in F^1_M, W_{1+h}=rho_M(1+2 Re h)+W_h, |W_h|<=(2 pi)^(-M)m(h), ||W(f,g)||_1<=2^M A(f)A(g), and int_{|z|>L}|W_h|<=2^(M+1)A(h)A_{L/2}(h). For centered small d and S^2=log(1/d)/8, N(1+h)=2 int(-1-2 Re h)_+ dgamma_M + O_M(d(sqrt(d)+d^(1/256))); exponent 1/128 is valid at M=1. For fixed S first and d_j->0, the error divided by d_j is bounded by C_M e^(-S^2/32) in the limsup; sending S->infinity gives o(d_j).",
+    "source": "single 72, 75–79, 205–209; multi 105–119, 256–266",
+    "verification": "T101, T102; A26–A27",
+    "novelty": "Parity/resolution identities are standard and the single-mode unrestricted bound is in Gagatsos Prop. 2. The localized remainder is from the notes.",
+    "scope": "Common scope: dimensionless Bargmann coordinates, hbar=1, pure states, fixed M, F^1_M entire with A=int |f| dgamma_M, dgamma_M=(2 pi)^(-M)exp(-|z|^2/2)dV, m=int |f|^2 exp(-|z|^2)pi^(-M)dV, D=A^2-m, N=||W||_1-m, R=N/D for D>0. A=1 denotes projective normalization. With m=1 the scale-free defect is D/A^2. No photon cutoff; S denotes spatial localization, L denotes displacement or tail radius according to context.",
+    "audit_note": "publication/audit_parts/coherent.md#t103"
+  },
+  {
+    "id": "T104",
+    "title": "Single-mode Jensen kernel and fast radial comparison",
+    "status": "CHECKED",
+    "statement": "For r>0, K(r)=(2 pi)^(-1) int_r^infty exp(-s^2/2) ds/s has Delta K=rho_1-delta_0, and int K Delta V=int V dgamma_1-V(0) for polynomial-growth subharmonic V. At r>=2, K<=rho_1/r^2 and |Delta log K|<=22. For k=K sigma(r/S)^2 and S>=2 with quintic sigma, -k Delta log k<=33 rho_1 1_{r>S}/S^2 on k>0.",
+    "source": "single 81–85, 112–134",
+    "verification": "A05–A07, A14–A18; Jensen distribution, analytic L-derivative bounds",
+    "novelty": "Jensen kernel standard; localized curvature arithmetic in source.",
+    "scope": "Common scope: dimensionless Bargmann coordinates, hbar=1, pure states, fixed M, F^1_M entire with A=int |f| dgamma_M, dgamma_M=(2 pi)^(-M)exp(-|z|^2/2)dV, m=int |f|^2 exp(-|z|^2)pi^(-M)dV, D=A^2-m, N=||W||_1-m, R=N/D for D>0. A=1 denotes projective normalization. With m=1 the scale-free defect is D/A^2. No photon cutoff; S denotes spatial localization, L denotes displacement or tail radius according to context.",
+    "audit_note": "publication/audit_parts/coherent.md#t104"
+  },
+  {
+    "id": "T105",
+    "title": "Value plane coarea and circle identity",
+    "status": "CHECKED",
+    "statement": "For complex polynomial p with p(0)=0, define ell_b(w)=(Re(conj(b)w)/|b|-|b|)_+, J_lambda(b)=int lambda Delta(ell_b composed with p), b0=-1/2, b_theta=-(1+exp(2i theta))/2. For lambda=k or the Jensen potential G, int_0^pi J_lambda(b_theta)dtheta=int lambda |p'|^2/|1+p|; 4J_G(b0)=2 int(-1-2Re p)_+ q. For b!=0 and nonconstant p, J_k(b)=int |b| sum_{B_t(z)=b} k(z) dt, B_t=p/(1+it), with inverse multiplicity. Constant zero contributes zero.",
+    "source": "single 87–109, 136–148; multi 177–212",
+    "verification": "T104 or T109; A22–A25, A38; distributional chain rule and analytic area formula",
+    "novelty": "Auxiliary circle geometry and coarea method in notes.",
+    "scope": "Common scope: dimensionless Bargmann coordinates, hbar=1, pure states, fixed M, F^1_M entire with A=int |f| dgamma_M, dgamma_M=(2 pi)^(-M)exp(-|z|^2/2)dV, m=int |f|^2 exp(-|z|^2)pi^(-M)dV, D=A^2-m, N=||W||_1-m, R=N/D for D>0. A=1 denotes projective normalization. With m=1 the scale-free defect is D/A^2. No photon cutoff; S denotes spatial localization, L denotes displacement or tail radius according to context.",
+    "audit_note": "publication/audit_parts/coherent.md#t105"
+  },
+  {
+    "id": "T106",
+    "title": "Uniform value-plane Green estimate",
+    "status": "CHECKED",
+    "statement": "For the polynomial and cutoff of T105 with -k Delta log k<=Q on k>0, Delta J_k>=-int (B_t)_*(|B_t|Q d^2 z) dt away from b=0. Circle comparison J_k(b0)<= (1/pi) int_0^pi J_k(b_theta)dtheta +(1/(2 pi))int Q I(p), where I(w)=|w| int log^+(|1+it|/|1+it+2w|) dt/|1+it| <=45 min(|w|^2,|w|). This yields the source prefactors 237 rho_1/S^2 and 373 q_M/S^2. First shrink inner Green-test radius epsilon to zero at fixed a<1/2, then let a increase to 1/2.",
+    "source": "single 112–171; multi 195–230",
+    "verification": "T104, T105, T109; A18–A23; regularized kernel, coarea, uniform scalar splitting",
+    "novelty": "Core technical lemma in local notes, priority provisional.",
+    "scope": "Common scope: dimensionless Bargmann coordinates, hbar=1, pure states, fixed M, F^1_M entire with A=int |f| dgamma_M, dgamma_M=(2 pi)^(-M)exp(-|z|^2/2)dV, m=int |f|^2 exp(-|z|^2)pi^(-M)dV, D=A^2-m, N=||W||_1-m, R=N/D for D>0. A=1 denotes projective normalization. With m=1 the scale-free defect is D/A^2. No photon cutoff; S denotes spatial localization, L denotes displacement or tail radius according to context.",
+    "audit_note": "publication/audit_parts/coherent.md#t106"
+  },
+  {
+    "id": "T107",
+    "title": "Finite-radius energy absorbs the Fock diagonal",
+    "status": "CHECKED",
+    "statement": "For h in F^1_M with zero total degrees 0 and 1 and S>0, E_S(h)=int_directions int_{|zeta|<=S} G_M |p'_omega|^2 >= (1/4) int_{|z|<=S}|h|^2 dgamma_M = sum_{n>=2}2^(n-2) m(H_n;|z|<=S/sqrt(2)) >= m(h;|z|<=S/sqrt(2)). At S=infinity, E_infty=(1/4) int|h|^2 dgamma_M in extended values. In M=1, E_S=int_{|z|<=S}K|h'|^2.",
+    "source": "single 188–193, 211–216; multi 234–254, 358",
+    "verification": "T104, T109; A08–A11; Jensen and homogeneous orthogonality",
+    "novelty": "Auxiliary interior moment estimate.",
+    "scope": "Common scope: dimensionless Bargmann coordinates, hbar=1, pure states, fixed M, F^1_M entire with A=int |f| dgamma_M, dgamma_M=(2 pi)^(-M)exp(-|z|^2/2)dV, m=int |f|^2 exp(-|z|^2)pi^(-M)dV, D=A^2-m, N=||W||_1-m, R=N/D for D>0. A=1 denotes projective normalization. With m=1 the scale-free defect is D/A^2. No photon cutoff; S denotes spatial localization, L denotes displacement or tail radius according to context.",
+    "audit_note": "publication/audit_parts/coherent.md#t107"
+  },
+  {
+    "id": "T108",
+    "title": "Uniform single-mode coherent boundary",
+    "status": "CHECKED",
+    "statement": "For B_1(delta)=sup{R(f): f in F^1_1, A(f)=1, 0<D(f)<=delta} there exist C<infty and delta_1>0 such that 2/pi<=B_1(delta)<=2/pi+C/log(1/delta) for 0<delta<delta_1. In particular lim_{delta downward 0} B_1(delta)=2/pi. Centered 1+h satisfies the stronger R(1+h)<= (2/pi)(1-m(h)/d)+C(1/log(1/d)+d^(1/128)) for d>0 small.",
+    "source": "single 30–39, 43–45, 176–194, 199–223",
+    "verification": "T101–T107, T112; A27; center-dependent Fejer approximation and moving radius",
+    "novelty": "Candidate new uniform sharp local upper bound and rate. The two-beam example mechanism has prior art.",
+    "scope": "Common scope: dimensionless Bargmann coordinates, hbar=1, pure states, fixed M, F^1_M entire with A=int |f| dgamma_M, dgamma_M=(2 pi)^(-M)exp(-|z|^2/2)dV, m=int |f|^2 exp(-|z|^2)pi^(-M)dV, D=A^2-m, N=||W||_1-m, R=N/D for D>0. A=1 denotes projective normalization. With m=1 the scale-free defect is D/A^2. No photon cutoff; S denotes spatial localization, L denotes displacement or tail radius according to context.",
+    "audit_note": "publication/audit_parts/coherent.md#t108"
+  },
+  {
+    "id": "T109",
+    "title": "Gamma-weighted complex slicing and exterior Jensen potential",
+    "status": "CHECKED",
+    "statement": "For integer M>=1 and uniform unit direction omega, gamma_M integrates F by first integrating F(zeta omega) against q_M(zeta)=e^(-u)u^(M-1)/(2 pi Gamma(M)), u=|zeta|^2/2, and then omega. The slice potential G_M(r)=(1/(4 pi)) int_{r^2/2}^infty T_M(y)dy/y, T_M(y)=e^(-y) sum_{j=0}^{M-1}y^j/j!, has Delta G_M=q_M-delta_0. For S>=max(2,2 sqrt(M-1)) and r>=S, G_M<=4q_M/r^2 and Delta log G_M>=-5/2; k=G_M sigma(r/S)^2 has -k Delta log k<=52 q_M 1_{r>S}/S^2 on k>0.",
+    "source": "multi 122–174",
+    "verification": "A01–A06, A12–A18; exact Gamma radial law, logarithm-of-sum curvature identity",
+    "novelty": "Standard radial law and Jensen identity; curvature control specific to proof.",
+    "scope": "Common scope: dimensionless Bargmann coordinates, hbar=1, pure states, fixed M, F^1_M entire with A=int |f| dgamma_M, dgamma_M=(2 pi)^(-M)exp(-|z|^2/2)dV, m=int |f|^2 exp(-|z|^2)pi^(-M)dV, D=A^2-m, N=||W||_1-m, R=N/D for D>0. A=1 denotes projective normalization. With m=1 the scale-free defect is D/A^2. No photon cutoff; S denotes spatial localization, L denotes displacement or tail radius according to context.",
+    "audit_note": "publication/audit_parts/coherent.md#t109"
+  },
+  {
+    "id": "T110",
+    "title": "Uniform multimode circle lemma",
+    "status": "CHECKED",
+    "statement": "For any fixed integer M>=1, S>=max(2,2 sqrt(M-1)), polynomial slice p(0)=0, and cutoff k of T109, J_k(b0)<=pi^(-1)int_0^pi J_k(b_theta)dtheta + 373/S^2 int_{|zeta|>S} min(|p|^2,|p|) q_M d^2zeta. The coefficient is degree- and dimension-independent once S meets the threshold.",
+    "source": "multi 195–230",
+    "verification": "T105, T106, T109; A18–A23",
+    "novelty": "Auxiliary local circle lemma, extending the source's single-mode approach.",
+    "scope": "Common scope: dimensionless Bargmann coordinates, hbar=1, pure states, fixed M, F^1_M entire with A=int |f| dgamma_M, dgamma_M=(2 pi)^(-M)exp(-|z|^2/2)dV, m=int |f|^2 exp(-|z|^2)pi^(-M)dV, D=A^2-m, N=||W||_1-m, R=N/D for D>0. A=1 denotes projective normalization. With m=1 the scale-free defect is D/A^2. No photon cutoff; S denotes spatial localization, L denotes displacement or tail radius according to context.",
+    "audit_note": "publication/audit_parts/coherent.md#t110"
+  },
+  {
+    "id": "T111",
+    "title": "Quantitative upper bound at fixed M",
+    "status": "CHECKED",
+    "statement": "For centered 1+h in F^1_M, d=D(1+h)>0 sufficiently small depending on M, R(1+h)<= (2/pi)(1-m(h)/d)+C_M(1/log(1/d)+d^(1/256)). Consequently A=1 and 0<D<=delta imply R<=2/pi+C_M/log(1/delta) for delta>0 small depending on M.",
+    "source": "multi 256–288",
+    "verification": "T101–T103, T105, T107, T109–T110; A27; moving radius and Fejer limit with d fixed",
+    "novelty": "Candidate novel full-space bound at each fixed M.",
+    "scope": "Common scope: dimensionless Bargmann coordinates, hbar=1, pure states, fixed M, F^1_M entire with A=int |f| dgamma_M, dgamma_M=(2 pi)^(-M)exp(-|z|^2/2)dV, m=int |f|^2 exp(-|z|^2)pi^(-M)dV, D=A^2-m, N=||W||_1-m, R=N/D for D>0. A=1 denotes projective normalization. With m=1 the scale-free defect is D/A^2. No photon cutoff; S denotes spatial localization, L denotes displacement or tail radius according to context.",
+    "audit_note": "publication/audit_parts/coherent.md#t111"
+  },
+  {
+    "id": "T112",
+    "title": "Sharp displaced coherent-beam families",
+    "status": "CHECKED",
+    "statement": "For fixed M>=1 set a_0=0, a_j=L e_j, f=K_{a_0}+t sum_{j=1}^M K_{a_j}, t,L>0. For fixed t and L->infinity, A->1+Mt, m->1+Mt^2, ||W||_1->1+Mt^2+(4/pi)P_M(t), D->2P_M(t), P_M(t)=Mt+binom(M,2)t^2, and R->2/pi. The positive normalized defect tends to 2P_M(t)/(1+Mt)^2. Then t->0 with a diagonal choice L(t) gives a sharp sequence and implies B_M(delta)>=2/pi for every delta>0.",
+    "source": "single 43; multi 291–323",
+    "verification": "A29, A32–A34; exact coherent matrix element, separated Gaussian tails and absolute cosine Fourier mean",
+    "novelty": "Gagatsos §VI uses a two-beam family and leading interference mechanism. The explicit M+1 family and summed pair limit are local evidence; priority qualified.",
+    "scope": "Common scope: dimensionless Bargmann coordinates, hbar=1, pure states, fixed M, F^1_M entire with A=int |f| dgamma_M, dgamma_M=(2 pi)^(-M)exp(-|z|^2/2)dV, m=int |f|^2 exp(-|z|^2)pi^(-M)dV, D=A^2-m, N=||W||_1-m, R=N/D for D>0. A=1 denotes projective normalization. With m=1 the scale-free defect is D/A^2. No photon cutoff; S denotes spatial localization, L denotes displacement or tail radius according to context.",
+    "audit_note": "publication/audit_parts/coherent.md#t112"
+  },
+  {
+    "id": "T113",
+    "title": "Entanglement and passive mode-support of sharp examples",
+    "status": "CHECKED",
+    "statement": "For every fixed M>=2 and every t,L>0, the state f of T112 has Schmidt rank exactly two across every nontrivial bipartition of the specified modes. Under any passive unitary mode rotation it cannot factor as a state in fewer than M modes times vacuum in the remaining modes.",
+    "source": "multi 325–330",
+    "verification": "T112; two local vacuum/nonvacuum pairs are linearly independent; all constant complex directional derivatives are nonzero as functions",
+    "novelty": "Novelty provisional. Example is relative to the specified modal basis for Schmidt rank.",
+    "scope": "Common scope: dimensionless Bargmann coordinates, hbar=1, pure states, fixed M, F^1_M entire with A=int |f| dgamma_M, dgamma_M=(2 pi)^(-M)exp(-|z|^2/2)dV, m=int |f|^2 exp(-|z|^2)pi^(-M)dV, D=A^2-m, N=||W||_1-m, R=N/D for D>0. A=1 denotes projective normalization. With m=1 the scale-free defect is D/A^2. No photon cutoff; S denotes spatial localization, L denotes displacement or tail radius according to context.",
+    "audit_note": "publication/audit_parts/coherent.md#t113"
+  },
+  {
+    "id": "T114",
+    "title": "All pure states: fixed-M sharp boundary theorem",
+    "status": "CHECKED",
+    "statement": "For every fixed integer M>=1 and all pure Bargmann states in F^1_M normalized by A=1, the supremum over 0<D<=delta satisfies 2/pi<=B_M(delta)<=2/pi+C_M/log(1/delta) for 0<delta<delta_M. Thus its limit as delta decreases to zero is 2/pi. No photon cutoff, arbitrary pure entanglement, M held fixed.",
+    "source": "multi 23–55, 284–288, 291–335",
+    "verification": "T111 + T112; A01–A35 for symbolic substeps",
+    "novelty": "Candidate new relative to Gagatsos global single-mode framing and FNT stability input. No unqualified priority claim.",
+    "scope": "Common scope: dimensionless Bargmann coordinates, hbar=1, pure states, fixed M, F^1_M entire with A=int |f| dgamma_M, dgamma_M=(2 pi)^(-M)exp(-|z|^2/2)dV, m=int |f|^2 exp(-|z|^2)pi^(-M)dV, D=A^2-m, N=||W||_1-m, R=N/D for D>0. A=1 denotes projective normalization. With m=1 the scale-free defect is D/A^2. No photon cutoff; S denotes spatial localization, L denotes displacement or tail radius according to context.",
+    "audit_note": "publication/audit_parts/coherent.md#t114"
+  },
+  {
+    "id": "T115",
+    "title": "Tangential obstruction and vanishing extremizing direction",
+    "status": "CHECKED",
+    "statement": "At fixed M, let centered 1+h_j have d_j=D(1+h_j)>0 tending to zero. Along a subsequence on which g_j=h_j/sqrt(d_j) tends strongly to g in F^1_M, limsup R<= (2/pi)(1+m(g)-(1/2)int |g|^2 dgamma_M)<=(2/pi)(1-m(g)). First j goes to infinity at fixed S, then S goes to infinity. If R tends to 2/pi along the original sequence, every limit is zero and g_j->0 strongly in F^1_M.",
+    "source": "single 176–194; multi 338–361",
+    "verification": "T102, T103, T105–T107, T109–T110; A08–A11; compactness, Fatou and ordered limits",
+    "novelty": "Candidate new equality-sequence obstruction.",
+    "scope": "Common scope: dimensionless Bargmann coordinates, hbar=1, pure states, fixed M, F^1_M entire with A=int |f| dgamma_M, dgamma_M=(2 pi)^(-M)exp(-|z|^2/2)dV, m=int |f|^2 exp(-|z|^2)pi^(-M)dV, D=A^2-m, N=||W||_1-m, R=N/D for D>0. A=1 denotes projective normalization. With m=1 the scale-free defect is D/A^2. No photon cutoff; S denotes spatial localization, L denotes displacement or tail radius according to context.",
+    "audit_note": "publication/audit_parts/coherent.md#t115"
+  },
+  {
+    "id": "T116",
+    "title": "Single-photon gap and exclusion of coherent escape in maximization",
+    "status": "CHECKED",
+    "statement": "The normalized single photon tensor vacuum has R_1=(4 exp(-1/2)-2)/(pi/2-1)>2/pi at every fixed M. For any 2/pi<c<R_1, there exists delta_c(M)>0 with R<=c throughout A=1, 0<D<=delta_c(M). Every global maximizing sequence in F^1_M with A=1 has liminf D>0.",
+    "source": "single 35–37, 194–196; multi 57–60",
+    "verification": "T108 or T114; A30–A31, A35–A36 and vacuum tensor factorization",
+    "novelty": "One-photon integrals standard; exclusion is a corollary of the new boundary estimate.",
+    "scope": "Common scope: dimensionless Bargmann coordinates, hbar=1, pure states, fixed M, F^1_M entire with A=int |f| dgamma_M, dgamma_M=(2 pi)^(-M)exp(-|z|^2/2)dV, m=int |f|^2 exp(-|z|^2)pi^(-M)dV, D=A^2-m, N=||W||_1-m, R=N/D for D>0. A=1 denotes projective normalization. With m=1 the scale-free defect is D/A^2. No photon cutoff; S denotes spatial localization, L denotes displacement or tail radius according to context.",
+    "audit_note": "publication/audit_parts/coherent.md#t116"
+  },
+  {
+    "id": "T117",
+    "title": "Exact scalar numerical enclosures and a Green singular value",
+    "status": "CHECKED",
+    "statement": "0.63661977<2/pi<0.63661978, 0.74654<R_1<0.74655, R_1-2/pi>0.1099, 33*45/(2 pi)<237 and 52*45/(2 pi)<373. The scalar integral I(-1/2) equals pi^2/8.",
+    "source": "single 230–235; multi 226–230",
+    "verification": "T106, T116; A20, A35–A37; alternating rational bounds and analytic t=sinh v substitution",
+    "novelty": "Technical checks. The exact singular integral is separate from the proof of a uniform estimate.",
+    "scope": "Common scope: dimensionless Bargmann coordinates, hbar=1, pure states, fixed M, F^1_M entire with A=int |f| dgamma_M, dgamma_M=(2 pi)^(-M)exp(-|z|^2/2)dV, m=int |f|^2 exp(-|z|^2)pi^(-M)dV, D=A^2-m, N=||W||_1-m, R=N/D for D>0. A=1 denotes projective normalization. With m=1 the scale-free defect is D/A^2. No photon cutoff; S denotes spatial localization, L denotes displacement or tail radius according to context.",
+    "audit_note": "publication/audit_parts/coherent.md#t117"
+  },
+  {
+    "id": "T118",
+    "title": "Floating critical-value diagnostic",
+    "status": "NUMERIC_ONLY",
+    "statement": "For h(z)=-8 z^2(z-1)^2 the source reports one-mode J_K(-1/2) from two quadratures as 25.218471003 and 25.218471002, with discrepancy about 4.9e-10. The tested value -1/2 is a critical value at z=1/2.",
+    "source": "single 237; coherent_uniform_check.py 34–69",
+    "verification": "A38 confirms the algebraic critical point; source Python/SciPy quadratures rerun, independent analytic justification in T105",
+    "novelty": "One finite floating-point consistency test.",
+    "scope": "Common scope: dimensionless Bargmann coordinates, hbar=1, pure states, fixed M, F^1_M entire with A=int |f| dgamma_M, dgamma_M=(2 pi)^(-M)exp(-|z|^2/2)dV, m=int |f|^2 exp(-|z|^2)pi^(-M)dV, D=A^2-m, N=||W||_1-m, R=N/D for D>0. A=1 denotes projective normalization. With m=1 the scale-free defect is D/A^2. No photon cutoff; S denotes spatial localization, L denotes displacement or tail radius according to context.",
+    "audit_note": "publication/audit_parts/coherent.md#t118"
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "script": "midpoint_quadratic.py",
+  "argv": [
+    "python.exe",
+    "-u",
+    "midpoint_quadratic.py"
+  ],
+  "timeout_seconds": 90.0,
+  "started_utc": "2026-12-02T11:25:26.392276+00:00",
+  "stdout": "midpoint_quadratic.py.stdout.txt",
+  "stderr": "midpoint_quadratic.py.stderr.txt",
+  "environment_overrides": {
+    "PYTHONOPTIMIZE": "0",
+    "PYTHONIOENCODING": "utf-8",
+    "OPENBLAS_NUM_THREADS": "2",
+    "OMP_NUM_THREADS": "2",
+    "MKL_NUM_THREADS": "2"
+  },
+  "status": "OK",
+  "exit_code": 0,
+  "cwd": "./.source-run",
+  "elapsed_seconds": 1.546,
+  "finished_utc": "2026-12-02T11:25:27.954724+00:00"
+}

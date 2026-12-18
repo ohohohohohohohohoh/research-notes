@@ -1,0 +1,25 @@
+{
+  "script": "escape_check.py",
+  "argv": [
+    "python.exe",
+    "-u",
+    "escape_check.py",
+    "--quadrature"
+  ],
+  "timeout_seconds": 120.0,
+  "started_utc": "2026-12-02T11:26:25.433185+00:00",
+  "stdout": "escape_check.quadrature.stdout.txt",
+  "stderr": "escape_check.quadrature.stderr.txt",
+  "environment_overrides": {
+    "PYTHONOPTIMIZE": "0",
+    "PYTHONIOENCODING": "utf-8",
+    "OPENBLAS_NUM_THREADS": "2",
+    "OMP_NUM_THREADS": "2",
+    "MKL_NUM_THREADS": "2"
+  },
+  "status": "OK",
+  "exit_code": 0,
+  "cwd": "./.source-run",
+  "elapsed_seconds": 31.906,
+  "finished_utc": "2026-12-02T11:26:57.355450+00:00"
+}

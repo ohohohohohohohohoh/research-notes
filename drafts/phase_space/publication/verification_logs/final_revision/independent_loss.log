@@ -1,0 +1,37 @@
+15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)
+PASS N01 displaced-parity vacuum pushed from alpha to z
+PASS N02 Fock versus phase-space radial Jacobians
+PASS N03 Gaussian detailed balance via exponent difference
+PASS N04 Gaussian characteristic semigroup variance
+PASS N05 interference density Radon Nikodym factor
+PASS N06 centered versus physically normalized defect
+PASS N07 output amplitude identity before first-order estimate
+PASS F01 lossy Fock Wigner polynomial, exact degrees zero through eight
+PASS F02 factor two at half loss, exact degrees zero through eight
+PASS F03 input vacuum leakage monotonic in real extension of photon number
+PASS F04 displaced parity geometric trace integral
+PASS F05 lossy qubit mixedness determinant
+PASS F06 lossy qubit disk and central negative value
+PASS O01 radial Laplacian gives scalar subharmonic bound
+PASS O02 pointwise negative part paid by Orlicz cost
+PASS O03 orthogonal-component rationalization bound
+PASS O04 small-disk shift bound for radial localization
+PASS O05 Gaussian evaluation cost exactly completes the square
+PASS O06 positivity domain for b(l), l strictly between zero and one
+PASS O07 explicit counterexample to unconditional positivity of b(l)
+PASS O08 disk interior and endpoint amplitude tail powers
+PASS O09 global bound balances defect at half-transmission
+PASS C01 lower-family exact L1 radial moment
+PASS C02 lower-family gamma mean and variance
+PASS C03 exact angular modulus factor
+PASS C04 Hilbert occupation from Gaussian and binomial coefficient
+PASS C05 sharp rate on explicit representative scaling
+PASS C06 logarithmic correction negligible on finite-lambda model scaling
+PASS C07 cutoff boundary pointwise profile on representative scaling
+PASS C08 intermediate monomial two-sided Laplace domination exponents
+PASS C09 positive-part primitive with proper Mellin convergence
+PASS C10 beta profile positive in the intermediate range
+PASS C11 intermediate profile endpoint limits from admissible side
+PASS C12 joint loss and cutoff Mellin boundary density prefactor
+PASS C13 moving cutoff Chebyshev bound at representative fixed slope
+35/35 exact checks passed.

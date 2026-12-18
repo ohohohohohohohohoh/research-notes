@@ -1,0 +1,56 @@
+15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)
+PASS live middle support 2
+PASS weakly increasing slopes 2
+PASS input triples 2
+PASS quotient ranks 2.1
+PASS every quotient basis 2.1
+PASS exact matched probabilities 2.1
+PASS quotient ranks 2.2
+PASS every quotient basis 2.2
+PASS exact matched probabilities 2.2
+PASS first five powers 2
+PASS one-copy labels are diagonal 2
+PASS double-copy labels are diagonal 2
+PASS two independent triangular choices 2
+PASS prime check
+n=1 tol=2 rank=10
+PASS contraction lower 2.1
+n=2 tol=2 rank=100
+PASS contraction lower 2.2
+PASS live middle support 4
+PASS weakly increasing slopes 4
+PASS input triples 4
+PASS quotient ranks 4.1
+PASS every quotient basis 4.1
+PASS exact matched probabilities 4.1
+PASS quotient ranks 4.2
+PASS every quotient basis 4.2
+PASS exact matched probabilities 4.2
+PASS quotient ranks 4.3
+PASS every quotient basis 4.3
+PASS exact matched probabilities 4.3
+PASS quotient ranks 4.4
+PASS every quotient basis 4.4
+PASS exact matched probabilities 4.4
+PASS first five powers 4
+PASS one-copy labels are diagonal 4
+PASS double-copy labels are diagonal 4
+PASS two independent triangular choices 4
+PASS prime check
+n=1 tol=4 rank=18
+PASS contraction lower 4.1
+n=2 tol=4 rank=336
+PASS contraction lower 4.2
+PASS four-block formula
+PASS convexity (one nonconstant summand)
+PASS derivative endpoints
+four-centimeter minimizer & capacity {0.81855546889115070227405583158042828811`15., 19.9480025285001013759382916186110500211`15.}
+PASS stationary point numeric
+PASS 32-fold subrank
+PASS rational parameter rigorous bound
+PASS two-centimeter all powers
+PASS pair strictly beats two individual codes
+PASS fixed order sum bins
+PASS subexponential number of bins
+PASS bounded entropy squeeze
+DONE 49 compatibility tensor checks

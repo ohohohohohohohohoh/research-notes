@@ -1,0 +1,29 @@
+15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)
+Laguerre fourth moment ... OK
+Fourth moment: 24 + 100*n + 170*n^2 + 140*n^3 + 70*n^4
+radial Husimi norm ... OK
+Cauchy weight integral ... OK
+scale minimum ... OK
+Husimi two-step recurrence ... OK
+Fock induction sign ... OK
+Fock bases 1 and 2 ... OK
+Rice mean equivalence ... OK
+Vandermonde moment ... OK
+squared Rice series, both parities ... OK
+lower bounds on all Rice coefficients ... OK
+Wallis recurrence differences: {(49 + 60*k + 24*k^2)/(4*(1 + 2*k)^2*(3 + 2*k)*(1 + 4*k + 8*k^2)*(13 + 20*k + 8*k^2)), (2 + 3*k)/(16*(1 + k)*(2 + k)*(1 + 2*k)^2*(3 + 2*k)^2)}
+Wallis limits ... OK
+negative disk coefficient integral ... OK
+disk series bound for j>=1 ... OK
+separate constant coefficient ... OK
+cat signed interference integral ... OK
+mean absolute fringe ... OK
+cat negativity linear term ... OK
+Shannon cat excess is sublinear ... OK
+heterodyne cross-packet overlap ... OK
+cosine-square lower bound integral ... OK
+Gaussian tail certificate ... OK
+exponential certificate ... OK
+log W lower exceeds 0.0098 ... OK
+Renyi excess upper below 0.0041 ... OK
+mean photon number below 0.0072 ... OK

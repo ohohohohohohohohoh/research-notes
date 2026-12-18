@@ -1,0 +1,210 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{xeCJK,amsmath,amssymb,xcolor}
+\usepackage[left=23mm,right=23mm,top=20mm,bottom=21mm]{geometry}
+\usepackage[colorlinks=true,urlcolor=ink]{hyperref}
+\setCJKmainfont[BoldFont=Microsoft YaHei Bold]{SimSun}
+\setCJKsansfont{Microsoft YaHei}
+\setCJKmonofont{SimSun}
+\definecolor{ink}{HTML}{20435A}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}\linespread{1.24}
+\setlength{\emergencystretch}{2em}
+\newcommand{\head}[1]{\par\smallskip{\Large\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}\newcommand{\LL}{\mathcal L}
+\newcommand{\D}{\mathcal D}\newcommand{\N}{\mathcal N}
+\newcommand{\B}{\mathcal B}\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\tr}{\operatorname{Tr}}\newcommand{\re}{\operatorname{Re}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\begin{document}
+{\LARGE\bfseries\color{ink}纯损耗下的 Wigner–Husimi 比值}\par
+{\large 输出相干边界的锐常数与半透射附近的全局不等式}\par
+研究笔记\quad 2026 年 12 月 2 日
+
+\head{1\quad 固定损耗使相干边界锐常数降为零}
+取单模、$\hbar=1$，相干振幅 $\alpha=(x+ip)/\sqrt2$ 无量纲。
+$\LL_\eta$ 为功率透射率 $\eta\in[0,1]$ 的分束器，另一输入端为真空，环境输出取偏迹。输入 $\rho$ 是任意迹一态，可纯可混。整篇在同一输出 $\sigma=\LL_\eta(\rho)$ 上计算两个量。令
+\[
+ \dd\mu(\alpha)=\dd^2\alpha/\pi,\qquad q_\sigma(\alpha)=\langle\alpha|\sigma|\alpha\rangle,
+ \qquad W_\sigma(\alpha)=2\tr(\sigma\Pi_\alpha),
+\]
+其中 $\Pi_\alpha$ 为位移宇称，两个密度均对 $\mu$ 积分为一。定义
+\[
+ \B(\sigma)=\left(\tfrac12\int\sqrt{q_\sigma}\dd\mu\right)^2,\quad
+ d=\D(\sigma)=\B(\sigma)-1,\quad \N(\sigma)=\int|W_\sigma|\dd\mu-1 .
+\]
+$\N$ 是 Wigner 负体积的两倍。只在 $0<d<\infty$ 时取商。对归一化纯态，这些量与原稿的定义一致；原稿取 $A=1$ 时的缺陷为 $d/(1+d)$，故两种相干邻域给出相同的边界极限。
+
+\textbf{定理 1。} 对每个固定 $0<\eta<1$，
+\[
+ \boxed{\displaystyle
+ \lim_{\delta\downarrow0}\ 
+ \sup_{\rho:\,0<\D(\LL_\eta\rho)\le\delta}
+       \frac{\N(\LL_\eta\rho)}{\D(\LL_\eta\rho)}=0 .}
+\]
+更具体地，若 $1/2<\eta<1$，则存在 $C_\eta,d_\eta>0$ 使
+\[
+ 0<d<d_\eta\ \Longrightarrow\
+ \N(\sigma)\le C_\eta d^{1+a_\eta},\qquad
+ a_\eta=\min\left\{\frac1{16},\frac{1-\eta}{2(1+\eta)}\right\}.
+ \tag{1}
+\]
+这是上界的可用指数。$\eta=1$ 时，原稿在纯态上的锐常数为 $2/\pi$。$\eta=0$ 时输出恒为真空，$\N=d=0$，商的定义域为空。
+
+\textbf{定理 2。} $\eta\le1/2$ 时所有输出 Wigner 函数非负。还有一个 $\eta_0>1/2$，使 $0\le\eta\le\eta_0$ 的\textbf{全部输出}都满足
+\[
+                   \int |W_\sigma|\dd\mu\ \le\ \B(\sigma),
+\]
+有限值下只有相干输出取等。第 4 页证明这个区间的存在，第 5 页给出任意接近相干态且仍有负区的例子。全局不等式的最大透射率和 (1) 的最优指数均待确定。
+
+\newpage
+\head{2\quad 用输出 Husimi 缺陷控制输入扰动}
+写 $T=\max_\alpha q_\sigma(\alpha)$。Frank、Nicola、Tilli 对混合态证明了 $1-T\le C d$。具体取 $\Phi(s)=-\sqrt{s}$，其积分缺口为 $2(\sqrt{1+d}-1)$；用该文定理 3 证明中的式 (36)，即得此处所需的线性界。选择最大点，把对应的输入位移至输出最大点为零。位移协变性给出输入位移是输出位移的 $1/\sqrt\eta$ 倍。
+
+在此坐标写 $p_n=\langle n|\rho|n\rangle$，$p=p_0$。$n$ 个光子全丢失的概率为 $(1-\eta)^n$，故
+\[
+ T=\sum_{n\ge0}(1-\eta)^n p_n,\qquad
+ \eta(1-p)\le 1-T\le Cd .
+ \tag{2}
+\]
+固定 $\eta>0$ 且 $d$ 充分小时，$p>0$。将输入纯化，辅助 Hilbert 空间记为 $K$。把纯化向量除以 $\sqrt p$ 后，其 $K$ 值 Bargmann 整函数写成 $e+h(z)$，其中 $\norm e=1$，$h(0)=0$。常数项与正光子数部分正交，故 $m(h)=(1-p)/p=O_\eta(d)$。这里 $m$ 是 Bargmann 平方范数，内积对第二变量线性。
+
+以 $v$ 为环境的 Bargmann 变量，输出的纯化函数为
+\[
+ F(z)(v)=e+H(z)(v),\qquad H(z)(v)=h(\sqrt\eta\,z+\sqrt{1-\eta}\,v).
+ \tag{3}
+\]
+取分束器环境相位使两项之间为正号。$H(z)$ 属于环境 Fock 空间与 $K$ 的张量积，记 $E_0$ 为该空间中的环境真空乘 $e$。令 $w(z)=\langle E_0,H(z)\rangle=\langle e,h(\sqrt\eta\,z)\rangle$。以下 $\dd\gamma(z)=e^{-|z|^2/2}\dd^2z/(2\pi)$。输出的 Husimi 振幅积分给出
+\[
+ X=\E_\gamma\norm{E_0+H}-1=\sqrt{(1+d)/p}-1=O_\eta(d).
+\]
+
+\textbf{振幅与尾部。} 置 $\psi(r)=\sqrt{1+r^2}-1$。原稿的标量估计给出
+$\E\psi(|w|)\le2\sqrt2\,(\E|1+w|-1)$：函数
+$|1+w|-\psi(|w|)/(2\sqrt2)$ 次调和，且这里 $w(0)=0$。
+写 $b^2=\norm H^2-|w|^2$。差 $\psi(\norm H)-\psi(|w|)$ 与
+$\norm{E_0+H}-|1+w|$ 有理化后的分子同为 $b^2$。由
+$\norm{E_0+H}\le\sqrt{2(1+\norm H^2)}$ 及对应的标量界，前一差至多为后一差的 $\sqrt2$ 倍。因此
+\[
+ J:=\E\psi(\norm H)\le2\sqrt2\,X=O_\eta(d).
+ \tag{4}
+\]
+对可测集 $U$ 写 $A_U=\int_U\norm H\dd\gamma$。恒等式 $r^2=\psi(r)(\psi(r)+2)$ 和 Cauchy--Schwarz 给出 $A_U^2\le J(J+2\gamma(U))$。特别地，若 $A=A_{\C}$、$A_L=A_{\{|z|>L\}}$，则
+\[
+ A\le C_\eta\sqrt d,\qquad
+ A_L\le C_\eta\sqrt d\,(\sqrt d+e^{-L^2/4}) .
+ \tag{5}
+\]
+这些估计只要求输出 $\B$ 有限，允许输入有无限 Fock 支撑。
+
+\newpage
+\head{3\quad 环境的点值估计压低远处的干涉}
+取 $z=2\bar\alpha$ 作 Wigner 积分变量。以下 $g_0(z)=e^{-|z|^2/2}/(2\pi)$、$W_H(z)$ 都是对 $\dd^2z$ 的密度，后者对应纯化扰动 $H$ 取偏迹后的正算符。由于 $\ket n\langle0|$ 在损耗下乘以 $\eta^{n/2}$，或直接对 (3) 极化，有精确分解
+\[
+       p^{-1} W_\sigma\,\dd\mu
+       =[1+2\re w(z)]\,\dd\gamma(z)+W_H(z)\dd^2z .
+ \tag{6}
+\]
+取任意 $0<l<1$。在 (3) 的 $H(lz)$ 中令
+$v=\sqrt{\eta/(1-\eta)}(1-l)z$，使输入函数的取值点回到 $\sqrt\eta z$。
+环境 Bargmann 点值泛函的范数为 $e^{|v|^2/2}$，故
+\[
+ |w(z)|\le e^{|v|^2/2}\norm{H(lz)},\qquad
+ \psi(|w(z)|)\le e^{|v|^2}\psi(\norm{H(lz)}).
+\]
+第二步用 $\psi(cr)\le c^2\psi(r)$，$c\ge1$。把点值代价吸收到高斯权内，并令 $u=lz$，得到对任意 $S>0$ 的界
+\[
+ \int_{|z|>S}\psi(|w|)\dd\gamma
+ \le l^{-2}e^{-b(l)S^2}J,\qquad
+ b(l)=\frac{1-l^2}{2}-\frac{\eta(1-l)^2}{1-\eta},
+ \quad b(l)>0 .
+ \tag{7}
+\]
+$b$ 的最大点是 $l=2\eta/(1+\eta)$，最大值 $b_\eta=(1-\eta)/(2(1+\eta))>0$。这是固定损耗产生的额外衰减。由于 $2(-1-2\re w)_+\le8\psi(|w|)$，(4)、(7) 给出盘外真空干涉负部的界 $C_\eta d\,e^{-b_\eta S^2}$。
+
+\textbf{对角项的尾部。} 设 $c(u)=e^{-|u|^2/2}H(\bar u)$ 为向量值相干振幅。位移宇称把端点 $u$ 反射到 $v=2\alpha-u$。插入相干态恒等分解，取内积绝对值并换元，有
+\[
+ \int_{|z|>S}|W_H(z)|\dd^2z
+ \le\tfrac12\iint_{|u+v|>S}\norm{c(u)}\,\norm{c(v)}\dd\mu(u)\dd\mu(v)
+ \le4 A A_{S/2}.
+ \tag{8}
+\]
+末步用了两个端点中至少一个模大于 $S/2$，以及 $\int\norm{c}\dd\mu=2A$。向量内积的不等式同时处理了全部环境、辅助空间分量。
+
+令 $S^2=\log(1/d)$。在盘内，Bargmann 点值界给出
+$|w|\le\sqrt{m(h)}e^{\eta S^2/2}=O_\eta(d^{(1-\eta)/2})$。位移宇称的算符范数为一，故 $|W_H|/g_0\le m(h)e^{S^2/2}=O_\eta(\sqrt d)$。因此 (6) 在整个盘内为正。盘外负部至多为干涉负部加 $|W_H|$。合并 (4)--(8)，恢复因子 $p\le1$ 后有
+\[
+ \N(\sigma)\le C_\eta d\big(d^{b_\eta}+\sqrt d+d^{1/16}\big).
+\]
+这给出 (1)。在 $\eta\le1/2$ 区间的结论由下一页的正性直接给出。
+
+\newpage
+\head{4\quad 从局部锐常数到全局不等式}
+令 $D(u)$ 为位移算符，$\hat n$ 为光子数算符。输入数态 $\ket n$ 的输出光子数服从二项分布，所以输出宇称的平均为 $(1-2\eta)^n$。相位协变性使原点的宇称核在数态基底中对角，位移协变性给出
+\[
+ W_{\LL_\eta\rho}(\alpha)=
+ 2\tr\!\left[\rho D(\alpha/\sqrt\eta)(1-2\eta)^{\hat n}
+                        D(\alpha/\sqrt\eta)^\dagger\right],\qquad \eta>0 .
+ \tag{9}
+\]
+当 $\eta=1/2$，核为真空投影，$W_{\LL_{1/2}\rho}(\alpha)=2q_\rho(\sqrt2\,\alpha)$。当 $0<\eta<1/2$，核的每个本征值均非负；$\eta=0$ 直接给出真空。在这些情形下 $\int|W|=1\le\B$，且定量 Wehrl 界保证有限值下只有相干态取等。
+
+对 $1/2<\eta<1$，在 (9) 中用核的绝对值作上界。由位移正交关系，每个归一化数态满足
+$\int D(u)\ket n\langle n|D(u)^\dagger\dd\mu(u)=I$（弱算符意义）。先对非负项积分，再求几何级数，得到与输入无关的绝对上界
+\[
+ \int|W_{\LL_\eta\rho}|\dd\mu\le
+ 2\eta\sum_{n=0}^\infty(2\eta-1)^n=\frac{\eta}{1-\eta},\qquad
+ \N(\LL_\eta\rho)\le B_\eta:=\frac{2\eta-1}{1-\eta}.
+ \tag{10}
+\]
+它同时说明固定损耗下，即使输入能量无上界，输出 Wigner 密度也绝对可积。
+
+令 $M_\eta$ 表示在所有 $0<d<\infty$ 的输出上 $\N/d$ 的上确界。固定参考透射率 $\eta_*=3/4$。若 $0<\eta\le\eta_*$，分解
+$\LL_\eta=\LL_{\eta_*}\LL_{\eta/\eta_*}$，所以每一个这样的输出都属于 $\LL_{\eta_*}$ 的输出集合。由于 (1) 允许混合输入，其常数在这个集合上统一可用。因 $a_{3/4}=1/16$，存在固定 $C_*,d_*>0$，对 $1/2<\eta\le3/4$ 有
+\[
+ \frac{\N}{d}\le C_*d^{1/16}\quad (0<d<d_*),\qquad
+ \frac{\N}{d}\le \frac{B_\eta}{d}\quad (d>0).
+\]
+令 $s=B_\eta^{16/17}$。当 $\eta$ 足够接近 $1/2$ 使 $s<d_*$ 时，
+$d\le s$ 用第一界，$d>s$ 用第二界，得到
+\[
+           M_\eta\le \max(1,C_*) B_\eta^{1/17}
+                 \ \xrightarrow[\eta\downarrow1/2]{}\ 0 .
+ \tag{11}
+\]
+故存在 $\eta_0>1/2$，使 $1/2<\eta\le\eta_0$ 上 $M_\eta<1$，从而 $d>0$ 时 $\N<d$。$d=0$ 时输出为相干态，$\N=0$；$\B=\infty$ 时 (10) 使不等式直接成立。以上结论针对整个输出集合，$\eta_0$ 的数值未由此证明确定。
+
+\newpage
+\head{5\quad 负区仍可存在，以及如何复核}
+固定 $1/2<\eta<1$，取归一化输入
+\[
+       \ket{\psi_\epsilon}=
+        (\ket0+\epsilon\ket1)/\sqrt{1+\epsilon^2},\qquad \epsilon>0.
+\]
+丢一个光子的分支给出真空权重 $(1-\eta)\epsilon^2/(1+\epsilon^2)$。另一个分支为未归一化向量
+$(\ket0+\epsilon\sqrt\eta\,\ket1)/\sqrt{1+\epsilon^2}$。在 $z=2\bar\alpha$ 坐标中，相对于真空测度的 Wigner 密度为
+\[
+  \frac{|1+\epsilon\sqrt\eta\, z|^2+\epsilon^2(1-2\eta)}{1+\epsilon^2}.
+\]
+所以其负区是开圆盘
+\[
+    \left|z+\frac{1}{\epsilon\sqrt\eta}\right|
+                       <\sqrt{\frac{2\eta-1}{\eta}} .
+\]
+当 $\epsilon\downarrow0$，半径保持不变，圆心逃向无穷远，盘上的真空高斯权趋零。输出 Husimi 振幅可由
+$\bigl(|1+\epsilon\sqrt\eta\,z|^2+(1-\eta)\epsilon^2\bigr)^{1/2}/\sqrt{1+\epsilon^2}$ 在 $\gamma$ 下积分得到；支配收敛给出 $d\to0$，且每个 $\epsilon>0$ 的输出都有负区，故 $d>0$。这同时表明 $1/2$ 是全体输入 Wigner 正性的准确阈值。对 $0<\eta\le1/2$，同一族仍给出任意小的正缺陷：当 $\epsilon>0$ 且 $\eta<1$，两条分支不共线，输出为混合态。
+
+\textbf{与输入分母的关系。} 同目录的 \texttt{loss\_cutoff.tex} 研究 $\N(\LL_\eta\rho)/\D(\rho)$，其联合极限使用输入缺陷约束。这里的 $d$ 可直接由损耗后异相探测得到。式 (2)--(8) 所需的全部小量都来自该输出；因此 (11) 也可用于损耗级联后的任意中间态。$\eta\uparrow1$ 时 (7) 的指数趋零，本文没有给出按输出缺陷约束的最优双参数交叉函数。
+
+\textbf{符号复核。} 在本目录运行
+\begin{center}\texttt{wolframscript -file loss\_output.wl}\end{center}
+本机 Wolfram Language 15.0.1 实际输出 \texttt{20/20 checks passed.}
+例如脚本对 (7) 的 $b(l)$ 解一阶方程、检查二阶导数并回代，输出最大点 $2\eta/(1+\eta)$ 和最大值 $(1-\eta)/(2(1+\eta))$ 的等式均为真。另行核对了 (9) 的二项生成函数、(10) 的几何级数、(11) 的幂次平衡，以及上例 Wigner 密度的负点和总质量。纯化、尾部积分和上确界论证见正文。
+
+\textbf{依据。} 相干边界的无损纯态结果和标量次调和估计见同目录
+\texttt{coherent\_uniform.tex}。混合态最大重叠估计见
+\href{https://arxiv.org/html/2307.14089v3}{Frank、Nicola、Tilli，定理 3 证明中的式 (36)}。
+半阶 Husimi 猜想见
+\href{https://arxiv.org/abs/2611.30969}{Gagatsos，arXiv:2611.30969}。
+半透射时的 Husimi 恒等式亦见
+\href{https://doi.org/10.1103/PhysRevA.79.053832}{Phys.\ Rev.\ A \textbf{79}, 053832 (2009)}。
+\end{document}

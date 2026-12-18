@@ -1,0 +1,20 @@
+15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)
+shifted diagonal ratios = True
+dilation coherence and marginal interference = True
+normalized negative phase average = True
+tilted Gaussian amplitude = True
+overlap rationalization = True
+input overlap monotonicity = True
+scaled defect = True
+half transmission = True
+cat window = True
+excess scale family = True
+normalized scale separation = True
+vector rationalization denominator = True
+convex Wehrl residual = True
+heralded budget scalar = True
+S3 global split = True
+cutoff boundary = True
+strictly mixed defect perturbation = True
+strictly mixed negativity perturbation = True
+ALL_TRUE = True

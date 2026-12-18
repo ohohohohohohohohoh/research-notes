@@ -1,0 +1,8 @@
+Wolfram Language 15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)
+Closed facet intersections F with both G and -G are impossible for 0<r<=1: True
+Verified ordered facet pairs (including equal and opposite pairs): 196/196
+The opposite-facet incidence can occur at r=0: True
+Determinant line expansion gives the trace and trace-square terms: True
+Trace-square splits into five positive symmetric and three negative skew dimensions: True
+The two diagonal trace-free coordinates give a positive definite form: True
+Dimension and mod-two count give six or seven contact pairs: True

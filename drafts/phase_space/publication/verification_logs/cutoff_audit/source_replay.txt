@@ -1,0 +1,29 @@
+15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)
+PASS  Gaussian angular and radial moments
+PASS  second variation of the modulus
+PASS  coherent linear cancellation (generating exponent)
+PASS  first omitted Fock mode
+PASS  projected coherent deficits including lower coefficients (n=1..8)
+PASS  truncated exponential derivative and leading coefficient
+PASS  negative disk at a simple zero
+PASS  first two root radii
+PASS  first two logarithmic constants
+PASS  Fock derivative square under variance four
+PASS  outer Gaussian tail moment
+PASS  sublogarithmic cutoff suppresses the coherent argument
+PASS  coherent rectangle generating function, degrees 0..5
+PASS  Gaussian envelope overlap
+PASS  oscillatory Gaussian Fourier coefficient
+PASS  logarithmic construction constants
+PASS  global Rice squared coefficients through degree 17
+PASS  positive consecutive differences of both Wallis quotients
+PASS  limits of both Wallis quotients
+PASS  negative disk moment bound and consecutive majorants
+PASS  single photon and strict global coefficient gap
+PASS  second midpoint coefficient
+PASS  quadratic curvature polynomial
+PASS  all complex quadratics via the worst constant-term phase
+PASS  quadratic positivity disk for u<=10^-6
+PASS  quadratic tail certificate monotonicity and endpoint
+PASS  ratio enclosure with a positive denominator margin
+passed=27; failed=0

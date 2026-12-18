@@ -1,0 +1,177 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{xeCJK}
+\setCJKmainfont[BoldFont=Microsoft YaHei Bold]{SimSun}
+\setCJKsansfont[BoldFont=Microsoft YaHei Bold]{Microsoft YaHei}
+\setCJKmonofont{SimSun}
+\usepackage[margin=23mm,top=22mm,bottom=23mm]{geometry}
+\usepackage{amsmath,amssymb,xcolor}
+\definecolor{ink}{HTML}{183642}
+\definecolor{teal}{HTML}{096761}
+\definecolor{rust}{HTML}{A44022}
+\newcommand{\href}[2]{\leavevmode\hbox{\special{pdf:bann << /Type /Annot /Subtype /Link /Border [0 0 0] /A << /S /URI /URI (#1) >> >>}\textcolor{teal}{#2}\special{pdf:eann}}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\linespread{1.22}
+\pagestyle{plain}
+\newcommand{\head}[2]{{\small\sffamily\color{teal} 理论光学研究札记 \quad / \quad #1}\par\vspace{4pt}{\LARGE\bfseries\color{ink}#2\par}\vspace{5pt}{\color{teal}\hrule}\vspace{7pt}}
+\newcommand{\subt}[1]{\par\vspace{4pt}{\large\bfseries\color{ink}#1}\par}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\tv}{d_{\rm TV}}
+\newcommand{\refitem}[3]{\par\textbf{#1}\enspace #2\ \href{#3}{原文}}
+\begin{document}
+\head{问题与算例}{从热光子判断相干完美吸收的测量极限}
+\textbf{问题}\quad 一台器件是否能把某束相干入射光完全吸收？让器件自己热发光，在每个输出端口放理想光子计数器。这样的观测，要关联多少个端口，又要等多少个独立的光学模式，才能给出答案？
+
+\textbf{得到的结果}\quad 可以构造两台被动互易器件，最大吸收率相差固定比例，但在预先固定的探测基底中，任取少于最短奇环长度的端口，两者的全部联合计数分布都相同。一族器件的这个长度随端口数 $N$ 以 $\log N$ 量级增长。允许先做相干合束时，同一对已知器件用一个探测器就能区分。
+\subt{十端口算例中隐藏的相位}
+\begin{minipage}[c]{.38\linewidth}
+\centering
+\setlength{\unitlength}{0.40mm}
+\begin{picture}(132,131)
+\color{teal}\linethickness{0.65pt}
+\qbezier(66.00,119.00)(66.00,105.00)(66.00,91.00)
+\qbezier(116.41,82.38)(103.09,78.05)(89.78,73.73)
+\qbezier(97.15,23.12)(88.92,34.45)(80.69,45.77)
+\qbezier(34.85,23.12)(43.08,34.45)(51.31,45.77)
+\qbezier(15.59,82.38)(28.91,78.05)(42.22,73.73)
+\qbezier(66.00,91.00)(73.35,68.39)(80.69,45.77)
+\qbezier(89.78,73.73)(70.54,59.75)(51.31,45.77)
+\qbezier(80.69,45.77)(61.46,59.75)(42.22,73.73)
+\qbezier(51.31,45.77)(58.65,68.39)(66.00,91.00)
+\qbezier(42.22,73.73)(66.00,73.73)(89.78,73.73)
+\color{rust}\linethickness{1.2pt}
+\qbezier(66.00,119.00)(91.20,100.69)(116.41,82.38)
+\qbezier(116.41,82.38)(106.78,52.75)(97.15,23.12)
+\qbezier(97.15,23.12)(66.00,23.12)(34.85,23.12)
+\qbezier(34.85,23.12)(25.22,52.75)(15.59,82.38)
+\qbezier(15.59,82.38)(40.80,100.69)(66.00,119.00)
+\color{rust}\put(66.00,119.00){\circle*{5}}
+\color{rust}\put(116.41,82.38){\circle*{5}}
+\color{rust}\put(97.15,23.12){\circle*{5}}
+\color{rust}\put(34.85,23.12){\circle*{5}}
+\color{rust}\put(15.59,82.38){\circle*{5}}
+\color{teal}\put(66.00,91.00){\circle*{5}}
+\color{teal}\put(89.78,73.73){\circle*{5}}
+\color{teal}\put(80.69,45.77){\circle*{5}}
+\color{teal}\put(51.31,45.77){\circle*{5}}
+\color{teal}\put(42.22,73.73){\circle*{5}}
+
+\end{picture}
+\par{\footnotesize Petersen 图。棕色外环经过五个端口。}
+\end{minipage}\hfill
+\begin{minipage}[c]{.58\linewidth}
+每个圆点是一个输出端口。两台器件有相同的端口亮度和相邻端口的相干幅值，相邻端口的相干符号分别全正、全负。任选四个端口，都能给这些端口分别选取 $0$ 或 $\pi$ 的相位，把一组符号改成另一组。直接计数感知不到这种换相。沿五边形一周则做不到。
+\end{minipage}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular}{lcc}
+\hline
+十端口、在同一频率观察 & 器件 $+$ & 器件 $-$\\
+\hline
+最大吸收率 & $1$ & $5/6$\\
+任意四端口及其子集的计数 & \multicolumn{2}{c}{联合分布完全相同}\\
+均匀叠加输出模式的平均光子数 & $\mu$ & $0$\\
+\hline
+\end{tabular}
+\end{center}
+取热浴平均占据数 $\mu=0.1$，以相同先验概率在这两台已知器件中二选一。要把平均错误率压到 $1/3$，即使记录全部十个固定端口的完整计数，仍至少需要 \textbf{4474} 个独立模式。若先把各端口同相合束，检测归一化的均匀叠加模式，\textbf{5} 个独立模式已经足够。前者是严格下界，后者是一项具体测量达到的上界。推导见第 3 页。
+\subt{合束相位偏几度，结论会怎样？}
+若第 $j$ 个端口的相位误差满足 $|\theta_j|\le\epsilon\le\pi/2$，均匀合束在暗器件上的发射率至多是 $\sin^2\epsilon$。这是因为每条边的相位差不超过 $2\epsilon$，暗模发射率等于边上 $(1-\cos(\theta_i-\theta_j))/2$ 的平均值。亮器件上则至少是 $\cos^2\epsilon$。取 $\epsilon=5^\circ$，同一五次判决规则的错误率上界为 $0.31343$，仍低于 $1/3$。
+\newpage
+\head{模型与证明}{为什么固定吸收差仍需要高阶关联}
+取单个窄带时间模式。器件线性、无源、互易，所有内部耗散浴等温，外界处于真空。$N$ 个传播端口收全并按功率归一化，场幅与散射矩阵可为复数。温度与频率已知，$\mu>0$ 是对应单模的无量纲平均光子数。设散射矩阵为 $S$，发射矩阵为 $E=I-SS^\dagger$。输出为零均值、无压缩热高斯态，正常序协方差为 $C=\mu E$。$I-S^\dagger S$ 给出吸收率；它与 $E$ 有相同的谱。故有相干完美吸收（CPA）当且仅当 $\lambda_{\max}(E)=1$。这是已知的涨落耗散关系与奇异值判据。
+\subt{把奇环藏进发射矩阵}
+取简单、连通、非二分的 $d$ 正则图，邻接矩阵为 $A$，$P=A/d$。设置
+\[
+ E_\pm=\tfrac12(I\pm P),\qquad S_\pm=(I-E_\pm)^{1/2}.
+\]
+$P$ 的谱在 $[-1,1]$，所以 $S_\pm$ 实对称且无源。可用正交模式变换连接独立的耗散单端口实现这些本征反射率，损失的功率由热浴吸收。若需一组因果窄带模型，对任一本征发射率 $e\in[0,1]$，取反射系数 $r_e(\Delta)=(\gamma\sqrt{1-e}-i\Delta)/(\gamma-i\Delta)$，$\gamma>0$ 为线宽，$\Delta$ 为实失谐，两者用相同角频率单位。以 $e^{-i\omega t}$ 为约定，极点在下半平面，$1-|r_e|^2=e\gamma^2/(\gamma^2+\Delta^2)$，中心频率给出所需 $S_\pm$。
+
+令 $g$ 为最短奇环长度。任取少于 $g$ 个顶点组成集合 $U$，其诱导子图可二染色。按颜色给端口乘 $\pm1$，所得对角矩阵 $D$ 满足 $D P[U] D=-P[U]$，因而 $D E_+[U]D=E_-[U]$。高斯边缘态由协方差确定。逐端口数算符对各自相位旋转不变，故 $U$ 上的完整计数联合分布相同，包括任意高次的单端口统计。
+\subt{匹配的关联阶数量级}
+取 Lubotzky--Phillips--Sarnak 构造的非二分分支，令度数为 $6$，素数 $q\equiv1\bmod 20$ 充分大。$N=q(q^2-1)/2$，普通围长至少 $2\log_5 q$，非平凡特征值满足 $|\lambda(A)|\le2\sqrt5$。均匀模是 $P$ 的 $+1$ 本征模，因此
+\[
+ \lambda_{\max}(E_+)=1,\qquad
+ \lambda_{\max}(E_-)\le1-\delta_0,\qquad \delta_0=(3-\sqrt5)/6.
+\]
+反过来，对任何 $N$ 端口系统，若承诺 $\lambda_{\max}(E)=1$ 或 $\lambda_{\max}(E)\le1-\delta$，则 $\tr E^k$ 在前一类至少为 $1$，后一类至多为 $N(1-\delta)^k$。取 $k>\log N/[-\log(1-\delta)]$ 即可分开。总光子数的第 $k$ 阶阶乘累积量等于 $(k-1)!\mu^k\tr E^k$，它可以从最多 $k$ 个不同端口的联合矩拼出。上下界合在一起，对上述固定 $\delta_0$，最坏关联阶数沿此族为 $\Theta(\log N)$。这个上界假定精确获知这些矩。
+\newpage
+\head{有限样本}{奇环被热光子激发的概率限制了辨识}
+给每条边指定方向 $u\to v$，在环境耦合矩阵 $B_\pm$ 中放入一列 $(\mathbf e_u\pm \mathbf e_v)/\sqrt{2d}$。则 $B_\pm B_\pm^{T}=E_\pm$。每条边输入一个平均占据数为 $\mu$ 的独立热模式。两台器件均给出所需输出协方差，也可在同一无源互易散射描述中令外部端口是真空、边模式为内部热浴。
+
+\textbf{条件化于边模式的光子数。} 热模式以 $p=\mu/(1+\mu)$ 的概率非真空，各边独立。若非真空边诱导的图可二染色，对每个顶点按颜色换相，并对每条活跃边按起点颜色换相，则两耦合矩阵在所有占据列上等价。可把每个边源用平衡分束器分到两个端点，在每个顶点用无源网络合并半边模式并保留均匀输出。这样，同样的换相作用在这个顶点的全部输出上。输入数态的换相只贡献整体相位，任一被丢弃的输出也不影响记录。于是，在没有活跃奇环的条件下，完整计数记录具有完全相同的分布。
+
+令 $\mathcal P_\pm$ 为单个独立模式上全部端口的计数分布。对数态混合取平均，并对活跃奇环取并集界，得到
+\[
+ \tv(\mathcal P_+,\mathcal P_-)
+ \le \Pr(\text{非真空边中出现奇环})
+ \le \sum_{\text{简单奇环 }C}p^{|C|}.
+\]
+这是对任意利用光子数记录的后处理算法的界。对 $M$ 个独立模式，乘积分布的总变差距离至多为单模式距离的 $M$ 倍。两假设等先验时，最小错误率为 $(1-\tv)/2$。
+
+\subt{把界代入十端口}
+Petersen 图有 $12$ 个五环、$20$ 个九环，已穷举全部简单奇环。取 $\mu=1/10$，单模式距离至多 $u=12/11^5+20/11^9\simeq7.4519\times10^{-5}$。要使错误率不超过 $1/3$，必有 $M\ge\lceil1/(3u)\rceil=4474$。均匀合束后，对于 $+$ 是均值为 $\mu$ 的单模热态，对于 $-$ 是真空。只要看到一次光子就判 $+$，否则判 $-$，错误率为 $(1+\mu)^{-M}/2$，$M=5$ 达标。
+\subt{固定图的弱光极限}
+当 $\mu\to0$，上面的并集界为 $O(\mu^g)$。取一条最短奇环 $W$，它无弦，考察其 $g$ 个端口在同一模式中全部点击的事件。对无压缩热光，事件概率为 $\mu^g\,\operatorname{per}(E_\pm[W])+O(\mu^{g+1})$；这来自高斯矩分解，重复光子的贡献至少高一阶。这里 $\operatorname{per}$ 是积和式。在两个积和式的差中，只有顺时针和逆时针遍历全环的项改变符号，系数差为 $4/(2d)^g$。两种点击概率相差 $\Theta(\mu^g)$，各自为 $O(\mu^g)$；二项计数的方差界给出 $O(\mu^{-g})$ 个模式即可达到固定错误率。结合总变差上界给出的必要样本数，最优量级为 $\Theta(\mu^{-g})$。常数依赖图，此结论取固定图的极限。
+\newpage
+\head{亮度与端口数}{提高亮度能否消除端口数带来的代价？}
+对一族有固定吸收差的器件，即便同时记录所有端口，仍可证明一个\textbf{对任意亮度都成立}的样本下界。为此略调发射矩阵，取 $0<\beta<1/2$，令
+\[
+  E_\pm=(I\pm\beta P)/(1+\beta).
+\]
+$+$ 仍有 CPA。取 $\beta=1/64$，在第 2 页的六正则图族上，最大吸收率的差至少为 $(3-\sqrt5)/195\simeq0.00392$。这一节的固定间隙小于第 2 页的 $\delta_0$。
+
+\textbf{证明。} 设 $\mathbf z=(z_1,\ldots,z_N)$，$D=\operatorname{diag}(1-z_j)$。热光子联合计数的概率生成函数为 $G_\pm=\det(I+\mu E_\pm D)^{-1}$。令 $r=\mu/(1+\beta)$ 和 $U=\operatorname{diag}(u(z_j))$，其中 $u(z)=r(1-z)/[1+r(1-z)]$。将 $I+rD$ 提到矩阵右侧，得到
+\[
+ \log(G_+/G_-)
+   =-2\sum_{\substack{m\ge g\\m\ {\rm odd}}}
+                   \frac{\beta^m}{m}\,\tr[(PU)^m].
+\]
+迹按闭合游走展开。每条奇长闭合游走含一个奇环，所以 $m<g$ 没有贡献。令 $\Vert F\Vert_1$ 为多变量幂级数所有系数的绝对值之和，乘积满足次乘性。几何级数给出 $\Vert u\Vert_1=2r/(1+r)<2$。$P$ 的元素非负且行和为一，故 $\Vert\tr[(PU)^m]\Vert_1\le N\,2^m$。令 $H=\log(G_+/G_-)$，可得
+\[
+ \Vert H\Vert_1\le L_N=\frac{2N(2\beta)^g}{g(1-2\beta)},\qquad
+ \tv(\mathcal P_+,\mathcal P_-)
+ =\tfrac12\Vert G_+-G_-\Vert_1\le\tfrac12(e^{L_N}-1).
+\]
+最后一步用了 $G_+=G_- e^H$ 及 $\Vert G_-\Vert_1=1$。$2\beta<1$ 保证这里的级数绝对收敛。对 $\beta=1/64$，$g\ge2\log_5 q$，于是当图族规模增大时
+\[
+ \tv(\mathcal P_+,\mathcal P_-)
+   =O\!\left(\frac{N^{-c}}{\log N}\right),\qquad
+ c=\frac{2\log32}{3\log5}-1\simeq0.43559 .
+\]
+这给出要达到固定平均错误率 $1/3$ 至少需要 $\Omega(N^c\log N)$ 个独立模式。界对 $\mu>0$ 一致。它是保守下界，尚未确定最佳指数。
+
+相干合束仍可把这两个已知网络区分开。均匀模的两个平均光子数分别为 $\mu$ 和 $\mu(1-\beta)/(1+\beta)$。固定 $\mu,\beta>0$ 时，估计该模式的亮度所需样本数与 $N$ 无关。实际上，预先知道相邻的一对端口时，只合束这两路也能读出它们的相干符号。这里的限制是探测前能否相干混合不同端口，以及相对相位是否已标定。
+\newpage
+\head{查重与复核}{哪些内容值得作为论文主张}
+\textbf{拟主张。} 在固定端口直接计数的受限测量中，判定一个有固定间隙的完美吸收通道需要多少关联端口和多少独立光学模式？高围长图把吸收谱端点同局域相位的不可观测性联系起来；结论同时涉及最坏情形、全部计数记录，以及改变探测基底后可达到的性能。文献检索截至 2026 年 11 月 27 日，尚不能确立优先权。
+
+\refitem{热发射与散射谱}{Beenakker (1998) 已给出热光计数与散射矩阵的行列式关系。}{https://doi.org/10.1103/PhysRevLett.81.1829}
+Oña 等 (2024) 已讨论 CPA 中热噪声与透射信号的正交性。\href{https://doi.org/10.1103/PhysRevLett.133.103801}{原文}
+Avagyan 等 (2023) 已证明完整总计数分布可确定高斯协方差谱。\href{https://arxiv.org/abs/2209.14453}{原文}
+
+\refitem{环相位与计数}{Pont 等 (2022) 的环形干涉仪已展示空输入抹去环相位。}{https://doi.org/10.1103/PhysRevX.12.031033}
+Cardin 与 Quesada (2024) 已把高斯光子计数累积量与遍历全部顶点的回路相联系。\href{https://doi.org/10.22331/q-2024-11-13-1521}{原文}
+
+\refitem{最接近的统计学构造}{Urschel 等 (2017) 对行列式点过程给出单边翻号环及指数样本下界。二值排斥过程的似然与这里的热光子数分布不同。}{https://proceedings.mlr.press/v70/urschel17a.html}
+
+\refitem{图论输入}{Lubotzky、Phillips 与 Sarnak (1988) 给出所用图族及其谱界；本文用其非二分分支。}{https://doi.org/10.1007/BF02126799}
+Wang (2026，预印本) 讨论奇围长与谱端点约束，提示图论部分有独立的已有理论。\href{https://arxiv.org/abs/2610.05172}{原文}
+
+\refitem{测量与渗流}{Tsang (2011) 已比较弱热光的局域和相干联合读出。}{https://doi.org/10.1103/PhysRevLett.107.270402}
+Oh (2025) 已用渗流分析含噪浅层光路的经典可模拟性。\href{https://arxiv.org/abs/2406.08086}{原文} 这两项工作对应本题的两个组成部分。
+
+\subt{验证与投稿判断}
+配套 Wolfram Language 脚本复核十端口的精确谱、低阶局域等价、奇环计数、五阶迹差 $5/162$、样本界和亮度一致界的关键代数。任意 $N$ 的结论由第 2--4 页的论证和所引图论定理支撑。理想光子计数、独立时间模式、外界真空及热浴温度校准均属于模型假设。
+
+正式按 PRL 准备以前，最有价值的检验是量化弱的非设计耦合如何把相位信息泄漏到低阶统计，以及把独立模式预算换成有背景、有限带宽接收器的积分时间。现有结果给出最坏情形和一组严格算例；对常见器件的典型性能、一般未知 CPA 模式的相干搜索开销及投稿优先权仍需独立判断。
+\subt{复算入口}
+用 WolframScript 分别执行 \texttt{-file verify.wl} 和 \texttt{-file brightness.wl}。十端口五阶迹差的独立复算只需以下三行。
+\begin{verbatim}
+a = Normal[AdjacencyMatrix[PetersenGraph[]]]/3;
+e[s_] := (IdentityMatrix[10] + s a)/2;
+Table[Tr[MatrixPower[e[1],k]-MatrixPower[e[-1],k]],{k,5}]
+\end{verbatim}
+输出为 $\{0,0,0,0,5/162\}$。两台器件在理想模型下出现的首个谱矩差在第五阶。
+\end{document}

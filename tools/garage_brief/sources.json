@@ -1,0 +1,15 @@
+[
+  {"id":"un-zh","name":"联合国新闻","lane":"国际事务","kind":"机构发布","language":"中文","url":"https://news.un.org/feed/subscribe/zh/news/all/rss.xml"},
+  {"id":"dw-zh","name":"德国之声中文网","lane":"国际事务","kind":"媒体","language":"中文","url":"https://rss.dw.com/rdf/rss-chi-all"},
+  {"id":"cna","name":"中央社国际","lane":"亚太","kind":"媒体","language":"中文","url":"https://feeds.feedburner.com/rsscna/intworld"},
+  {"id":"bbc","name":"BBC World","lane":"国际事务","kind":"媒体","language":"英语","url":"https://feeds.bbci.co.uk/news/world/rss.xml"},
+  {"id":"aj","name":"Al Jazeera","lane":"国际事务","kind":"媒体","language":"英语","url":"https://www.aljazeera.com/xml/rss/all.xml"},
+  {"id":"abc","name":"澳大利亚 ABC","lane":"亚太","kind":"媒体","language":"英语","url":"https://www.abc.net.au/news/feed/51120/rss.xml"},
+  {"id":"africanews","name":"Africanews","lane":"非洲媒体","kind":"媒体","language":"英语","url":"https://www.africanews.com/feed/rss"},
+  {"id":"mercopress","name":"MercoPress","lane":"拉美媒体","kind":"媒体","language":"英语","url":"https://en.mercopress.com/rss"},
+  {"id":"ebc","name":"Agência Brasil","lane":"拉美媒体","kind":"媒体","language":"葡萄牙语","url":"https://agenciabrasil.ebc.com.br/rss/ultimasnoticias/feed.xml"},
+  {"id":"ecb","name":"欧洲中央银行","lane":"经济","kind":"机构发布","language":"英语","url":"https://www.ecb.europa.eu/rss/press.html"},
+  {"id":"nasa","name":"NASA","lane":"科学","kind":"机构发布","language":"英语","url":"https://www.nasa.gov/feed/"},
+  {"id":"who","name":"世界卫生组织","lane":"公共卫生","kind":"机构发布","language":"英语","url":"https://www.who.int/rss-feeds/news-english.xml"},
+  {"id":"usgs","name":"美国地质调查局","lane":"自然灾害","kind":"观测目录","language":"英语","format":"usgs","url":"https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/significant_week.geojson"}
+]

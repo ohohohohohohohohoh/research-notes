@@ -1,0 +1,109 @@
+\documentclass[UTF8,11pt,a4paper,fontset=windows]{ctexart}
+\usepackage[left=23mm,right=23mm,top=21mm,bottom=20mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,hyperref}
+\definecolor{ink}{HTML}{143D46}
+\definecolor{accent}{HTML}{006C76}
+\hypersetup{colorlinks=true,urlcolor=accent,pdftitle={硬饱和与有限阶谐波下的最少相移帧数}}
+\pagestyle{plain}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\heading}[1]{\par\vspace{6pt}{\large\bfseries\color{ink}#1}\par}
+\newcommand{\subhead}[1]{\par\vspace{3pt}{\bfseries\color{ink}#1}\quad}
+\newcommand{\EE}{\mathrm{e}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\ph}{\operatorname{atan2}}
+\raggedbottom
+\begin{document}
+{\LARGE\bfseries\color{ink}硬饱和与有限阶谐波下的最少相移帧数}\par
+{\large 单像素基频相位的可辨识性}\par
+
+若条纹含有任意二、三次谐波，五帧等步相移足以在无饱和时恢复基频相位。允许同一像素有一帧达到饱和值，保证精确恢复所需的帧数就升到八帧。即使允许非均匀相移、重复相移以及使用饱和不等式的非线性解码器，七帧仍有歧义。
+
+\heading{观测模型与最优性判据}
+静态工件、固定像素、固定曝光。投影序列只改变已知的相移 $t_j$，所有帧使用同一波形和阈值 $T>0$。相移以弧度计，强度以线性灰度单位计。削顶前的周期波形为
+\[
+ f(t)=a_0+\sum_{k=1}^{H}\bigl(a_k\cos kt+b_k\sin kt\bigr),
+ \qquad y_j=\min\{T,f(t_j)\}.
+\]
+这里 $H\ge1$ 为整数，各系数为实数，$a_1^2+b_1^2>0$。允许各阶谐波有独立初相。目标是 $\phi=\ph(b_1,a_1)\pmod{2\pi}$，即基波写成 $R\cos(t-\phi)$ 时的相位。相机报告连续灰度，$y_j=T$ 即计为饱和；帧间无运动、噪声或量化。下界的构造可以让所有削顶前强度都为正。
+
+\subhead{定理} 给定整数 $r\ge0$，在所有预先固定的相移序列中，使每条饱和帧数至多为 $r$ 的允许波形均能恢复 $\phi$ 的最少帧数为
+\[
+ \boxed{N_{\min}(H,r)=
+ \begin{cases}H+2,&r=0,\\ 2H+1+r,&r\ge1.\end{cases}}
+\]
+均匀相移达到两个分支的上界。帧数按给定像素的整组采集计算，不包含展开绝对相位所用的额外图案。
+
+\heading{达到上界的投影与解码}
+\subhead{无饱和} 取 $N=H+2$ 和 $t_j=2\pi j/N$，$0\le j<N$。对 $y_j$ 作离散傅里叶变换。在 $[-H,H]$ 内，模 $N$ 与 $1$ 同余的频率只有 $1$，故
+\[
+ \frac{2}{N}\sum_{j=0}^{N-1} y_j\,\EE^{-\ii t_j}=a_1-\ii b_1 .
+\]
+高阶项彼此发生混叠时，上式仍然成立，只要它们都避开基频通道。
+
+\subhead{容忍饱和} 取 $N=2H+1+r$ 个不同相移。去掉 $y_j=T$ 后还剩至少 $2H+1$ 个不同样本。令 $z=\EE^{\ii t}$，则 $z^H f(t)$ 是次数至多 $2H$ 的多项式，因而由这些样本唯一确定。直接在余弦、正弦和直流列上解线性方程也得到相同系数。
+
+\newpage
+{\LARGE\bfseries\color{ink}为什么少一帧一定有歧义}\par
+
+\subhead{局部可辨识性} 将系数向量记作 $c$，其基频坐标投影记作 $P c=(a_1,b_1)$。给定严格饱和掩膜，令 $A$ 为未饱和相移的实采样矩阵。产生这一掩膜的严格不等式在系数空间内定义开集。若有 $d\in\ker A$ 满足 $P d\ne0$，可在开集内选 $c$，使 $P c$ 与 $P d$ 不共线。足够小的扰动 $c+\epsilon d$ 保持相同掩膜和全部读数，并改变相位。因此，要对整个开集恢复相位，$P$ 的两行都必须位于 $A$ 的行空间内。此结论对任意解码器成立。
+
+\subhead{无饱和的下界} 若只有 $d\le H+1$ 个不同相移，令 $z_j=\EE^{\ii t_j}$。首一多项式
+\[
+ Q(z)=z^{H+1-d}\prod_{j=1}^d(z-z_j)
+\]
+使 $z^{-H}Q(z)$ 在所有样本处为零，且其 $+1$ 次傅里叶系数为 $1$。它的实部或虚部必有一个含非零基频。将该实波形作为微扰，即可保持全部样本同时改变相位。可选基线使整个波形严格处于 $(0,T)$。所以不超过 $H+1$ 个相移无法保证恢复。
+
+\subhead{可由相机实际产生的掩膜} 设 $r\ge1$。若 $N\le r$，全饱和已经构成歧义。其余只需反证 $r<N\le2H+r$ 的情形。把所有相移按圆周顺序排列，重复值相邻放置。每次取连续 $m=N-r$ 个帧索引作为窗口 $W$，它含有的不同相移记作 $S_W$。
+
+对每个窗口，都能构造一个掩膜，其未饱和相移恰为 $S_W$。具体地，$S_W$ 之外的不同相移构成一段圆弧，可把弧端放在相邻节点之间，用 $A+B\cos(t-\theta)$ 的严格超阈值区间选中它们。窗口若已覆盖全部相移，就选无饱和基线。窗口与窗口外共享某个重复相移时，该相移的全部出现均为未饱和；实际饱和帧总数至多为 $r$。缩小 $B>0$，再配合调整 $A$，可保持正强度及严格阈值余量。
+
+\subhead{相邻窗口迫使解码权重一致} 取 $P$ 的任一行 $\ell$。若每个窗口都可恢复相位，则 $\ell$ 都是 $S_W$ 各采样行的线性组合。相邻两窗合并最多有 $m+1\le2H+1$ 个不同相移，其采样行线性无关。这来自范德蒙德行列式：在复傅里叶基下，对每行乘 $z_j^H$ 后即可取连续幂列 $1,z_j,\ldots,z_j^{d-1}$ 构造 $d$ 阶非零子式。
+
+在并集上给缺席节点补零，两窗的表示因而逐项相等。沿圆周滑动一整圈，每个 $\ell$ 的非零权重只能落在\textbf{每个窗口都出现}的相移上。一个相移若重复至多 $r$ 次，可用连续 $r$ 帧覆盖其全部出现，因此总有窗口避开它。这就要求单靠重复至少 $r+1$ 次的相移也能给出基频的两个坐标。
+
+这样的相移至多有 $\lfloor N/(r+1)\rfloor\le H$ 个，因为 $N\le 2H+r < (H+1)(r+1)$。这与本页无饱和下界矛盾。于是 $N\ge 2H+1+r$。\hfill$\square$
+
+\newpage
+{\LARGE\bfseries\color{ink}三阶谐波的七帧反例与八帧解码}\par
+
+\heading{相机完全无法区分的两条波形}
+取 $H=3$，七步均匀相移 $t_j=2\pi j/7$ 和 $T=255$。考虑
+\[
+ \begin{aligned}
+ f(t)&=240+16\cos t+4\sin t,\\
+ g(t)&=f(t)+1+2\bigl(\cos t+\cos 2t+\cos 3t\bigr).
+ \end{aligned}
+\]
+所加项是三阶狄利克雷核，在 $t_0=0$ 处等于 $7$，在另六个采样点都为零。两条波形的第零帧原值分别是 $256$ 与 $263$，其余六帧均严格低于 $255$。两组观测及饱和标记完全相同。基频向量分别为 $(16,4)$ 和 $(18,4)$，真实相位相差
+\[
+ \arctan(4/16)-\arctan(4/18)=\arctan(1/38)\simeq0.0263097~\mathrm{rad}.
+\]
+把所加的核乘任意足够小的正数，仍有相同读数和不同相位。这样可以让导致精确恢复失败的高阶谐波任意弱。
+
+\heading{八帧时，缺失值满足一条线性校验式}
+令 $t_j=j\pi/4$，$x_j=f(t_j)$。三阶带限使八点序列在频率索引 $k=4$ 处的傅里叶系数为零，故 $\sum_{j=0}^7(-1)^j x_j=0$。若第 $s$ 帧达到饱和，直接恢复其原值
+\[
+ x_s=-(-1)^s\sum_{j\ne s}(-1)^j y_j.
+\]
+其余帧取 $x_j=y_j$，再作八点基频解调。对每个固定缺失位置，七个可读数到 $(a_1,b_1)$ 的线性映射的两个奇异值平方为 $1/4$ 与 $3/4$。这量化了固定掩膜下的灰度误差放大；相位误差还受基频幅值约束。
+
+\heading{计算核验与适用范围}
+本机 Mathematica 15.0.1 用精确运算核对了七帧反例的严格阈值、相位差及逐帧零残差。对八种单帧饱和位置，剩余矩阵秩均为 $7$，两行基频解码矩阵回代的残差均为零。相邻窗口的论证是一般阶数的数学证明。随附脚本可用 \texttt{wolframscript -file verify.wl} 复现。
+
+这些结果给出规定模型中的最少帧数。单像素包裹相位转为工件深度还需相位展开与几何标定。谐波锁相、曝光反馈、空间先验、噪声及量化分别对应不同的优化问题。本研究未做实物精度试验。
+
+\heading{与已有工作的关系}
+等步抗谐波解调、饱和条纹测量和傅里叶擦除码均有已有成果。这里的下界进一步要求只恢复基频角度，并只用真实上阈值能产生的掩膜构造歧义。本次检索未确认这一具体分段定理的首发归属。
+
+{\small
+\href{https://doi.org/10.1016/j.optcom.2024.131346}{Optics Communications，等步与非等步谐波抑制（2025）}
+\quad
+\href{https://doi.org/10.1016/j.optlaseng.2016.04.012}{Chen 与 Zhang，饱和条纹测量（2016）}\par
+\href{https://doi.org/10.1109/TSP.2003.821106}{Rath 与 Guillemot，傅里叶擦除码（2004）}
+\quad
+\href{https://arxiv.org/abs/2402.03237}{Alharbi 等，饱和观测的可恢复性（2024 预印本）}\par
+\href{https://pubs.cstam.org.cn/data/article/jem/preview/pdf/jem_sylx200804009.pdf}{胡而已等，单一正弦条纹的饱和降阶解码（2008）}\par}
+\end{document}

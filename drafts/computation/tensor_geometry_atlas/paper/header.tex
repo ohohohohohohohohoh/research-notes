@@ -1,0 +1,51 @@
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=20mm,right=20mm,top=22.5mm,bottom=22mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,xcolor,booktabs,xeCJK}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\setmainfont{Georgia}
+\setsansfont{Arial}
+\setmonofont{Consolas}
+\setCJKmainfont[BoldFont=Microsoft YaHei Bold]{Microsoft YaHei}
+\setCJKsansfont[BoldFont=Microsoft YaHei Bold]{Microsoft YaHei}
+\setCJKmonofont{Microsoft YaHei}
+\definecolor{ink}{HTML}{192F45}
+\definecolor{accent}{HTML}{00675D}
+\definecolor{mute}{HTML}{435F72}
+\definecolor{rust}{HTML}{A93F20}
+\definecolor{pale}{HTML}{EAF5F4}
+\hypersetup{urlcolor=accent,linkcolor=accent,pdftitle={张量几何的七个试验场｜共同索引、光子与动作片段},pdfauthor={OpenAI Codex}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.3pt}\setlength{\tabcolsep}{4.3pt}
+\linespread{1.225}\raggedbottom
+\newcommand{\head}[2]{\noindent{\sffamily\bfseries\color{accent}\small #1}\par\vspace{2.8pt}{\fontsize{20.1}{25.5}\selectfont\bfseries #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{4.2pt}{\large\bfseries\color{accent}#1\par}\vspace{-1.5pt}}
+\newcommand{\hi}[1]{{\bfseries\color{rust}#1}}
+\newcommand{\note}[1]{\par{\small\color{mute}#1\par}}
+\newcommand{\lo}[1]{{\color{accent}\bfseries #1}}
+\newcommand{\remark}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{7.5pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\strut #1\strut}}\par\endgroup}
+\newcommand{\norm}[1]{\lVert #1\rVert_\infty}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\Q}{\mathbb Q}
+\newcommand{\rt}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\kv}{\mathrm{KV}}
+\newcommand{\sm}{\operatorname{softmax}}
+\newcommand{\trd}{\operatorname{trdeg}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\refa}[3]{\par\noindent{\small\hangindent=2.85em\makebox[2.85em][l]{\textcolor{mute}{[#1]}}\href{#2}{#3}\par}}
+\newcommand{\oa}{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/}
+\newcommand{\tb}[1]{\par\begingroup\small\renewcommand{\arraystretch}{1.40}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}#1@{}}\toprule}
+\newcommand{\etb}{\bottomrule\end{tabular*}\par\endgroup}
+\newcommand{\showfig}[1]{\par\smallskip\noindent\includegraphics[width=\linewidth]{tmp/pdfs/#1.pdf}\par}
+\newcommand{\trace}{\operatorname{tr}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\Opt}{\operatorname{OPT}}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\dd}{\mathrm d}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{6.3pt}\setlength{\belowdisplayskip}{6.3pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}

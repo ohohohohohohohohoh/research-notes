@@ -1,0 +1,13 @@
+# Open mathematics and evidentiary limits
+
+1. **Global half-order comparison.** The full single-mode Gagatsos conjecture and its equality case at arbitrary finite defect remain open. A ratio greater than the single-photon value still lies below the conjectured threshold in the recorded witness. Higher-order Rényi counterexamples address other inequalities.
+2. **Uniformity and mixed-state rates.** Corollary S4 establishes the fixed-mode lossless mixed-state coefficient. Determine sharp finite-defect corrections and possible control as mode number grows.
+3. **Output-controlled double scaling.** Determine the sharp joint-limit function when both observables are evaluated after attenuation; establish its state class and behavior near \(\eta=1\). The fixed-loss theorem does not identify it.
+4. **Fixed-loss output power.** Find the optimum exponent and constants in the quantitative small-defect bound. For the separate global output theorem near half transmission, the upper endpoint of its guaranteed range and extremizers are undetermined.
+5. **Centered cutoff.** Resolve \(M/\log(1/\delta)\to1\), including any fluctuation-scale window. Determine the best efficiency in \(1<c<2\) and the least coefficient needed for full recovery. The fixed-origin and centered versions are separate.
+6. **Extremizers and escape.** Excluding a finite polynomial maximizer and excluding escape through the coherent boundary do not settle compactness or global attainment. Distinct escaping and overlapping profiles require analysis. Squeezed and Gaussian packet subfamily optima have restricted scope.
+7. **Coverage of reserve certificates.** Explicit midpoint checks reach the stated finite range and one asymptotic result covers sufficiently large degrees without a computed bridge. An unbroken effective certificate or a different analytic argument is still needed for intervening indices. Several squeezed and high-degree asymptotics also omit endpoint or resonant regimes.
+8. **Audit-derived results.** A simultaneous loss/cutoff corollary, a centered fixed-degree rate and a matching single-mode finite-defect correction were developed during the audit. They are outside the selected Letter. Their independent human proof and novelty reviews remain open before publication as separate claims.
+9. **Measured quantities.** Statistical extraction of these small defects and volumes, relevance to non-vacuum environments and agreement with hardware are separate research questions. No experimental data were supplied.
+
+See [scope and proposed long article](limitations.md) and the [register](theorem_registry.md) for statement-level qualifications.

@@ -1,0 +1,21 @@
+15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)
+Gaussian Green density  True
+Gaussian Green pole flux  True
+radial logarithmic curvature  True
+Laplace factor derivatives  True
+C2 switch and bounds  True
+Husimi maximum removes linear jet  True
+Orlicz Laplacian  True
+Orlicz envelope  True
+circle feet  True
+projection angular linear moment  True
+positive part and real projection  True
+holomorphic pullback of Laplacian  True
+curvature error for squared cutoff  True
+radial moment and factor four  True
+kernel at a critical line, exact odd sum  True
+finite-radius Fock moment boundary term  True
+moving disk exponents  True
+Green error constants  True
+strict gap  True
+q, R1, gap: {0.63661977236758134307553505349005744814`16., 0.74654061150546208352893776790647320268`16., 0.10992083913788074045340271441641575454`16.}

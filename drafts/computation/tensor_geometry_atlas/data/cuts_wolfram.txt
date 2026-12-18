@@ -1,0 +1,40 @@
+15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)
+1. The tree statistic and the primal minimax LP
+k=8, d=1..4 {{16/7, x/7}, {33/28, (23*x)/112 - x^2/112}, {64/63, (268*x)/945 - (71*x^2)/2835 + (2*x^3)/2835}, {1, (199*x)/560 - (913*x^2)/20160 + (5*x^3)/2016 - x^4/20160}}
+PASS arity eight LP
+PASS degree one and two
+PASS degree three table
+PASS degree four interpolant
+PASS triples as pair distances
+PASS same split as all cut edges
+2. Hard examples. Each row gives symmetric masses by min(t,k-t).
+PASS probability vectors 1
+PASS all moments through order 3
+PASS indistinguishable layout ratio 1
+PASS probability vectors 2
+PASS all moments through order 5
+PASS indistinguishable layout ratio 2
+PASS probability vectors 3
+PASS all moments through order 7
+PASS indistinguishable layout ratio 3
+PASS four-party parity obstruction
+3. Generalization to larger groups
+PASS one less even degree, even k, stated parity formula
+arity 4 ratios for 2-,4-,6-,8-way statistics {4/3, 1}
+arity 6 ratios for 2-,4-,6-,8-way statistics {9/5, 16/15, 1}
+arity 8 ratios for 2-,4-,6-,8-way statistics {16/7, 33/28, 64/63, 1}
+arity 12 ratios for 2-,4-,6-,8-way statistics {36/11, 15/11, 191/176, 502/495}
+arity 16 ratios for 2-,4-,6-,8-way statistics {64/15, 13/8, 48896/41525, 203/194}
+arity 32 ratios for 2-,4-,6-,8-way statistics {256/31, 2565/992, 3364/2139, 1866227/1503872}
+arity 64 ratios for 2-,4-,6-,8-way statistics {1024/63, 8205/1792, 2130608/876503, 486388441/287817408}
+PASS Chebyshev affine map sends endpoints to plus and minus one
+PASS Chebyshev price factor
+PASS Chebyshev expression at the origin
+PASS Markov inequality rearranged
+PASS crossing depends on even characters
+PASS degree two lower bound from two nodes
+PASS Lagrange annihilation for 6-site statistics
+PASS endpoint difference for every even k, symbolic cancellation
+PASS hidden cheap block under randomization
+PASS order four cut identity by inclusion and exclusion
+DONE 27 cut and price checks

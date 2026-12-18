@@ -1,0 +1,30 @@
+文献优先权核查（2026-11-27）
+
+核查对象为固定分束器、固定一端输入 m、另一端输入任意非负整数的有序输出计数。对三端口，允许输入输出互换、输出置换及 Fourier 矩阵的等效相位约定。检索词覆盖 Krawtchouk / Kravchuk, nonbinary, integral zeros, algebraic/irrational parameter, common zeros, beam splitter, tritter, Fourier multiport, two occupied input modes, bosonic suppression, binary powers of linear forms，并复查与结论最接近的原文。未检出精确先例只表示此次可访问文献的核查结果。
+
+1. B(m,k)
+Habsieger–Stanton, More zeros of Krawtchouk polynomials (1993)，尤见第 3、4 节。二元四次及非二元三次的整点问题已有文献，第 4 节所引 Clayton 结果与有理三次消元直接相关。Krasikov–Litsyn (1996) 及 Stroeker–de Weger (1999) 研究编码参数与二元的整零点。这些文章所审读的定理没有给出对固定无理参数、跨全部长度、按域次数求和的 B(m,k)。
+https://www-users.cse.umn.edu/~stant001/PAPERS/krhab.pdf
+https://doi.org/10.1006/jcta.1996.0038
+https://research.tue.nl/en/publications/on-integral-zeroes-of-binary-krawtchouk-polynomials/
+
+与界的证明直接重合的数学已有先例。Geramita–Schenck (1998) 的二元线性式幂理想和逆系理论已包含所用的齐次维数计算。英文稿明确归属这个代数步骤；本文给出的应用是把透射率的全部共轭和低计数三角形结合，推出物理输出总数的上界及四次的严格下降。Alsing 等第 IV.B 节已给出 75:25 的四组三光子数对，本文只将那一行的完备性归入证明。
+https://doi.org/10.1006/jabr.1997.7361
+https://arxiv.org/html/2110.02089
+
+2. 三端口 Fourier，输入 |3,N-3,0>
+Tichy 等 2010 年的结果考虑各有一个输入光子的 Bell 多端口；2012 年论文推广至循环周期输入或输出。Dittel 等 2018 年给出由置换对称性产生的抑制律。Bezerra–Shchesnovich 2023 年已构造任意粒子数下超出该机制的双、三端口抑制族，其第 2.2 节、附录 A.3 和表 1 应正面引用。该文重点考察 (n1,1,1)、(n1,2,0) 等读出，且一般生成函数足以重新推导本文的小阶实例。本文不主张首先发现三端口无限族或首先发现非对称性抑制。所核对的原文未见对指定输入跨所有 N 的 (t-j,t,t), t=binom(j+2,3) 的必要且充分分类。
+https://doi.org/10.1103/PhysRevLett.104.220405
+https://doi.org/10.1088/1367-2630/14/9/093015
+https://doi.org/10.1103/PhysRevLett.120.240404
+https://arxiv.org/html/2301.02192v3
+
+3. 实验与椭圆曲线方法
+六光子两种 T* 也由 Bezerra–Shchesnovich 式 (12) 在 (3,3) 的特化得到；英文稿给出本模型的归一化失谐及失配响应。四次椭圆对数方法归于 Tzanakis，使用的是作者修订稿附录一的显式定理，自行构造具体曲线的区间计算与穷尽证书。
+https://arxiv.org/html/2301.02192v3
+https://www.math.uoc.gr/~tzanakis/Papers/Ellqua-v2.pdf
+
+投稿口径：quant-ph 为主，math.NT 与 math.AG 为建议交叉类，最终分类由 arXiv 决定。作者已授权 arXiv 永久非独占分发，期刊另定。以量子光学实验量及两个端口的计数问题为引言时，PRA 的范围直接涵盖量子光学；以整点及代数曲线为引言时可考虑 Journal of Physics A。核查未采用排他性“首创”表述。
+https://arxiv.org/category_taxonomy
+https://journals.aps.org/pra/about
+https://publishingsupport.iopscience.iop.org/journals/journal-of-physics-a-mathematical-and-theoretical/about-journal-physics-mathematical-theoretical/

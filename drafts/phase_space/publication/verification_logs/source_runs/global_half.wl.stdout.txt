@@ -1,0 +1,22 @@
+15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)
+midpoint Jacobian ... OK
+reflection phase ... OK
+absolute-cosine harmonics ... OK
+constant harmonic ... OK
+Plancherel dilation Jacobian ... OK
+Fourier majorant sum ... OK
+universal factor strictly below old bound ... OK
+coefficient, additive term, uniform factor = {1.27323954473516268615107010698011489627`12., 0.24592262824302503051029067498193331579`12., 1.51916217297818771666136078196204821206`12.}
+derivative representation generating kernel ... OK
+vacuum Bargmann normalization ... OK
+Minkowski weak bilinear bound factor ... OK
+cross Wigner norm ... OK
+Gaussian B ... OK
+obstruction for opposite squeezes ... OK
+overlap of coherent amplitude envelopes ... OK
+fringe damping ... OK
+packing bound at D>=8 ... OK
+fringe absolute mean at D>=8 ... OK
+packet comparison at chi<=0.9 ... OK
+Poisson tail is increasing in its mean ... OK
+Gaussian tail beats every fixed power ... OK

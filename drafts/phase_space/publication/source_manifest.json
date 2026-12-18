@@ -1,0 +1,347 @@
+{
+  "snapshot": "Historical snapshot from 2026-12-02. The public copy retains the original digests for all 38 research files and omits two bytecode caches.",
+  "files": [
+    {
+      "path": "wigner_husimi/coherent_cutoff.wl",
+      "frozen": "frozen_sources/coherent_cutoff.wl",
+      "sha256": "3d177c6a71695e19ff79aebe077ca0ed0b689d882afc6dac089677c125b3cc94",
+      "version": "sha256:3d177c6a71695e19",
+      "size": 6067,
+      "mtime_utc": "2026-12-02T09:50:54.239392+00:00",
+      "result": "Fixed-origin polynomial cutoff checks"
+    },
+    {
+      "path": "wigner_husimi/coherent_multimode.pdf",
+      "frozen": "frozen_sources/coherent_multimode.pdf",
+      "sha256": "df327153d94f9ad274edbb87866ec1557e37cf6fda37bec1546f87cf2e8df7cf",
+      "version": "sha256:df327153d94f9ad2",
+      "size": 205987,
+      "mtime_utc": "2026-12-02T09:47:15.636443+00:00",
+      "result": "Fixed finite-mode sharp constant and tangent obstruction"
+    },
+    {
+      "path": "wigner_husimi/coherent_multimode.tex",
+      "frozen": "frozen_sources/coherent_multimode.tex",
+      "sha256": "5d4c7596009baacd621d7244f3aa0c54b5e3421b440377b43710c5f17a7bf8ea",
+      "version": "sha256:5d4c7596009baacd",
+      "size": 20754,
+      "mtime_utc": "2026-12-02T09:47:01.720017+00:00",
+      "result": "Fixed finite-mode sharp constant and tangent obstruction"
+    },
+    {
+      "path": "wigner_husimi/coherent_multimode.wl",
+      "frozen": "frozen_sources/coherent_multimode.wl",
+      "sha256": "c0542139acb13a16628f1d1cbfd0512665ff057217c6d55fc74e871418e3d28c",
+      "version": "sha256:c0542139acb13a16",
+      "size": 4237,
+      "mtime_utc": "2026-12-02T09:40:15.937258+00:00",
+      "result": "Fixed finite-mode sharp constant and tangent obstruction"
+    },
+    {
+      "path": "wigner_husimi/coherent_uniform.pdf",
+      "frozen": "frozen_sources/coherent_uniform.pdf",
+      "sha256": "e45bfa5b2f521d46efd85d55ba7e979b4c71c2f6a365e887c145cd387f8e0c19",
+      "version": "sha256:e45bfa5b2f521d46",
+      "size": 293132,
+      "mtime_utc": "2026-12-02T09:53:26.841872+00:00",
+      "result": "Single-mode coherent boundary; laboratory-frame cutoff"
+    },
+    {
+      "path": "wigner_husimi/coherent_uniform.tex",
+      "frozen": "frozen_sources/coherent_uniform.tex",
+      "sha256": "2a95c2d2287d8e54891a95b31644e2fab73bb1d4b47bd81a36270438ce3e02e1",
+      "version": "sha256:2a95c2d2287d8e54",
+      "size": 37166,
+      "mtime_utc": "2026-12-02T09:53:03.164913+00:00",
+      "result": "Single-mode coherent boundary; laboratory-frame cutoff"
+    },
+    {
+      "path": "wigner_husimi/coherent_uniform.wl",
+      "frozen": "frozen_sources/coherent_uniform.wl",
+      "sha256": "06ac6ef6b5fc25276e2984e1935ef61f28c93aea1068d9ade63abba8e7b7fe3e",
+      "version": "sha256:06ac6ef6b5fc2527",
+      "size": 2840,
+      "mtime_utc": "2026-11-27T09:22:23.381208+00:00",
+      "result": "Single-mode coherent boundary; laboratory-frame cutoff"
+    },
+    {
+      "path": "wigner_husimi/coherent_uniform_check.py",
+      "frozen": "frozen_sources/coherent_uniform_check.py",
+      "sha256": "0461d7dd3e53eab8a3e4acfe141b9b808d5570331272e0b4421ace9db44168ad",
+      "version": "sha256:0461d7dd3e53eab8",
+      "size": 2864,
+      "mtime_utc": "2026-11-27T09:17:44.571425+00:00",
+      "result": "Single-mode coherent boundary; laboratory-frame cutoff"
+    },
+    {
+      "path": "wigner_husimi/escape_check.py",
+      "frozen": "frozen_sources/escape_check.py",
+      "sha256": "e12034025ef7bf064d3c8e008cb22a51df145416aa2306c054836f2c5936eebb",
+      "version": "sha256:e12034025ef7bf06",
+      "size": 6222,
+      "mtime_utc": "2026-11-27T08:47:07.664463+00:00",
+      "result": "Escape directions and near-Fock extremization"
+    },
+    {
+      "path": "wigner_husimi/escape_variation.pdf",
+      "frozen": "frozen_sources/escape_variation.pdf",
+      "sha256": "d9e3ed732333ff999b55a3911a6946411f22801e18b587e8de116b79301b4b2b",
+      "version": "sha256:d9e3ed732333ff99",
+      "size": 280752,
+      "mtime_utc": "2026-11-27T08:48:20.473996+00:00",
+      "result": "Escape directions and near-Fock extremization"
+    },
+    {
+      "path": "wigner_husimi/escape_variation.tex",
+      "frozen": "frozen_sources/escape_variation.tex",
+      "sha256": "a905fd70b5cdd6c6839638e1793849329040f6066c09b8c644c1c137f4c72871",
+      "version": "sha256:a905fd70b5cdd6c6",
+      "size": 32001,
+      "mtime_utc": "2026-11-27T08:48:02.507179+00:00",
+      "result": "Escape directions and near-Fock extremization"
+    },
+    {
+      "path": "wigner_husimi/escape_variation.wl",
+      "frozen": "frozen_sources/escape_variation.wl",
+      "sha256": "1a19335bc674217c64282cea3ef64db4d9ac2c30466724df7abc88a9f94f20ad",
+      "version": "sha256:1a19335bc674217c",
+      "size": 3808,
+      "mtime_utc": "2026-11-27T08:49:01.676713+00:00",
+      "result": "Escape directions and near-Fock extremization"
+    },
+    {
+      "path": "wigner_husimi/global_half.pdf",
+      "frozen": "frozen_sources/global_half.pdf",
+      "sha256": "8f46220df48dc9798d7b0782af7b3c1c0e465dbc60af83385b2190af0873d4ef",
+      "version": "sha256:8f46220df48dc979",
+      "size": 159847,
+      "mtime_utc": "2026-11-27T06:00:07.311458+00:00",
+      "result": "Global half-order reformulations"
+    },
+    {
+      "path": "wigner_husimi/global_half.tex",
+      "frozen": "frozen_sources/global_half.tex",
+      "sha256": "31925baf18e4176abe92965a35869bbba61b9cfe4e7c6a8f3d0c96fd86d860cf",
+      "version": "sha256:31925baf18e4176a",
+      "size": 9386,
+      "mtime_utc": "2026-11-27T05:58:40.866518+00:00",
+      "result": "Global half-order reformulations"
+    },
+    {
+      "path": "wigner_husimi/global_half.wl",
+      "frozen": "frozen_sources/global_half.wl",
+      "sha256": "8ffdae54544ddca498a301a8b51470353d6d96357655b2d98eba8ef18003eb71",
+      "version": "sha256:8ffdae54544ddca4",
+      "size": 3576,
+      "mtime_utc": "2026-11-27T05:56:51.937456+00:00",
+      "result": "Global half-order reformulations"
+    },
+    {
+      "path": "wigner_husimi/half_order_search.py",
+      "frozen": "frozen_sources/half_order_search.py",
+      "sha256": "6fc9707617e843f5a89eb2abc0a0a987fdedfc3eb2bdfada92e42644d61e45ba",
+      "version": "sha256:6fc9707617e843f5",
+      "size": 4704,
+      "mtime_utc": "2026-11-27T05:55:08.848953+00:00",
+      "result": "Exploratory finite family searches"
+    },
+    {
+      "path": "wigner_husimi/loss_cutoff.pdf",
+      "frozen": "frozen_sources/loss_cutoff.pdf",
+      "sha256": "d907267aebbc48a13e4fa89c3df4689dbde64f786b1de53bd36d739385593503",
+      "version": "sha256:d907267aebbc48a1",
+      "size": 187646,
+      "mtime_utc": "2026-12-02T09:45:40.518174+00:00",
+      "result": "Input-defect crossover and centered cutoff Q06"
+    },
+    {
+      "path": "wigner_husimi/loss_cutoff.tex",
+      "frozen": "frozen_sources/loss_cutoff.tex",
+      "sha256": "4c2d04cf273a52fe6bab4338b2b6ad18dc7ebd90f070aed0820e392ef4d14db7",
+      "version": "sha256:4c2d04cf273a52fe",
+      "size": 14242,
+      "mtime_utc": "2026-12-02T09:45:20.964022+00:00",
+      "result": "Input-defect crossover and centered cutoff Q06"
+    },
+    {
+      "path": "wigner_husimi/loss_cutoff.wl",
+      "frozen": "frozen_sources/loss_cutoff.wl",
+      "sha256": "01bd5e33137f346b151fbde56ae9f08dca9c5f3378102fb2c1c6ec4b8242ad75",
+      "version": "sha256:01bd5e33137f346b",
+      "size": 4353,
+      "mtime_utc": "2026-12-02T09:41:54.301473+00:00",
+      "result": "Input-defect crossover and centered cutoff Q06"
+    },
+    {
+      "path": "wigner_husimi/loss_output.pdf",
+      "frozen": "frozen_sources/loss_output.pdf",
+      "sha256": "9e5ababc0d38e2f462704bc73b90b975c07ed3ceaa798d978acc779ebc33faf6",
+      "version": "sha256:9e5ababc0d38e2f4",
+      "size": 161664,
+      "mtime_utc": "2026-12-02T09:47:34.576300+00:00",
+      "result": "Output-defect, mixed input, fixed loss"
+    },
+    {
+      "path": "wigner_husimi/loss_output.tex",
+      "frozen": "frozen_sources/loss_output.tex",
+      "sha256": "7b48d77cffef9ea2c97402d2b9f390de006b9a7b85063fd8c872fddc559c9c09",
+      "version": "sha256:7b48d77cffef9ea2",
+      "size": 12703,
+      "mtime_utc": "2026-12-02T09:47:13.299244+00:00",
+      "result": "Output-defect, mixed input, fixed loss"
+    },
+    {
+      "path": "wigner_husimi/loss_output.wl",
+      "frozen": "frozen_sources/loss_output.wl",
+      "sha256": "5addaae7ce3cd304782d087f319602b31c32730cd2f8213be37a80cfa1ca146e",
+      "version": "sha256:5addaae7ce3cd304",
+      "size": 3751,
+      "mtime_utc": "2026-12-02T09:41:35.915445+00:00",
+      "result": "Output-defect, mixed input, fixed loss"
+    },
+    {
+      "path": "wigner_husimi/midpoint.pdf",
+      "frozen": "frozen_sources/midpoint.pdf",
+      "sha256": "e6731a53fa3339c0a2c654c4ccb83952be0c85ae6ee73d058666a857e1777952",
+      "version": "sha256:e6731a53fa3339c0",
+      "size": 208843,
+      "mtime_utc": "2026-11-27T07:32:36.949521+00:00",
+      "result": "Reflection midpoint and interval certificate"
+    },
+    {
+      "path": "wigner_husimi/midpoint.tex",
+      "frozen": "frozen_sources/midpoint.tex",
+      "sha256": "fe44830a03a0cf0e84c630540c7a1afe44bcd54d2cf44efc1eae583bfd8d5e2d",
+      "version": "sha256:fe44830a03a0cf0e",
+      "size": 17413,
+      "mtime_utc": "2026-11-27T07:32:06.050328+00:00",
+      "result": "Reflection midpoint and interval certificate"
+    },
+    {
+      "path": "wigner_husimi/midpoint.wl",
+      "frozen": "frozen_sources/midpoint.wl",
+      "sha256": "45e79782d1314184ec55af71c5e1ac46dc889e0afa1fc4edd616992aa86757f9",
+      "version": "sha256:45e79782d1314184",
+      "size": 7081,
+      "mtime_utc": "2026-11-27T07:32:20.527471+00:00",
+      "result": "Reflection midpoint and interval certificate"
+    },
+    {
+      "path": "wigner_husimi/midpoint_certificate.py",
+      "frozen": "frozen_sources/midpoint_certificate.py",
+      "sha256": "b926ae12cc58dabcfeaa2566a5de7189a4887aa9218e4dee869d1a127c883a09",
+      "version": "sha256:b926ae12cc58dabc",
+      "size": 6325,
+      "mtime_utc": "2026-11-27T08:09:26.860320+00:00",
+      "result": "Reflection midpoint and interval certificate"
+    },
+    {
+      "path": "wigner_husimi/midpoint_polygon.py",
+      "frozen": "frozen_sources/midpoint_polygon.py",
+      "sha256": "fd467042100feba98338e1d4a38e4d2243162938c18816838d99102a39116b36",
+      "version": "sha256:fd467042100feba9",
+      "size": 2553,
+      "mtime_utc": "2026-11-27T06:20:34.270647+00:00",
+      "result": "Reflection midpoint and interval certificate"
+    },
+    {
+      "path": "wigner_husimi/midpoint_quadratic.py",
+      "frozen": "frozen_sources/midpoint_quadratic.py",
+      "sha256": "291ae013aa86fce758fa0697403436ac41c93c85b2ec054b29fcd47558e53ff8",
+      "version": "sha256:291ae013aa86fce7",
+      "size": 2701,
+      "mtime_utc": "2026-11-27T06:22:29.512114+00:00",
+      "result": "Reflection midpoint and interval certificate"
+    },
+    {
+      "path": "wigner_husimi/photon_variation.pdf",
+      "frozen": "frozen_sources/photon_variation.pdf",
+      "sha256": "8004a66bd943a61b7b7b22e1b43dff4b6ec59d388ed3290494facaf76e239210",
+      "version": "sha256:8004a66bd943a61b",
+      "size": 205719,
+      "mtime_utc": "2026-11-27T08:15:22.772325+00:00",
+      "result": "One-photon variations"
+    },
+    {
+      "path": "wigner_husimi/photon_variation.tex",
+      "frozen": "frozen_sources/photon_variation.tex",
+      "sha256": "ae1fd6e97a8c0ad6afc96af42abafe9ecb9ee7201278fb4f8d149e03b836472a",
+      "version": "sha256:ae1fd6e97a8c0ad6",
+      "size": 16546,
+      "mtime_utc": "2026-11-27T08:14:30.534755+00:00",
+      "result": "One-photon variations"
+    },
+    {
+      "path": "wigner_husimi/photon_variation.wl",
+      "frozen": "frozen_sources/photon_variation.wl",
+      "sha256": "5d2bda25708ffe6fed132a8f4eab4b617980387564e73d1062e7c1982aa3ba83",
+      "version": "sha256:5d2bda25708ffe6f",
+      "size": 3653,
+      "mtime_utc": "2026-11-27T08:15:09.958197+00:00",
+      "result": "One-photon variations"
+    },
+    {
+      "path": "wigner_husimi/proof.pdf",
+      "frozen": "frozen_sources/proof.pdf",
+      "sha256": "071636a9b64095f75110bd4612a644eee86feb9842c44c36bb15487a362f8827",
+      "version": "sha256:071636a9b64095f7",
+      "size": 147857,
+      "mtime_utc": "2026-11-27T05:27:36.714691+00:00",
+      "result": "Other orders, examples, failure of stronger comparisons"
+    },
+    {
+      "path": "wigner_husimi/proof.tex",
+      "frozen": "frozen_sources/proof.tex",
+      "sha256": "11f59cc3ad92f63a4c9f975a04bb375d35e29648e617d23ae6dbe88c439e5e5e",
+      "version": "sha256:11f59cc3ad92f63a",
+      "size": 10223,
+      "mtime_utc": "2026-11-27T05:27:24.387623+00:00",
+      "result": "Other orders, examples, failure of stronger comparisons"
+    },
+    {
+      "path": "wigner_husimi/squeeze_endpoints.npz",
+      "frozen": "frozen_sources/squeeze_endpoints.npz",
+      "sha256": "52814dc8c07c183479b28aec861e1200e4b5713427fb6894d92d626e1a186cbe",
+      "version": "sha256:52814dc8c07c1834",
+      "size": 6202,
+      "mtime_utc": "2026-11-27T07:26:55.794054+00:00",
+      "result": "Exploratory squeezing optimization"
+    },
+    {
+      "path": "wigner_husimi/squeeze_orbits.py",
+      "frozen": "frozen_sources/squeeze_orbits.py",
+      "sha256": "79531f23d999f05d10ef468cdd92f753824b391d6bf610d50febd166273522bb",
+      "version": "sha256:79531f23d999f05d",
+      "size": 3580,
+      "mtime_utc": "2026-11-27T07:27:51.851187+00:00",
+      "result": "Exploratory squeezing optimization"
+    },
+    {
+      "path": "wigner_husimi/squeeze_seeds.py",
+      "frozen": "frozen_sources/squeeze_seeds.py",
+      "sha256": "1339a5c04c641653e60cc01852776ac81b5e0140718d5368e7fa7847e338a866",
+      "version": "sha256:1339a5c04c641653",
+      "size": 2856,
+      "mtime_utc": "2026-11-27T07:26:30.863520+00:00",
+      "result": "Exploratory squeezing optimization"
+    },
+    {
+      "path": "wigner_husimi/structured_far.py",
+      "frozen": "frozen_sources/structured_far.py",
+      "sha256": "ce04be50a2b46c75250d5e2f42d7423aaa68f8801acb34a8df7620eed3438304",
+      "version": "sha256:ce04be50a2b46c75",
+      "size": 2608,
+      "mtime_utc": "2026-11-27T08:08:25.302556+00:00",
+      "result": "Separated packet numerical exploration"
+    },
+    {
+      "path": "wigner_husimi/verify.wl",
+      "frozen": "frozen_sources/verify.wl",
+      "sha256": "5d616b991574765bfadeee915eae6170de38c1472f7b3e87ab6b3392bcf9624b",
+      "version": "sha256:5d616b991574765b",
+      "size": 5224,
+      "mtime_utc": "2026-11-27T05:26:58.114770+00:00",
+      "result": "Identities accompanying early phase-space notes"
+    }
+  ]
+}

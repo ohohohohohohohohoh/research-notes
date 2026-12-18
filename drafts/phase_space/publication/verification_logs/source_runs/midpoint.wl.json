@@ -1,0 +1,18 @@
+{
+  "script": "midpoint.wl",
+  "argv": [
+    "wolframscript.exe",
+    "-file",
+    "midpoint.wl"
+  ],
+  "timeout_seconds": 300.0,
+  "started_utc": "2026-12-02T11:26:19.566512+00:00",
+  "stdout": "midpoint.wl.stdout.txt",
+  "stderr": "midpoint.wl.stderr.txt",
+  "environment_overrides": {},
+  "status": "OK",
+  "exit_code": 0,
+  "cwd": "./.source-run",
+  "elapsed_seconds": 6.969,
+  "finished_utc": "2026-12-02T11:26:26.550796+00:00"
+}

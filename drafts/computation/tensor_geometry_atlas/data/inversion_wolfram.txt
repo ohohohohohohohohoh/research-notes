@@ -1,0 +1,20 @@
+15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)
+PASS all pair counts
+PASS all 31 binary cuts
+PASS one ternary partition
+PASS two- and three-room tasks
+PASS recover all counts from asymptotic rank
+PASS rank and copies decouple
+PASS geometric recurrence upper
+PASS equality when no asymptotic gain
+PASS indicator identity
+PASS number of measurements
+PASS integer inverse
+PASS all binary cuts independent
+PASS factor counts
+PASS possible eight-site masks
+PASS inclusion exclusion for short side
+PASS sharp order obstruction on bounded blocks
+PASS sparse and full readings at sixteen sites
+57 x 57 incidence matrix determinant -1
+DONE 17 tomography checks

@@ -1,0 +1,24 @@
+{
+  "script": "squeeze_orbits.py",
+  "argv": [
+    "python.exe",
+    "-u",
+    "squeeze_orbits.py"
+  ],
+  "timeout_seconds": 180.0,
+  "started_utc": "2026-12-02T11:25:26.635975+00:00",
+  "stdout": "squeeze_orbits.py.stdout.txt",
+  "stderr": "squeeze_orbits.py.stderr.txt",
+  "environment_overrides": {
+    "PYTHONOPTIMIZE": "0",
+    "PYTHONIOENCODING": "utf-8",
+    "OPENBLAS_NUM_THREADS": "2",
+    "OMP_NUM_THREADS": "2",
+    "MKL_NUM_THREADS": "2"
+  },
+  "status": "OK",
+  "exit_code": 0,
+  "cwd": "./.source-run",
+  "elapsed_seconds": 3.734,
+  "finished_utc": "2026-12-02T11:25:30.377569+00:00"
+}

@@ -1,0 +1,21 @@
+n= 2  explicit k<  9  their ratios < 0.728990
+n= 4  explicit k< 12  their ratios < 0.714806
+n= 6  explicit k< 15  their ratios < 0.708570
+n= 8  explicit k< 17  their ratios < 0.704992
+n=10  explicit k< 20  their ratios < 0.702638
+n=12  explicit k< 24  their ratios < 0.700953
+n=14  explicit k< 28  their ratios < 0.699679
+n=16  explicit k< 32  their ratios < 0.698675
+n=18  explicit k< 36  their ratios < 0.697860
+n=20  explicit k< 40  their ratios < 0.697194
+n=22  explicit k< 44  their ratios < 0.696992
+n=24  explicit k< 48  their ratios < 0.696791
+n=26  explicit k< 52  their ratios < 0.696595
+n=28  explicit k< 56  their ratios < 0.696407
+n=30  explicit k< 60  their ratios < 0.696227
+n=32  explicit k< 64  their ratios < 0.696054
+n=34  explicit k< 68  their ratios < 0.695890
+n=36  explicit k< 72  their ratios < 0.695733
+n=38  explicit k< 76  their ratios < 0.695583
+n=40  explicit k< 80  their ratios < 0.695441
+Certified finite coefficients and infinite tails; total primary finite indices: 853.

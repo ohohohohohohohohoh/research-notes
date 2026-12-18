@@ -1,0 +1,17 @@
+15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)
+r=1 U1.281.0 equality empty: False
+r=1 U1.282.0 singleton coordinates InputForm[{(7 - Sqrt[61])/6, (-7 + Sqrt[61])/6, (-4 + Sqrt[61])/6}]
+r=1 U1.282.1 singleton coordinates InputForm[{(7 - Sqrt[61])/6, (-7 + Sqrt[61])/6, (-4 + Sqrt[61])/6}]
+r=1 U1.282.2 singleton coordinates InputForm[{(7 - Sqrt[61])/6, (-7 + Sqrt[61])/6, (-4 + Sqrt[61])/6}]
+r=1 U1.282.3 singleton coordinates InputForm[{(7 - Sqrt[61])/6, (-7 + Sqrt[61])/6, (-4 + Sqrt[61])/6}]
+r=1 U1.307.0 equality empty: False
+r=1 U1.307.1 equality empty: False
+r=1/2 U1.46.0 strict next bound empty: False
+r=1/2 U1.49.0 strict next bound empty: False
+r=1/2 U1.210.1 singleton coordinates InputForm[{(19 - Sqrt[397])/12, (-19 + Sqrt[397])/12, (-10 + Sqrt[397])/12}]
+r=1/2 U1.210.2 singleton coordinates InputForm[{(19 - Sqrt[397])/12, (-19 + Sqrt[397])/12, (-10 + Sqrt[397])/12}]
+r=1/2 U1.210.4 singleton coordinates InputForm[{(19 - Sqrt[397])/12, (-19 + Sqrt[397])/12, (-10 + Sqrt[397])/12}]
+r=1/2 U1.210.5 singleton coordinates InputForm[{(19 - Sqrt[397])/12, (-19 + Sqrt[397])/12, (-10 + Sqrt[397])/12}]
+r=1/2 U1.212.0 strict next bound empty: False
+All 21 mixed seven-contact cells have the same singleton fiber at r=1/2.
+All fixed equality and degeneration checks passed.

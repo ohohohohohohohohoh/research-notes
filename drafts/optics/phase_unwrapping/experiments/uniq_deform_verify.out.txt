@@ -1,0 +1,22 @@
+15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)
+symmetric deformation determinant expansion: True
+positive trace square of all nonzero real symmetric deformations: True
+rank-one shear determinant: True
+repeated parity would force a parallelogram section: True
+an affine image of the dual hexagon is regular, with middle half-width double the edge half-width: True
+the pure-calibration body has 18 vertices and maximum three-column volume 4: True
+the critical value is strictly larger than four thirds: True
+for any missing parity, an occupied parity basis can send it to 111: True
+Total contact pairs: 6; raw and index-bounded counts: {216, 20}; test types: {{{1}, 4}, {{2}, 16}}
+complete coverage of 6 contact pairs: True
+Total contact pairs: 7; raw and index-bounded counts: {864, 28}; test types: {{{1, 3}, 28}}
+complete coverage of 7 contact pairs: True
+native-coordinate volume over the whole mixed range: True
+Absolute vertex triple determinant polynomials: {0, 4, 8 - 4*r, 4 - 2*r, (-2 + r)^2, 2*(-2 + r)^2, 3*(-2 + r)^2}
+exact vertex maximum and lattice index bound throughout the open positive range: True
+any index-three representative with a zero centered coordinate violates admissibility: True
+the index-three centroid and two old columns have index one: True
+Seven pairs with an index-three frame; raw and index-bounded counts: {125, 8}; test types: {{{}, 4}, {{1}, 3}, {{2}, 1}}
+seven-pair index-three exact enumeration: True
+the four exceptions each contain an unlisted nonzero lattice point in the contact convex hull: True
+All exact deformation, mixed-parameter index, and contact classification checks passed.

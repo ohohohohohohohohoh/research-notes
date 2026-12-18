@@ -1,0 +1,25 @@
+15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)
+PASS Fig. 1 exact Fock perturbation polynomial
+PASS Fig. 1 local displayed cut is positive on [-3,3]
+PASS Fig. 1 cat midpoint is negative at y=pi/a
+PASS Fig. 2 coherent cross term has a Gaussian envelope at the midpoint
+PASS Fig. 2 pure-loss marginal Gaussian square completion
+PASS Fig. 2 Gaussian characteristic gives wrapped Fourier coefficients
+PASS Fig. 2 output cat trace equals input trace
+PASS Fig. 2 absorbed Gaussian tilt for the Husimi overlap
+PASS Fig. 2 uniform-phase Husimi elliptic-integral parameter
+PASS Fig. 2 Husimi small-amplitude angular coefficients
+PASS Fig. 2 Hilbert overlap removed in scaled input defect
+PASS Fig. 2 scaled input defect decreases with overlap
+PASS Fig. 2 threshold has one minimum
+PASS Fig. 2 angular negative-part formula
+PASS Fig. 2 phase average decreases with threshold
+PASS Fig. 2 tail harmonic geometric bound
+PASS Fig. 2 asymptotic separation exceeds Gaussian width
+PASS Fig. 2 coherence reaches the crossover at fixed lambda
+PASS Fig. 3 beta expression
+PASS Fig. 3 two lower-bound endpoint limits
+PASS Fig. 3 log profile is stationary at the full-recovery end
+PASS Fig. 3 log-profile curvature is ordered trigamma difference
+PASS Fig. 3 trigamma series comparison
+Passed 23/23 scalar checks.

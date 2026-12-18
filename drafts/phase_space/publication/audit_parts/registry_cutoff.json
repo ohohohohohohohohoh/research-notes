@@ -1,0 +1,302 @@
+[
+  {
+    "id": "T301",
+    "title": "实验室 Fock 定阶锐指数",
+    "status": "CHECKED",
+    "statement": "固定 N≥1，E_N(w)=Σ_{j=0}^N w^j/j!，ρ_N 为 E_N 最近零点模，b_N=(2^N−1)/(N+1)!。令 S_N(δ) 为 0<d_A≤δ 的 P_N 比值上确界，则 δ^(1/(N+1)) log S_N→−ρ_N² b_N^(1/(N+1))/2。E_N(tz) 实现对数首阶；c_1=1/(2√2)，c_2=2^(−1/3)。",
+    "hypotheses": "单模纯 Bargmann 态，ℏ=1；dγ=e^(−|z|²/2)d²z/(2π)，m 使用 e^(−|z|²)d²z/π，A=∫|f|dγ，D=A²−m，N=‖W‖₁−m，R=N/D 仅对 D>0 定义。 采用 d_A=D/A²，等同 A=1；实验室 Fock 坐标次数 N 为最高保留光子数。 δ↓0 在 N 固定后进行。",
+    "sources": [
+      {
+        "file": "wigner_husimi/coherent_uniform.tex",
+        "start": 243,
+        "end": 303
+      }
+    ],
+    "dependencies": [
+      "相干态乘倍数是 D=0 的唯一非零情形",
+      "有限阶 Wigner 导数平方公式",
+      "高斯矩与有限参数子列紧性"
+    ],
+    "checks": [
+      "publication/verification_logs/cutoff_audit/source_replay.txt（27/27，含 1≤N≤8 形式系数与简单零点）",
+      "publication/verification_logs/cutoff_audit/cutoff_audit.txt（独立矩与负盘）"
+    ],
+    "novelty": "源稿结果，最近零点定阶指数暂具新意，未独立认定优先权。",
+    "meaning": "揭示下一未保留相干项的阶数控制锐指数。",
+    "limitations": "N=0 正缺陷域为空。禁止跨 N 一致使用；实际中心化的固定次数首指数见 T305。"
+  },
+  {
+    "id": "T302",
+    "title": "实验室 Fock 次对数抑制和阶次充分性",
+    "status": "CHECKED",
+    "statement": "若 L=log(1/d_A)→∞ 且 N=o(L)，则任意固定 p>0 有 R=o(d_A^p)。构造 P=1+tH_NG_a，a²=8log(1/t)，N=ceil(5a²)，有 d_A∼2t、R→2/π、N/log(1/d_A)→40。先 δ 后 N 的迭代极限为 0，先 N 后 δ 为 2/π。",
+    "hypotheses": "单模纯 Bargmann 态，ℏ=1；dγ=e^(−|z|²/2)d²z/(2π)，m 使用 e^(−|z|²)d²z/π，A=∫|f|dγ，D=A²−m，N=‖W‖₁−m，R=N/D 仅对 D>0 定义。 采用 d_A=D/A²，等同 A=1；实验室 Fock 坐标次数 N 为最高保留光子数。 次数可随态变化；下界用 t↓0。",
+    "sources": [
+      {
+        "file": "wigner_husimi/coherent_uniform.tex",
+        "start": 308,
+        "end": 367
+      },
+      {
+        "file": "wigner_husimi/coherent_uniform.tex",
+        "start": 48,
+        "end": 72
+      }
+    ],
+    "dependencies": [
+      "Frank–Nicola–Tilli 定量 Wehrl 稳定性",
+      "全空间无损纯态边界定理",
+      "Wigner 交叉项 A×A 连续界"
+    ],
+    "checks": [
+      "publication/verification_logs/cutoff_audit/source_replay.txt（5^N 尾、截断矩形、对数常数）",
+      "publication/verification_logs/cutoff_audit/cutoff_audit.txt（加权泊松常数）"
+    ],
+    "novelty": "源稿定量截断结论。前系数 40 为明确构造；最终稿主阈值有更强中心化充分性。",
+    "meaning": "说明实验室有限基由次对数向对数规模过渡。",
+    "limitations": "40 非临界或最优常数。没有给出一般实验室基的正效率临界比例。"
+  },
+  {
+    "id": "T303",
+    "title": "实验室真空与单光子子空间的全局极值",
+    "status": "CHECKED",
+    "statement": "实验室 P_1=span{1,z} 的最大比值为 R_1=(4e^(−1/2)−2)/(π/2−1)，仅单光子的非零倍数取等。每个固定 N≥1 的 M_N 取到，M_N 单调趋全空间上确界；每个 N 存在 K>N 使 M_K>M_N 使用另稿严格上升。",
+    "hypotheses": "单模纯 Bargmann 态，ℏ=1；dγ=e^(−|z|²/2)d²z/(2π)，m 使用 e^(−|z|²)d²z/π，A=∫|f|dγ，D=A²−m，N=‖W‖₁−m，R=N/D 仅对 D>0 定义。 不限制缺陷邻域；最后两项在 A=1 的固定有限维球面取最大。",
+    "sources": [
+      {
+        "file": "wigner_husimi/coherent_uniform.tex",
+        "start": 305,
+        "end": 305
+      },
+      {
+        "file": "wigner_husimi/coherent_uniform.tex",
+        "start": 370,
+        "end": 398
+      },
+      {
+        "file": "wigner_husimi/escape_variation.tex",
+        "start": 34,
+        "end": 43
+      }
+    ],
+    "dependencies": [
+      "T301",
+      "Rice 均值",
+      "Vandermonde/Wallis",
+      "Fejér F¹ 稠密",
+      "escape_variation 定理 1（严格提升部分）"
+    ],
+    "checks": [
+      "publication/verification_logs/cutoff_audit/source_replay.txt（Rice、Wallis、单光子）",
+      "publication/verification_logs/cutoff_audit/cutoff_audit.txt（一般卷积系数、奇偶精确递推与严格系数差）"
+    ],
+    "novelty": "源稿有限维精确极值，优先权暂未下定论。",
+    "meaning": "区分真空邻域极限与全局有限维极值。",
+    "limitations": "不推出任何相邻两个 N 的严格性；单光子不能作为全空间极大态。"
+  },
+  {
+    "id": "T304",
+    "title": "有限维分母及截断误差证书",
+    "status": "CHECKED",
+    "statement": "对 m(P)=1，Q=Σ |[z^ℓ](PP″−(P′)²)|²/(ℓ+1)，D≥e^(−6)Q/12。二次态若 0<u≤10^(−6) 则 R<10^(−27)。固定 N 可经实量词消去得到正 v_N 使 Q≥v_Nu^(N+1) 并构造收敛区间极值算法。若 A(f−P)≤ε，取 K=ε(2A(P)+ε)，D(P)>2K 时区间为 (N(P)−3K)_+/(D(P)+2K)≤R(f)≤(N(P)+3K)/(D(P)−2K)。",
+    "hypotheses": "单模纯 Bargmann 态，ℏ=1；dγ=e^(−|z|²/2)d²z/(2π)，m 使用 e^(−|z|²)d²z/π，A=∫|f|dγ，D=A²−m，N=‖W‖₁−m，R=N/D 仅对 D>0 定义。 u 是迹一态的非真空概率。传播界对任意纯 F¹ 态和 A 误差证书。",
+    "sources": [
+      {
+        "file": "wigner_husimi/coherent_uniform.tex",
+        "start": 400,
+        "end": 455
+      }
+    ],
+    "dependencies": [
+      "T301",
+      "独立高斯中点差分",
+      "再生核点值界",
+      "T302 的倾斜高斯矩",
+      "Wigner 交叉项 A×A 连续界"
+    ],
+    "checks": [
+      "publication/verification_logs/cutoff_audit/source_replay.txt（二次实量词消去、正盘及尾界、分母传播）",
+      "publication/verification_logs/cutoff_audit/cutoff_audit.txt（曲率与尾常数）"
+    ],
+    "novelty": "源稿系数证书和连续性推论，未做独立优先权判定。",
+    "meaning": "控制近真空消减与有限截断的推断误差。",
+    "limitations": "算法未得 N≥2 的精确极值；仅 Hilbert 尾概率不足以替代 A 误差。"
+  },
+  {
+    "id": "T305",
+    "title": "实际最大点中心化的定阶锐指数",
+    "status": "CHECKED",
+    "statement": "固定 N≥2，若在真实中心化多项式类取 S_N^cent，则 δ^(1/N) log S_N^cent→−[(2^(N−1)−1)N!]^(1/N)/2，1+t z^N 实现首项。中心化 N≤1 的正缺陷域为空。定义中实际最大点不可由单独 f′(0)=0 替换。",
+    "hypotheses": "单模纯 Bargmann 态，ℏ=1；dγ=e^(−|z|²/2)d²z/(2π)，m 使用 e^(−|z|²)d²z/π，A=∫|f|dγ，D=A²−m，N=‖W‖₁−m，R=N/D 仅对 D>0 定义。 采用迹一输入的物理缺陷 d_in=D/m；存在全局相干重叠最大点，位移到原点后多项式次数不超过 M。 固定 N 后 δ↓0；用 d_A 或 d_in 的首项相同。",
+    "sources": [
+      {
+        "file": "wigner_husimi/coherent_uniform.tex",
+        "start": 243,
+        "end": 303
+      },
+      {
+        "file": "wigner_husimi/loss_cutoff.tex",
+        "start": 34,
+        "end": 47
+      }
+    ],
+    "dependencies": [
+      "T301 的二阶权及负圆盘方法",
+      "复单项式角正交",
+      "再生核上界"
+    ],
+    "checks": [
+      "publication/verification_logs/cutoff_audit/cutoff_audit.txt（中心化权、N=2 常数区别、负盘项）"
+    ],
+    "novelty": "独立审计推论，源文未陈述该中心化定阶指数，优先权待确认。",
+    "meaning": "给实验室截断和真实中心化截断一个严格对照。",
+    "limitations": "同样不跨次数统一；不能代替可变 cutoff 的主定理。"
+  },
+  {
+    "id": "T306",
+    "title": "中心化 cutoff 对数阈值的交叉核查",
+    "status": "SOURCE_PROVED",
+    "statement": "若 limsup M/L_δ<1，上确界趋零。1<c<2 时以 M/L_δ→c 可得下界 2^(2/c)/B(1/2,1−1/c)>0。若 liminf M/L_δ≥2，上确界趋 2/π。Beta 曲线在 c↑2 趋 2/π、c↓1 趋零。",
+    "hypotheses": "单模纯 Bargmann 态，ℏ=1；dγ=e^(−|z|²/2)d²z/(2π)，m 使用 e^(−|z|²)d²z/π，A=∫|f|dγ，D=A²−m，N=‖W‖₁−m，R=N/D 仅对 D>0 定义。 采用迹一输入的物理缺陷 d_in=D/m；存在全局相干重叠最大点，位移到原点后多项式次数不超过 M。 无损；L_δ=log(1/δ)，δ↓0。",
+    "sources": [
+      {
+        "file": "wigner_husimi/loss_cutoff.tex",
+        "start": 34,
+        "end": 43
+      },
+      {
+        "file": "wigner_husimi/loss_cutoff.tex",
+        "start": 71,
+        "end": 81
+      },
+      {
+        "file": "wigner_husimi/loss_cutoff.tex",
+        "start": 126,
+        "end": 162
+      }
+    ],
+    "dependencies": [
+      "无损纯态边界定理",
+      "中心化紧性与负区线性化",
+      "反序多项式 Gamma 尾比较",
+      "Mellin/Tonelli"
+    ],
+    "checks": [
+      "publication/verification_logs/cutoff_audit/cutoff_audit.txt（Mellin 积分、角 Beta、两端极限）",
+      "publication/verification_logs/cutoff_audit/numeric_stress.txt（只复核显式构造）"
+    ],
+    "novelty": "源稿核心结论，独立核查范围与端点；既有文献归属以总文献审计为准。",
+    "meaning": "界定截断系数的两侧区间和完整恢复的保证。",
+    "limitations": "c=1 端点开放；中间公式是下界；达到完整锐值的最优系数未定。"
+  },
+  {
+    "id": "T307",
+    "title": "损耗多项式精确符号与对抗序列",
+    "status": "CHECKED",
+    "statement": "η∈[0,1] 时有限多项式的输出 Wigner 密度对 γ 为 Σ_j (1−2η)^j |P^(j)(√η z)|²/j!。输出在 η≤1/2 非负，偶数光子真空交叉乘 η^k。固定次数的纯输入无法实现非零联合损耗极限。递增偶数能级见证即使所有固定正阶光子矩趋零仍实现完整联合极限。",
+    "hypotheses": "单模纯 Bargmann 态，ℏ=1；dγ=e^(−|z|²/2)d²z/(2π)，m 使用 e^(−|z|²)d²z/π，A=∫|f|dγ，D=A²−m，N=‖W‖₁−m，R=N/D 仅对 D>0 定义。 真空环境，η 为功率透射率。联合极限分子用输出负性、分母用正且有限的迹一输入缺陷。",
+    "sources": [
+      {
+        "file": "wigner_husimi/loss_cutoff.tex",
+        "start": 54,
+        "end": 62
+      },
+      {
+        "file": "wigner_husimi/loss_cutoff.tex",
+        "start": 99,
+        "end": 123
+      },
+      {
+        "file": "wigner_husimi/coherent_uniform.tex",
+        "start": 278,
+        "end": 283
+      }
+    ],
+    "dependencies": [
+      "真空损耗的 Mehler 核",
+      "T301",
+      "二项式生成函数",
+      "高斯通道全变差压缩"
+    ],
+    "checks": [
+      "publication/verification_logs/cutoff_audit/cutoff_audit.txt（精确符号、η区间、ρ矩形到次数 4）",
+      "publication/verification_logs/cutoff_audit/numeric_stress.txt（λ=0,1,2 的目标方向数值）"
+    ],
+    "novelty": "精确符号是标准核的直接推论，安全边界测试。",
+    "meaning": "独立核对 η 的平方根、自项负号和半透射端点。",
+    "limitations": "常固定光子数矩控制不是硬截断；输出缺陷的联合交叉式未得。"
+  },
+  {
+    "id": "T308",
+    "title": "错误的中心化及 Hilbert 后验替代",
+    "status": "REJECTED",
+    "statement": "拒绝把 f′(0)=0 单独当作变动次数类的实际中心化，拒绝由单独 Hilbert 尾概率趋零推断 A 尾趋零。反例分别为去一次项的 H_{ceil(5a²)}G_a 及 f_k=1+w_k/A(w_k)，w_k=z^(2k)/√((2k)!)。",
+    "hypotheses": "单模纯 Bargmann 态，ℏ=1；dγ=e^(−|z|²/2)d²z/(2π)，m 使用 e^(−|z|²)d²z/π，A=∫|f|dγ，D=A²−m，N=‖W‖₁−m，R=N/D 仅对 D>0 定义。 两序列皆可迹一归一化，a→∞ 或 k→∞。",
+    "sources": [
+      {
+        "file": "wigner_husimi/coherent_uniform.tex",
+        "start": 344,
+        "end": 356
+      },
+      {
+        "file": "wigner_husimi/coherent_uniform.tex",
+        "start": 449,
+        "end": 455
+      },
+      {
+        "file": "wigner_husimi/loss_cutoff.tex",
+        "start": 46,
+        "end": 52
+      }
+    ],
+    "dependencies": [
+      "T302 加权投影尾界",
+      "再生核点值",
+      "Wallis 二项式渐近"
+    ],
+    "checks": [
+      "publication/verification_logs/cutoff_audit/cutoff_audit.txt（固定二次错中心、A(w_k) 精确渐近）"
+    ],
+    "novelty": "独立对抗例，作范围审计，不作优先权声明。",
+    "meaning": "锁定两个会改变定理真假的归一化与空间条件。",
+    "limitations": "零导数加上真空 Hilbert 扰动足够小即能保证真中心；加权 A 尾有自己的合法证书。"
+  },
+  {
+    "id": "T309",
+    "title": "单模纯态无损有限缺陷超额与匹配余项阶",
+    "status": "CHECKED",
+    "statement": "固定 s>0，t=e^(−L)，k=ceil(L+s√L)，h=t z^(2k)/(2^k k!)。则 L(R(1+h)−2/π)→π s φ(s)/(12 Φ(s))>0，其中 φ、Φ 为标准正态密度和分布函数。因此对每个足够小的 δ 存在正缺陷不超过 δ 的态，使 R−2/π≥const/log(1/δ)，与已有单模上界余项阶匹配。",
+    "hypotheses": "单模纯 Bargmann 态，ℏ=1；dγ=e^(−|z|²/2)d²z/(2π)，m 使用 e^(−|z|²)d²z/π，A=∫|f|dγ，D=A²−m，N=‖W‖₁−m，R=N/D 仅对 D>0 定义。 无损；h 的真实中心在原点；L→∞；t=δ/3 可满足 A 归一化或迹一缺陷域。",
+    "sources": [
+      {
+        "file": "wigner_husimi/coherent_uniform.tex",
+        "start": 199,
+        "end": 223
+      },
+      {
+        "file": "wigner_husimi/loss_cutoff.tex",
+        "start": 99,
+        "end": 123
+      },
+      {
+        "file": "wigner_husimi/loss_cutoff.tex",
+        "start": 148,
+        "end": 162
+      }
+    ],
+    "dependencies": [
+      "复角均值与负部",
+      "Mellin 差函数在 0<q<2 解析",
+      "Stirling",
+      "Gamma 中心极限定理",
+      "Wigner 交叉项 A×A 连续界"
+    ],
+    "checks": [
+      "publication/verification_logs/cutoff_audit/cutoff_audit.txt（Beta 对数一、二阶导数，Mellin 系数 −π/12，角导数与 Stirling 展开）",
+      "publication/verification_logs/cutoff_audit/numeric_stress.txt（s=1，L=20,40,80 数值抽查）"
+    ],
+    "novelty": "独立审计新推论，未并入源稿主定理，优先权待确认。",
+    "meaning": "排除小正缺陷内的精确上界 2/π，并证单模均匀上界的 1/log 阶不能改为 o(1/log)。",
+    "limitations": "未给出最优超额系数，不影响 2/π 的锐极限。"
+  }
+]

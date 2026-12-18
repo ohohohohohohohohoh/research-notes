@@ -1,0 +1,18 @@
+{
+  "script": "escape_variation.wl",
+  "argv": [
+    "wolframscript.exe",
+    "-file",
+    "escape_variation.wl"
+  ],
+  "timeout_seconds": 180.0,
+  "started_utc": "2026-12-02T11:26:05.546887+00:00",
+  "stdout": "escape_variation.wl.stdout.txt",
+  "stderr": "escape_variation.wl.stderr.txt",
+  "environment_overrides": {},
+  "status": "OK",
+  "exit_code": 0,
+  "cwd": "./.source-run",
+  "elapsed_seconds": 6.531,
+  "finished_utc": "2026-12-02T11:26:12.095236+00:00"
+}

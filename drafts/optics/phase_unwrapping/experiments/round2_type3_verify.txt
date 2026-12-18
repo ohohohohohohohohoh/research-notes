@@ -1,0 +1,5 @@
+Wolfram Language 15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)
+Unique full basis {3, 6, 10, 5, 3, 1, 4} {{1/2, 3/2, 1/2}, {1/2, -3/2, -1/2}, {-1/2, 1/2, 3/2}} determinant = -2
+Unique full basis {3, 6, 10, 5, 4, 1, 4} {{1/2, 3/2, 1/2}, {1/2, -3/2, -1/2}, {-1/2, 1/2, 3/2}} determinant = -2
+High-dimensional emptiness and planar singleton checks: 25/25
+Candidate determinant is strictly smaller than 2: True

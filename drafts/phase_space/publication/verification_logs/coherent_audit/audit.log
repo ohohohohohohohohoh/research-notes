@@ -1,0 +1,43 @@
+15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)
+A01 slice probability: True
+A02 Gamma radial moment: True
+A03 Gamma survival derivative: True
+A04 Gamma survival at zero: True
+A05 Jensen potential derivative and radial Laplacian: True
+A06 origin flux: True
+A07 one-mode exponential integral kernel: True
+A08 Jensen disk energy per monomial: True
+A09 one-mode full Jensen derivative energy: True
+A10 Fock disk moment boundary integrand: True
+A11 total degree factor covers Fock disk norm: True
+A12 component logarithmic curvature: True
+A13 1/(4 u) curvature estimate: True
+A14 cutoff C2 matching data: True
+A15 first derivative range by exact real elimination: True
+A16 second derivative range by exact real elimination: True
+A17 radial cutoff product curvature: True
+A18 one-mode and multimode curvature constants: True
+A19 central log singularity translation integral: True
+A20 small/intermediate/large scalar bounds and outer constants: True
+A21 lower bound for modulus difference in far t range: True
+A22 Green rescaling identity: True
+A23 circle radius and squared angular speed: True
+A24 value plane smooth Laplacians: True
+A25 subharmonic Laplacian comparison via separate positive bounds: True
+A26 Gamma exponential moment: True
+A27 moving radius exponents: True
+A28 pure-state projection distance eigenvalues in overlap span: True
+A29 Wigner coherent cross envelope and phase: True
+A30 single photon parity coefficient: True
+A31 photon amplitude norm and negative integral: True
+A32 exact lower-bound ratio and normalized defect: True
+A33 absolute cosine mean: True
+A34 Gaussian interference damping: True
+A35 single photon comparison: True
+A36 outward interval comparisons using rational arithmetic: True
+A37 odd reciprocal-square sum from the zeta evaluation: True
+A38 exact critical-value data: True
+A39 physical and projective defect conversions: True
+A40 parity coordinate Jacobian per mode: True
+A41 signed flux jumps for the truncated Green annulus: True
+Passed 41/41

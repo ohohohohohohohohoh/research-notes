@@ -1,0 +1,26 @@
+\head{04 \quad 近似计算 \qquad 标量键的最优递推}{允许相同误差，压缩空间相差八百倍}
+回到第 7 页的独立单头。对所有位置和合法输入，要求每个输出分量误差不超过 $\varepsilon$。键、查询的二范数至多 $\sqrt h$，值各分量在 $[-1,1]$，历史含 $t=4096$ 个位置。状态连续，计算按精确实数计，未来长度不设上限。两行都取 $d=128,\varepsilon=10^{-4}$。
+
+\tb{lrrrl}
+键与查询维度 & 完整 KV & 允许误差的最小状态 & 比值 & 达到下界的构造\\\midrule
+$h=1$ & 528,384 & 644 & 820.47 & 5 组累计量\\
+$h=128$ & 1,048,576 & 1,048,576 & 1 & 完整 KV\\
+\etb
+\note{单位为跨步保留的实数个数。这里的完整 KV 指按位置存所有键和值。两行的查询域和可实现的分数范围不同。这个对照解释了为何不能把低维结果套到所有注意力头。}
+
+\sub{上界 \quad 五个特征足够处理任意长度}
+取 $u=(-a,-b,0,b,a)$，$a=24/25,b=3/5$，$\phi(x)_j=e^{u_j x}$，$G_{ij}=e^{u_i u_j}$。初始 $M,z$ 全为零，每个位置先更新再输出
+\[
+ M\leftarrow M+\phi(k)v^\top,\qquad z\leftarrow z+\phi(k),\qquad
+ \widehat y=\frac{M^\top G^{-1}\phi(q)}{z^\top G^{-1}\phi(q)} .
+\]
+第三个 $z$ 分量等于公开时钟。故只需 $5d+4$ 个实数。对应近似核为 $\widehat K(q,k)=\phi(q)^\top G^{-1}\phi(k)$。以下给出全域误差保证。
+
+令 $F(x)=(x^j/\sqrt{j!})_{j\ge0}$，则 $K(q,k)=e^{qk}=\langle F(q),F(k)\rangle$。节点特征的前五列是可逆 Vandermonde 型矩阵，故 $G$ 正定。$\widehat K$ 是投影到五个 $F(u_j)$ 张成空间后的内积。投影残差不超过五点拉格朗日插值残差。记 $\omega(x)=x(x^2-a^2)(x^2-b^2)$。将 $x^{5+l}$ 除以 $\omega$，商为
+\[
+ [s^l]\frac1{(1-xs)(1-a^2s^2)(1-b^2s^2)},\qquad
+ |\text{商}|\le c_l=\sum_{i+j\le\lfloor l/2\rfloor}a^{2i}b^{2j}\quad(i,j\ge0).
+\]
+由有理数界，$\sum_{l\ge0}c_l^2/(5+l)!<0.011$，且 $\max_{|x|\le1}e^{x^2}\omega(x)^2<0.0081$。前式算前六项，余项用 $\binom{\lfloor l/2\rfloor+2}2$ 代替 $c_l$ 后按比值 $1/2$ 控制。后式将 $e^u$ 以上界 $\sum_{i=0}^5u^i/i!+7u^6/(6\cdot6!)$ 代替，$u=x^2$，做实数多项式消元。
+
+用残差内积和 $qk\ge-(q^2+k^2)/2$，得 $|\widehat K/K-1|\le\delta=0.0000891$。按精确权重取期望，记 $r=\widehat K/K-1$。每个分量的归一化误差为 $|E[r(v-Ev)]|/(1+Er)\le\delta/(1-\delta)<0.00009$，因 $E|v-Ev|\le1$。

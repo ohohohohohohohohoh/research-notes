@@ -1,0 +1,75 @@
+15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)
+I  Observability of attention
+PASS  separate mass and numerator
+PASS  power sums and value Vandermonde m=1
+PASS  power sums and value Vandermonde m=2
+PASS  power sums and value Vandermonde m=3
+PASS  power sums and value Vandermonde m=4
+PASS  power sums and value Vandermonde m=5
+PASS  sum min(t,r) and KV
+II  Five-feature kernel and uniform error
+PASS  exp(1) geometric tail from 1/5!
+PASS  monic Chebyshev polynomial and zero root
+PASS  paired roots
+PASS  interpolation residuals for degrees 5..13
+PASS  all consecutive tail ratios for l>=2
+PASS  positive weights and normalized error
+kernel, relative, normalized bounds = {67/1290240, 737/5160960, 1474/5160223}  approx {0.00005192832341269841269841269841269841`10., 0.00014280288938492063492063492063492063`10., 0.00028564656992536950437994637053476177`10.}
+III  Robust lower bound by a rational enclosure
+PASS  inverse residual and Neumann perturbation
+||P||inf, defect, ||B^-1||inf bound, separation = {412.1338343390735338179`12., 1.593207905181507146500047437`12.*^-11, 3293.6320664572191873618`12., 0.0003036161841464112266797051768049157`12.}
+PASS  strict margin for t>=15
+PASS  balanced group bound
+IV  Finite alphabets, tensor rank, bit-distance
+PASS  function evaluation rank {2, 2}
+PASS  function evaluation rank {4, 2}
+PASS  function evaluation rank {3, 4}
+PASS  function evaluation rank {4, 4}
+PASS  function evaluation rank {8, 2}
+PASS  rank forces full integer bit count
+PASS  dyadic block image b,s={1, 0}
+PASS  dyadic block image b,s={1, 2}
+PASS  dyadic block image b,s={1, 5}
+PASS  dyadic block image b,s={2, 0}
+PASS  dyadic block image b,s={2, 2}
+PASS  dyadic block image b,s={2, 5}
+PASS  dyadic block image b,s={3, 0}
+PASS  dyadic block image b,s={3, 2}
+PASS  dyadic block image b,s={3, 5}
+PASS  dyadic block image b,s={4, 0}
+PASS  dyadic block image b,s={4, 2}
+PASS  dyadic block image b,s={4, 5}
+PASS  triangle price
+PASS  Smith residual at b,j={1, 1}
+PASS  Smith image and recurrence b,j={1, 1}
+PASS  Smith residual at b,j={1, 2}
+PASS  Smith image and recurrence b,j={1, 2}
+PASS  Smith residual at b,j={1, 3}
+PASS  Smith image and recurrence b,j={1, 3}
+bit widths for b=1 : {1, 1, 1}
+PASS  Smith residual at b,j={2, 1}
+PASS  Smith image and recurrence b,j={2, 1}
+PASS  Smith residual at b,j={2, 2}
+PASS  Smith image and recurrence b,j={2, 2}
+PASS  Smith residual at b,j={2, 3}
+PASS  Smith image and recurrence b,j={2, 3}
+bit widths for b=2 : {2, 2, 2}
+PASS  Smith residual at b,j={3, 1}
+PASS  Smith image and recurrence b,j={3, 1}
+PASS  Smith residual at b,j={3, 2}
+PASS  Smith image and recurrence b,j={3, 2}
+PASS  Smith residual at b,j={3, 3}
+PASS  Smith image and recurrence b,j={3, 3}
+bit widths for b=3 : {3, 4, 3}
+V  Instances
+PASS  triangle gap and inverse observation bound
+PASS  typical score materialization ratio, w is cache size
+PASS  binary retrieval leakage including zero self key
+PASS  balanced selector circuit count
+PASS  tree aggregation ratio
+retrieval bits, scan factor, circuit gate interval, depth interval = {524288, 4096, {524172, 1572492}, {12, 25}}
+KV, lower, upper, KV/lower, KV/upper, upper/lower = {528384, 640, 644}  {825.6`12., 820.4720496894409937888`12., 1.00625`12.}
+PASS  full precision ratio and epsilon example
+MoE naive and grouped KiB = {128, 32}
+PASS  remote round trips
+DONE  60 exact checks

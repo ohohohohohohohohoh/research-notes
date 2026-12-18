@@ -1,0 +1,18 @@
+15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)
+first determinant derivative at the identity = True
+second determinant derivative at the identity = True
+symmetric trace-free dimension and quadratic identity = True
+nonzero symmetric trace-free direction has negative curvature = True
+one support row is dependent at a centroid contact = True
+all six transverse dual vertices have exposing directions = True
+order-five centered residue obstruction = True
+sum of the order-two and order-three residues is order six with small magnitude = True
+candidate counts by unoccupied parity = True
+Six pairs: <|{} -> 180, {2} -> 64, {1} -> 16|>
+Seven pairs: <|{1} -> 100, {2} -> 108, {1, 3} -> 28|>
+counts of all configurations surviving exact arithmetic filters = True
+every seven-pair configuration has a unimodular test basis = True
+number of six-pair configurations without a test basis = True
+each untested six-pair configuration has an index-three triangle and its centroid contact = True
+the centroid of an index-three triangle is distinct from all three pairs = True
+All exact checks passed.

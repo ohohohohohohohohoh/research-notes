@@ -1,0 +1,101 @@
+\documentclass[aps,prl,reprint,amsmath,amssymb,superscriptaddress,nofootinbib,floatfix,longbibliography]{revtex4-2}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\D}{\mathcal D}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Loss}{\mathcal L}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\begin{document}
+
+\title{Universal Scaling and Singular Limits of Wigner Negativity Near Coherent States}
+\author{Internal review draft}
+\affiliation{Author list, affiliations, and funding declarations pending human confirmation}
+
+\begin{abstract}
+How does Wigner negativity emerge near coherent states, and how do optical loss and finite-dimensional truncation alter it? For pure states of any fixed finite mode number, the supremum of twice the negative Wigner volume divided by the half-order Husimi entropy defect tends to $2/\pi$. In one mode, any fixed vacuum loss suppresses this efficiency to zero, whereas sending loss $1-\eta$ and defect bound $\delta$ to zero jointly yields $(2/\pi)e^{-\lambda}$ at $\lambda=(1-\eta)\ln(1/\delta)$. A centered photon cutoff retains positive efficiency only if it grows at least as $\ln(1/\delta)$.
+\end{abstract}
+
+\maketitle
+
+\emph{Introduction.}---Coherent states are the classical benchmark of bosonic quantum optics: their Wigner functions are positive Gaussians, and by the generalized Wehrl inequality they minimize all concave phase-space entropies of the heterodyne (Husimi $Q$) distribution \cite{Lieb1978,LiebSolovej2014}. Yet adding an arbitrarily small coherent satellite to the vacuum produces negative Wigner interference fringes far from the main intensity peak \cite{KenfackZyczkowski2004,Gagatsos2026}. Since Wigner negativity is a resource for non-Gaussian quantum advantage and increases quasiprobability simulation cost \cite{AlbarelliEtAl2018,TakagiZhuang2018,PashayanWallmanBartlett2015}, a central question arises: how does Wigner negativity emerge near coherent states in infinite-dimensional quantum systems, and how do environmental loss and finite-dimensional truncation modify it?
+
+Gagatsos conjectured that for any single-mode trace-one state the Wigner $L^1$ norm is bounded by the exponentiated excess half-order R\'enyi entropy of the Husimi distribution, $\N\le\D$ below, and asked whether coherent states locally maximize $(1+\N)/(1+\D)$ \cite{Gagatsos2026}. A weak displaced packet shows that negativity can grow linearly with small Husimi defect \cite{Gagatsos2026}, giving a lower bound. Excluding more efficient states—possibly with arbitrarily high photon number or multimode entanglement—requires a uniform upper bound over the entire infinite-dimensional space. Quantitative Wehrl stability controls distance to the coherent manifold \cite{FrankNicolaTilli2023}, but cannot alone bound a sign-changing Wigner integral.
+
+Here we solve this local problem for pure states of any fixed finite mode number and show that one phase-space mechanism governs both ideal efficiency and its breakdown under loss and Fock truncation: near a coherent state, leading-order negativity resides in weak interference at radial scale $u\sim\ln(1/\delta)$, where pure loss damps it exponentially and a centered photon cutoff blocks it unless the cutoff grows logarithmically.
+
+\emph{Definitions and physical setting.}---Consider $s\ge 1$ bosonic modes ($\hbar=1$) with canonical quadratures $(x_j,p_j)$, dimensionless coherent amplitudes $\alpha_j=(x_j+ip_j)/\sqrt{2}$, and phase-space measure $\dd\mu(\alpha)=\pi^{-s}\dd^{2s}\alpha$. For a trace-one density operator $\rho$, the Husimi distribution sampled by ideal heterodyne detection is $q_\rho(\alpha)=\bra{\alpha}\rho\ket{\alpha}\ge 0$ ($\int q_\rho\,\dd\mu=1$), and the Wigner function is $W_\rho(\alpha)=2^s\operatorname{Tr}(\rho\Pi_\alpha)$, where $\Pi_\alpha$ is total photon-number parity displaced to $\alpha$ \cite{Royer1977}.
+
+We measure departure from the coherent-state minimum of the half-order R\'enyi entropy $h_{1/2}(q_\rho)=2\ln\int\sqrt{q_\rho}\,\dd\mu$ (natural logarithms throughout) via the Husimi defect $\D(\rho)=\exp[\Delta h_{1/2}(\rho)]-1$, and Wigner negativity via twice the negative Wigner volume $\N(\rho)$:
+\begin{align}
+ \D(\rho)&=\left(2^{-s}\int\sqrt{q_\rho}\,\dd\mu\right)^2-1,\nonumber\\
+ \N(\rho)&=\int |W_\rho|\,\dd\mu-1=2\int W_\rho^-\,\dd\mu .\label{eq:defs}
+\end{align}
+Both $\D$ and $\N$ vanish on coherent states and are invariant under phase-space displacements. On the finite-defect domain $0<\D(\rho)<\infty$ (with no energy or support cutoff), a purification-based coherent-state resolution of the parity operator ensures $W_\rho\in L^1(\dd\mu)$ and $\int W_\rho\,\dd\mu=1$ \cite{SupplementalMaterial}; for pure states $\ket{\psi}$, this domain consists of states whose coherent-state overlap amplitude is integrable, $\int|\langle\alpha|\psi\rangle|\,\dd\mu<\infty$ (equivalently, Bargmann functions in $\mathcal{F}^1_s$). We evaluate efficiencies $\N/\D$ strictly on positive finite defects.
+
+\emph{Main results.}---First, at any fixed finite mode number $s\ge 1$, let $B_s(\delta)$ be the supremum of $\N(\rho)/\D(\rho)$ over all normalized $s$-mode pure states with $0<\D(\rho)\le\delta$. There exist $s$-dependent constants $K_s,\delta_s>0$ such that for all $0<\delta<\delta_s$,
+\begin{equation}
+ \frac{2}{\pi}\ \le\ B_s(\delta)\ \le\ \frac{2}{\pi}+\frac{K_s}{\ln(1/\delta)} .\label{eq:pure}
+\end{equation}
+This universal sharp constant $2/\pi$ includes genuinely entangled multimode pure states: placing a weak coherent satellite of amplitude $t$ along each mode axis, $\propto \ket{0}+\sum_{j=1}^s t\ket{Le_j}$ ($L\to\infty$ before $t\downarrow 0$), yields pairwise midpoint interference packets whose absolute phase average $\langle|\cos\theta|\rangle=2/\pi$ saturates Eq.~(\ref{eq:pure}) while exhibiting Schmidt rank two across every nontrivial mode bipartition \cite{SupplementalMaterial}. Both $K_s$ and $\delta_s$ depend on $s$, so Eq.~(\ref{eq:pure}) makes no claim of uniformity as $s\to\infty$. Since $2/\pi<1$, Eq.~(\ref{eq:pure}) establishes $\N<\D$ throughout a punctured pure-state defect neighborhood, proving that coherent states strictly locally maximize $(1+\N)/(1+\D)$ among pure states in the defect topology. The global single-mode conjecture $\N\le\D$ and the sharp local constant for arbitrary mixed lossless states remain open.
+
+\begin{figure}[t!]
+\includegraphics[width=\columnwidth]{figures/fig1.pdf}
+\caption{Local Fock perturbation versus remote coherent interference in dimensionless coordinates $z=X+iY=2\bar\alpha$ ($\hbar=1$), with Wigner density relative to $\dd X\,\dd Y$. (a) Vacuum $\ket{0}$ and normalized $\propto\ket{0}-0.06\ket{2}$ along $Y=0$; the local perturbation remains positive across the central window. (b) Peak-normalized Gaussian envelopes (schematic) for $\propto\ket{0}+0.035\ket{a}$ ($a=5.2$), separating the diagonal packets ($X=0,2a$) from the midpoint interference packet ($X=a$). (c) Exact cat Wigner cut at $X=a$ scaled by the interference-envelope peak, with negative fringes shaded. AI-assisted plotting evaluated analytic densities.}\label{fig:mechanism}
+\end{figure}
+
+Second, environmental loss induces a singular limit. Couple a single mode to the vacuum port of a beam splitter of power transmissivity $\eta\in[0,1]$, yielding the pure-loss channel $\Loss_\eta$ \cite{IvanSabapathySimon2011}. We strictly distinguish two protocols: the \emph{input-defect} supremum $B_{\rm in}(\delta,\eta)=\sup\{\N(\Loss_\eta\rho)/\D(\rho)\}$ over single-mode pure inputs $\rho$ with $0<\D(\rho)\le\delta$, and the \emph{output-defect} supremum $B_{\rm out}(\delta,\eta)=\sup\{\N(\sigma)/\D(\sigma)\}$ over outputs $\sigma=\Loss_\eta\rho$ of arbitrary (possibly mixed) trace-one inputs with $0<\D(\sigma)\le\delta$.
+
+For any fixed $0\le\eta<1$, $B_{\rm in}(\delta,\eta)\to 0$ as $\delta\downarrow 0$. Restoring the lossless constant requires $\eta\to 1$ jointly with $\delta\downarrow 0$: whenever $(1-\eta)L_\delta\to\lambda\in[0,\infty]$ with $L_\delta=\ln(1/\delta)$,
+\begin{equation}
+ B_{\rm in}(\delta,\eta)\ \longrightarrow\ C(\lambda):=\frac{2}{\pi}e^{-\lambda} \qquad (e^{-\infty}:=0).\label{eq:loss}
+\end{equation}
+Thus the iterated limits fail to commute: taking $\delta\downarrow 0$ first gives $0$, whereas taking $\eta\uparrow 1$ first recovers $2/\pi$ (by $L^1$ continuity of $\Loss_\eta$ at fixed $\delta$ \cite{SupplementalMaterial}). The exact crossover $C(\lambda)$ is attained by two-level vacuum--Fock witnesses $\propto\ket{0}+t\ket{2k}$ with $k/L_\delta\to 1$ and $t=\delta/3$, whose coherence attenuates as $\eta^k\to e^{-\lambda}$, as well as by the finite displaced-cat family plotted against Eq.~(\ref{eq:loss}) in Fig.~\ref{fig:loss}. Along the two-level witnesses, every fixed positive photon-number moment $\langle\hat{n}^q\rangle$ vanishes as $\delta\downarrow 0$, so trace distance to the vacuum tends to zero even while the state preserves the optimal relative negativity. Equation~(\ref{eq:loss}) applies specifically to pure inputs constrained by input defect and is not claimed for output defect or general mixed inputs.
+
+\begin{figure}[t!]
+\includegraphics[width=\columnwidth]{figures/fig2.pdf}
+\caption{Comparison of the theoretical input-defect crossover $C(\lambda)/(2/\pi)=e^{-\lambda}$ (dashed line) with 244 verified numerical evaluations of finite displaced cats $\propto\ket{0}+e^{-L}\ket{a}$, $a^2/2=L+L^{3/4}$, plotted as $\pi\N(\Loss_\eta\rho)/(2\D_{\rm in})$ versus $\lambda=(1-\eta)\ln(1/\D_{\rm in})$ (log vertical scale). Finite-defect curves can exceed the limiting supremum ($1.00228$ at $L=16,\lambda=0$). Analytic discretization and phase-wrapping bounds with floating-point margins give vertical enclosure radii $<7\times 10^{-6}$ (smaller than markers). AI-assisted quadrature and plotting.}\label{fig:loss}
+\end{figure}
+
+In the output-defect protocol, for any fixed $0<\eta<1$, $B_{\rm out}(\delta,\eta)\to 0$ as $\delta\downarrow 0$ across all mixed inputs. For $1/2<\eta<1$, purification of the input gives the quantitative bound $\N(\sigma)\le C_\eta\D(\sigma)^{1+a_\eta}$ with sufficient exponent $a_\eta=\min\{1/16,(1-\eta)/[2(1+\eta)]\}$ and $\eta$-dependent neighborhood. At $\eta=1/2$, $W_{\Loss_{1/2}\rho}(\alpha)=2q_\rho(\sqrt{2}\alpha)\ge 0$ \cite{MogilevtsevTycKorolkova2009,CahillGlauber1969Distribution}, and $\N(\sigma)=0$ for all $0\le\eta\le 1/2$. At $\eta=0$ the output is purely vacuum, leaving the positive-defect domain empty; at $\eta=1$, Eq.~(\ref{eq:pure}) applies to pure inputs. The sharp output-defect crossover as $\eta\uparrow 1$ remains open.
+
+Third, finite-dimensional Fock truncation fundamentally alters the coherent boundary. Because phase-space displacement generally turns a finite Fock state into an infinite photon-number superposition, a fixed laboratory basis and a centered basis define distinct constraints. Let $B^{[M]}(\delta)$ be the single-mode lossless pure-state supremum restricted to states that admit a global maximum of $q_\psi(\alpha)$ whose displacement to the origin lies in $\operatorname{span}\{\ket{0},\ldots,\ket{M}\}$. Comparing the cutoff $M$ against $L_\delta=\ln(1/\delta)$ reveals three distinct regimes (Fig.~\ref{fig:cut}): (i) if $\limsup M/L_\delta<1$, then $B^{[M]}(\delta)\to 0$ (assigning zero when $M\le 1$, where no positive-defect centered state exists); (ii) if $M/L_\delta\to c\in(1,2)$, an explicit vacuum--Fock superposition yields the constructive lower bound
+\begin{equation}
+ \liminf B^{[M]}(\delta)\ \ge\ \frac{2^{2/c}}{\operatorname{B}(1/2,\,1-1/c)} ,\label{eq:cut}
+\end{equation}
+where $\operatorname{B}$ is Euler's beta function; and (iii) if $\liminf M/L_\delta\ge 2$, the full sharp constant $2/\pi$ is recovered. Equation~(\ref{eq:cut}) is a lower bound rather than the full-space optimum; the endpoint $c=1$, the true optimal efficiency on $(1,2)$, and the minimal recovery slope in $[1,2]$ remain open.
+
+\begin{figure}[t!]
+\includegraphics[width=\columnwidth]{figures/fig3.pdf}
+\caption{Centered-cutoff regime diagram (schematic) plotting asymptotic efficiency $\N/\D$ versus $c=\lim M/\ln(1/\delta)$. Solid blue segments mark proven vanishing ($0\le c<1$) and full $2/\pi$ recovery ($c\ge 2$). The teal curve shows the constructive lower bound Eq.~(\ref{eq:cut}) on $1<c<2$; the shaded band below the dashed $2/\pi$ upper bound and the open circle at $c=1$ are unresolved. AI-assisted plotting evaluated analytic expressions.}\label{fig:cut}
+\end{figure}
+
+\emph{Proof mechanisms.}---All three theorems stem from a single phase-space structure \cite{SupplementalMaterial}. For a pure state $\ket{\psi}\in\mathcal{F}^1_s$, displace a global maximum of $q_\psi(\alpha)$ (attained by finite-Fock approximation) to the origin. In the Bargmann representation $\langle\alpha|\psi\rangle=e^{-|\alpha|^2/2}f(\bar\alpha)$, dividing by $f(0)$ gives $f=1+h$, where maximality forces $h(0)=0$ and $\nabla h(0)=0$. Quantitative Wehrl stability \cite{FrankNicolaTilli2023} bounds the Hilbert norm $m(h)=\int |h(\bar\alpha)|^2 e^{-|\alpha|^2}\dd\mu \le \kappa_s^{-1}d$, where $d=[1+m(h)]\D(\psi)$ ($d\sim\D$ as $\delta\downarrow 0$).
+
+In the doubled coordinate $z=2\bar\alpha$ with Gaussian measure $\dd\gamma_s(z)=(2\pi)^{-s}e^{-|z|^2/2}\dd V(z)$ ($\dd V=2^s\prod_j\dd x_j\dd p_j$), displaced parity splits the Wigner density into vacuum, interference, and quadratic perturbation: $W_{1+h}/\rho_s = 1 + 2\operatorname{Re}h(z) + W_h/\rho_s$ ($\rho_s$ is the vacuum density). Crucially, $W_h$ does not alter the leading negativity: on $|z|\le S$ with $S^2=\ln(1/d)/8$, the reproducing-kernel bound $|h(z)|\le\sqrt{m(h)}\,e^{|z|^2/2}$ keeps $W_{1+h}>0$, while a coherent-state resolution of parity bounds $\int_{|z|>S}|W_h|\,\dd V=o(d)$. Thus, uniformly over centered states,
+\begin{equation}
+ \N(1+h)=2\int\bigl[-1-2\operatorname{Re}h(z)\bigr]_+\,\dd\gamma_s(z)+o(d),\label{eq:linear}
+\end{equation}
+an additive linearization relative to $d$ (Fig.~\ref{fig:mechanism}).
+
+To deduce the $2/\pi$ upper bound in Result~I from Eq.~(\ref{eq:linear}), slice $\mathbb{C}^s$ into complex lines $\zeta\mapsto\zeta\omega$, where $u=|\zeta|^2/2$ follows $\mathrm{Gamma}(s,1)$. On each line, $[-1-2\operatorname{Re}h]_+$ samples one real projection of $h$, whereas $|1+h|-1$ averages absolute projections over $\theta\in[0,\pi)$. In the complex value plane, these correspond to the center value $b_0=-1/2$ and the boundary angular average on a circle tangent to the origin. Distributional comparison with a radially smoothed Jensen potential $G_s$ ($\Delta G_s=q_s-\delta_0$) yields the factor $2/\pi$ plus $O_s(d/\ln(1/d))$. Because centering removes constant and linear terms of $h$, all homogeneous terms have degree $n\ge 2$; the interior Jensen derivative energy absorbs the quadratic Hilbert mass $m(h)$ in $2(\int|1+h|\dd\gamma_s-1)=d+m(h)-O(d^2)$. Common-phase Fej\'er approximation (preserving centering and $A$-norm continuity) extends the bound to all of $\mathcal{F}^1_s$, proving Eq.~(\ref{eq:pure}).
+
+Results~II and III follow by locating where Eq.~(\ref{eq:linear}) is nonzero. Any point $w$ with $\operatorname{Re}h(w)<-1/2$ has $|h(w)|>1/2$; applying the submean inequality to $\psi(|h|)=\sqrt{1+|h|^2}-1$ on a disk of radius $(1+|w|)^{-1}$ forces $d\ge C(1+|w|)^{-2}e^{-|w|^2/2}$, pushing negative interference to $|w|^2/2\ge \ln(1/d)-O(\ln\ln(1/d))$. Under loss $\Loss_\eta$, interference samples $h(\sqrt{\eta}z)$; setting $w=\sqrt{\eta}z$ inserts $\eta^{-1}e^{-(\eta^{-1}-1)|w|^2/2}$, uniformly suppressing $I_\eta(h)/I_1(h)$ by $e^{-(1-\eta)\ln(1/\delta)+o(1)}\to e^{-\lambda}$ and yielding Eq.~(\ref{eq:loss}). For $B_{\rm out}$, large output vacuum overlap forces large input vacuum population, and input purification plus shifting the environment argument yields $\N(\sigma)\le C_\eta\D(\sigma)^{1+a_\eta}$ at fixed $\eta\in(1/2,1)$. For a centered degree-$M$ polynomial, reversing coefficients $P(z)=z^M\overline{h(1/\bar{z})}$ bounds the $\psi(|h|)$ radial weight by a $\mathrm{Gamma}(M+1,1)$ tail, missing $|w|^2/2\gtrsim L_\delta$ when $\limsup M/L_\delta<1$. Conversely, $h(z)=(z/\sqrt{2U})^{2k}$ ($U=L_\delta+O(1)$, $2k/U\to c\in(1,2)$) concentrates in the layer $u=U+y$, yielding Eq.~(\ref{eq:cut}) and approaching $2/\pi$ as $c\uparrow 2$.
+
+\emph{Discussion.}---One mechanism unifies all three regimes: weak interference in far phase space ($u\gtrsim\ln(1/\delta)$) can dominate the asymptotic ratio of Wigner negativity to heterodyne defect. In continuous-variable resource theory \cite{AlbarelliEtAl2018,TakagiZhuang2018}, ideal pure-state yield per unit defect is bounded by $2/\pi$ yet collapses singularly under fixed attenuation. For optical state preparation and tomography, the noncommuting loss limit and Fig.~\ref{fig:loss} expose extreme fragility of remote fringes; however, since Fig.~\ref{fig:loss} reaches $\D_{\rm in}\simeq 3.8\times 10^{-445}$, our results govern ideal densities and asymptotic suprema rather than finite-sample heterodyne estimation, thermal noise, or verified experimental advantages.
+
+For numerical Fock-basis simulations, Result~III and our two-level witnesses provide a concrete convergence diagnostic. Along $\propto\ket{0}+t\ket{2k}$ ($k\sim\ln(1/\delta)$), trace distance to vacuum and every fixed moment $\langle\hat{n}^q\rangle$ vanish, yet centered truncation at $M<(1-\epsilon)\ln(1/\delta)$ erases leading relative Wigner negativity. Basis convergence near coherent states cannot be certified by low-order moments alone, and centering shifts the required logarithmic scale relative to a laboratory origin. Broader variational questions—the global conjecture, degree certificates, and fixed-origin or squeezed subfamilies—belong to a companion mathematical-physics paper.
+
+\emph{Conclusion.}---Near coherent states, Wigner negativity obeys the sharp pure-state efficiency $2/\pi$ at fixed finite mode number, decays exponentially under loss at scale $(1-\eta)\ln(1/\delta)$, and vanishes under centered Fock truncation below $\ln(1/\delta)$. Resolving the mixed lossless constant, output-defect crossover near $\eta=1$, and optimal cutoff curve on $1\le c<2$ remain open.
+
+\emph{Acknowledgments.}---Funding and personal acknowledgments are pending human confirmation.
+
+\emph{Data availability.}---The internal review package provides figure scripts, 244 finite-cat rows, error bounds, logs, and Supplemental Material; public deposition is pending author confirmation.
+
+\emph{Conflicts of interest.}---Pending author declaration.
+
+\emph{AI Use Disclosure.}---Per APS policy, substantive AI assistance was used: OpenAI Codex (GPT-6 family, including GPT-6.2-sol) assisted with early exploration, scripts, audits, and initial drafting; Google Antigravity (Gemini models) assisted with manuscript restructuring, figure refinement, notation unification, and simulated peer review. Human authors retain full responsibility and must independently verify all proofs, citations, and numerical outputs prior to submission.
+
+\bibliography{references}
+\end{document}

@@ -1,0 +1,559 @@
+\documentclass[aps,pra,onecolumn,10pt,amsmath,amssymb,superscriptaddress,nofootinbib,floatfix,longbibliography,notitlepage]{revtex4-2}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\setlength{\parskip}{0.45em}
+
+\newcommand{\D}{\mathcal D}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Loss}{\mathcal L}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+
+\begin{document}
+\title{Universal Scaling and Singular Limits of Wigner Negativity Near Coherent States}
+\author{Internal review draft (Full-length exposition)}
+\affiliation{Author list and affiliations pending human confirmation}
+
+\begin{abstract}
+Coherent states occupy the classical benchmark of bosonic quantum optics: their Wigner functions are everywhere nonnegative Gaussians, and their ideal heterodyne (Husimi $Q$) distributions minimize the Wehrl and generalized R\'enyi entropies. This raises a fundamental quantitative question: when a quantum state's heterodyne distribution barely spreads beyond the coherent-state entropy minimum, how much negative Wigner volume can it still harbor? Quantifying the departure from the coherent-state minimum of the half-order R\'enyi Husimi entropy by the fractional excess phase-space area (the Husimi defect $\D$) and Wigner negativity by twice the negative volume ($\N$), we determine the sharp local conversion efficiency $\N/\D$ across the full infinite-dimensional state space and uncover a single phase-space mechanism governing ideal efficiency, optical decoherence, and finite-dimensional truncation alike. First, for every fixed finite mode number $s\ge 1$, the supremum of $\N/\D$ over states with $0<\D\le\delta$ converges to the universal constant $2/\pi$ as $\delta\downarrow 0$---not only for pure states (with explicit $O_s(1/\ln(1/\delta))$ rate), but also for genuinely entangled multimode states and arbitrary-rank mixed states. Since $2/\pi<1$, coherent states strictly locally maximize $(1+\N)/(1+\D)$ at fixed $s$, settling the local conjecture of Gagatsos while leaving the unrestricted global inequality $\N\le\D$ open. Second, we show that in one mode, local low-photon perturbations remain buried beneath the positive vacuum peak; leading-order Wigner negativity can emerge only from faint linear vacuum interference pushed beyond a logarithmic radial barrier $u=|z|^2/2\gtrsim\ln(1/\delta)$. This forced retreat into distant phase space induces singular behavior under pure optical loss (power transmissivity $\eta\in[0,1]$): for pure inputs constrained by input defect, the limits $\delta\downarrow 0$ and $\eta\uparrow 1$ fail to commute ($0$ versus $2/\pi$), and resolve along the joint scaling $(1-\eta)\ln(1/\delta)\to\lambda\in[0,\infty]$ into the exact exponential crossover $(2/\pi)e^{-\lambda}$, saturated by explicit unequal-weight Schrödinger cats and vacuum--Fock superpositions. When the defect is instead measured on the attenuated output $\sigma=\Loss_\eta\rho$ (allowing arbitrary mixed inputs), negativity vanishes superlinearly at every fixed $1/2<\eta<1$, and we prove that there exists a threshold $\eta_0>1/2$ strictly above the universal Wigner-positivity barrier ($\eta=1/2$) below which every lossy output globally obeys $\N(\sigma)\le\D(\sigma)$. Third, the same radial barrier governs centered Fock-space truncation at photon number $M$: efficiency collapses to zero whenever $\limsup M/\ln(1/\delta)<1$, recovers $2/\pi$ whenever $\liminf M/\ln(1/\delta)\ge 2$, and obeys an explicit Euler-beta lower bound in between. Finally, these scaling laws place a rigorous upper bound on the probability of heralding a Wigner-negative target from a single near-coherent resource copy and reveal a subtle numerical pitfall in which every fixed photon-number moment vanishes while truncation below $\ln(1/\delta)$ completely erases relative Wigner negativity.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{Classical-looking measurements versus quantum negativity}
+
+A central theme of continuous-variable quantum physics is understanding which phase-space features genuinely separate quantum light from classical probability theory. Two quasiprobability distributions sit at the heart of this distinction: the Wigner function $W_\rho$ and the Husimi $Q$ function $q_\rho$. Although $q_\rho$ is simply a Gaussian smoothing of $W_\rho$---and therefore always defines a bona fide nonnegative probability density, directly sampled in the laboratory by ideal heterodyne detection---the unsmoothed Wigner distribution can take negative values. That negativity is far more than a mathematical curiosity; it marks a concrete operational divide. Continuous-variable quantum circuits whose initial states, transformations, and measurement response functions admit efficiently sampleable nonnegative Wigner representations can be simulated classically without exponential overhead \cite{MariEisert2012,PashayanWallmanBartlett2015}. In optical resource theories of non-Gaussianity, negative phase-space volume acts as a genuine resource monotone \cite{Tan2020,AlbarelliEtAl2018,TakagiZhuang2018}. And in the full quadrature-measurement scenario on two or more modes, integrability and nonnegativity of the Wigner function are strictly equivalent to noncontextuality \cite{Booth2022}.
+
+Coherent states occupy the opposite, maximally classical corner of phase space in two independent ways. First, their Wigner functions are everywhere positive Gaussians; indeed, for a single pure bosonic mode, Hudson's theorem proves that Gaussian pure states are the \emph{only} pure states with nonnegative Wigner functions \cite{Hudson1974}. Second, coherent states are maximally localized in heterodyne phase space: by Lieb's proof of Wehrl's conjecture \cite{Lieb1978} and its sweeping generalization by Lieb and Solovej \cite{LiebSolovej2014}, coherent states simultaneously minimize all concave phase-space entropies of the Husimi $Q$ distribution, including the family of R\'enyi entropies.
+
+This dual extremality prompts a natural and deceptively subtle quantitative question: \emph{suppose a bosonic state looks almost indistinguishable from a coherent state under ideal heterodyne detection, in the sense that its Husimi entropy barely exceeds the coherent-state minimum. How much Wigner negativity can such a state still harbor?} Naive intuition might guess that because $q_\rho$ is merely a smoothed version of $W_\rho$, squeezing $q_\rho$ almost all the way down to the minimum possible phase-space area should force Wigner negativity to vanish faster than the excess phase-space spread. Surprisingly, that naive guess is false: faint, rapidly oscillating quantum interference can survive Gaussian smoothing in $q_\rho$ while still contributing a finite fraction of negative Wigner volume. The real question is therefore quantitative: what is the sharpest possible ratio of Wigner negativity to Husimi entropy excess near the coherent manifold, what physical states attain it, and how fragile is it under optical loss and finite-dimensional truncation?
+
+\subsection{Gagatsos's conjecture and the infinite-dimensional challenge}
+
+A precise framework for this comparison was recently put forward by Gagatsos \cite{Gagatsos2026}. Measuring the departure from the coherent-state minimum of the half-order R\'enyi Husimi entropy by the exponentiated excess $\D(\rho)$ (which measures the fractional excess effective phase-space area of $q_\rho$ relative to a coherent state) and Wigner negativity by twice the negative phase-space volume $\N(\rho)$, Gagatsos formulated the compelling global conjecture
+\begin{equation}
+ \N(\rho) \le \D(\rho) \qquad \text{(equivalently, } \int |W_\rho|\,\dd\mu \le 1 + \D(\rho)\text{)},
+ \label{eq:gagatsos-conj}
+\end{equation}
+encapsulated by the physical slogan that ``Wigner negativity costs phase-space area.'' In the same work, Gagatsos established a weaker global inequality with an extra factor of $2$, namely $1+\N(\rho) \le 2[1+\D(\rho)]$, exhibited an unequal-weight superposition of the vacuum and a distant coherent state showing that $\N(\rho)$ can grow linearly with $\D(\rho)$ near the coherent manifold, and explicitly asked whether coherent states locally maximize the norm ratio $(1+\N)/(1+\D)$ \cite{Gagatsos2026}.
+
+Answering this local question is far harder than evaluating a few explicit wave functions. Constructing a distant cat state immediately yields a lower bound ($2/\pi \approx 0.637$) on the achievable slope $\N/\D$ as $\D\downarrow 0$. Establishing a matching \emph{upper} bound, however, requires ruling out every possible competitor across the entire infinite-dimensional bosonic Hilbert space---including states with arbitrarily high photon numbers, unbounded average energy, genuine multimode entanglement, and infinite-rank mixedness. Quantitative Wehrl stability theorems, established recently by Frank, Nicola, and Tilli \cite{FrankNicolaTilli2023}, prove that small Husimi entropy defect forces a state to lie close to the coherent-state manifold in trace norm (and in coherent-state overlap). Yet trace-norm proximity alone cannot control the Wigner $L^1$ norm in infinite dimensions: small-amplitude ripples at high photon numbers can generate large sign-changing Wigner oscillations, and indeed normalized $L^2$ wave functions exist whose Wigner functions are not even absolutely integrable. Closing this gap requires controlling the sign structure of $W_\rho$ directly in phase space.
+
+\subsection{The unifying physical story and roadmap of main results}
+
+In this work, we solve the local problem completely for all pure and mixed states at any fixed finite mode number $s\ge 1$, and demonstrate that a \emph{single} phase-space mechanism governs three seemingly separate regimes: ideal lossless efficiency, decoherence under optical loss, and numerical Fock-space truncation.
+
+The physical story can be stated in one sentence: \textbf{near a coherent state, local low-photon deformations remain buried beneath the positive vacuum peak, so leading-order Wigner negativity can emerge only when faint quantum interference retreats far out into phase space, beyond a logarithmic radial barrier $u = |z|^2/2 \gtrsim \ln(1/\delta)$} (where $\delta$ caps the Husimi defect). Once this single geometric fact is understood, every major result of the paper falls into place naturally:
+
+\begin{enumerate}
+\item \textbf{Universal lossless boundary $2/\pi$ (Result~I, Sec.~\ref{sec:result1}).} Because leading negativity is controlled by linear vacuum interference against a positive Gaussian background, comparing a single real projection (Wigner negativity) against an average over all phase projections (Husimi excess) enforces the universal asymptotic ceiling $\N/\D \le 2/\pi + O_s(1/\ln(1/\delta))$ for pure states, and $\lim_{\delta\downarrow 0} B_s^{\rm all}(\delta) = 2/\pi$ across all trace-one mixed states at fixed finite mode number $s$. Neither high photon numbers, multimode entanglement, nor mixedness can beat the elementary phase average $\langle|\cos\theta|\rangle = 2/\pi$ of far-field fringes. Because $2/\pi < 1$, coherent states strictly locally maximize $(1+\N)/(1+\D)$ at fixed $s$.
+
+\item \textbf{Loss-induced singular limits and a global regime past $\eta=1/2$ (Result~II, Sec.~\ref{sec:result2}).} Passing a single mode through a pure-loss beam splitter of power transmissivity $\eta$ entangles distant phase-space components with the vacuum environment and suppresses interference at squared radius $u \gtrsim \ln(1/\delta)$ by $\sim e^{-(1-\eta)u}$. For pure inputs constrained by input defect, any fixed loss $\eta < 1$ drives the limiting efficiency to zero, so the iterated limits $\delta\downarrow 0$ and $\eta\uparrow 1$ fail to commute ($0$ versus $2/\pi$). Sending $\eta\uparrow 1$ and $\delta\downarrow 0$ jointly along $(1-\eta)\ln(1/\delta)\to\lambda$ resolves this singularity into the sharp exponential crossover $(2/\pi)e^{-\lambda}$. When the defect is instead measured on the attenuated output $\sigma=\Loss_\eta\rho$ (for arbitrary pure or mixed inputs), negativity vanishes superlinearly at every fixed $1/2<\eta<1$; remarkably, combining this local suppression with a global norm bound proves that Gagatsos's global inequality $\N(\sigma)\le\D(\sigma)$ holds for \emph{all} lossy outputs up to a threshold $\eta_0 > 1/2$, strictly past the $\eta=1/2$ Wigner-positivity barrier.
+
+\item \textbf{Centered Fock-space truncation threshold (Result~III, Sec.~\ref{sec:result3}).} A single-mode pure state centered at its global Husimi maximum and truncated to photon numbers $\le M$ has its radial amplitude tail controlled by a Gamma distribution of mean $M+1$. Whenever $M$ grows slower than $\ln(1/\delta)$, the wave function cannot reach the mandatory negative zone $u\gtrsim\ln(1/\delta)$, and the efficiency collapses to zero; full $2/\pi$ recovery is guaranteed once $M \ge 2\ln(1/\delta)$, with an explicit Euler-beta lower bound in the intermediate window $1 < M/\ln(1/\delta) < 2$.
+
+\item \textbf{Operational and numerical consequences (Sec.~\ref{sec:discussion}).} Selective resource monotonicity turns the loss crossover into an explicit upper bound on the probability of heralding a Wigner-negative target state from a single near-coherent resource copy. At the same time, our explicit witness states demonstrate that every fixed photon-number moment $\langle\hat n^q\rangle$ and the trace distance to vacuum can vanish simultaneously while Fock truncation below $\ln(1/\delta)$ completely destroys relative Wigner negativity.
+\end{enumerate}
+
+Table~\ref{tab:overview} summarizes the exact scope, state classes, sharp bounds, and open boundaries of all main results. Complete formal proofs and high-precision quadrature details appear in the Supplemental Material \cite{SupplementalMaterial}; here our aim is to give a fully transparent, self-contained physical and mathematical exposition of the entire framework.
+
+\begin{table*}[!tbp]
+\centering
+\caption{Summary of main results, exact state-class quantifiers, sharp asymptotics, and open boundaries. Throughout, $\delta>0$ caps the Husimi defect, $L_\delta=\ln(1/\delta)$, and $\eta\in[0,1]$ is the beam-splitter power transmissivity of the single-mode pure-loss channel $\Loss_\eta$. Formal proofs are indexed in the Supplemental Material \cite{SupplementalMaterial}.}
+\label{tab:overview}
+\small
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular}{@{}p{2.9cm}p{3.9cm}p{5.2cm}p{4.2cm}@{}}
+\toprule
+\textbf{Regime} & \textbf{State class \& constraint} & \textbf{Proven result} & \textbf{Open boundaries} \\
+\midrule
+\textbf{Result~I} \newline Lossless boundary \newline (Thm.~S1, Cor.~S4) &
+Fixed finite $s\ge 1$ modes; pure ($B_s$) or arbitrary trace-one mixed ($B_s^{\rm all}$), $0<\D(\rho)\le\delta$; no energy cutoff. &
+$\frac{2}{\pi}\le B_s(\delta)\le\frac{2}{\pi}+\frac{K_s}{L_\delta}$ ($\delta<\delta_s$); \newline $\lim_{\delta\downarrow 0} B_s^{\rm all}(\delta)=\frac{2}{\pi}<1$. \newline Saturated by cats, Schmidt-rank-2 entangled states, and rank-2 mixtures. &
+Global conjecture $\N\le\D$ at large $\D$; uniformity as $s\to\infty$; finite-$\delta$ rate for mixed states. \\
+\addlinespace[4pt]
+\textbf{Result~IIa} \newline Loss, input defect \newline (Thm.~S2, Cor.~S3) &
+Single mode ($s=1$); pure input $\rho$ with $0<\D(\rho)\le\delta$; ratio $\N(\Loss_\eta\rho)/\D(\rho)$ ($B_{\rm in}$). &
+Fixed $\eta<1$: $B_{\rm in}\to 0$. \newline Joint limit $(1-\eta)L_\delta\to\lambda\in[0,\infty]$: \newline $B_{\rm in}(\delta,\eta)\to\frac{2}{\pi}e^{-\lambda}$. \newline Iterated limits do not commute ($0$ vs.\ $2/\pi$). &
+Generalization to mixed inputs, multimode loss, or non-vacuum (thermal/squeezed) environments. \\
+\addlinespace[4pt]
+\textbf{Result~IIb} \newline Loss, output defect \newline (Thm.~S3, Cor.~S2) &
+Single mode ($s=1$); arbitrary (pure or mixed) input $\rho$, output $\sigma=\Loss_\eta\rho$, $0<\D(\sigma)\le\delta$ ($B_{\rm out}$). &
+Fixed $1/2<\eta<1$: $\N(\sigma)\le C_\eta\D(\sigma)^{1+a_\eta}$, $a_\eta=\min\{\frac{1}{16},\frac{1-\eta}{2(1+\eta)}\}$, so $B_{\rm out}\to 0$. \newline Global bound: $\exists\,\eta_0>1/2$ s.t.\ $\N(\sigma)\le\D(\sigma)$ for all $\sigma$ on $0\le\eta\le\eta_0$. &
+Joint output-defect crossover as $\eta\uparrow 1$; optimal exponent $a_\eta$; quantitative value of $\eta_0$. \\
+\addlinespace[4pt]
+\textbf{Result~III} \newline Centered cutoff \newline (Thm.~S4) &
+Single mode ($s=1$), lossless pure states; global max of $q_\rho$ shifted to $0$, then restricted to $n\le M$ ($B^{[M]}$). &
+$\limsup M/L_\delta<1 \implies B^{[M]}\to 0$; \newline $M/L_\delta\to c\in(1,2) \implies \liminf B^{[M]}\ge \frac{2^{2/c}}{\mathrm B(1/2,1-1/c)}$; \newline $\liminf M/L_\delta\ge 2 \implies B^{[M]}\to\frac{2}{\pi}$. &
+Critical endpoint $c=1$; exact supremum across $1<c<2$; minimal recovery slope in $[1,2]$. \\
+\addlinespace[4pt]
+\textbf{Application} \newline Heralding bound \newline (Cor.~S5) &
+Single resource $\sigma$; substochastic nonnegative Wigner kernel; target $\N(\tau)\ge\nu>0$. &
+$p\nu\le\N(\sigma)$; for pure lossy input in joint limit, $p\le[(2/\pi)e^{-\lambda}+o(1)]\D_{\rm in}/\nu$ ($p=o(\D_{\rm in})$ at fixed $\eta<1$). &
+Achievability protocols for specific targets; multi-copy or non-positive measurement branches. \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Phase-Space Framework, Observables, and Domain of Definition}\label{sec:setup}
+
+\subsection{Bosonic modes, Husimi $Q$ density, and Wigner distribution}
+
+Consider $s\ge 1$ bosonic optical modes with $\hbar=1$ and canonical quadrature operators $(x_j,p_j)$ obeying $[x_j,p_k]=i\delta_{jk}$. We label phase space by dimensionless complex coherent amplitudes
+\begin{equation}
+ \alpha_j = \frac{x_j + i p_j}{\sqrt{2}}, \qquad \alpha = (\alpha_1,\dots,\alpha_s)\in\mathbb C^s,
+\end{equation}
+equipped with the phase-space measure $\dd\mu(\alpha) = \pi^{-s}\dd^{2s}\alpha$, so that the coherent states $\ket{\alpha} = D(\alpha)\ket{0}$ satisfy the resolution of identity $\int_{\mathbb C^s}\ket{\alpha}\bra{\alpha}\,\dd\mu(\alpha) = I$. For any trace-one density operator $\rho$, the ideal heterodyne probability density---the Husimi $Q$ distribution---is
+\begin{equation}
+ q_\rho(\alpha) = \bra{\alpha}\rho\ket{\alpha} \ge 0, \qquad \int_{\mathbb C^s} q_\rho(\alpha)\,\dd\mu(\alpha) = 1.
+\end{equation}
+The Wigner quasiprobability density is given by Royer's displaced-parity formula \cite{Royer1977},
+\begin{equation}
+ W_\rho(\alpha) = 2^s \operatorname{Tr}(\rho\,\Pi_\alpha), \qquad \Pi_\alpha = D(\alpha)(-1)^{\hat N}D(\alpha)^\dagger,
+\end{equation}
+where $\hat N = \sum_{j=1}^s \hat a_j^\dagger \hat a_j$ is the total photon-number operator.
+
+Throughout our analysis, it is extraordinarily convenient to introduce the rescaled dimensionless Wigner coordinate
+\begin{equation}
+ z = 2\bar\alpha \in \mathbb C^s \qquad (\text{written } z = X + iY \text{ for } s=1).
+\end{equation}
+Since $\dd^{2s}\alpha = 4^{-s}\dd^{2s}z$, the vacuum Wigner density $W_{\ket0}(\alpha) = 2^s e^{-2|\alpha|^2}$ transforms into the standard isotropic Gaussian probability measure on $\mathbb R^{2s}$:
+\begin{equation}
+ W_{\ket0}(\alpha)\,\dd\mu(\alpha) = \rho_s(z)\,\dd^{2s}z = \dd\gamma_s(z), \qquad \rho_s(z) = (2\pi)^{-s} e^{-|z|^2/2}.
+ \label{eq:gaussian-measure}
+\end{equation}
+In one mode, plotting the Wigner density $W(X,Y)$ relative to $\dd X\,\dd Y$ therefore puts the vacuum peak at $2\pi W(0,0) = 1$, a normalization we use throughout Fig.~\ref{fig:mechanism} and our Bargmann-space proofs.
+
+\subsection{Husimi entropy defect $\D$ and Wigner negativity $\N$}
+
+All logarithms in this paper are natural ($\ln$). Recall that the R\'enyi entropy of order $1/2$ of the Husimi distribution is $h_{1/2}(q_\rho) = 2\ln\int \sqrt{q_\rho(\alpha)}\,\dd\mu(\alpha)$. For the vacuum (and any coherent state), $q_0(\alpha) = e^{-|\alpha|^2}$ integrates to $\int e^{-|\alpha|^2/2}\,\dd\mu(\alpha) = 2^s$, so $h_{1/2}(q_{\ket0}) = 2s\ln 2$. By the generalized Wehrl inequality \cite{LiebSolovej2014}, every quantum state satisfies $h_{1/2}(q_\rho) \ge 2s\ln 2$, with equality if and only if $\rho$ is a pure coherent state.
+
+Because the exponential of a R\'enyi entropy acts as an effective phase-space volume (normalized here so that a coherent state occupies unit volume), the excess effective phase-space area---which we call the \emph{half-order Husimi defect}---is naturally defined as $\D(\rho) = \exp[h_{1/2}(q_\rho) - 2s\ln 2] - 1$. Together with twice the negative Wigner volume \cite{KenfackZyczkowski2004}, our two core observables are
+\begin{align}
+ \D(\rho) &= \left(2^{-s}\int \sqrt{q_\rho}\,\dd\mu\right)^2 - 1 \ge 0, \nonumber\\
+ \N(\rho) &= \int |W_\rho|\,\dd\mu - 1 = 2\int W_\rho^-\,\dd\mu \ge 0,
+ \label{eq:defs}
+\end{align}
+where $W_\rho^- = \max(-W_\rho, 0)$ denotes the negative part of $W_\rho$ (the second equality in $\N$ holds whenever $W_\rho\in L^1(\dd\mu)$ and $\int W_\rho\,\dd\mu = 1$, since $\int(W_\rho^+ - W_\rho^-) = 1$ implies $\int(W_\rho^+ + W_\rho^-) = 1 + 2\int W_\rho^-$).
+
+Three elementary properties frame everything that follows:
+\begin{itemize}
+\item \emph{Displacement invariance:} Both $\D(\rho)$ and $\N(\rho)$ are unchanged under phase-space displacements $\rho \mapsto D(\beta)\rho D(\beta)^\dagger$, so we may freely translate any state to place its peak Husimi overlap at the origin.
+\item \emph{Coherent-state calibration:} On every coherent state $\ket{\alpha}\bra{\alpha}$, $\D = \N = 0$. The ratio $\N(\rho)/\D(\rho)$ is therefore undefined ($0/0$) directly on the coherent manifold; studying the coherent boundary means taking the supremum over a punctured defect neighborhood $0 < \D(\rho) \le \delta$ and then sending $\delta \downarrow 0$.
+\item \emph{Gaussian benchmark:} Every Gaussian state (including arbitrarily strongly squeezed vacua) has $\N(\rho) = 0$ even when $\D(\rho) > 0$. Thus $\N/\D$ is not universally constant near coherent states; our theorems determine the \emph{maximum} conversion efficiency achievable over all states in a small defect neighborhood.
+\end{itemize}
+
+\subsection{Why finite $\D$ alone guarantees Wigner integrability}
+
+A subtle technical pitfall deserves attention at the outset: \emph{not every normalized quantum state has an integrable Wigner function!} For instance, a single-mode normalized box wave function $\psi(x) = \mathbf{1}_{[0,1]}(x)$ produces a Wigner function whose momentum tails decay only as $\sin(2ap)/(\pi p)$, causing $\int |W_\psi|\,\dd\mu = \infty$. One might worry that studying $\N(\rho)$ without imposing an energy or Fock-space cutoff risks encountering non-integrable Wigner functions.
+
+Remarkably, finiteness of $\D(\rho)$ alone completely eliminates this pathology, even for arbitrary infinite-rank mixed states with unbounded average photon number. Specifically, Lemma~S1 of the Supplemental Material \cite{SupplementalMaterial} takes any purification $\ket{\Upsilon}$ of $\rho$ and inserts the coherent-state resolution of identity into $\langle\Upsilon|(\Pi_\alpha\otimes I)|\Upsilon\rangle$. Because displaced parity maps $\ket{u}$ to $\ket{2\alpha - u}$ up to a phase, changing variables to $\alpha = (u+v)/2$ and applying Tonelli's theorem gives the exact universal bound
+\begin{equation}
+ \|W_\rho\|_1 = \int |W_\rho|\,\dd\mu \le 2^s\bigl[1 + \D(\rho)\bigr] < \infty,
+ \label{eq:L1-bound}
+\end{equation}
+which automatically guarantees $W_\rho \in L^1(\dd\mu)$ and $\int W_\rho\,\dd\mu = 1$ (evaluating the Weyl characteristic function at zero). Notice that Eq.~(\ref{eq:L1-bound}) reproduces Gagatsos's factor-$2$ global bound at $s=1$ in three lines, and extends it to all finite $s$ and arbitrary rank. For pure states $\ket{\psi}$, the finite-defect domain $\D(\psi)<\infty$ consists precisely of states with integrable coherent-overlap amplitude, $\int|\langle\alpha|\psi\rangle|\,\dd\mu<\infty$---the Bargmann space $\mathcal F^1_s$. Throughout the remainder of this article, all ratios $\N/\D$ are evaluated on strictly positive finite defects $0 < \D < \infty$, with no energy or photon-number cutoff assumed unless explicitly stated in Result~III.
+
+\section{Result I: The Universal $2/\pi$ Lossless Boundary}\label{sec:result1}
+
+\subsection{Physical intuition: local perturbations versus far-field interference}
+
+Before stating the general theorem, it is illuminating to ask a simple physical question: \emph{if you start from the vacuum $\ket{0}$ and want to generate as much Wigner negativity as possible per unit Husimi defect $\D$, how should you perturb the state?}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.58\textwidth]{figures/fig1.pdf}
+\caption{Local Fock perturbation versus far-field coherent interference in rescaled coordinates $z = X + iY = 2\bar\alpha$, plotting the Wigner density $2\pi W$ per $\dd X\,\dd Y$ (normalized so vacuum peaks at $1$). (a) Slice along $Y=0$ comparing the vacuum $\ket{0}$ with the local perturbation $\propto\ket{0}-\varepsilon\ket{2}$ ($\varepsilon=0.06$), which slightly indents the central peak while remaining strictly positive across the entire plotted central window $|X|\le 3$. (b) Two-dimensional signed Wigner distribution of the unequal-weight cat $\propto\ket{0}+t\ket{a}$ ($a=5.2$, $t=0.035$); the three additive components---vacuum peak ($X=0$), midpoint interference envelope ($X=a$), and remote satellite peak ($X=2a$)---scale as $1 : 2t : t^2 = 1 : 0.070 : 0.001225$. (c) Vertical cut through the midpoint ($X=a$), showing rapidly oscillating fringes whose shaded negative lobes supply leading-order Wigner negativity.}\label{fig:mechanism}
+\end{figure}
+
+First consider a \emph{local low-photon perturbation}, such as adding a small two-photon amplitude to the vacuum: $\ket{\psi_\varepsilon} \propto \ket{0} - \varepsilon\ket{2}$ with $\varepsilon = 0.06$ [Fig.~\ref{fig:mechanism}(a)]. In $z = X+iY$ coordinates, its Wigner density relative to the vacuum Gaussian along $Y=0$ is $1 - \sqrt{2}\varepsilon X^2 + \varepsilon^2(1 - 2X^2 + \frac{1}{2}X^4)$. Across the entire central window $|X|\le 3$, the vacuum constant $1$ overwhelmingly dominates the perturbation, keeping $W(X,0) > 0$ (in fact, at $\varepsilon=0.06$, the ratio only dips slightly negative far out around $|X|\approx 5$, where the Gaussian factor $e^{-X^2/2} \sim 10^{-6}$ suppresses the negative volume far below linear order in $\D$). The lesson is general: \emph{you cannot fight the positive vacuum peak near the origin with a weak perturbation.}
+
+Now try the exact opposite strategy: move the perturbation \emph{far away} from the origin, where the vacuum Gaussian has already died out. Add a faint coherent satellite of small real amplitude $t > 0$ at large real displacement $a \gg 1$, creating the normalized unequal-weight Schrödinger cat
+\begin{equation}
+ \ket{\psi_{t,a}} = \frac{\ket{0} + t\ket{a}}{\sqrt{m}}, \qquad m = 1 + t^2 + 2t e^{-a^2/2}.
+ \label{eq:cat-def-main}
+\end{equation}
+In rescaled coordinates $z = X + iY = 2\bar\alpha$, with $g(x) = (2\pi)^{-1/2}e^{-x^2/2}$, its exact Wigner density with respect to $\dd X\,\dd Y$ decomposes cleanly into three Gaussian packets [Fig.~\ref{fig:mechanism}(b)]:
+\begin{equation}
+ m W(X,Y) = g(Y)\Bigl\{ g(X) + t^2 g(X-2a) + 2t\,g(X-a)\cos(aY) \Bigr\}.
+ \label{eq:cat-wigner}
+\end{equation}
+Look at the relative heights of those three terms:
+\begin{itemize}
+\item The vacuum sits at $X=0$ with peak $1$.
+\item The satellite sits at $X=2a$ with a tiny probability peak $t^2$.
+\item Their quantum interference sits halfway between them at $X=a$ with envelope peak \textbf{$2t$}---linear in $t$, and therefore a huge factor $2/t \gg 1$ taller than the satellite itself---modulated along $Y$ by rapid oscillations $\cos(aY)$ [Fig.~\ref{fig:mechanism}(c)].
+\end{itemize}
+This separation of scales immediately yields the exact efficiency in three lines. First fix small $t>0$ and let $a\to\infty$. Because the vacuum and satellite Husimi Gaussians become disjoint, $\int \sqrt{q}\,\dd\mu$ simply sums their square-root amplitudes, giving $2^{-1}\int\sqrt{q}\,\dd\mu \to (1+t)/\sqrt{1+t^2}$ and hence
+\begin{equation}
+ \D(\ket{\psi_{t,a}}) \longrightarrow \frac{2t}{1+t^2} \approx 2t.
+\end{equation}
+Meanwhile, at the midpoint $X=a$, the diagonal Gaussian tails $g(a) \sim e^{-a^2/2}$ vanish compared to $2t$, leaving pure oscillating fringes $2t\,g(X-a)g(Y)\cos(aY)$. As $a\to\infty$, the phase $aY\pmod{2\pi}$ becomes uniformly distributed over $[0,2\pi)$. Since the negative half-cycles of a cosine average to $\frac{1}{2\pi}\int_0^{2\pi}[-\cos\theta]_+\,\dd\theta = 1/\pi$ (equivalently, the absolute phase mean is $\langle|\cos\theta|\rangle = 2/\pi$), twice the negative Wigner volume approaches
+\begin{equation}
+ \N(\ket{\psi_{t,a}}) \longrightarrow \frac{4t}{\pi(1+t^2)} \approx \frac{4}{\pi}t.
+\end{equation}
+Dividing the two and letting $t\downarrow 0$ yields the limiting conversion efficiency
+\begin{equation}
+ \frac{\N(\ket{\psi_{t,a}})}{\D(\ket{\psi_{t,a}})} \longrightarrow \frac{2}{\pi} \approx 0.6366.
+\end{equation}
+Notice the crucial role of the limit order: we must keep $e^{-a^2/2} \ll t$ (roughly $a^2/2 > \ln(1/t)$) so that the vacuum Gaussian tail at the midpoint does not drown out the $2t$ fringes. If instead one fixes $a$ and sends $t\downarrow 0$, the vacuum tail eventually overwhelms the midpoint interference and the ratio collapses.
+
+\subsection{The universal $2/\pi$ upper bound for pure and mixed states}
+
+The elementary cat construction above shows that $2/\pi$ is achievable. Our first main theorem proves that \emph{no state in the entire infinite-dimensional bosonic Hilbert space}---no matter how high its photon number, how elaborate its phase-space interference pattern, how entangled its modes, or how high its rank---can surpass $2/\pi$ as the coherent manifold is approached.
+
+For any fixed finite mode number $s\ge 1$ and defect cap $\delta > 0$, define the pure-state and all-state local suprema
+\begin{equation}
+ B_s(\delta) := \sup_{\substack{\rho\text{ pure}\\ 0<\D(\rho)\le\delta}} \frac{\N(\rho)}{\D(\rho)},
+ \qquad
+ B_s^{\rm all}(\delta) := \sup_{\substack{\operatorname{Tr}\rho=1,\ \rho\ge 0\\ 0<\D(\rho)\le\delta}} \frac{\N(\rho)}{\D(\rho)}.
+\end{equation}
+Theorem~S1 and Corollary~S4 of the Supplemental Material \cite{SupplementalMaterial} establish the following sharp coherent-boundary law:
+\begin{align}
+ \frac{2}{\pi} \le B_s(\delta) &\le \frac{2}{\pi} + \frac{K_s}{\ln(1/\delta)} \qquad (0 < \delta < \delta_s), \nonumber\\
+ \lim_{\delta\downarrow 0} B_s^{\rm all}(\delta) &= \frac{2}{\pi}.
+ \label{eq:result1}
+\end{align}
+Here $K_s < \infty$ and $\delta_s > 0$ are constants that depend on the mode number $s$, and the explicit logarithmic convergence rate $O_s(1/\ln(1/\delta))$ is proved for pure states (extending the finite-defect rate to general mixed states and testing uniformity as $s\to\infty$ remain open).
+
+Equation~(\ref{eq:result1}) carries three immediate physical consequences:
+\begin{enumerate}
+\item \emph{Resolution of Gagatsos's local conjecture:} Because $2/\pi < 1$, there exists a defect radius below which \emph{every} pure or mixed $s$-mode state strictly obeys $\N(\rho) < \D(\rho)$. Equivalently, coherent states strictly locally maximize $(1+\N)/(1+\D)$ throughout a punctured defect neighborhood of the coherent manifold at fixed $s$.
+\item \emph{Strictly a local boundary constant, not a global ceiling:} It is tempting to wonder whether $\N/\D \le 2/\pi$ holds globally for all states. It does not. For the single-photon Fock state $\ket{1}$, $W_{\ket1}(z) = (|z|^2-1)\rho_1(z)$ yields the exact values (Corollary~S1 \cite{SupplementalMaterial})
+\begin{equation}
+ \N(\ket{1}) = 4e^{-1/2} - 2 \approx 0.4261, \qquad
+ \D(\ket{1}) = \frac{\pi}{2} - 1 \approx 0.5708, \qquad
+ \frac{\N(\ket{1})}{\D(\ket{1})} \approx 0.7465 > \frac{2}{\pi}.
+\end{equation}
+Tensoring $\ket{1}$ with vacuum on the remaining $s-1$ modes preserves $\N$ and $\D$. Combining this benchmark with Eq.~(\ref{eq:result1}) proves that any global maximizing sequence of $\N/\D$ at fixed $s$ must stay bounded away from the coherent manifold ($\liminf\D > 0$). Meanwhile, the unrestricted global conjecture $\N \le \D$ at arbitrary finite defects remains open.
+\item \emph{Saturation by entangled and strictly mixed states:} The sharp boundary constant $2/\pi$ is not exclusive to single-mode separable pure states. Placing weak coherent satellites along $s$ orthogonal mode axes yields the normalized multimode state
+\begin{equation}
+ \ket{\Psi_{t,a}^{(s)}} \propto \ket{0} + t\sum_{j=1}^s \ket{a e_j}.
+\end{equation}
+As $a\to\infty$, all $\binom{s+1}{2}$ midpoint interference packets separate cleanly, giving $\D \to 2P_s(t)/(1+st^2)$ and $\N \to (4/\pi)P_s(t)/(1+st^2)$ where $P_s(t) = st + \binom{s}{2}t^2$, so $\N/\D \to 2/\pi$. Across any nontrivial bipartition $A|B$ of the $s$ modes, $\ket{\Psi_{t,a}^{(s)}}$ splits explicitly as $\ket{u}_A\ket{0}_B + \ket{0}_A\ket{v}_B$ with nonconstant branches, proving it has Schmidt rank $2$ across every bipartition (a direct structural characterization, distinct from thresholded Wigner-slice entanglement witnesses \cite{Zaw2026}) and requires all $s$ modes under passive linear optics. Likewise, mixing the lossless single-mode cat $\rho_t$ (tensored with vacuum on modes $2,\dots,s$) with vacuum at probability $\varepsilon = t^4$ yields a strictly mixed rank-$2$ state whose Husimi amplitude shifts by $O(\sqrt{\varepsilon}) = O(t^2)$ (changing $\D\sim 2t$ only at order $t^2$) and whose Wigner $L^1$ norm shifts by at most $O(t^4)$, thereby attaining the exact same $2/\pi$ limit (Corollary~S4 \cite{SupplementalMaterial}).
+\end{enumerate}
+
+Crucially, as we prove in Sec.~\ref{sec:mechanism}, retreating to large phase-space radius is not merely one convenient way to achieve $2/\pi$: in one mode, negative linear vacuum interference at defect cap $\delta$ \emph{cannot occur at all} inside squared radius $u = |z|^2/2 \lesssim \ln(1/\delta)$. This forced migration into distant phase space immediately explains why optical loss and photon-number truncation shatter the ideal boundary.
+
+\section{Result II: Pure Optical Loss --- Singular Limits and a Global Bound Past $\eta=1/2$}\label{sec:result2}
+
+\subsection{How vacuum loss attacks distant interference}
+
+To model realistic optical attenuation in one mode ($s=1$), we couple the signal mode to an ancillary vacuum mode at a beam splitter of power transmissivity $\eta\in[0,1]$ and trace out the environment, defining the pure-loss channel $\Loss_\eta$ \cite{IvanSabapathySimon2011}. On coherent-state superpositions such as $\ket{0} + t\ket{a}$, the beam splitter acts as
+\begin{equation}
+ (\ket{0} + t\ket{a})\ket{0}_E \longmapsto \ket{0}\ket{0}_E + t\ket{\sqrt{\eta}\,a}\ket{\sqrt{1-\eta}\,a}_E.
+\end{equation}
+Tracing out the environment leaves the diagonal branches at $0$ and $\sqrt{\eta}\,a$, while multiplying their off-diagonal interference by the environment overlap
+\begin{equation}
+ q = \langle 0 \vert \sqrt{1-\eta}\,a\rangle = e^{-(1-\eta)a^2/2}.
+ \label{eq:env-overlap}
+\end{equation}
+Because any near-coherent state must push its linear negative interference beyond $u = a^2/2 \gtrsim \ln(1/\delta)$, Eq.~(\ref{eq:env-overlap}) forecasts an exponential attenuation of order $e^{-(1-\eta)\ln(1/\delta)}$. At the same time, attenuation shrinks both the numerator $\N$ and the Husimi defect $\D$, so one must carefully distinguish two operational protocols depending on \emph{where} the Husimi defect is measured: on the pure \emph{input} before loss, or on the attenuated \emph{output} after loss.
+
+\subsection{Input-defect protocol: noncommuting limits and the sharp $(2/\pi)e^{-\lambda}$ crossover}
+
+First consider the \emph{input-defect protocol}, where a pure single-mode input state $\rho$ satisfies $0 < \D(\rho) \le \delta$ and we maximize the ratio of output Wigner negativity to input Husimi defect:
+\begin{equation}
+ B_{\rm in}(\delta,\eta) := \sup_{\substack{\rho\text{ pure}\\ 0<\D(\rho)\le\delta}} \frac{\N(\Loss_\eta\rho)}{\D(\rho)}.
+\end{equation}
+Theorem~S2 of the Supplemental Material \cite{SupplementalMaterial} reveals a stark singularity at the lossless coherent corner $(\delta,\eta) = (0,1)$:
+\begin{itemize}
+\item \emph{Fixed loss ($\delta\downarrow 0$ first):} For every fixed $0\le\eta<1$, exponential damping of distant interference forces $\lim_{\delta\downarrow 0} B_{\rm in}(\delta,\eta) = 0$.
+\item \emph{Fixed defect ($\eta\uparrow 1$ first):} At any fixed $\delta > 0$, $\Loss_\eta$ converges to the identity in Wigner $L^1$ norm on every admissible input as $\eta\uparrow 1$. Evaluating near-maximizers of $B_1(\delta)$ and invoking Wigner $L^1$ contraction of $\Loss_\eta$ gives $\lim_{\eta\uparrow 1} B_{\rm in}(\delta,\eta) = B_1(\delta)$, which in turn tends to $2/\pi$ as $\delta\downarrow 0$.
+\end{itemize}
+Consequently, the two iterated limits fail to commute:
+\begin{equation}
+ \lim_{\eta\uparrow 1}\lim_{\delta\downarrow 0} B_{\rm in}(\delta,\eta) = 0 \;\neq\; \frac{2}{\pi} = \lim_{\delta\downarrow 0}\lim_{\eta\uparrow 1} B_{\rm in}(\delta,\eta).
+\end{equation}
+Sending $\delta\downarrow 0$ and $\eta\uparrow 1$ simultaneously along the logarithmic scaling path $(1-\eta)\ln(1/\delta) \to \lambda \in [0,\infty]$ resolves this discontinuity into a universal exponential crossover:
+\begin{equation}
+ B_{\rm in}(\delta,\eta) \longrightarrow C(\lambda) := \frac{2}{\pi}e^{-\lambda} \qquad (e^{-\infty}:=0).
+ \label{eq:result2-in}
+\end{equation}
+
+Two explicit families of pure states attain Eq.~(\ref{eq:result2-in}) asymptotically by placing their interference just outside the logarithmic radial barrier:
+
+\emph{1. Unequal-weight displaced cats (Corollary~S3 \cite{SupplementalMaterial}).} Take $\ket{\psi_{t,a}} \propto \ket{0} + t\ket{a}$ with $t = e^{-L} = \delta/3$ (ensuring $\D_{\rm in}\sim 2t < \delta$) and squared separation $U_0 = a^2/2 = L + L^{3/4}$. Setting $b = \sqrt{\eta}\,a$ and $q = e^{-(1-\eta)U_0}$, the exact output Wigner density in $z = X+iY$ coordinates is
+\begin{equation}
+ m W_{\rm out}(X,Y) = g(Y)\Bigl\{ g(X) + t^2 g(X-2b) + 2tq\,g(X-b)\cos(bY) \Bigr\}.
+\end{equation}
+Dividing by the interference envelope at $X = b + S$ expresses the output negativity as an exact Gaussian expectation over independent standard normal variables $S,Y$:
+\begin{equation}
+ \frac{m\,\N(\Loss_\eta\rho)}{4tq} = \mathbb E\bigl[-r(S) - \cos(bY)\bigr]_+, \qquad r(S) = \frac{e^{-b^2/2}}{q}\cosh(bS - L).
+ \label{eq:cat-exact-neg}
+\end{equation}
+This formula makes the role of the $L^{3/4}$ margin completely transparent. On the one hand, $U_0 - L = L^{3/4}$ grows much faster than $b \sim \sqrt{2L}$, which drives the normalized diagonal background $r(S) \to 0$ for every fixed $S$ (preventing the vacuum tail from masking the midpoint fringes) while $b\to\infty$ makes $bY\pmod{2\pi}$ uniform, so the expectation converges to $\langle[-\cos\theta]_+\rangle = 1/\pi$. On the other hand, $L^{3/4} = o(L)$, so the environment overlap $q = \exp[-(1-\eta)(L+L^{3/4})]$ still converges to $e^{-\lambda}$! Combined with $\D_{\rm in} \sim 2t$, this yields $\N(\Loss_\eta\rho)/\D_{\rm in} \to (2/\pi)e^{-\lambda}$ for finite $\lambda$ (while at $\lambda=\infty$, $\N \le 4tq/m$ and $q\to 0$ immediately force zero).
+
+\emph{2. Two-level vacuum--Fock superpositions (Theorem~S2 \cite{SupplementalMaterial}).} Take the Bargmann perturbation $h_t(z) = t\,z^{2k}/(2^k k!)$, corresponding to the normalized two-level state $\propto \ket{0} + t\,2^{-k}\sqrt{\binom{2k}{k}}\ket{2k}$ with $t = e^{-L} = \delta/3$ and $k = \lceil L + L^{3/4}\rceil$. Its radial interference concentrates sharply in a shell around $u \approx k \approx L$, achieving $\D_{\rm in} = 2t + o(t)$ and exact vacuum-to-$\ket{2k}$ coherence attenuation $\eta^k \to e^{-\lambda}$, giving $\N(\Loss_\eta\rho)/\D_{\rm in} \to (2/\pi)e^{-\lambda}$.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.60\textwidth]{figures/fig2.pdf}
+\caption{Input-defect loss crossover for pure unequal-weight cats $\propto\ket{0}+e^{-L}\ket{a}$ with $a^2/2 = L + L^{3/4}$. (a) Normalized efficiency $\pi\N(\Loss_\eta\rho)/(2\D_{\rm in})$ versus $\lambda = (1-\eta)\ln(1/\D_{\rm in})$ compared against the asymptotic limit $e^{-\lambda}$ (dashed line) across 244 evaluated points for $L = 16, 64, 256, 1024$. Finite-$L$ curves lag systematically below $e^{-\lambda}$ at large $\lambda$ via the factor $\exp(-\lambda L^{-1/4})$ arising from the $L^{3/4}$ radial margin; at $L=16,\lambda=0$ the finite-defect value slightly exceeds $1$ ($\approx 1.00228$), consistent with the positive $+K_1/\ln(1/\delta)$ correction in Eq.~(\ref{eq:result1}). (b) Linear transmissivity scan at finite defects corresponding to experimentally reported optical-cat separations $a/2 = 1.32, 1.76$ \cite{Gerrits2010} ($\D_{\rm in} = 0.1683, 0.03831$), where both curves vanish identically at $\eta=1/2$. All markers represent calculated individual-state values (not experimental reconstructions or full-space optimizations); analytic discretization and wrapped-phase enclosure bounds are at most $6.8\times 10^{-6}$ in (a) and $0.0074$ in (b) (Sec.~S4 \cite{SupplementalMaterial}).}\label{fig:loss}
+\end{figure}
+
+Figure~\ref{fig:loss} illustrates this crossover quantitatively. Panel~(a) plots 244 enclosed evaluations of the unequal-weight cat family as $L$ increases from $16$ to $1024$ (reaching $\D_{\rm in}\simeq 3.8\times 10^{-445}$, handled via logarithmic scaling with analytic discretization and wrapped-phase bounds $<6.8\times 10^{-6}$; Sec.~S4 \cite{SupplementalMaterial}). Two visual features are worth noting explicitly: first, the finite-$L$ lag at large $\lambda$ is quantitatively explained by the extra attenuation $\exp[-(1-\eta)L^{3/4}] \approx \exp(-\lambda L^{-1/4})$ coming from the $L^{3/4}$ safety margin; second, at $L=16$ and $\lambda=0$ the normalized ratio reaches $1.00228 > 1$, which does not contradict Eq.~(\ref{eq:result1}) because $2/\pi$ is an asymptotic limit with positive finite-defect headroom $+K_1/\ln(1/\delta)$. Panel~(b) scans transmissivity linearly across $\eta\in[0.5,1]$ at two finite defects obtained by setting $a/2 = 1.32$ and $1.76$---the fitted optical-cat amplitudes reported in Table~I of Gerrits \emph{et al.}~\cite{Gerrits2010}---and solving $L + L^{3/4} = a^2/2$ (giving $\D_{\rm in} = 0.1683$ and $0.03831$, with quadrature enclosure radii $<0.0074$). We stress that all points in Fig.~\ref{fig:loss}(b) are theoretical calculations for our unequal-weight pure cats rather than experimental density-matrix reconstructions or full-space optimizations.
+
+Finally, a subtle contrast between lossy and lossless extremizers deserves emphasis (Sec.~S4 \cite{SupplementalMaterial}). Under finite positive loss ($\lambda > 0$), optimal states are pinned tightly near the minimum radial barrier $u \approx \ln(1/\delta)$: placing a cat farther out at $U_0 = \kappa L$ ($\kappa > 1$) incurs an extra exponential penalty, reducing the limiting ratio to $(2/\pi)e^{-\kappa\lambda}$. In the strictly lossless limit ($\eta=1$), however, there is \emph{no} upper radial penalty at all. Choosing $U_0 = L^2$ at $\eta=1$ still satisfies $(U_0 - L)/a \to \infty$ and attains the sharp slope $2/\pi$, yet its normalized negative volume concentrates around $u/L^2 \to 1$---arbitrarily farther out than $\ln(1/\delta)$! Thus $u \gtrsim \ln(1/\delta)$ is a sharp universal \emph{lower} barrier on negative linear interference, not an upper bound on where lossless extremizers must reside.
+
+\subsection{Output-defect protocol: superlinear vanishing and a global inequality past $\eta=1/2$}
+
+What happens if we instead measure the Husimi defect on the \emph{attenuated output} $\sigma = \Loss_\eta\rho$, allowing arbitrary (possibly mixed) trace-one inputs $\rho$? Define
+\begin{equation}
+ B_{\rm out}(\delta,\eta) := \sup_{\substack{\sigma=\Loss_\eta\rho,\ \operatorname{Tr}\rho=1\\ 0<\D(\sigma)\le\delta}} \frac{\N(\sigma)}{\D(\sigma)}.
+\end{equation}
+We emphasize that Eq.~(\ref{eq:result2-in}) applies strictly to pure inputs in the input-defect protocol and cannot be transferred without proof to $B_{\rm out}$ or to mixed inputs.
+
+For every fixed $0 < \eta < 1$, Theorem~S3 \cite{SupplementalMaterial} proves that $B_{\rm out}(\delta,\eta) \to 0$ as $\delta\downarrow 0$. More quantitatively, for every fixed $1/2 < \eta < 1$, there exist $\eta$-dependent constants $C_\eta < \infty$ and $\delta_\eta > 0$ such that every lossy output $\sigma = \Loss_\eta\rho$ with $0 < \D(\sigma) \le \delta_\eta$ satisfies the superlinear bound
+\begin{equation}
+ \N(\sigma) \le C_\eta\,\D(\sigma)^{1 + a_\eta}, \qquad a_\eta = \min\!\left\{\frac{1}{16},\,\frac{1-\eta}{2(1+\eta)}\right\}.
+ \label{eq:result2-out}
+\end{equation}
+At $\eta = 1/2$, the Heisenberg image of displaced parity yields the exact identity $W_{\Loss_{1/2}\rho}(\alpha) = 2q_\rho(\sqrt{2}\alpha) \ge 0$ \cite{CahillGlauber1969Distribution,Lee1991,LutkenhausBarnett1995}, so $\N(\sigma) = 0$ identically throughout $0 \le \eta \le 1/2$ (while at $\eta = 0$, $\sigma = \ket{0}\bra{0}$ leaves the positive-defect domain empty).
+
+A common conceptual question arises immediately: \emph{if $\N(\sigma)/\D(\sigma)\to 0$ for every fixed $\eta < 1$, why can outputs with $1/2 < \eta < 1$ still be Wigner-negative?} The answer is that Eq.~(\ref{eq:result2-out}) asserts a higher-order vanishing \emph{relative} to $\D(\sigma)$, not identical vanishing of $\N(\sigma)$. Indeed, $\eta = 1/2$ is the exact universal Wigner-positivity threshold: for every $1/2 < \eta \le 1$, the elementary pure input $(\ket{0}+\varepsilon\ket{1})/\sqrt{1+\varepsilon^2}$ ($\varepsilon>0$) produces an output whose Wigner density relative to $\gamma_1$ is $[|1+\varepsilon\sqrt{\eta}\,z|^2 + (1-2\eta)\varepsilon^2]/(1+\varepsilon^2)$, which is strictly negative on a disk of radius $\sqrt{(2\eta-1)/\eta}$ centered at $-1/(\varepsilon\sqrt{\eta})$, while $\D(\sigma)\to 0$ as $\varepsilon\downarrow 0$ (Corollary~S2 \cite{SupplementalMaterial}).
+
+Even though Wigner negativity survives immediately above $\eta = 1/2$, Gagatsos's \emph{global} inequality $\N(\sigma)\le\D(\sigma)$ reaches strictly beyond the positivity barrier! The proof (Corollary~S2 \cite{SupplementalMaterial}) is remarkably transparent and connects local and global regimes in three steps:
+\begin{enumerate}
+\item \emph{Global norm cap near $\eta=1/2$:} Writing the Heisenberg image of parity as $W_{\Loss_\eta\rho}(\alpha) = 2\operatorname{Tr}[\rho\,D(\alpha/\sqrt{\eta})(1-2\eta)^{\hat n}D(\alpha/\sqrt{\eta})^\dagger]$ and taking absolute values in the displaced Fock basis yields $\|W_{\Loss_\eta\rho}\|_1 \le 2\eta\sum_{n\ge 0}(2\eta-1)^n = \eta/(1-\eta)$ for every $1/2 < \eta < 1$ and arbitrary input energy, whence $\N(\sigma) \le B_\eta := (2\eta-1)/(1-\eta) \to 0$ as $\eta\downarrow 1/2$.
+\item \emph{Uniform local bound across $0 < \eta \le 3/4$:} Using the semigroup factorization $\Loss_\eta = \Loss_{3/4}\circ\Loss_{4\eta/3}$ for $0 < \eta \le 3/4$, every output $\sigma = \Loss_\eta\rho$ is simultaneously an output of $\Loss_{3/4}$. Applying Theorem~S3 at the fixed transmissivity $\eta = 3/4$ (where $a_{3/4} = 1/16$) therefore gives a \emph{single} $\eta$-independent local bound $\N(\sigma)/\D(\sigma) \le C_*\D(\sigma)^{1/16}$ uniformly over $0 < \eta \le 3/4$.
+\item \emph{Bridging small and large defects:} Splitting at $d = B_\eta^{16/17}$ gives $\N(\sigma)/d \le C_* B_\eta^{1/17}$ for $d \le B_\eta^{16/17}$ and $\N(\sigma)/d \le B_\eta / B_\eta^{16/17} = B_\eta^{1/17}$ for $d > B_\eta^{16/17}$. Since $B_\eta^{1/17} \to 0$ as $\eta\downarrow 1/2$, there exists a threshold $\eta_0 > 1/2$ such that \emph{every} output $\sigma = \Loss_\eta\rho$ (of any energy or rank) with $0 \le \eta \le \eta_0$ globally obeys $\N(\sigma) \le \D(\sigma)$, with equality at finite defect if and only if $\sigma$ is coherent.
+\end{enumerate}
+Determining the exact upper endpoint $\eta_0$, optimizing the fixed-loss exponent $a_\eta$, and finding the joint output-defect crossover of $B_{\rm out}(\delta,\eta)$ as $\eta\uparrow 1$ remain open problems.
+
+\section{Result III: Centered Fock-Space Truncation and the Logarithmic Cutoff Threshold}\label{sec:result3}
+
+\subsection{Why center before truncating?}
+
+In numerical simulations of continuous-variable quantum optics, infinite-dimensional bosonic modes are routinely truncated to a finite Fock subspace $\operatorname{span}\{\ket{0},\dots,\ket{M}\}$. However, imposing a cutoff about a fixed laboratory origin conflates two very different effects: even a completely classical coherent state $\ket{\alpha}$ with large amplitude $|\alpha|$ requires $M \gtrsim |\alpha|^2$ photons in the laboratory frame merely to represent its displacement. To isolate intrinsic non-Gaussian complexity---in the same spirit as the stellar representation \cite{ChabaudMarkhamGrosshans2020}---we consider lossless single-mode pure states $\rho$, first displace a \emph{global} maximum of $q_\rho(\alpha)$ to the origin, and then restrict the centered state to photon numbers at most $M$. (Using a global maximum rather than an arbitrary stationary point is essential, because quantitative Wehrl stability ties $\D(\rho)$ specifically to $1 - \max_\alpha q_\rho(\alpha)$.)
+
+Let $B^{[M]}(\delta)$ denote the lossless supremum of $\N(\rho)/\D(\rho)$ over all such centered pure states with $0 < \D(\rho) \le \delta$ (assigning $B^{[M]}(\delta) = 0$ if the admissible set is empty, which happens for $M \le 1$ because centering eliminates the degree-$1$ term, leaving only the vacuum).
+
+\subsection{Three logarithmic cutoff regimes}
+
+Because the radial barrier forces negative linear interference beyond $u \gtrsim L_\delta := \ln(1/\delta)$, and a centered polynomial of degree $M$ carries its radial weight at scale $u \sim M+1$, the natural control parameter is the ratio $M/L_\delta$. Theorem~S4 of the Supplemental Material \cite{SupplementalMaterial} proves that along any integer sequence or family $M = M(\delta) \in \mathbb N_0$ as $\delta\downarrow 0$, the centered-cutoff efficiency separates into three sharp regimes (Fig.~\ref{fig:cut}):
+\begin{enumerate}
+\item \emph{Subcritical collapse ($\limsup M/L_\delta < 1$):}
+\begin{equation}
+ B^{[M]}(\delta) \longrightarrow 0.
+\end{equation}
+Any centered photon cutoff growing slower than $\ln(1/\delta)$ completely erases leading-order relative Wigner negativity.
+\item \emph{Intermediate transition window ($M/L_\delta \to c \in (1,2)$):} Explicit centered vacuum--Fock states yield the analytic lower bound
+\begin{equation}
+ \liminf_{\delta\downarrow 0} B^{[M]}(\delta) \ge \frac{2^{2/c}}{\mathrm B(1/2,\,1 - 1/c)},
+ \label{eq:result3-beta}
+\end{equation}
+where $\mathrm B(x,y) = \Gamma(x)\Gamma(y)/\Gamma(x+y)$ is Euler's beta function.
+\item \emph{Full recovery ($\liminf M/L_\delta \ge 2$):}
+\begin{equation}
+ B^{[M]}(\delta) \longrightarrow \frac{2}{\pi}.
+\end{equation}
+As $c\uparrow 2$, the right-hand side of Eq.~(\ref{eq:result3-beta}) increases monotonically to $2/\mathrm B(1/2, 1/2) = 2/\pi$, matching Theorem~S1's universal upper bound and guaranteeing full efficiency recovery once $M \ge 2\ln(1/\delta)$.
+\end{enumerate}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.62\textwidth]{figures/fig3.pdf}
+\caption{Centered Fock-cutoff asymptotic regimes (schematic) overlaid with 34 enclosed finite-defect evaluations of the centered monomial family $h(z) = (z/\sqrt{2U})^{2k}$ ($M=2k$, $U = 30, 80, 240$; plotted against actual $c = M/\ln(1/\D)$). Solid blue segments mark the proven limits ($0$ for $c<1$ and $2/\pi$ for $c\ge 2$), the teal curve is the analytic lower bound Eq.~(\ref{eq:result3-beta}), and the shaded region below $2/\pi$ together with the open circle at $c=1$ remain open. Markers depict explicit monomial-family values rather than degree-$M$ optima; vertical enclosure radii are $<0.0014$ including Lemma~S1 quadratic-term bounds (max quadratic margin $4.4\times 10^{-5}$), independently verified against 35-digit Wolfram exact-Laguerre integrations (Sec.~S4 \cite{SupplementalMaterial}).}\label{fig:cut}
+\end{figure}
+
+Figure~\ref{fig:cut} illustrates this phase diagram alongside 34 finite-defect evaluations of the centered monomials $h(z) = (z/\sqrt{2U})^{2k}$ ($M = 2k$, $U = 30, 80, 240$), which are analytically globally centered at the origin and converge tightly onto the Beta curve Eq.~(\ref{eq:result3-beta}) as $U$ increases (with rigorous vertical enclosure radii $<0.0014$ including the Lemma~S1 quadratic Fock contribution, cross-checked against 35-digit exact-Laguerre integrations in Wolfram Language; Sec.~S4 \cite{SupplementalMaterial}).
+
+Three sharp open questions stand out in Fig.~\ref{fig:cut}:
+\begin{itemize}
+\item \emph{The critical endpoint $c=1$:} Right at $M \approx L_\delta$, the $\mathrm{Gamma}(M+1,1)$ distribution controlling the polynomial tail has standard deviation $\sqrt{M+1}$, which competes with the logarithmic shift $\ln(1+\ell)$ in the radial barrier $b(\ell)$ so Chebyshev's inequality fails; meanwhile the Mellin integral behind Eq.~(\ref{eq:result3-beta}) loses integrability as $c\downarrow 1$.
+\item \emph{The shaded band on $1 < c < 2$:} Equation~(\ref{eq:result3-beta}) is a constructive lower bound obtained from single centered monomials, not a full-space upper bound over arbitrary degree-$M$ centered polynomials. Whether multi-term centered polynomials can exceed Eq.~(\ref{eq:result3-beta}) remains open.
+\item \emph{Minimal recovery slope:} Full recovery of $2/\pi$ is proven for $c\ge 2$ and impossible for $c<1$, confining the minimal recovery slope to $[1,2]$.
+\end{itemize}
+
+\section{Unified Phase-Space Mechanism: Inside the Bargmann Proofs}\label{sec:mechanism}
+
+A remarkable feature of Results~I--III is that they are not proved by three unrelated arguments; instead, they flow from one coherent analytic picture in Bargmann space \cite{SupplementalMaterial}. In this section we unpack each link in the proof chain so that both its physical intuition and its mathematical necessity are completely transparent.
+
+\subsection{Bargmann representation, centering, and why $\deg h \ge 2$ is indispensable}
+
+For any normalized pure state $\ket{\psi}\in\mathcal F^1_s$, its coherent-state overlap $\langle\alpha|\psi\rangle = e^{-|\alpha|^2/2} f(\bar\alpha)$ defines an entire holomorphic function $f$ on $\mathbb C^s$. In this Bargmann representation, the Hilbert norm squared is $m(f) = \int |f(a)|^2 e^{-|a|^2}\,\dd\mu(a)$ and the square-root Husimi integral is $A(f) = \int |f(z)|\,\dd\gamma_s(z) = 2^{-s}\int |\langle\alpha|\psi\rangle|\,\dd\mu(\alpha)$. The homogeneous defect is $D(f) = A(f)^2 - m(f)$, which coincides with $m(f)\D(\psi)$.
+
+Because coherent overlaps vanish at infinity for finite-Fock approximants and converge uniformly in Hilbert norm, the global maximum $T(f) = \sup_\alpha q_\psi(\alpha)$ is attained at some phase-space point. Displacing that global maximum to the origin and dividing by the nonzero vacuum coefficient yields the centered representative
+\begin{equation}
+ f(z) = 1 + h(z), \qquad h(0) = 0, \qquad \nabla h(0) = 0.
+ \label{eq:centered-rep}
+\end{equation}
+The vanishing of the gradient $\nabla h(0) = 0$ is simply the first-order condition for $e^{-|z|^2}|1+h(z)|^2$ to attain its maximum at $z=0$. Crucially, this removes \emph{both} degree-$0$ and degree-$1$ Taylor terms, so $h = \sum_{n\ge 2} H_n$ consists exclusively of homogeneous polynomials of total degree $n \ge 2$.
+
+Applying the Frank--Nicola--Tilli quantitative Wehrl theorem \cite{FrankNicolaTilli2023} with the convex function $\Phi(\tau) = -\sqrt{\tau}$ controls the perturbation's squared Hilbert norm directly by the homogeneous defect $d := D(1+h) = [1+m(h)]\D(\psi)$:
+\begin{equation}
+ m(h) \le \kappa_s^{-1} d.
+ \label{eq:wehrl-mass}
+\end{equation}
+Furthermore, introducing $x := A(1+h)-1 \ge 0$ and the convex Orlicz function $\psi(r) := \sqrt{1+r^2} - 1$ (which behaves quadratically $\sim r^2/2$ for small $r$ and linearly $\sim r$ for large $r$), one verifies that $w \mapsto |1+w| - \psi(|w|)/(2\sqrt{2})$ is subharmonic on $\mathbb C$. Subharmonic averaging along complex lines through the origin gives (Lemma~S2 \cite{SupplementalMaterial})
+\begin{equation}
+ 2x + x^2 = d + m(h), \qquad
+ J_h := \int \psi(|h|)\,\dd\gamma_s \le 2\sqrt{2}\,x = O_s(d),
+ \label{eq:orlicz-control}
+\end{equation}
+and Cauchy--Schwarz immediately yields the Gaussian amplitude-tail bound
+\begin{equation}
+ A_L(h) := \int_{|z|>L} |h|\,\dd\gamma_s \le C_s\sqrt{d}\bigl(\sqrt{d} + e^{-L^2/8}\bigr)
+ \label{eq:amp-tail}
+\end{equation}
+(sharpening to $e^{-L^2/4}$ in one mode). Notice how clean this separation is: $J_h = O_s(d)$ controls small-$|h|$ quadratic behavior and large-$|h|$ linear behavior simultaneously without any finite-energy assumption.
+
+\subsection{Exact Wigner decomposition and uniform linearization}
+
+In $z = 2\bar\alpha$ coordinates, expanding the displaced parity expectation of $\ket{0}+\ket{h}$ decomposes the exact Wigner density into three terms (Lemma~S1 \cite{SupplementalMaterial}):
+\begin{equation}
+ W_{1+h}(z) = \rho_s(z)\bigl[1 + 2\operatorname{Re}h(z)\bigr] + W_h(z).
+ \label{eq:exact-wigner-split}
+\end{equation}
+The first piece is the positive vacuum Gaussian $\rho_s(z)$, the second is the linear vacuum--excitation interference $2\rho_s(z)\operatorname{Re}h(z)$, and the third is the quadratic perturbation $W_h(z)$, which obeys the pointwise bound $|W_h(z)| \le (2\pi)^{-s} m(h)$ and the exterior tail bound $\int_{|z|>S}|W_h|\,\dd^{2s}z \le 2^{s+1} A(h)A_{S/2}(h)$.
+
+Now choose a growing ball radius $S$ with $S^2 = \frac{1}{8}\ln(1/d)$. Inside the ball $|z| \le S$, the Bargmann reproducing-kernel estimate $|h(z)| \le \sqrt{m(h)}\,e^{|z|^2/2} \le O_s(d^{1/4})$ and $|W_h|/\rho_s \le e^{S^2/2} m(h) = O_s(d^{15/16})$ keep \emph{both} the exact density $W_{1+h}$ and its linearized approximation $\rho_s(1+2\operatorname{Re}h)$ strictly positive for small $d$. Thus the negative part of both densities vanishes identically inside $|z|\le S$! Outside $|z| > S$, their negative masses can differ by at most twice the $L^1$ integral of $W_h$, which Eq.~(\ref{eq:amp-tail}) bounds by $C_s d(\sqrt{d} + e^{-S^2/32}) = o(d)$. Dividing by $1+m(h) = 1 + O_s(d)$ yields the uniform additive linearization
+\begin{equation}
+ \N(\rho) = I_1(h) + o(d), \qquad I_1(h) := 2\int [-1 - 2\operatorname{Re}h(z)]_+\,\dd\gamma_s(z).
+ \label{eq:linear}
+\end{equation}
+Equation~(\ref{eq:linear}) confirms mathematically what Fig.~\ref{fig:mechanism} showed visually: near coherent states, all leading-order Wigner negativity comes exclusively from linear interference against the vacuum background.
+
+\subsection{Geometric origin of $2/\pi$: complex lines, tangent disk, and interior energy}
+
+Why can the linear integral $I_1(h)$ in Eq.~(\ref{eq:linear}) never exceed $(2/\pi)d$ at leading order? The answer lies in a striking two-dimensional geometric duality in the complex $h$-value plane (Sec.~S1.2--S1.3 \cite{SupplementalMaterial}).
+
+Slice $\mathbb C^s$ into complex lines $\zeta\mapsto\zeta\omega$ ($\omega$ uniformly distributed on the unit sphere in $\mathbb C^s$), writing $p_\omega(\zeta) = h(\zeta\omega)$. Along each line, the squared radius $u = |\zeta|^2/2$ follows the $\mathrm{Gamma}(s,1)$ density $q_s(\zeta) = e^{-u}u^{s-1}/[2\pi\Gamma(s)]$. Now compare the two integrands as functions of the complex value $w = p_\omega(\zeta)$:
+\begin{itemize}
+\item For \emph{Wigner negativity}, $[-1 - 2\operatorname{Re}w]_+ = 2\ell_{b_0}(w)$ measures the excess of $w$ across a \emph{single} vertical line $\operatorname{Re}w = -1/2$, corresponding to the point $b_0 = -1/2$.
+\item For \emph{Husimi excess}, recall the elementary Cauchy projection identity $|v| = \frac{1}{2}\int_0^\pi |\operatorname{Re}(e^{-i\theta}v)|\,\dd\theta$. Applying it to $v = 1+w$ expresses $|1+w| - 1 - \operatorname{Re}w$ as the angular integral $\int_0^\pi \ell_{b_\theta}(w)\,\dd\theta$ of half-plane excesses over the family of points
+\begin{equation}
+ b_\theta = -\frac{1 + e^{2i\theta}}{2} \qquad (0 \le \theta < \pi),
+\end{equation}
+which trace the \emph{boundary circle} of radius $1/2$ centered at $b_0 = -1/2$ and tangent to the origin $w=0$!
+\end{itemize}
+This tangent-disk picture reveals the exact geometric meaning of $2/\pi$: \emph{Wigner negativity evaluates a single value-plane functional $J(b)$ at the disk center $b_0 = -1/2$, whereas the Husimi excess averages the exact same functional around the disk's boundary circle $b_\theta$!} Since $I_1$ carries a factor of $4J(b_0)$ while the Husimi angular integral is $\int_0^\pi J(b_\theta)\,\dd\theta = \pi\cdot\frac{1}{\pi}\int_0^\pi J(b_\theta)\,\dd\theta$, dominating the center by the circular mean produces the exact ratio $4/(2\pi) = 2/\pi$---the exact geometric counterpart of $\langle|\cos\theta|\rangle = 2/\pi$.
+
+Two analytic pillars turn this geometric picture into an airtight theorem:
+\begin{enumerate}
+\item \emph{Smoothed Jensen potential and value-plane subharmonicity (Lemma~S3 \cite{SupplementalMaterial}):} On each complex line, introduce the radial Jensen potential $G_s(r) = \frac{1}{2\pi}\mathbb E_\varrho\ln^+(\varrho/r)$ satisfying $\Delta G_s = q_s - \delta_0$, and smoothly cut it off inside $|\zeta|\le S$ via $k = G_s\sigma(r/S)^2$. Pushing forward the measure along the holomorphic map $B_t = p_\omega/(1+it)$ expresses $J_k(b)$ as a weighted count of preimages whose value-plane Laplacian satisfies $\Delta J_k \ge -\nu$, with total curvature error bounded by $O(S^{-2}) = O(1/\ln(1/d))$. Testing against truncated logarithmic Green kernels $\mathcal G_{\rho,a}$ supported strictly away from the tangency singularity $b=0$ (and excluding atomic mass at critical values via the holomorphic area formula) yields
+\begin{equation}
+ J_k(b_0) \le \frac{1}{\pi}\int_0^\pi J_k(b_\theta)\,\dd\theta + \frac{373}{S^2}\int_{|\zeta|>S}\min(|p_\omega|^2,|p_\omega|)q_s\,\dd^2\zeta.
+ \label{eq:value-plane-comp}
+\end{equation}
+\item \emph{Interior derivative energy absorbs $m(h)$ (why $\deg h \ge 2$ is essential):} Look back at Eq.~(\ref{eq:orlicz-control}): the Husimi excess satisfies $2x \le d + m(h)$, so the full angular integral sees $d + m(h)$ rather than $d$ alone! If we did not recover the extra $m(h)$ term, our upper bound would be inflated by $1 + m(h)/d$. Here is where cutting off $k$ inside $|\zeta|\le S$ pays a remarkable dividend: the omitted interior contribution to the circular mean is bounded below by the radial Jensen derivative energy $E_S(h) = \iint_{|\zeta|\le S} G_s |p_\omega'|^2\,\dd^2\zeta\,\dd\tau(\omega)$. Expanding $h = \sum_{n\ge 2} H_n$ in homogeneous pieces and applying disk Jensen to $|p_\omega|^2$ gives
+\begin{equation}
+ E_S(h) \ge \frac{1}{4}\int_{|z|\le S} |h|^2\,\dd\gamma_s = \sum_{n\ge 2} 2^{n-2}\, m(H_n;\,|z|\le S/\sqrt{2}) \ge m(h;\,|z|\le S/\sqrt{2}).
+ \label{eq:inner-energy}
+\end{equation}
+Look at the coefficient $2^{n-2}$: \emph{because centering eliminated $n=0$ and $n=1$, every surviving degree has $2^{n-2} \ge 1$!} Subtracting $E_S(h)$ from $2x \le d + m(h)$ therefore cancels $+m(h)$ completely and even leaves a strict surplus:
+\begin{equation}
+ \frac{\N(1+h)}{d} \le \frac{2}{\pi}\left(1 - \frac{m(h)}{d}\right) + O_s\!\left(\frac{1}{\ln(1/d)}\right).
+ \label{eq:quant-surplus}
+\end{equation}
+(Notice that if a degree-$1$ term were present, its coefficient would be $2^{1-2} = 1/2 < 1$, and the absorption would fail!) As an added bonus, Eq.~(\ref{eq:quant-surplus}) forces any lossless optimizing sequence attaining $2/\pi$ to satisfy $h_\nu/\sqrt{d_\nu} \to 0$ in $\mathcal F^1_s$. Finally, taking common-phase Fej\'er polynomial means of $f(e^{i\theta}z)$ preserves $h(0)=0$, $\nabla h(0)=0$, and $|1+h(z)|\le e^{|z|^2/2}$ while converging in $A$-norm (hence in $\N$ and $\D$ by Lemma~S1), extending the bound from polynomials to all of $\mathcal F^1_s$.
+\end{enumerate}
+
+\subsection{Extension to arbitrary-rank mixed states without compactness}
+
+Extending the sharp $2/\pi$ limit from pure states to arbitrary trace-one density operators $\rho$ is surprisingly subtle (Corollary~S4 \cite{SupplementalMaterial}). Two naive strategies fail immediately: (i) decomposing $\rho = \sum_j p_j \ket{\psi_j}\bra{\psi_j}$ into pure states does not work because individual components $\ket{\psi_j}$ can have defects far larger than $\D(\rho)$ (where $\N/\D$ can exceed $2/\pi$, as for $\ket{1}$); and (ii) simply dropping the non-vacuum ancilla branches of a purification is unsafe because those branches can carry total Wigner $L^1$ mass of order $O(d)$---the exact same order as the leading signal!
+
+The proof bypasses both traps by working directly on a centered purification. By the general density-operator form of Frank--Nicola--Tilli quantitative Wehrl stability (Ref.~\cite{FrankNicolaTilli2023}, arXiv v3 Theorem~3 Eq.~(36) and Remark~12), the maximum Husimi overlap $T = \max_\alpha q_\rho(\alpha)$ obeys $1 - T = O_s(\D(\rho))$. Displacing a maximizing point to the origin, purifying $\rho$ in an auxiliary Hilbert space, and dividing by $\sqrt{T}$ yields a vector-valued Bargmann representative $F = e + H$ with unit vector $e = F(0)$, $H(0)=0$, and $m(H) = (1-T)/T = O_s(d)$. Decomposing $H = h e + G$ with scalar $h = \langle e, H\rangle$ and $G \perp e$ pointwise writes $F = f e + G$ ($f = 1+h$).
+
+Tracing out the ancilla produces the exact additive decomposition $W_F = W_f + W_G$. On any fixed ball $|z|\le R$, both $W_F$ and $W_f$ become strictly positive uniformly as $d\to 0$. Outside $|z|>R$, the negative volumes of $W_F$ and $W_f$ differ by at most twice the exterior $L^1$ integral of $W_G$, which the vector parity bound of Lemma~S1 controls by
+\begin{equation}
+ |N(F) - N(f)| \le 2^{s+2} A(G) A_{R/2}(G) \le C_s d\Bigl(\sqrt{d} + \sqrt{\gamma_s(|z|>R/2)}\Bigr).
+\end{equation}
+Taking $\limsup_{d\downarrow 0}$ at fixed $R$ and then letting $R\to\infty$ proves $|N(F)-N(f)| = o_s(d)$ uniformly over all ranks---without ever invoking compactness of the infinite-dimensional ancilla unit sphere! Meanwhile, the triangle inequality for integrated amplitudes yields $A(F)^2 \ge A(f)^2 + A(G)^2 \ge A(f)^2 + m(G)$, whence $0 \le D(f) \le d$. Applying Theorem~S1 to the pure scalar state $f$ immediately proves $\lim_{\delta\downarrow 0} B_s^{\rm all}(\delta) = 2/\pi$.
+
+\subsection{The single-mode radial escape barrier: common engine for loss and truncation}
+
+We now derive the central localization inequality that links optical loss (Result~II) and centered Fock truncation (Result~III) in a single four-line argument (Lemma~S4 \cite{SupplementalMaterial}).
+
+Let $s=1$ and suppose linear vacuum interference turns negative at some point $w\in\mathbb C$, i.e., $\operatorname{Re}h(w) < -1/2$. Then necessarily $|h(w)| > 1/2$, so $\psi(|h(w)|) > \psi(1/2) > 0$. Because $\psi(|h|) = \sqrt{1+|h|^2}-1$ is subharmonic, its value at $w$ is bounded above by its average over the small disk $B(w, r_0)$ of radius $r_0 = (1+r)^{-1}$, where $r = |w|$. On this small disk, $|z|^2/2$ exceeds $r^2/2$ by at most $3/2$, so the Gaussian weight stays comparable to $e^{-r^2/2}$. Using $J_h = \int \psi(|h|)\,\dd\gamma_1 = O(d)$ from Eq.~(\ref{eq:orlicz-control}) yields
+\begin{equation}
+ C d \ge \int_{B(w,r_0)} \psi(|h|)\,\dd\gamma_1 \ge \frac{1}{2} r_0^2 e^{-r^2/2 - 3/2}\,\psi(1/2).
+\end{equation}
+Setting $u = r^2/2$ and $\ell = \ln(1/d)$ and taking logarithms immediately forces the radial lower bound
+\begin{equation}
+ u = \frac{|w|^2}{2} \ge b(\ell) := \ell - \ln(1+\ell) - c_0.
+ \label{eq:radial-barrier}
+\end{equation}
+Every single point where linear vacuum interference can turn negative must therefore escape beyond squared radius $\ln(1/d) - O(\ln\ln(1/d))$!
+
+Both upper bounds in Results~II and III drop out almost immediately from Eq.~(\ref{eq:radial-barrier}):
+\begin{itemize}
+\item \emph{Input-defect loss upper bound (Theorem~S2):} Under pure loss $\Loss_\eta$, the phase-space Markov kernel $K_\eta$ multiplies vacuum-to-$\ket{n}$ coherence by $\eta^{n/2}$, replacing $h(z)$ by $h(\sqrt{\eta}\,z)$ in Eq.~(\ref{eq:linear}) (uniformly in $\eta\in[0,1]$; Lemma~S4). Calling this linearized integral $I_\eta(h) = 2\int[-1-2\operatorname{Re}h(\sqrt{\eta}\,z)]_+\,\dd\gamma_1(z)$ and changing variables to $w = \sqrt{\eta}\,z$ inserts the Gaussian weight factor $\eta^{-1}e^{-(\eta^{-1}-1)|w|^2/2}$. Since the integrand vanishes unless $|w|^2/2 \ge b(\ell)$, we obtain for every $\eta > 0$ (including $I_1(h) = 0$)
+\begin{equation}
+ 0 \le I_\eta(h) \le \eta^{-1} e^{-(\eta^{-1}-1)b(\ell)}\, I_1(h).
+ \label{eq:loss-push}
+\end{equation}
+Combining Eq.~(\ref{eq:loss-push}) with Theorem~S1 ($I_1/d \le 2/\pi + o(1)$) and $\ell \ge \ln(1/\delta) - O(\delta)$ directly gives the upper bound $(2/\pi)e^{-\lambda}$ of Eq.~(\ref{eq:result2-in}) (and $0$ at fixed $\eta < 1$).
+
+\item \emph{Output-defect fixed-loss power bound (Theorem~S3):} When the defect is constrained on the output $\sigma = \Loss_\eta\rho$ (allowing mixed inputs), Frank--Nicola--Tilli gives $1 - \max q_\sigma \le C\D(\sigma)$, and the binomial photon-loss law $\eta(1-p_0) \le 1 - \max q_\sigma$ forces the input vacuum population $p_0 = \bra{0}\rho\ket{0}$ close to $1$. Purifying $\rho$ as $e + h$ sends the output purification to $E_0 + H(z)$ with environment-shifted argument $H(z)(v) = h(\sqrt{\eta}\,z + \sqrt{1-\eta}\,v)$. Evaluating $H(lz)$ at the optimal shifted environment coordinate $v = \sqrt{\eta/(1-\eta)}(1-l)z$ with $l = 2\eta/(1+\eta)$ extracts the exact exponential tail decay $e^{-b_\eta S^2}$ with $b_\eta = (1-\eta)/[2(1+\eta)]$, yielding $\N(\sigma) \le C_\eta \D(\sigma)^{1+a_\eta}$ for $1/2 < \eta < 1$.
+
+\item \emph{Centered Fock-cutoff subcritical collapse (Theorem~S4):} Let $h$ be a centered polynomial of degree at most $M$, and define the reversed polynomial $P(z) = z^M\overline{h(1/\bar z)}$, which extends holomorphically across $z=0$. For $r_2 \ge r_1 > 0$, subharmonic circular-mean monotonicity of $\psi(r_1^M|P|)$ forces the circular average $F(r) := \mathbb E_\theta \psi(|h(re^{i\theta})|)$ to satisfy $F(r_2)/r_2^{2M} \le F(r_1)/r_1^{2M}$. Consequently, the ratio of the radial $\psi$-density to the $\mathrm{Gamma}(M+1,1)$ density decreases in $u = r^2/2$. By negative covariance with the increasing indicator $\mathbf 1_{\{u \ge b(\ell)\}}$, the total $\psi$-mass in the negative zone $u \ge b(\ell)$ is bounded above by $J_h\,\Pr[\mathrm{Gamma}(M+1,1) \ge b(\ell)]$. Because $\mathrm{Gamma}(M+1,1)$ has mean and variance $M+1$, Chebyshev's inequality drives this tail uniformly to zero whenever $\limsup M/L_\delta < 1$.
+
+\item \emph{Intermediate Beta lower bound ($1 < c < 2$):} For an auxiliary slope $c'\in(1,2)$ (setting $p = c'/2$ and $q = 1/p = 2/c'\in(1,2)$), evaluate the centered monomial $h(z) = (z/\sqrt{2U})^{2k}$ with $k/U \to p$ in the radial boundary layer $u = U + y$. Since $|h| = (1+y/U)^k \to e^{py}$, dominated convergence maps both the Husimi excess and linear negativity to exact Mellin integrals in $b = e^{py}$ against $b^{-q-1}\dd b$. Using the Cauchy projection representation of $|1+be^{i\phi}|-1$ cancels the common angular expectation $\mathbb E[(\cos\phi)_+^q]$ identically, leaving the exact Beta ratio $2^q / \int_0^\pi |\cos\theta|^{1-q}\,\dd\theta = 2^{2/c'}/\mathrm B(1/2, 1-1/c')$. Taking $\delta\downarrow 0$ before $c'\uparrow c$ (or $c'\uparrow 2$) completes Theorem~S4.
+\end{itemize}
+
+\section{Operational Implications: Heralding, Experiments, and Simulations}\label{sec:discussion}
+
+\subsection{Fundamental cap on single-resource heralded optical protocols}
+
+Our sharp scaling laws impose a direct operational speed limit on heralded preparation of non-Gaussian quantum states. Consider a single resource state $\sigma$ fed into an optical protocol whose successful heralding branch acts on Wigner measures via a nonnegative kernel $K(B|z)$ with total output mass $K(\text{all}|z) \le 1$ for every input phase-space point $z$. This class covers protocols built from Wigner-positive ancillary states, Gaussian transformations, and conditioning on a measurable set of quadrature outcomes (including outcome-dependent Gaussian feedforward) whenever the full success branch admits a substochastic nonnegative Wigner representation.
+
+Writing the signed input Wigner measure in its Jordan decomposition $\omega = \omega^+ - \omega^-$, nonnegativity and substochasticity of $K$ imply $(K\omega)^-(B) \le (K\omega^-)(B) \le \omega^-(\text{all})$. Because $K\omega = p W_\tau$ for a normalized heralded target state $\tau$ produced with success probability $p$, multiplying by $2$ reproduces the selective resource monotonicity bound \cite{AlbarelliEtAl2018,TakagiZhuang2018}
+\begin{equation}
+ p\,\N(\tau) \le \N(\sigma)
+\end{equation}
+(Corollary~S5 \cite{SupplementalMaterial}). Therefore, if the target state must carry negativity at least $\N(\tau) \ge \nu > 0$, substituting Result~II [Eq.~(\ref{eq:result2-in})] yields an explicit upper bound on heralding probability from a single pure near-coherent resource after vacuum loss in the joint scaling limit:
+\begin{equation}
+ p \le \left[\frac{2}{\pi}e^{-\lambda} + o(1)\right]\frac{\D_{\rm in}}{\nu}.
+ \label{eq:heralding-bound}
+\end{equation}
+For example, heralding an exact single-photon Fock state requires $\nu = 4e^{-1/2} - 2 \approx 0.426$ (Corollary~S1), capping the heralding probability at $p \lesssim 1.49\,e^{-\lambda}\,\D_{\rm in}$ in the joint limit. At any fixed loss $\eta < 1$ and fixed $\nu > 0$, the bound tightens dramatically to $p = o(\D_{\rm in})$, while for arbitrary (possibly mixed) inputs constrained by a small output defect at fixed $1/2 < \eta < 1$, Theorem~S3 yields $p \le C_\eta \D(\sigma)^{1+a_\eta}/\nu$. We stress that Eq.~(\ref{eq:heralding-bound}) is a necessary upper limit on success probability; designing an explicit circuit that saturates it for a specified target state, or analyzing multi-copy inputs and non-positive measurement kernels (such as photon-number-resolving detection), are distinct questions.
+
+\subsection{Experimental context and statistical caveats}
+
+Optical Schrödinger-cat preparation and cavity-QED field tomography have long resolved negative Wigner interference fringes and mapped their progressive decoherence under loss \cite{Ourjoumtsev2007,Deleglise2008}. At the same time, experimental phase-space inequalities combining Wigner and Husimi measurements can certify nonclassicality under optical attenuation even after loss renders the Wigner function everywhere nonnegative \cite{Biagi2021}. Our results complement both lines of work by quantifying the exact trade-off between ideal heterodyne entropy and negative Wigner volume near the coherent manifold.
+
+Care is required, however, when interpreting asymptotic plots such as Fig.~\ref{fig:loss}(a) in an experimental context. Because the $L=1024$ curve probes defects as small as $\D_{\rm in}\simeq 3.8\times 10^{-445}$, those calculations serve as high-precision numerical verification of the asymptotic scaling law $C(\lambda)$, not as proposals for direct laboratory measurement. Resolving tiny differences in Eq.~(\ref{eq:defs}) from finite heterodyne sample sizes, detector inefficiency, or thermal background noise requires a separate statistical uncertainty analysis.
+
+\subsection{A cautionary trap for Fock-basis numerical simulations}
+
+Result~III delivers a concrete, immediately relevant warning for numerical simulations of bosonic quantum systems in truncated Fock bases. In dynamical quantum simulation, rigorous cutoff guarantees bound state-approximation errors for specified Hamiltonians and bounded initial occupations \cite{Tong2022}. By contrast, consider our static two-level witness family $\propto\ket{0} + t\,2^{-k}\sqrt{\binom{2k}{k}}\ket{2k}$ with $t = \delta/3$ and $k = \lceil L + L^{3/4}\rceil$. Because its squared Hilbert perturbation norm satisfies $m(h_t) \le t^2$, \emph{every} fixed positive photon-number moment vanishes rapidly as $\delta\downarrow 0$:
+\begin{equation}
+ \langle \hat n^q \rangle \le t^2 (2k)^q = O\Bigl(\delta^2\,[\ln(1/\delta)]^q\Bigr) \longrightarrow 0 \qquad (\forall\, q > 0),
+\end{equation}
+and the state converges to the vacuum in trace distance at rate $O(\delta)$. Yet its relative Wigner negativity $\N/\D$ persists at the full theoretical limit $(2/\pi)e^{-\lambda}$!
+
+Even after optimal displacement to the Husimi maximum, the mandatory cutoff scale $\ln(1/\delta)$ already reaches $\approx 9.2$ at $\delta = 10^{-4}$, $\approx 13.8$ at $\delta = 10^{-6}$, and $\approx 18.4$ at $\delta = 10^{-8}$ (with guaranteed full recovery requiring twice those values, $2\ln(1/\delta)$). If the state is additionally displaced in the laboratory frame, fixed-origin Fock truncation demands even higher photon cutoffs. Consequently, near-unit fidelity to the vacuum and convergence of low-order photon moments can coexist with complete erasure of relative Wigner negativity under Fock-space truncation.
+
+\section{Open Problems and Conclusion}\label{sec:conclusion}
+
+Our analysis settles the sharp local scaling of Wigner negativity near coherent states across lossless, lossy, and Fock-truncated regimes, while sharply delineating five open problems for future mathematical and physical investigation:
+\begin{enumerate}
+\item \emph{Global lossless inequality:} Does Gagatsos's unrestricted global conjecture $\N(\rho) \le \D(\rho)$ hold for all single-mode (and multimode) states at arbitrary finite defect? Identifying global extremizers and proving compactness away from the coherent boundary remain open.
+\item \emph{Mode-number scaling and mixed-state rates:} How do the constants $K_s$ and neighborhood radii $\delta_s$ in Eq.~(\ref{eq:result1}) scale as the mode number $s\to\infty$, and what is the sharp finite-defect convergence rate for general mixed states?
+\item \emph{Output-defect crossover and global loss threshold:} What is the exact joint scaling function of $B_{\rm out}(\delta,\eta)$ as $\eta\uparrow 1$ and $\delta\downarrow 0$? What are the optimal fixed-loss exponent $a_\eta$ in Theorem~S3 and the largest transmissivity $\eta_0 > 1/2$ for which $\N(\Loss_\eta\rho) \le \D(\Loss_\eta\rho)$ holds globally?
+\item \emph{Centered Fock-cutoff phase diagram:} What happens at the critical endpoint $c = \lim M/\ln(1/\delta) = 1$ (including fluctuation windows around $M \approx \ln(1/\delta)$), what is the exact supremum across $1 < c < 2$, and what is the smallest slope in $[1,2]$ at which full $2/\pi$ efficiency is recovered?
+\item \emph{Noisy environments and statistical estimation:} How do non-vacuum (thermal or squeezed) environments, multimode loss networks, and finite-sample heterodyne statistics modify these scaling laws?
+\end{enumerate}
+
+In summary, ideal heterodyne entropy sharply constrains negative Wigner volume near coherent states with universal lossless slope $2/\pi$ at every fixed finite mode number, across pure, entangled, and arbitrary-rank mixed states alike. In one mode, the forced escape of negative linear interference beyond squared phase-space radius $\ln(1/\delta)$ unifies two striking singular phenomena: vacuum optical loss suppresses pure-input efficiency exponentially along $(1-\eta)\ln(1/\delta)\to\lambda$ while enforcing $\N\le\D$ globally past half-transmission up to $\eta_0 > 1/2$, and centered Fock truncation erases leading efficiency below slope $1$ while recovering $2/\pi$ by slope $2$. Together, these laws place sharp quantitative limits on heralded non-Gaussian state preparation and clarify when finite-dimensional bosonic truncations can be trusted.
+
+\begin{acknowledgments}
+Funding and personal acknowledgments await human author confirmation.
+\end{acknowledgments}
+
+\noindent\textbf{Data availability.}---Figure generation scripts, the 2D phase-space Wigner grid, 266 finite-cat rows, 34 finite-defect monomial rows, analytic quadrature error bounds, and Wolfram Language symbolic verification logs are included in the accompanying review package; public repository deposit awaits author confirmation.
+
+\noindent\textbf{Conflicts of interest.}---Pending author declaration.
+
+\noindent\textbf{AI Use Disclosure.}---Project records document substantive AI assistance across historical exploration (original logs incomplete), proof development, quadrature, checks, and earlier drafting with OpenAI Codex (GPT-6 family), and full-length manuscript rewriting, figure design, monomial quadrature, notation unification, and simulated review with Google Antigravity (Gemini models); Mathematica verified the stated reductions and sample integrals. Independent human mathematical verification, authorship confirmation, and scientific responsibility await author sign-off prior to submission.
+
+\bibliography{references}
+\end{document}

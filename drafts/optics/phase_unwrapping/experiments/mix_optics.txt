@@ -1,0 +1,17 @@
+15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)
+{root and endpoints, True}
+{the envelope derivative equals the partial derivative, True}
+{r*g/(1-r)^3 has strictly positive derivative, True}
+{critical equation after eliminating L, True}
+{optical fraction inverse, True}
+{phase-only range coefficient, True}
+{calibration-only range coefficient, True}
+{phase-end expansion, True}
+{correction to the ideal volume determinant, True}
+{weighted homogeneity for every finite error ratio, True}
+rational parametrization: noise ratio and length*delta/epsilon = InputForm[{(2*(-1 + 4*d)*(-1 + 6*d)*(1 - 2*d + 3*d^2)^2)/(-1 + 7*d + 3*d^2)^3, (-2*(-1 + 6*d))/(-1 + 7*d + 3*d^2)}]
+{rational parametrization and positive denominators, True}
+{lambda,G(lambda),r G/(1-r)^3}
+{1/8, 2.73232733669935381189801017094614773427`17., 1.6191569402662837403840060272273468055`17.}
+{1/4, 2.4708692574849580664738369233490942596`17., 9.88347702993983226589534769339637703838`17.}
+{3/8, 2.21541084824909809872687140193198654848`17., 106.33972071595670873888982729273535432737`17.}

@@ -1,0 +1,18 @@
+{
+  "script": "coherent_uniform.wl",
+  "argv": [
+    "wolframscript.exe",
+    "-file",
+    "coherent_uniform.wl"
+  ],
+  "timeout_seconds": 180.0,
+  "started_utc": "2026-12-02T11:25:39.726425+00:00",
+  "stdout": "coherent_uniform.wl.stdout.txt",
+  "stderr": "coherent_uniform.wl.stderr.txt",
+  "environment_overrides": {},
+  "status": "OK",
+  "exit_code": 0,
+  "cwd": "./.source-run",
+  "elapsed_seconds": 2.391,
+  "finished_utc": "2026-12-02T11:25:42.148307+00:00"
+}

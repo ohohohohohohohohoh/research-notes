@@ -1,0 +1,158 @@
+\section{Singular limits and global regime under pure loss}\label{sec:supp-loss}
+
+We use one mode (\(s=1\)), \(\hbar=1\), and a vacuum environment. The attenuation parameter \(\eta\in[0,1]\) is the power transmissivity. Write \(\alpha=(x+ip)/\sqrt{2}\), \(\dd\mu(\alpha)=\dd^2\alpha/\pi\), \(q_\rho(\alpha)=\langle\alpha|\rho|\alpha\rangle\), and \(W_\rho(\alpha)=2\operatorname{Tr}(\rho\Pi_\alpha)\), where \(\Pi_\alpha\) is displaced parity. For a trace-one state set
+\[
+ \mathcal D(\rho)=\left(\tfrac12\int\sqrt{q_\rho}\,\dd\mu\right)^2-1,
+ \qquad \mathcal N(\rho)=\int |W_\rho|\,\dd\mu-1.
+\]
+Thus \(\mathcal N\) is twice the mass of the negative part of the Wigner measure. By Lemma~\ref{lem:sup:integrability} (with \(s=1\)), finite \(\mathcal D(\sigma)\) guarantees \(W_\sigma\in L^1(\dd\mu)\) and \(\int W_\sigma\,\dd\mu=1\) for arbitrary (possibly mixed) trace-one states \(\sigma\). The Bargmann evaluation label of \(\ket{\alpha}\) is \(a=\bar\alpha\). In a Wigner integral we use \(z=2\bar\alpha\), so the vacuum measure is \(\dd\gamma(z)=g_0(z)\,\dd^2z\) with \(g_0(z)=e^{-|z|^2/2}/(2\pi)\). For Bargmann functions \(f\), \(A(f)=\int|f(a)|\,\dd\gamma(a)\), \(m(f)=\int |f(a)|^2 e^{-|a|^2}\,\dd^2a/\pi\), \(\mathcal D(f)=A(f)^2-m(f)\), the physically normalized input defect is \(\mathcal D(f)/m(f)\), and the homogeneous Wigner excess after loss is \(\mathcal N_\eta(f)=\|W_{\mathcal L_\eta(|f\rangle\langle f|)}\|_1-m(f)\). For \(f\neq0\), \(\mathcal N_\eta(f)/\mathcal D(f)\) equals the trace-one ratio.
+
+\subsection{Crossover with the input defect}\label{sec:supp-loss-input}
+
+Let \(B_{\rm in}(\delta,\eta)\) be the supremum of \(\mathcal N_\eta(f)/\mathcal D(f)\) over pure, nonzero \(f\in\mathcal F^1_1\) with \(0<\mathcal D(f)/m(f)\le\delta\), and let \(B_{\rm out}(\delta,\eta)\) be the supremum of \(\mathcal N(\sigma)/\mathcal D(\sigma)\) over outputs \(\sigma=\mathcal L_\eta(\rho)\) of arbitrary trace-one inputs \(\rho\) satisfying \(0<\mathcal D(\sigma)\le\delta\).
+
+\begin{theorem}[Input-defect crossover and noncommuting limits]\label{thm:sup:loss-in}
+For each fixed \(0\le\eta<1\), \(B_{\rm in}(\delta,\eta)\to0\) as \(\delta\downarrow0\). If \(\delta\downarrow0\) and \(\eta\uparrow 1\) jointly with \((1-\eta)\ln(1/\delta)\to\lambda\in[0,\infty]\), then
+\begin{equation}\label{eq:supp-loss-crossover}
+ B_{\rm in}(\delta,\eta)\longrightarrow \frac2\pi e^{-\lambda} \qquad (e^{-\infty}:=0).
+\end{equation}
+In contrast, at fixed \(\delta>0\), \(B_{\rm in}(\delta,\eta)\to B_{\rm in}(\delta,1)=B_1(\delta)\) as \(\eta\uparrow 1\), so \(\lim_{\delta\downarrow 0}\lim_{\eta\uparrow 1}B_{\rm in}(\delta,\eta)=2/\pi\neq 0=\lim_{\eta\uparrow 1}\lim_{\delta\downarrow 0}B_{\rm in}(\delta,\eta)\).
+\end{theorem}
+
+\begin{lemma}[Uniform loss linearization and radial localization]\label{lem:sup:loss-lin}
+Centering a pure input at a coherent-overlap maximum yields \(f=1+h\) with \(h(0)=h'(0)=0\), \(v=m(h)\le Cd\), \(d=\mathcal D(1+h)\), \(x=A(1+h)-1\), and
+\begin{equation}\label{eq:supp-loss-normalization}
+ 2x+x^2=d+v,\qquad
+ d_{\rm in}=\frac{d}{1+v},\qquad x\ge0,
+\end{equation}
+so \(d\le\delta/(1-C\delta)\) for \(d_{\rm in}\le\delta<1/C\). With \(\psi(r)=\sqrt{1+r^2}-1\) and \(I_\eta(h):=2\int[-1-2\operatorname{Re}h(\sqrt{\eta}\,z)]_+\,\dd\gamma(z)\), one has uniformly over centered inputs and \(\eta\in[0,1]\):
+\begin{equation}\label{eq:supp-loss-linear}
+ \mathcal N_\eta(1+h)=I_\eta(h)+o(d).
+\end{equation}
+Moreover, every point \(w\) with \(\operatorname{Re}h(w)<-1/2\) satisfies \(|w|^2/2\ge b(\ell):=\ell-\ln(1+\ell)-c_0\) with \(\ell=\ln(1/d)\).
+\end{lemma}
+
+\begin{proof}
+The overlap maximum exists by finite-Fock approximation, giving \(h(0)=h'(0)=0\). Applying \eqref{eq:sup:coh:wehrl} before rescaling gives \(v\le C d\) and \eqref{eq:supp-loss-normalization}. By Lemma~\ref{lem:sup:center} (\(s=1\)), \(J_h:=\int\psi(|h|)\,\dd\gamma\le 2\sqrt2\,x=O(d)\) and \((\int_E|h|\,\dd\gamma)^2\le J_h(J_h+2\gamma(E))\). For any sequence \(d_j\downarrow 0\), \(g_j=h_j/\sqrt{d_j}\) has a locally uniformly convergent subsequence by Montel's theorem and the reproducing-kernel bound; its \(A\)-norm tails are uniformly small by \eqref{eq:sup:coh:orlicz}, so it converges in \(A\)-norm.
+
+The vacuum dilation maps Wigner measures by the Markov kernel \(K_\eta\) corresponding to \(z\mapsto\sqrt{\eta}\,z+\sqrt{1-\eta}\,G\), \(G\sim\gamma\) (via factorization of the Weyl characteristic function). \(K_\eta\) contracts total variation, preserves mass, fixes \(\gamma\), and multiplies vacuum-to-Fock coherence \(\ket{n}\bra{0}\) by \(\eta^{n/2}\). The exact Wigner measure for \(1+h\) after loss is \([1+2\operatorname{Re}h(\sqrt{\eta}\,z)]\,\dd\gamma(z)+K_\eta W_h\). By the polarized bound of Lemma~\ref{lem:sup:integrability} (\(s=1\)), \(W_{g_j}\to W_g\) in \(L^1\) along the subsequence. For any \(S>0\),
+\[
+ \int_{|z|>S}|K_{\eta_j}W_{g_j}|
+ \le\int_{|z|>S/2}|W_{g_j}|+\|W_{g_j}\|_1\Pr(|G|>S/2).
+\]
+On a fixed disk both the interference term and the exact Wigner density converge uniformly to the positive vacuum density (using trace-norm convergence to the vacuum projector, channel contraction, and parity operator norm one). Thus both negative parts vanish on the disk for large \(j\), and their doubled masses differ by at most twice the \(L^1\) tail of \(K_{\eta_j}W_{h_j}\) outside it. Dividing by \(d_j\) and increasing \(S\) proves \eqref{eq:supp-loss-linear} uniformly for centered inputs and \(\eta\in[0,1]\).
+
+For localization, \(\operatorname{Re}h(w)<-1/2\) implies \(|h(w)|>1/2\). Writing \(r=|w|\) and taking a disk of radius \(r_0=(1+r)^{-1}\) around \(w\), the subharmonic disk-mean inequality for \(\psi(|h|)\), the bound \((|z|^2-r^2)/2\le 3/2\) on this disk, and \(J_h=O(d)\) give \(Cd\ge\tfrac12 r_0^2 e^{-r^2/2-3/2}\psi(1/2)\). With \(u=r^2/2\), this gives \(\ell\le u+\ln(1+u)+O(1)\) since \((1+r)^2\le4(1+u)\). If \(u<\ell\) use \(\ln(1+u)\le\ln(1+\ell)\); for \(u\ge\ell\) the bound is immediate. Thus \(r^2/2\ge b(\ell):=\ell-\ln(1+\ell)-c_0\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sup:loss-in}]
+By Weyl covariance we center each input as in Lemma~\ref{lem:sup:loss-lin}. Changing variables \(w=\sqrt{\eta}\,z\) in \(I_\eta(h)\) transforms the Gaussian weight by \(\eta^{-1}e^{-(\eta^{-1}-1)|w|^2/2}\). By Lemma~\ref{lem:sup:loss-lin}, for \(0<\eta\le1\),
+\begin{equation}\label{eq:supp-loss-push-weight}
+ 0\le I_\eta(h)\le \eta^{-1}e^{-(\eta^{-1}-1)b(\ell)} I_1(h).
+\end{equation}
+Since \(2[-1-2\operatorname{Re}w]_+\le8\psi(|w|)\), \(I_1=O(d)\), proving the fixed-\(\eta\) vanishing claim via \eqref{eq:supp-loss-linear} (with \(\eta=0\) giving zero directly). Near \(\eta=1\), Theorem~\ref{thm:sup:coh} (\(s=1\)) and \eqref{eq:supp-loss-linear} give \(I_1/d\le2/\pi+o(1)\) uniformly as \(d\downarrow0\). Every admissible input satisfies \(\ell\ge L_\delta-O(\delta)\), \(L_\delta=\ln(1/\delta)\), by \eqref{eq:supp-loss-normalization}. Since \(b\) is increasing for large \(\ell\), replacing \(b(\ell)\) by \(b(L_\delta-O(\delta))\) gives \((\eta^{-1}-1)b(L_\delta-O(\delta))\to\lambda\) when \((1-\eta)L_\delta\to\lambda<\infty\) (and \(\to\infty\) if \(\lambda=\infty\)), establishing the upper bound of \eqref{eq:supp-loss-crossover}.
+
+For the lower bound, take \(t\downarrow0\), \(L=\ln(1/t)\), \(k=\lceil L+L^{3/4}\rceil\), and \(h_t(z)=t\,z^{2k}/(2^k k!)\). Equivalently \(1+h_t\) has Fock coefficients \(1\) at \(0\) and \(t\sqrt{\binom{2k}{k}}/2^k\) at \(2k\), with \(A(h_t)=t\) and \(m(h_t)=t^2\binom{2k}{k}/4^k\le t^2\). The input is centered: on \(|z|\le1\), \(|h_t|\le |z|^2/2\), while on \(|z|\ge1\) the coherent overlap amplitude is at most \(e^{-1/2}+\sqrt{m(h_t)}<1\) for small \(t\). Under \(u=|z|^2/2\), \(|h_t|\,\dd\gamma/t\) has radial density \(e^{-u}u^k/k!\) (mean and variance \(k+1\)), so \(|u-k|\le k^{2/3}\) with probability tending to one, where Stirling's formula gives \(\ln|h_t|=k-L+O(k^{2/3}+\ln k)\to\infty\). Hence \(\int\min(1,|h_t|)\,\dd\gamma=t\int\min(1,1/|h_t|)|h_t|\,\dd\gamma/t=o(t)\). Using \(\big||1+w|-1-|w|\big|\le2\min(1,|w|)\) yields \(A(1+h_t)=1+t+o(t)\), \(d_{\rm in}=2t+o(t)\), and (applying the same bound to \(2\eta^k\operatorname{Re}h_t\) with \(\langle|\cos(2k\theta)|\rangle=2/\pi\) and \(\|K_\eta W_{h_t}\|_1\le 2t^2\))
+\[
+ \mathcal N_\eta(1+h_t)=\frac4\pi\eta^k t+o(t),\qquad
+ \frac{\mathcal N_\eta(1+h_t)}{\mathcal D(1+h_t)}=\frac2\pi\eta^k+o(1).
+\]
+Setting \(t=\delta/3\) makes the state admissible. Since \(k/L_\delta\to1\) and \(-\ln\eta/(1-\eta)\to1\), \(\eta^k\to e^{-\lambda}\) along finite-\(\lambda\) paths (including \(\lambda=0\); \(\lambda=\infty\) follows from the upper bound). For fixed \(\delta>0\), \(K_\eta W_f\to W_f\) in \(L^1\) as \(\eta\uparrow1\), so testing on near-maximizers and using \(L^1\) contraction yields \(B_{\rm in}(\delta,\eta)\to B_{\rm in}(\delta,1)\).
+\end{proof}
+
+\subsection{Fixed attenuation with the output defect and global comparison}\label{sec:supp-loss-output}
+
+\begin{theorem}[Fixed-loss vanishing in the output-defect protocol]\label{thm:sup:loss-out}
+For arbitrary single-mode trace-one input \(\rho\), let \(\sigma=\mathcal L_\eta(\rho)\) and \(d=\mathcal D(\sigma)\). For every fixed \(0<\eta<1\), \(B_{\rm out}(\delta,\eta)\to 0\) as \(\delta\downarrow0\). Specifically, for \(1/2<\eta<1\), there exists \(C_\eta<\infty\) such that for sufficiently small positive \(d\),
+\begin{equation}\label{eq:supp-loss-output-power}
+  \mathcal N(\sigma)\le C_\eta d^{1+a_\eta},
+  \qquad a_\eta=\min\left\{\tfrac1{16},\frac{1-\eta}{2(1+\eta)}\right\}.
+\end{equation}
+For \(0\le\eta\le 1/2\), \(\mathcal N(\sigma)=0\) identically; at \(\eta=0\), the domain \(0<\mathcal D(\sigma)\le\delta\) is empty.
+\end{theorem}
+
+\begin{proof}
+The maximum of \(q_\sigma\) is attained because coherent-state matrix elements vanish at infinity (by finite-rank trace-norm approximation). Center \(\sigma\) at a point attaining \(T=\max q_\sigma\) and displace \(\rho\) by the corresponding displacement scaled by \(1/\sqrt\eta\). The Frank--Nicola--Tilli quantitative Wehrl theorem applies to general trace-one states (Theorem~3 and Remark~12 of Ref.~\cite{FrankNicolaTilli2023}, via the Husimi transform of arbitrary density operators): for \(\Phi(\tau)=-\sqrt{\tau}\), the Wehrl gap is \(2(\sqrt{1+d}-1)\le d\), and Eq.~(36) in the arXiv v3 proof of Theorem~3 bounds \(1-T\) by a universal multiple of this gap, giving \(1-T\le C d\). By the binomial loss law, \(T=\sum_{n\ge0}(1-\eta)^n\langle n|\rho|n\rangle\), so \(\eta(1-p_0)\le1-T\) where \(p_0=\langle 0|\rho|0\rangle\).
+
+Purify \(\rho\) in an auxiliary space \(\mathcal K\); for small \(d\), divide by \(\sqrt{p_0}\) and write its \(\mathcal K\)-valued Bargmann function as \(e+h(z)\) with \(\|e\|=1\), \(h(0)=0\), and \(m(h)=(1-p_0)/p_0=O_\eta(d)\). The output purification is \(E_0+H(z)\), where \(E_0\) is the environment vacuum times \(e\),
+\[
+ H(z)(v)=h(\sqrt\eta\,z+\sqrt{1-\eta}\,v),\qquad
+ w(z)=\langle E_0,H(z)\rangle=\langle e,h(\sqrt\eta\,z)\rangle,
+\]
+and \(v\) is the environment Bargmann argument. Channel isometry gives \(m(H)=m(h)\) and
+\[
+ X:=\int\|E_0+H\|\,\dd\gamma-1=\sqrt{(1+d)/p_0}-1=O_\eta(d).
+\]
+Putting \(b^2=\|H\|^2-|w|^2\), rationalizing \(\psi(\|H\|)-\psi(|w|)\) and \(\|E_0+H\|-|1+w|\) gives the common numerator \(b^2\), while the denominator of the latter is at most \(\sqrt2\) times that of the former. Applying the scalar subharmonic estimate of Lemma~\ref{lem:sup:center} to \(w\) yields \(J_H:=\int\psi(\|H\|)\,\dd\gamma\le2\sqrt2 X=O_\eta(d)\). With \(A_{H,L}=\int_{|z|>L}\|H\|\,\dd\gamma\) and \(A_H=\int\|H\|\,\dd\gamma\), Cauchy--Schwarz as in \eqref{eq:sup:coh:orlicz} gives
+\begin{equation}\label{eq:supp-loss-output-amplitude}
+  A_H=O_\eta(\sqrt d),\qquad
+  A_{H,L}=O_\eta\big(\sqrt d(\sqrt d+e^{-L^2/4})\big).
+\end{equation}
+
+Let \(W_H\) be the Lebesgue density of the Wigner transform of the positive perturbation operator after tracing the auxiliary spaces; the exact Wigner measure divided by \(p_0\) is \([1+2\operatorname{Re}w(z)]\,\dd\gamma(z)+W_H(z)\,\dd^2z\). For \(0<l<1\), evaluating \(H(lz)\) at \(v=\sqrt{\eta/(1-\eta)}(1-l)z\) (evaluation norm \(e^{|v|^2/2}\)) gives \(\psi(|w(z)|)\le e^{|v|^2}\psi(\|H(lz)\|)\). Changing variables to \(u=lz\) yields \(\int_{|z|>S}\psi(|w|)\,\dd\gamma\le l^{-2}e^{-b(l)S^2}J_H\) with \(b(l)=(1-l^2)/2-\eta(1-l)^2/(1-\eta)\). Setting \(l=2\eta/(1+\eta)\) maximizes \(b(l)\) at \(b_\eta=(1-\eta)/[2(1+\eta)]>0\). For \(W_H\), the coherent-state resolution of identity with \(c(u)=e^{-|u|^2/2}H(u)\) (\(\int\|c\|\,\dd\mu=2A_H\), \(z=u+v\), Jacobian \(1/4\), parity factor \(2\)) gives
+\[
+ \int_{|z|>S}|W_H(z)|\,\dd^2z
+ \le\frac12\iint_{|u+v|>S}\|c(u)\|\,\|c(v)\|\,\dd\mu(u)\,\dd\mu(v)
+ \le4 A_H A_{H,S/2}.
+\]
+With \(S^2=\ln(1/d)\), on \(|z|\le S\) we have \(|w|\le\sqrt{m(h)}e^{\eta S^2/2}=O_\eta(d^{(1-\eta)/2})\) and \(|W_H|/g_0\le m(h)e^{S^2/2}=O_\eta(\sqrt d)\), so the Wigner density is positive there for small \(d\). Outside \(|z|\le S\), bounding the interference negative part by \(8\psi(|w|)\) and adding \(2\int_{|z|>S}|W_H|\,\dd^2z\) via \eqref{eq:supp-loss-output-amplitude} gives \(O_\eta(d(d^{b_\eta}+\sqrt d+d^{1/16}))\), proving \eqref{eq:supp-loss-output-power}.
+
+At the origin the Heisenberg image of parity has diagonal \(n\)-photon entries \((1-2\eta)^n\), so for \(\eta>0\),
+\[
+ W_{\mathcal L_\eta(\rho)}(\alpha)
+  =2\operatorname{Tr}\!\left(\rho D(\alpha/\sqrt\eta)
+       (1-2\eta)^{\hat n}D(\alpha/\sqrt\eta)^\dagger\right).
+\]
+Hence \(W_{\mathcal L_{1/2}(\rho)}(\alpha)=2q_\rho(\sqrt2\alpha)\ge 0\) and \(\mathcal N(\sigma)=0\) for \(0\le\eta\le 1/2\); at \(\eta=0\), \(\sigma=\ket{0}\bra{0}\) has \(\mathcal D(\sigma)=0\).
+\end{proof}
+
+\begin{corollary}[Global comparison beyond half-transmission]\label{cor:sup:eta0}
+There exists \(\eta_0>1/2\) such that every output \(\sigma=\mathcal L_\eta(\rho)\) with \(0\le\eta\le\eta_0\) and arbitrary trace-one input \(\rho\) globally satisfies \(\|W_\sigma\|_1\le 1+\mathcal D(\sigma)\) (equivalently \(\mathcal N(\sigma)\le\mathcal D(\sigma)\)), with equality at finite defect if and only if \(\sigma\) is coherent. Conversely, \(1/2\) is the exact universal Wigner-positivity threshold: for every \(1/2<\eta\le 1\), pure inputs \((\ket{0}+\epsilon\ket{1})/\sqrt{1+\epsilon^2}\) (\(\epsilon>0\)) produce negative outputs with arbitrarily small positive \(\mathcal D(\sigma)\).
+\end{corollary}
+
+\begin{proof}
+For \(1/2<\eta<1\), taking absolute values of \((1-2\eta)^n\) in the displaced number-state resolution of identity gives \(\|W_{\mathcal L_\eta(\rho)}\|_1\le 2\eta\sum_{n\ge0}(2\eta-1)^n=\eta/(1-\eta)\) (by Tonelli's theorem, for arbitrary input energy), so \(\mathcal N(\sigma)\le B_\eta:=(2\eta-1)/(1-\eta)\). Since \(\mathcal L_\eta=\mathcal L_{3/4}\circ\mathcal L_{4\eta/3}\) for \(0<\eta\le 3/4\), Theorem~\ref{thm:sup:loss-out} at \(3/4\) gives a uniform local bound \(\mathcal N/d\le C_* d^{1/16}\) over \(0<\eta\le 3/4\). For \(1/2<\eta\le 3/4\), splitting at \(d=B_\eta^{16/17}\) yields \(\mathcal N/d\le\max\{C_* B_\eta^{1/17}, B_\eta^{1/17}\}\to 0\) as \(\eta\downarrow 1/2\), giving strict inequality \(\mathcal N(\sigma)<\mathcal D(\sigma)\) for all \(0<\mathcal D(\sigma)<\infty\) when \(0\le\eta\le\eta_0\) for some \(\eta_0>1/2\). Zero defect characterizes coherent outputs by quantitative Wehrl stability, and infinite defect satisfies the bound by \(\|W_\sigma\|_1\le\eta/(1-\eta)<\infty\).
+
+For \(1/2<\eta\le 1\), \((\ket{0}+\epsilon\ket{1})/\sqrt{1+\epsilon^2}\) has output Wigner density relative to \(\gamma\) equal to \([|1+\epsilon\sqrt\eta\,z|^2+(1-2\eta)\epsilon^2]/(1+\epsilon^2)\), negative on a disk centered at \(-1/(\epsilon\sqrt\eta)\) of radius \(\sqrt{(2\eta-1)/\eta}\), while \(\mathcal D(\sigma)\to 0\) by dominated convergence of the Husimi amplitude \([|1+\epsilon\sqrt\eta\,a|^2+(1-\eta)\epsilon^2]^{1/2}/\sqrt{1+\epsilon^2}\) under \(\gamma\) (here \(a\) is the Bargmann argument of the amplitude). For \(0<\eta<1\) these outputs are mixed (linear independence of no-loss and one-photon-loss vectors) and supply arbitrarily small positive output defects below \(1/2\) as well.
+\end{proof}
+
+\section{Logarithmic critical scale of centered Fock truncation}\label{sec:supp-loss-cutoff}
+
+Let \(B^{[M]}(\delta)\) be the single-mode lossless supremum at \(\eta=1\) restricted to pure states \(\rho\) such that, after displacing a global maximum of \(q_\rho\) to the origin, the state is represented by a Bargmann polynomial of degree at most \(M\) (with supremum over an empty positive-defect set assigned zero). Because Weyl displacement generally turns a finite polynomial into an infinite Fock expansion, the cutoff applies strictly to the centered state.
+
+\begin{theorem}[Logarithmic cutoff thresholds]\label{thm:sup:cutoff}
+With \(L_\delta=\ln(1/\delta)\), along any sequence or family of nonnegative integers \(M=M(\delta)\in\mathbb N_0\) as \(\delta\downarrow0\):
+\begin{align}
+ \limsup M/L_\delta<1
+  &\quad\Longrightarrow\quad B^{[M]}(\delta)\to0,\label{eq:supp-loss-cutoff-low}\\
+ M/L_\delta\to c\in(1,2)
+  &\quad\Longrightarrow\quad
+  \liminf B^{[M]}(\delta)\ge
+   \frac{2^{2/c}}{\mathrm B(1/2,1-1/c)},\label{eq:supp-loss-cutoff-mid}\\
+ \liminf M/L_\delta\ge2
+  &\quad\Longrightarrow\quad B^{[M]}(\delta)\to 2/\pi .\label{eq:supp-loss-cutoff-high}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+\emph{Subcritical vanishing below slope one.} Write \(F(r)=\mathbb E_\theta\psi(|h(re^{i\theta})|)\) with uniform \(\theta\in[0,2\pi)\). For \(\deg h\le M\), the reversed polynomial \(P(z)=z^M\overline{h(1/\bar z)}\) extends holomorphically through zero with \(|h(re^{i\theta})|=r^M|P(r^{-1}e^{i\theta})|\). For \(r_2\ge r_1>0\), \(\psi(ar)\le a^2\psi(r)\) (\(a\ge1\)) and subharmonic circular-mean monotonicity of \(\psi(r_1^M|P|)\) give
+\[
+ F(r_2)\le(r_2/r_1)^{2M}\mathbb E_\theta\psi\big(r_1^M|P(r_2^{-1}e^{i\theta})|\big)
+ \le(r_2/r_1)^{2M}F(r_1).
+\]
+For \(h\neq0\), the ratio of the radial density of \(\psi(|h|)\,\dd\gamma/J_h\) to the density of \(Y\sim\operatorname{Gamma}(M+1,1)\) is proportional to \(F(\sqrt{2u})/u^M\), which decreases in \(u=|z|^2/2\). Its covariance under the Gamma law with the increasing indicator \(\mathbf 1_{\{Y\ge b(\ell)\}}\) is nonpositive, so the \(\psi\)-mass above \(u\ge b(\ell)\) is at most \(J_h\Pr(Y\ge b(\ell))\). When \(\limsup M/L_\delta<1\), the gap \(b(\ell)-(M+1)\) is at least \(\varepsilon\ell\) uniformly over \(\ell\ge L_\delta-O(\delta)\) for some \(\varepsilon>0\) and small \(\delta\). Since the Gamma mean and variance equal \(M+1=O(\ell)\), Chebyshev's inequality gives a vanishing uniform tail, proving \eqref{eq:supp-loss-cutoff-low} by Lemma~\ref{lem:sup:loss-lin} and \(2[-1-2\operatorname{Re}w]_+\le 8\psi(|w|)\).
+
+\emph{Constructive lower bound and recovery.} The fixed-slope comparison below takes the defect limit before either auxiliary slope endpoint; the Mellin integrals need not converge at the endpoints themselves. Fix an auxiliary slope \(c'\in(1,2)\), put \(p=c'/2\), \(q=1/p\in(1,2)\), and set \(h(z)=(z/\sqrt{2U})^{2k}\) with \(U\to\infty\) and \(k/U\to p\). Then \(|h|=(u/U)^k\), \(A(h)=k!/U^k\), and \(m(h)=A(h)^2\binom{2k}{k}/4^k\le A(h)^2=o(e^{-U})\) since \(U^{-1}\ln A(h)^2\to -2p(1-\ln p)<-1\). The overlap is centered at the origin by the same disk bounds as for \(h_t\) in Theorem~\ref{thm:sup:loss-in}. Define \(J(b)=\mathbb E_\phi|1+be^{i\phi}|-1\) and \(T(b)=\mathbb E_\phi[-1-2b\cos\phi]_+\) for uniform \(\phi\in[0,2\pi)\), satisfying \(0\le J(b)\le\min(b,b^2/2)\) and \(T(b)\le 2b\,\mathbf 1_{\{b>1/2\}}\). At \(u=U+y\), \((1+y/U)^k\to e^{py}\) and \((1+y/U)^k\le e^{(k/U)y}\) for \(y\ge -U\); \(1/2<p<1\) gives integrable domination against \(e^{-y}\,\dd y\) (quadratic for \(y\le 0\), linear for \(y\ge 0\)), yielding
+\[
+ e^U(A(1+h)-1)\to J_p:=\int_{\mathbb R}e^{-y}J(e^{py})\,\dd y,\qquad
+ \tfrac12 e^U I_1(h)\to T_p:=\int_{\mathbb R}e^{-y}T(e^{py})\,\dd y,
+\]
+with \(0<J_p,T_p<\infty\), \(d_{\rm in}\sim 2J_p e^{-U}\), and \(\mathcal N(1+h)/\mathcal D(1+h)\to T_p/J_p\).
+
+Under \(b=e^{py}\) the common measure is \(b^{-q-1}\dd b/p\). Using \(|v|=\frac12\int_0^\pi|\operatorname{Re}(e^{-i\theta}v)|\,\dd\theta\) and symmetry of \(\cos\phi\) gives \(J(b)=\int_0^\pi\mathbb E_\phi(b\cos\phi-|\cos\theta|)_+\,\dd\theta\). Integrating \(\int_0^\infty(ba-x)_+ b^{-q-1}\,\dd b=a^q x^{1-q}/[q(q-1)]\) (\(a,x>0\), \(1<q<2\)) via Tonelli cancels \(\mathbb E(\cos\phi)_+^q\), leaving
+\[
+ \frac{T_p}{J_p}=\frac{2^q}{\int_0^\pi|\cos\theta|^{1-q}\,\dd\theta}
+                 =\frac{2^q}{\mathrm B(1/2,1-q/2)} .
+\]
+Choosing \(U=L_\delta+\ln(4J_p)\) and \(k=\lfloor c'L_\delta/2\rfloor\) gives \(d_{\rm in}\sim\delta/2<\delta\) and degree \(\le c'L_\delta\). For \(M/L_\delta\to c\in(1,2)\), taking \(c'<c\) and letting \(c'\uparrow c\) proves \eqref{eq:supp-loss-cutoff-mid}. For \(\liminf M/L_\delta\ge2\), taking any \(c'<2\), letting \(\delta\downarrow 0\), and then letting \(c'\uparrow 2\) recovers \(2/\pi\); combining with Theorem~\ref{thm:sup:coh} proves \eqref{eq:supp-loss-cutoff-high}. At \(c=1\) these arguments leave the boundary case open, and \eqref{eq:supp-loss-cutoff-mid} is a lower bound on the supremum.
+\end{proof}

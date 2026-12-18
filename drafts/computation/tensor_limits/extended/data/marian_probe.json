@@ -1,0 +1,46 @@
+{
+  "hash": "2faa8895e5a0427c2ff8b9b692b1198975964d8143bb84f55193587ab62314f2",
+  "torch": "2.11.0+cu128",
+  "device": "cuda",
+  "transformers": "5.2.0",
+  "hardware": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "source": [
+    26,
+    47135,
+    5585,
+    13,
+    7356,
+    2849,
+    4857,
+    6,
+    0
+  ],
+  "prefix_repetition": [
+    12873,
+    13866,
+    2,
+    6553,
+    3274,
+    19158,
+    1326,
+    82,
+    4155,
+    6069,
+    3763,
+    4012,
+    10
+  ],
+  "hf_full_max_diff": 1.0013580322265625e-05,
+  "probe": {
+    "scale": 4096,
+    "fixed_ids": [
+      65000,
+      12873
+    ],
+    "vocab_probe_count": 64999,
+    "logit_count": 32,
+    "hf_eight_max_diff": 7.271766662597656e-06,
+    "batch_size": 256,
+    "grid_hash": "08709117fa8c4038a902a55863e0ffacc0c59474096fb7cee7867dd36289b8b5"
+  }
+}

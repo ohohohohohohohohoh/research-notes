@@ -1,0 +1,13 @@
+Wolfram Language 15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)
+Exterior radial log-Laplacian residual: InputForm[0] [OK]
+Curvature lower bound at j=0: InputForm[False] [OK]
+Conservative Green coefficient: InputForm[True] [OK]
+Log singularity majorant integral: InputForm[0] [OK]
+Cutoff Mellin numerator residual: InputForm[0] [OK]
+Construction coefficient c -> 1+: InputForm[0] [OK]
+Construction coefficient c -> 2-: InputForm[2/Pi] [OK]
+Logarithmic support threshold increasing: InputForm[True] [OK]
+Output-tail exponent stationary value: InputForm[0] [OK]
+Box-wave Wigner Fourier residual: InputForm[0] [OK]
+Absolute sine half-period mass: InputForm[2] [OK]
+Failed checks: 0

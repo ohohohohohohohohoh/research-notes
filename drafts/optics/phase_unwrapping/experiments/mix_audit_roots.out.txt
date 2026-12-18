@@ -1,0 +1,5 @@
+Using exact cdd.gmp and independent full-halfspace coefficient construction.
+U1: records=510, closed_nonempty=288, open_parameter=126, roots_reaching_r0=266, open_roots_with_only_endpoint_vertices=2
+U2: records=2889, closed_nonempty=1627, open_parameter=609, roots_reaching_r0=1581, open_roots_with_only_endpoint_vertices=567
+U3: records=1517, closed_nonempty=680, open_parameter=21, roots_reaching_r0=678, open_roots_with_only_endpoint_vertices=0
+All closed-root vertex lists coincide exactly.

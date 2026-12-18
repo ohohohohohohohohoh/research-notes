@@ -1,0 +1,16 @@
+Wolfram 15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)
+intersection of two lifted closed arcs = True
+worst pair is at right endpoint = True
+radius of a real interval = True
+projection of three-coordinate cube = True
+taper integral = True
+hexagon volume factor and signed basis determinant = True
+three-channel volume bound and staggered basis = True
+all short hexagonal vectors have a nonzero layer offset = True
+three-channel bracket = True
+two-channel common additive limiting period = True
+synthetic frequency intervals join = True
+transverse contraction along each component = True
+unique three-channel optimal limiting direction = True
+three-channel admissible family range gap = True
+exact wavelength-to-angular-wavenumber error endpoints = True

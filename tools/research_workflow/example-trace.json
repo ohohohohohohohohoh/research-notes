@@ -1,0 +1,434 @@
+{
+  "format": 1,
+  "settings": {
+    "half_span": 2,
+    "max_height": 6,
+    "budget": 20,
+    "transfer": true
+  },
+  "stop": {
+    "executed": 6,
+    "pending": [],
+    "stopped": "agenda_empty"
+  },
+  "questions": {
+    "service-station": "refuted",
+    "road-station": "open",
+    "line-estimation": "proved",
+    "plane-estimation": "refuted"
+  },
+  "events": [
+    {
+      "id": 1,
+      "kind": "target_opened",
+      "parents": [],
+      "data": {
+        "id": "service-station",
+        "title": "任意两户都能共用一座站，能否保证全体居民共用一座站？",
+        "roles": {
+          "points": "居民位置",
+          "center": "站址",
+          "radius": "服务半径"
+        },
+        "radius": "1",
+        "unit": "km",
+        "model": {
+          "dimension": 2,
+          "metric": "euclidean",
+          "center_domain": "whole_plane",
+          "boundary": "closed",
+          "premise": "each_pair_has_a_center",
+          "claim": "all_share_one_center"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "kind": "target_opened",
+      "parents": [],
+      "data": {
+        "id": "road-station",
+        "title": "按道路最短路计费时，两两可共用站能否保证全体可共用？",
+        "roles": {
+          "points": "居民位置",
+          "center": "站址",
+          "radius": "道路服务距离"
+        },
+        "radius": "1",
+        "unit": "km",
+        "model": {
+          "dimension": 2,
+          "metric": "road_distance",
+          "center_domain": "road_network",
+          "boundary": "closed",
+          "premise": "each_pair_has_a_center",
+          "claim": "all_share_one_center"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "kind": "line_opened",
+      "parents": [],
+      "data": {
+        "id": "line-estimation",
+        "title": "一维定位的最优最坏误差是多少？",
+        "source": "../../drafts/optics/phase_unwrapping/COUNTEREXAMPLES.md",
+        "scope": "非空紧候选集，绝对距离，估计点可以自由选择"
+      }
+    },
+    {
+      "id": 4,
+      "kind": "task",
+      "parents": [
+        3
+      ],
+      "data": {
+        "action": "prove_line",
+        "parameters": {},
+        "reason": "先核验一维候选集两端所给的上界和下界。"
+      }
+    },
+    {
+      "id": 5,
+      "kind": "line_proved",
+      "parents": [
+        4
+      ],
+      "data": {
+        "question": "line-estimation",
+        "covers_interval": true,
+        "endpoint_lower_bound": true
+      },
+      "completed_task": 4
+    },
+    {
+      "id": 6,
+      "kind": "plane_opened",
+      "parents": [
+        5
+      ],
+      "data": {
+        "id": "plane-estimation",
+        "title": "平面上每个有限候选集的最优最坏误差也等于直径的一半吗？"
+      }
+    },
+    {
+      "id": 7,
+      "kind": "task",
+      "parents": [
+        6
+      ],
+      "data": {
+        "action": "probe",
+        "parameters": {
+          "half_span": 2,
+          "height": 1
+        },
+        "reason": "保留直线上两个候选位置，引入偏离直线的第三个位置。"
+      }
+    },
+    {
+      "id": 8,
+      "kind": "probe_result",
+      "parents": [
+        7
+      ],
+      "data": {
+        "question": "plane-estimation",
+        "height": 1,
+        "points": [
+          [
+            -2,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "diameter_pair": [
+          [
+            -2,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "radius": "2",
+        "midpoint_excess_squared": "0",
+        "covered": true
+      },
+      "completed_task": 7
+    },
+    {
+      "id": 9,
+      "kind": "task",
+      "parents": [
+        8
+      ],
+      "data": {
+        "action": "probe",
+        "parameters": {
+          "half_span": 2,
+          "height": 2
+        },
+        "reason": "本例仍能覆盖，提高第三点的高度，检验更远的偏离。"
+      }
+    },
+    {
+      "id": 10,
+      "kind": "probe_result",
+      "parents": [
+        9
+      ],
+      "data": {
+        "question": "plane-estimation",
+        "height": 2,
+        "points": [
+          [
+            -2,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "diameter_pair": [
+          [
+            -2,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "radius": "2",
+        "midpoint_excess_squared": "0",
+        "covered": true
+      },
+      "completed_task": 9
+    },
+    {
+      "id": 11,
+      "kind": "task",
+      "parents": [
+        10
+      ],
+      "data": {
+        "action": "probe",
+        "parameters": {
+          "half_span": 2,
+          "height": 3
+        },
+        "reason": "本例仍能覆盖，提高第三点的高度，检验更远的偏离。"
+      }
+    },
+    {
+      "id": 12,
+      "kind": "probe_result",
+      "parents": [
+        11
+      ],
+      "data": {
+        "question": "plane-estimation",
+        "height": 3,
+        "points": [
+          [
+            -2,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "diameter_pair": [
+          [
+            -2,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "radius": "2",
+        "midpoint_excess_squared": "5",
+        "covered": false
+      },
+      "completed_task": 11
+    },
+    {
+      "id": 13,
+      "kind": "witness",
+      "parents": [
+        12
+      ],
+      "data": {
+        "question": "plane-estimation",
+        "points": [
+          [
+            -2,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "radius": "2",
+        "model": {
+          "dimension": 2,
+          "metric": "euclidean",
+          "center_domain": "whole_plane",
+          "boundary": "closed",
+          "premise": "each_pair_has_a_center",
+          "claim": "all_share_one_center"
+        }
+      }
+    },
+    {
+      "id": 14,
+      "kind": "task",
+      "parents": [
+        13
+      ],
+      "data": {
+        "action": "solve_minimax",
+        "parameters": {
+          "points": [
+            [
+              -2,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              0,
+              3
+            ]
+          ]
+        },
+        "reason": "半直径在该实例失效，求此实例真正的最小覆盖半径。"
+      }
+    },
+    {
+      "id": 15,
+      "kind": "task",
+      "parents": [
+        1,
+        13
+      ],
+      "data": {
+        "action": "check_transfer",
+        "parameters": {
+          "question": "service-station",
+          "radius": "1",
+          "unit": "km",
+          "points": [
+            [
+              -2,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              0,
+              3
+            ]
+          ]
+        },
+        "reason": "三个对象的角色与约束可逐项对应。先按目标半径换算，再分别检验两两覆盖和全体覆盖。"
+      }
+    },
+    {
+      "id": 16,
+      "kind": "minimax_solved",
+      "parents": [
+        14
+      ],
+      "data": {
+        "points": [
+          [
+            -2,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "center": [
+          "0",
+          "5/6"
+        ],
+        "radius": "13/6",
+        "lower_bound_and_attainment": true
+      },
+      "completed_task": 14
+    },
+    {
+      "id": 17,
+      "kind": "transfer_result",
+      "parents": [
+        15
+      ],
+      "data": {
+        "question": "service-station",
+        "refuted": true,
+        "unit": "km",
+        "sites": [
+          [
+            "-1",
+            "0"
+          ],
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "3/2"
+          ]
+        ],
+        "radius": "1",
+        "each_pair": [
+          true,
+          true,
+          true
+        ],
+        "all_together": false
+      },
+      "completed_task": 15
+    }
+  ]
+}

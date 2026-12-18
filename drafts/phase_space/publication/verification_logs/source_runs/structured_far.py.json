@@ -1,0 +1,24 @@
+{
+  "script": "structured_far.py",
+  "argv": [
+    "python.exe",
+    "-u",
+    "structured_far.py"
+  ],
+  "timeout_seconds": 300.0,
+  "started_utc": "2026-12-02T11:25:30.383964+00:00",
+  "stdout": "structured_far.py.stdout.txt",
+  "stderr": "structured_far.py.stderr.txt",
+  "environment_overrides": {
+    "PYTHONOPTIMIZE": "0",
+    "PYTHONIOENCODING": "utf-8",
+    "OPENBLAS_NUM_THREADS": "2",
+    "OMP_NUM_THREADS": "2",
+    "MKL_NUM_THREADS": "2"
+  },
+  "status": "OK",
+  "exit_code": 0,
+  "cwd": "./.source-run",
+  "elapsed_seconds": 21.437,
+  "finished_utc": "2026-12-02T11:25:51.835019+00:00"
+}

@@ -1,0 +1,88 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue,pdftitle={Integral points for the 75:25 four-photon model}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}
+\newcommand{\hh}{\widehat h}
+\title{Integral points for the 75:25 four-photon model}
+\author{Wenrui Ma}\date{}
+\begin{document}\maketitle
+\paragraph{Result.} Let \(f(s)=6s^4-48s^3+118s^2-228s+441\).
+The complete affine integral-point list for \(y^2=f(s)\), up to \(y\mapsto-y\), is
+\[
+\begin{split}
+ (s,|y|)={}&(-60,9411),(-39,4113),(-12,477),(-3,63),(-2,43),(-1,29),\\
+ &(0,21),(1,17),(2,13),(3,3),(5,1),(6,27),(9,111),\\
+ &(12,237),(19,701),(24,1179),(3133,24012737).
+\end{split}
+\]
+In particular there are 34 signed points. We give the global height bound and the finite certificate that proves completeness. All logarithms are natural. All heights use the convention \(\hh(P)=\tfrac12\lim_{n\to\infty}4^{-n}h(x(2^nP))\).
+
+\section{Map, generators, and heights}
+For \(s\ne0\), a map to the minimal curve \(E:Y^2=X^3+X^2-4281X+185175\) is
+\begin{align*}
+ X&=39-228/s+42(y+21)/s^2,\\
+ Y&=-1008+4956/s-(228y+14364)/s^2+(1764y+37044)/s^3 .
+\end{align*}
+Substitution verifies the equation, \(s(38X+7Y+5574)=6(49X+2427)\), and \(dX/(2Y)=-ds/(2y)\). The first equation recovers \(y\) once \(s\ne0\) and \(X\) are known. The two points at \(s=0\) are checked directly. Magma V2.29-10 returns \emph{true} for both the rank and full-group flags in \texttt{MordellWeilGroup}. The group is torsion-free of rank four. The script \texttt{quartic\_basis.m} verifies a change of determinant \(\pm1\) from its generators to
+\[
+ P_1=(-33,-540),\quad P_2=(57,360),\quad P_3=(21,-324),\quad P_4=(-69,-396).
+\]
+Thus every \(P\in E(\Q)\) has a unique expansion \(\sum m_i P_i\). Write \(M=\max|m_i|\).
+
+Here are elementary bounds sufficient for computing heights. With relatively prime integral homogeneous coordinates \([u:v]\) for \(X\), duplication on the \(X\)-line is represented by
+\begin{align*}
+ F&=u^4+8562u^2v^2-1481400uv^3+(4281^2-4\cdot185175)v^4,\\
+ G&=4u^3v+4u^2v^2-17124uv^3+740700v^4 .
+\end{align*}
+They have no projective common zero because \(E\) is nonsingular (at \(v=0\), \(F=u^4\)). All coefficients have absolute value below \(K=2\cdot10^7\). Let \(R\ne0\) be the homogeneous resultant. The adjugate of the degree-seven Sylvester matrix expresses \(Ru^7\) and \(Rv^7\) as cubic multiples of \(F,G\), with coefficient absolute values at most \(7!K^7\). Thus \(\gcd(F(u,v),G(u,v))\mid R\), and
+\[
+ \max(|F|,|G|)\ge |R|\,\max(|u|,|v|)^4/(8!K^7).
+\]
+The opposite inequality follows from the coefficient sums. Since \(\log(8!K^7)<160\), telescoping gives \(|2\hh(P)-h(X(P))|<54\). For algebraic points the upper inequality alone also holds: integrality of the coefficients gives the local upper bound \(1\) at finite places and at most \(5K\) at infinite places in the normalized height inequality.
+
+Apply the rational bound after six duplications to each \(P_i\) and \(P_i+P_j\); the uncertainty in each canonical height is less than \(54/(2\cdot4^6)\). Polarization gives the height-pairing matrix \(H\). All four leading principal minors of \(H-I/10\) have strictly positive interval lower endpoints. Consequently \(\hh(P)\ge M^2/10\). These interval operations use Arb in \texttt{quartic\_integral.py}.
+
+\section{An initial bound for all large integral points}
+Use the branch \(y>0\) and \(|s|>25000\); the opposite sign is restored at the end. On either real tail \(2s^2<y<4s^2\). The forward formula gives \(h(X)\le 2\log |s|+\log 250\) for integral \(s,y\), hence \(\log |s|>\hh(P)-30\). The positive branch at either end approaches the same algebraic point
+\[
+ P_\infty=(39+42\sqrt6,-1008-228\sqrt6)\in E(\Q(\sqrt6)).
+\]
+On the short equation, \(x=X+1/3,\ A=-12844/3,\ B=5038256/27\). The cubic has one real root. Write \(\omega\) for the real period and \(\theta(P)\) for its real elliptic logarithm divided by \(\omega\), modulo 1. Lifting along the tail and integrating the invariant differential gives an integer \(m_0\) such that
+\[
+ L=\omega\Big(m_0+\sum_{i=1}^4m_i\theta(P_i)-\theta(P_\infty)\Big),\qquad
+ 0<|L|<1/|s|<\exp(30-M^2/10).
+\]
+Nonvanishing follows also from \(X(P_\infty)\notin\Q\). Representatives of the five normalized logs of absolute value below one allow \(|m_0|\le4M+2\). The script checks \(1/100<\omega<10\), so \(\Phi=L/\omega\) satisfies \(|\Phi|<\exp(40-M^2/10)\).
+
+For clarity we specify the initial bound independently of the subsequent lattice computation. Apply Theorem 7.1 in \href{https://www.math.uoc.gr/~tzanakis/Papers/Ellqua-v2.pdf}{Tzanakis's corrected quartic treatment of David's lower bound} with five elliptic logarithms, field degree \(D=2\), unit denominators, \(\mathcal E=e\), and \(A_0=\cdots=A_5=1000\). The model height \(h_E=\max(1,h(A/4,B/16),h(j))\) is below 100 by substitution. Each of the five canonical heights is below 100 from the duplication upper bound and its displayed \(X\) coordinate. For the period condition, write \(\mathcal A\) for the area of the period lattice of \(dx/(2Y)\). The AGM formulas in the same reference give \(3\pi\omega^2/(2\mathcal A)<1000\), as checked with interval arithmetic. In detail, for the real root \(e_1\) of the short cubic put \(g=\sqrt{3e_1^2+A}\) and \(d_\pm=\operatorname{AGM}(\sqrt g,\sqrt{g\pm3e_1/2})\). Then \(\omega^2/\mathcal A=2d_-/d_+\). These conditions also admit \(\mathcal E=e\) in that theorem.
+
+For \(N_*=\max_i|m_i|\) including \(i=0\) and the coefficient \(-1\), the theorem either gives \(N_*<\max(\exp(eh_E),\exp(500))\), or
+\[
+ \log |L|>-10^{225}(\log N_*+2)(\log\log N_*+102)^7.
+\]
+Indeed the theorem's \(c_4\) is at most
+\(2.9\cdot10^{42}2^{14}4^{72}7^{138.3}1000^6<10^{225}\).
+If \(M\ge10^{240}\), the exceptional case cannot apply and
+\[
+ M^2/10<30+2\cdot10^{225}(\log M)^8
+\]
+would follow since \(M\le N_*\le4M+2\). The inequality fails already at \(10^{240}\), and \(M^2/(\log M)^8\) increases thereafter. Thus \(M<10^{240}\).
+
+\section{Lattice reduction and exhaustive final enumeration}
+Compute the four normalized logs and the log of \(P_\infty\) with real/complex ball arithmetic at 1600 decimal digits. For the unique real cubic root \(e_1'\) in the original \(X\)-coordinate and complex roots \(z,\bar z\), Carlson's integral gives
+\[
+ J(X)=R_F(X-e_1',X-z,X-\bar z),\qquad
+ \omega=2J(e_1'),\qquad \theta(P)=-\operatorname{sgn}(Y)J(X)/\omega .
+\]
+This follows by substituting \(t=X+w\) in \(\int_X^\infty dt/(2\sqrt{t^3+t^2-4281t+185175})\). In the calculation of \(\omega\) the first argument of \(R_F\) is exactly zero.
+
+Suppose \(M\le B_0\). For scaling integer \(C\), form the six-dimensional row lattice generated by \((e_i,\lfloor C\theta_i\rceil)\), \(1\le i\le5\), and \((0,\ldots,0,C)\). Rounding to the nearest integer is certified by interval containment. If \(|\Phi|<B_0/C\), the combination with coefficients \((m_1,\ldots,m_4,-1,m_0)\) is nonzero, has first five squared coordinates summing to at most \(4B_0^2+1\), and last coordinate of absolute value at most \(B_0+(4B_0+1)/2\). Its norm is below \(6B_0\). In each row below the script verifies the unimodular basis change returned by LLL and proves that \emph{every} Gram--Schmidt length in the new basis exceeds \(6B_0\), by integer Gram minors. Every nonzero lattice vector has length at least the minimum of these lengths. Hence \(B_0/C\le|\Phi|\), forcing \(M\le\lceil\sqrt{10(40+\log C-\log B_0)}\rceil\).
+\begin{center}\begin{tabular}{ccc}\toprule
+\(B_0\)&\(C\)&new bound\\\midrule
+\(10^{240}\)&\(10^{1452}\)&169\\
+169&\(10^{24}\)&31\\
+31&\(10^{18}\)&28\\\bottomrule
+\end{tabular}\end{center}
+For the resulting box \([-28,28]^4\), an interval of width \(1/(\omega\cdot25000)\) about \(\theta(P_\infty)\) modulo 1 is necessary on either tail. Split the four coordinates into two pairs, tabulate the second pair's residues, and round the scaled logs at \(10^{15}\), allowing \(4\cdot28+4\) units of slack. Checking 1295 surviving elliptic sums over \(\Q\) yields no new integral \(s\). At a vanishing inverse-map denominator a finite preimage would require \(X=-2427/49\); the positive tail has \(X>100\). The identity of the group has no tail preimage. All remaining \(|s|\le25000\) are checked by integer square roots. Applying \(a=(y+3s^2-5s+21)/36,\ b=3a-s\) to both signs gives exactly the four physical outputs in the main text. The large physical example has \(s=3133\), despite a total photon number of \(5\,935\,107\).
+\end{document}

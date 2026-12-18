@@ -1,0 +1,47 @@
+signed Gaussian integral ... OK
+fixed midpoint analytic mean ... OK
+fixed midpoint conjugate mean ... OK
+square-polynomial midpoint surplus ... OK
+exact angular average in any degree ... OK
+repeated-root Laguerre polynomial ... OK
+positive surplus polynomial after translation ... OK
+Poisson mixture kernel ... OK
+Laguerre negative mass primitive ... OK
+double root negative interval integral ... OK
+double root gamma density margin ... OK
+double root central margin ... OK
+central exact expression ... OK
+central negative integral = 0.72898925778713407379008472584299348767`14.
+fixed-midpoint obstruction for the original coefficient ... OK
+centered quadratic midpoint polynomial ... OK
+angular modulus lower bound coefficient ... OK
+region of possible quadratic negativity ... OK
+clipped exponential second moment ... OK
+large b bound over the entire half-line ... OK
+square polygon exact deficit ... OK
+angular quadratic substitution ... OK
+one-photon numerator ... OK
+one-photon Husimi norm ... OK
+Delannoy coefficients ... OK
+Delannoy generating logarithm ... OK
+signed Laguerre moment generator ... OK
+arcsine mixture weights ... OK
+ratio of fixed-index limits ... OK
+sine-regime constant ... OK
+endpoint split integral ... OK
+arcsine has no endpoint atom ... OK
+factorial tail threshold ... OK
+sharp high-n supremum constant ... OK
+angular absolute cosine average ... OK
+squeeze generator polynomial recurrence ... OK
+Gaussian squeezed probability window ... OK
+one-photon angular Jensen factor ... OK
+one-photon squeeze lower bound ... OK
+affine surplus coefficient bound is sufficient ... OK
+Rice numerator coefficient ... OK
+Rice comparison, even subsequence ... OK
+Rice comparison, odd subsequence ... OK
+squeezed one-photon envelope Jacobian ... OK
+fixed moment of the limiting Jacobi matrix ... OK
+R1, high-n limit, separated-cat limit: {0.74654061150546208352893776790647320268`13., 0.68672506038881789725511165353259553134`13., 0.63661977236758134307553505349005744814`13.}
+All symbolic checks passed.

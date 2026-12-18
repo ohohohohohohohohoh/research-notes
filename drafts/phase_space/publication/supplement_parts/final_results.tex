@@ -1,0 +1,249 @@
+\section{Displaced cats, the radial scale, and finite-defect quadrature}
+\label{sec:cats}
+Let $0<t=e^{-L}<1$, $a>0$ real, $U_0=a^2/2$, and normalize
+$\ket0+t\ket a$ by $\sqrt m$ with $m=1+t^2+2t e^{-U_0}$.
+Write $b=\sqrt\eta\,a$, $q=e^{-(1-\eta)U_0}$, and
+$g(x)=e^{-x^2/2}/\sqrt{2\pi}$. At $z=X+iY=2\bar\alpha$ the output Wigner
+density with respect to $\dd X\,\dd Y$ is
+\begin{equation}
+ m W(X,Y)=g(Y)\{g(X)+t^2g(X-2b)+2tq\,g(X-b)\cos(bY)\}.
+ \label{eq:cats-w}
+\end{equation}
+Indeed the beam splitter sends the two branches to product coherent states.
+Their environment overlap is $q$; displaced parity on the transmitted
+branches gives the three terms by Eq.~\eqref{eq:sup:coh:pair}.
+The integral of the cross term is $2tq e^{-b^2/2}=2t e^{-U_0}$.
+
+\begin{corollary}[Cats attaining the input-defect crossover]\label{cor:cats}
+Set $U_0=L+L^{3/4}$. Along $\eta\to1$, $L\to\infty$ and
+$(1-\eta)L\to\lambda\in[0,\infty]$, the normalized input has
+$\D_{\rm in}\sim2t$ and $\N(\Loss_\eta\rho)/\D_{\rm in}\to(2/\pi)e^{-\lambda}$.
+\end{corollary}
+\begin{proof}
+In the input Bargmann integral the perturbation is $t e^{az-U_0}$.
+Tilting its modulus against $\gamma$ translates $X$ by $a$ and contributes
+mass $t$. With independent real standard normals $S,Y$, let
+$u=\exp(aS+U_0-L)$ and
+\begin{align}
+ O&=\mathbb E\,\frac{1+u-|1+u e^{iaY}|}{u},\qquad
+ A(1+t K_a)=1+t(1-O),\nonumber\\
+ \frac{m\D_{\rm in}}{t}&=2(1-O)-2e^{-U_0}+t[(1-O)^2-1].
+ \label{eq:cat-def}
+\end{align}
+The integrand lies between zero and $2\min(1,1/u)$. Since
+$(U_0-L)/a\to\infty$, $u\to\infty$ for fixed $S$, and dominated
+convergence gives $O=o(1)$. For $\eta>0$ divide Eq.~\eqref{eq:cats-w}
+at $X=b+S$ by its interference envelope. Exactly,
+\begin{equation}
+ \frac{m\N}{4tq}=\mathbb E[-r(S)-\cos(bY)]_+,\qquad
+ r(S)=\frac{e^{-b^2/2}}q\cosh(bS-L).
+ \label{eq:cat-neg}
+\end{equation}
+For finite $\lambda$, $q\to e^{-\lambda}$ and $b^2/2=U_0-O(1)$, so
+$r(S)\to0$ for every fixed $S$. Removing $r$ costs at most
+$\mathbb E\min(r,1)=o(1)$. The nonzero Fourier coefficients of the
+phase $bY$ modulo $2\pi$ are $e^{-n^2b^2/2}$ and tend to zero.
+Consequently the remaining expectation tends to the circle mean
+of $[-\cos]_+$, equal to $1/\pi$. For $\lambda=\infty$,
+$\N\le4tq/m$ and $q\to0$. Combining with Eq.~\eqref{eq:cat-def}
+proves the assertion. Choosing $t=\delta/3$ gives admissible states
+for the supremum in Theorem~\ref{thm:sup:loss-in}, since
+$\ln(1/\D_{\rm in})=L-\ln2+o(1)$.
+\end{proof}
+
+\emph{Which radii are necessary?}
+Lemma~\ref{lem:sup:loss-lin} bounds the radius from below on the
+negative support of the \emph{linear} vacuum interference. The residual
+term has uniformly $o(d)$ integrated effect on the negative volume.
+There is no corresponding universal upper bound on this support, or
+even on the typical radius of lossless extremizing sequences. To see
+the latter, set $\eta=1$ and choose $U_0=\kappa L$ with fixed $\kappa>1$,
+or $U_0=L^2$. Both limits above still hold at $\lambda=0$ because
+$(U_0-L)/a\to\infty$. The probability measure obtained by normalizing
+the negative part of $W$ in $(S,Y)=(X-a,Y)$ is tight: its density
+relative to the product Gaussian is bounded by
+$1/\mathbb E[-r-\cos(aY)]_+$, tending to $\pi$.
+Hence $(X^2+Y^2)/(2U_0)\to1$ in its probability. Centering at a global
+Husimi maximum changes $X,Y$ by $o(1)$: the state converges in norm
+to vacuum, the overlap converges uniformly to the vacuum overlap
+with an isolated maximum, and maxima stay in a fixed ball. Thus even
+the normalized negative volume may sit at a multiple of $\ln(1/\D_{\rm in})$
+or arbitrarily farther out. At finite positive $\lambda$, $U_0=\kappa L$
+gives the smaller ratio $(2/\pi)e^{-\kappa\lambda}$ by the same proof.
+The scale used in Corollary~\ref{cor:cats} suffices for attaining the
+joint optimum.
+
+\subsection{Reproducing the numerical curves in Figs.~2 and~3}
+All plotted points in Fig.~2 are calculations for pure, unequal-weight cats.
+After translating the midpoint, their coherent labels become $\pm a/2$.
+Table I of Gerrits \emph{et al.}~\cite{Gerrits2010} reports fitted cat
+amplitudes including $1.32$ and $1.76$. These set only our two branch
+separations. We solve $L+L^{3/4}=a^2/2$ and scan the model power
+transmission $\eta=0.50,0.55,\ldots,1$. Input weights, loss, and Wigner
+volumes in Fig.~2(b) are calculated here. No experimental density matrix
+enters these calculations.
+
+\emph{Large $L$.} For $L=16,64,256,1024$ the 61 abscissae per curve
+span $0$ to $4.5$. Compute $m\D/t$ and $m\N/t$ before forming ratios.
+Store $\ln\D=-L+\ln(m\D/t)-\ln m$ to handle defects below the binary64
+range. Set $1-\eta=\lambda/(-\ln\D)$ using the central log estimate and
+propagate its interval to the physical abscissa. For a Gaussian phase
+of variance $\sigma^2$ ($\sigma=a$ or $b$), writing $v=\sigma^2/2$,
+the relative error of the uniform phase density is bounded by
+$2e^{-v}/(1-e^{-3v})$ via the Fourier series. The angular averages
+then reduce to the complete elliptic integral
+$\langle|1+w e^{i\theta}|\rangle=2(1+w)E(4w/(1+w)^2)/\pi$
+($E$ uses parameter convention) and
+$\langle[-r-\cos\theta]_+\rangle=(\sqrt{1-r^2}-r\arccos r)/\pi$
+for $0\le r<1$, zero otherwise. For $w=\min(u,1/u)<10^{-3}$ the code
+uses the first three terms of $(\langle|1+w e^{i\theta}|\rangle-1)/w$:
+$w/4+w^3/64+w^5/256$. The remainder is at most $w^7/(1-w^2)$
+by the squared binomial-coefficient series. Use $262144$ equal-probability
+normal cells in $S$. The overlap integrand decreases with $S$;
+the negative integral increases then decreases with a maximum at $L/b$.
+Endpoint extrema including that interior point yield upper and lower
+sums. Enlarge for the wrapped phase and a $10^{-9}$ floating-point
+allowance per expectation. Separate the denominator and numerator bounds
+before division. A half-grid calculation and adaptive integration at
+every tenth abscissa check the arithmetic.
+
+\emph{Finite defects.} We integrate the actual phase in both
+Eqs.~\eqref{eq:cat-def} and \eqref{eq:cat-neg}. Fold $\sigma Y$ onto
+$0\le\theta\le\pi$ via $\cos\theta=\cos(\sigma Y)$.
+On each of 512 angular cells integrate the Gaussian probability by
+CDF differences for the two reflected intervals at $2\pi j$,
+$|j|\le8$. Their omitted mass is at most
+$2\Pr(Y>17\pi/\sigma)$. Divide $S$ into 1024 Gaussian quantile cells
+including the infinite endpoints. The rationalized overlap integrand
+\[
+ \frac{2(1-\cos\theta)}{1+u+\sqrt{(1-u)^2+2u(1+\cos\theta)}}
+\]
+increases with $\theta$ and decreases with $u$ (the denominator increases
+by the reverse triangle inequality). For the negative part use its
+monotonicity in $\theta$ and the extrema of $r$ on each cell,
+including the minimum at $L/b$ when inside. Multiply the corner bounds
+by the exact cell probabilities, add up to twice the omitted phase
+mass to the upper sum, and allow $10^{-10}$ per expectation for
+binary64 evaluation. These are analytic discretization bounds with
+ordinary floating-point margins; directed-rounding interval arithmetic
+was not used. The plotted centers come from a separate calculation with
+adaptive axial quadrature on $[-11,11]$ (absolute/relative tolerances
+$10^{-12},10^{-10}$), splitting at $u=1$ or $r=1,L/b$ as appropriate.
+Use 96 Gauss--Legendre angular nodes, split at $\arccos(-r)$ for $r<1$,
+and retain 12 folded-normal Fourier harmonics. The omitted axial
+expectation is at most $4\Pr(Y>11)$ and the relative phase-density tail
+is at most $2e^{-169v}/(1-e^{-27v})$. A 48-node repeat and independent
+cell enclosures check all 22 values. At $\eta=1/2$, Eq.~\eqref{eq:cat-neg} has $r\ge1$, giving exactly zero.
+
+\emph{Finite-defect centered monomials (Fig.~3).} For $h(z)=(z/\sqrt{2U})^{2k}$ ($M=2k$, $m(h)=\beta^2=(2k)!/(2U)^{2k}$, $A(h)=k!/U^k$) at $U\in\{30,80,240\}$ (34 points total across $c=M/\ln(1/\D)\in[0.73,2.46]$), global centering at the origin holds analytically: with $s=|\alpha|^2$, $e^{-s/2}[1+(s/(2U))^k]<1$ on $0<s\le2$ since $(s/(2U))^k<s/2<e^{s/2}-1$ ($U,k\ge2$), while on $s\ge2$ the maximum of $e^{-s/2}(s/(2U))^k$ at $s=2k$ gives $e^{-1}+(k/(eU))^k<1$ for $k/U\le1.3$. Under $u=|z|^2/2=U+y$, the exact angular Husimi and linear Wigner integrands (with uniform phase $2k\theta$) are strictly increasing in $u$, so exponential-weighted Riemann sums on $10^5$ cells plus exact upper incomplete-gamma tails $A(h)\,Q(k+1,u_{\rm cut})$ and $10^{-10}$ floating-point allowances bracket $e^U[A(1+h)-1]$ and $e^U I_1(h)$. By Lemma~\ref{lem:sup:integrability}, the full quadratic Fock term $\beta^2 W_{\ket{2k}}$ changes $\N$ by at most $4A(h)^2/(1+\beta^2)$, yielding vertical ratio enclosures of radius $<0.0014$ (largest quadratic margin $4.4\times10^{-5}$ at $U=30,M=20$). Adaptive quadrature agrees within every enclosure, and 35-digit Wolfram integrations including the exact Laguerre term $\beta^2 L_{2k}(2u)$ at $U=30$ ($k=10,19,29$) fall inside the reported bounds. Scripts, raw tables, bounds, and symbolic checks accompany the manuscript.
+
+\section{Mixed states at the lossless coherent boundary}
+\begin{corollary}[Lossless boundary for density operators]\label{cor:mixed}
+For fixed $1\le s<\infty$, let $B_s^{\rm all}(\delta)$ have the same
+definition as $B_s(\delta)$ with all trace-one density operators
+admitted. Then $\lim_{\delta\downarrow0} B_s^{\rm all}(\delta)=2/\pi$.
+\end{corollary}
+\begin{proof}
+Write $D_*=\D(\rho)>0$, $T=\max q_\rho$. The maximum is attained by
+finite-rank approximation using finite Fock vectors. Equation (36)
+in the first proof of Theorem 3 of Ref.~\cite{FrankNicolaTilli2023}
+(arXiv v3), with its fixed-dimensional extension in Remark 12, gives
+$1-T\le C_s\,2^s(\sqrt{1+D_*}-1)=O_s(D_*)$ by taking
+$\Phi(v)=-\sqrt v$. This maximum-overlap estimate is stronger here than
+using only the squared trace-distance conclusion. Displace a maximizing
+point to zero and divide its purification by $\sqrt T$. Write the
+resulting Bargmann vector $F=e+H$ where $e=F(0)$ is a unit vector.
+Then $H(0)=0$, $m(H)=(1-T)/T$, $d=D(F)=D_*/T$,
+and $m(H)=O_s(d)$. All homogeneous norms and defects for vectors
+use their Hilbert-space norms inside the integrals. Resolve
+$H=h e+G$ with $h=\langle e,H\rangle$ and $G\perp e$ pointwise,
+and set $f=1+h$. Thus $m(f)\ge1$, $m(F)=m(f)+m(G)$.
+
+Put $x=A(F)-1\ge0$; then $2x+x^2=d+m(H)$, hence $x=O_s(d)$.
+For $\psi(v)=\sqrt{1+v^2}-1$, the scalar subharmonic comparison in
+Lemma~\ref{lem:sup:center} uses only $h(0)=0$ and gives
+$\int\psi(|h|)\,\dd\gamma_s\le2\sqrt2(A(f)-1)$. Pointwise,
+\[
+ \psi(\|H\|)-\psi(|h|)\le\sqrt2\,(\|F\|-|f|).
+\]
+Both rationalized differences have numerator $\|G\|^2$, and the
+denominator on the right is at most $\sqrt2$ times that on the left,
+by $1+v\le\sqrt{2(1+v^2)}$. Integrating gives
+$J_H=\int\psi(\|H\|)\,\dd\gamma_s\le2\sqrt2 x$.
+Since $\|G\|\le\|H\|$, Cauchy--Schwarz on any measurable $E$ yields
+$(\int_E\|G\|\,\dd\gamma_s)^2\le J_H(J_H+2\gamma_s(E))$.
+In particular, $A(G)=O_s(\sqrt d)$.
+
+Tracing out the ancilla gives exactly $W_F=W_f+W_G$.
+On each fixed ball $|z|\le R$, both $W_F$ and $W_f$ become strictly
+positive uniformly as $d\to0$: the vacuum term has a positive minimum,
+the linear term is controlled by $|h(z)|\le\sqrt{m(H)}e^{R^2/2}$,
+and the quadratic parity expectations by $(2\pi)^{-s}m(H)$.
+Outside the ball the negative parts differ in absolute integral by at
+most $\int |W_G|$ there. The vector parity argument of
+Lemma~\ref{lem:sup:integrability} applies with the ancilla inner
+product bounded by the product of its norms. Hence
+\begin{equation}
+ |N(F)-N(f)|\le 2^{s+2}A(G)A_{R/2}(G)
+ \le C_s d\{\sqrt d+\sqrt{\gamma_s(|z|>R/2)}\}.
+ \label{eq:mixed-tail}
+\end{equation}
+Here $N$ is twice the (homogeneous) negative mass. At fixed $R$ take
+the upper limit of the left side divided by $d$, then send $R\to\infty$.
+This gives a uniform $o(d)$ independently of the rank of $\rho$.
+
+Finally the triangle inequality for the integral of
+$(|f|,\|G\|)$ gives $A(F)^2\ge A(f)^2+A(G)^2$.
+Applying the same inequality in an ancilla basis and
+$\sqrt{m(g_j)}\le A(g_j)$ to each component, then passing from finite
+partial sums by monotone convergence, gives $A(G)^2\ge m(G)$.
+Thus $0\le D(f)\le d$. At $D(f)=0$ the scalar state is coherent.
+Otherwise $D(f)/m(f)\le d$, so Theorem~\ref{thm:sup:coh}
+gives $N(f)\le[2/\pi+o(1)]D(f)$. Combining this with
+Eq.~\eqref{eq:mixed-tail} proves the upper bound; pure witnesses in
+Theorem~\ref{thm:sup:coh} give the lower bound. Sharpness also holds within strictly mixed states.
+Use the lossless normalized cat $\rho_t$ of Corollary~\ref{cor:cats}
+in the first mode, tensor vacuum in the others, and mix it with vacuum
+with probability $\epsilon=t^4$. This has rank two for $t>0$.
+Pointwise, $\sqrt{(1-\epsilon)q_t}$ bounds the mixture amplitude from
+below and $\sqrt{(1-\epsilon)q_t}+\sqrt{\epsilon q_0}$ bounds it
+from above. Since $2^{-s}\int\sqrt{q_t}\,\dd\mu=\sqrt{1+\D(\rho_t)}$ is bounded, its change is $O(\sqrt\epsilon)=O(t^2)$,
+as is the change of defect. The change of Wigner norm is at most
+$\epsilon(\|W_t\|_1+1)=O(t^4)$. With $\D(\rho_t)\sim2t$, these
+perturbations preserve the limiting ratio. The proof needs no
+compactness of an ancilla unit sphere or uniformity in the number of
+physical modes.
+\end{proof}
+
+\section{Success probability for a single-resource protocol}
+\begin{corollary}[Heralded negativity]\label{cor:herald}
+Consider one resource input $\sigma$ with finite Wigner norm. Suppose
+the entire success branch (including positive-Wigner ancillas and
+feedforward) acts on Wigner measures through a nonnegative kernel
+$K(B|z)$ satisfying $K(\text{all}|z)\le1$ almost everywhere.
+If the normalized successful output $\tau$ has $\N(\tau)\ge\nu>0$,
+its probability $p$ obeys $p\nu\le\N(\sigma)$. For
+$\sigma=\Loss_\eta\rho$ with one pure input satisfying
+$0<\D(\rho)\le\delta$, Eq.~\eqref{eq:supp-loss-crossover}
+therefore gives $p\le[(2/\pi)e^{-\lambda}+o(1)]\D(\rho)/\nu$
+in its joint limit. At fixed $\eta<1$, $p=o(\D(\rho))$ for fixed
+$\nu$. For arbitrary single-mode inputs and fixed $1/2<\eta<1$,
+a sufficiently small output defect gives instead
+$p\le C_\eta\D(\sigma)^{1+a_\eta}/\nu$.
+\end{corollary}
+\begin{proof}
+Write the signed input Wigner measure as $\omega^+-\omega^-$.
+For each measurable set $B$ one has
+$(K\omega)^-(B)\le (K\omega^-)(B)$ by the Jordan decomposition.
+The latter measure has total mass at most $\omega^-(\text{all})$.
+Since $K\omega=p W_\tau$ as measures, multiplication by two gives the
+claim, including $p=0$ by continuity of the unnormalized bound.
+A positive ancilla of unit mass integrates to one in the composed
+kernel. Coarse-graining a successful set of measurement outcomes and
+applying outcome-dependent Gaussian channels obey the same proof when
+their joint kernel is substochastic. This is the usual selective
+resource budget~\cite{AlbarelliEtAl2018,TakagiZhuang2018}; the
+defect-dependent coefficients follow from Theorems~\ref{thm:sup:loss-in}
+and~\ref{thm:sup:loss-out}. No converse preparing the target at the
+upper-bound probability is implied.
+\end{proof}

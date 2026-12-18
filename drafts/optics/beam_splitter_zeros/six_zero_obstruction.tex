@@ -1,0 +1,146 @@
+\documentclass[UTF8,11pt,a4paper,fontset=windows]{ctexart}
+\usepackage[left=23mm,right=23mm,top=21mm,bottom=22mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{163F57}\definecolor{mid}{HTML}{426875}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdftitle={四光子分束器的六点上界不可达到}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{mid}多光子干涉}\rhead{\small\color{mid}四光子整数零点}
+\cfoot{\small\thepage}\renewcommand{\headrulewidth}{0.25pt}
+\ctexset{section={format=\Large\bfseries\color{ink},beforeskip=4pt,afterskip=7pt},
+ subsection={format=\normalsize\bfseries\color{ink},beforeskip=6pt,afterskip=2pt}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\F}{\mathbb F}
+\newcommand{\ord}{\operatorname{ord}}\newcommand{\Res}{\operatorname{Res}}
+\begin{document}
+{\small\color{mid}研究笔记续篇\hfill 2026 年 11 月 27 日}\par
+{\LARGE\bfseries\color{ink} 四光子分束器的六点上界不可达到}\par
+\textbf{定理。} 理想无损双端口分束器的功率透射率 \(T\in(0,1)\) 固定且无理。
+一端固定输入四个完全不可区分的光子。另一端输入任意非负整数个光子时，所有由精确相消禁止的有序输出 \((a,b)\) 合计至多五组。
+证明包含对三个有限域的穷尽计算，末页给出可独立复算的证书。后续笔记《四光子分束器不可能有五个暗输出》进一步将上界降至四组。
+
+\section*{1\quad 六个物理零点会耗尽交数}
+令 \(N=a+b\ge4\)，输入为 \(\lvert4,N-4\rangle\)，两端计数 \(a,b\in\Z_{\ge0}\)。
+取 \(r=T/(1-T)\)，记 \(a^{\underline i}=a(a-1)\cdots(a-i+1)\)，约定零阶为 1。所有变量无量纲。略去非零因子，振幅写作
+\[
+ F(a,b;t)=24[z^4](1+tz)^a(1-z)^b
+ =\sum_{i=0}^4 {4\choose i}a^{\underline i}b^{\underline{4-i}}t^i(-1)^{4-i}.
+ \tag{1}
+\]
+在物理区域，至少一个系数非零，且任意 \(t<0\) 时所有非零项同号。超越数 \(r\) 没有零点。若 \(r\) 为代数数，整数零点同时满足所有共轭参数的方程，且在存在物理点的二次情形，两实根必皆为正数。
+
+两个不同共轭 \(r,s\) 的四次曲线的最高次齐次项分别为 \((ra-b)^4\) 和 \((sa-b)^4\)，它们互素，且无共同无穷远点。贝祖定理给出 16 个仿射交点，计入重数。其中 \(a,b\ge0,\ a+b\le3\) 的十个整数点对所有参数都成立。如果有六个不同的物理零点，16 点便全部有理、互异且为单交点。两个点的同一坐标允许相同。
+
+若至少有三个共轭 \(r_i\)，三个式子已将不同仿射公共点数压至 12。简证如下。最高项理想包含三个 \((r_i a-b)^4\)。
+次数 \(0,\dots,3\) 商空间共十维，次数四仅余 \(5-3=2\) 维。次数五处，三对
+\((r_i a-b)^4\{a,b\}\) 张成全部六维空间，对偶上即次数至多五的一元多项式如果在三个不同点各有双根，便必须恒零。更高各阶也全消失。过滤商空间的总维数至多 12，扣掉十个已知点，物理点至多两个。故以下只需讨论二次 \(r\)。
+
+\newpage
+\section*{2\quad 从交点坐标读出二次域的限制}
+令 \(r,s\) 的首一最小多项式为 \(t^2-ut+v\)，\(\delta=u^2-4v>0\)。
+将式 (1) 对该多项式取余，写成 \(f_0(a,b)+t f_1(a,b)\)。定义
+\[
+ S_{u,v}(a)=
+ \frac{\Res_b(f_0,f_1)}{a^4(a-1)^3(a-2)^2(a-3)},\qquad
+ H_{u,v}(a)=\frac{S_{u,v}(a)}{\delta^6}.
+ \tag{2}
+\]
+分母中 \(a=0,1,2,3\) 的指数正是十个已知点的各投影重数。
+直接由式 (1) 得 \(S\in\Z[u,v,a]\)，关于 \(a\) 六次，首项系数为 \(\delta^6\)。因此 \(H\) 首一。也可把结式看成在以 \(b\) 为变量的首一四次式 \(f_0\) 的商代数上，乘以 \(f_1\) 的行列式。每个交点对投影根的贡献计入其交数；在六点假设下，\(H\) 正是六个物理点的 \(a\) 坐标的特征多项式，同值照计。因此前两个基本对称函数 \(e_1,e_2\) 都是整数。
+
+写
+\[
+ X=\frac{u(u+2)}{\delta},\qquad
+ Y=\frac{u(u+2v)}{\delta},\qquad
+ Z=-\frac{(u+2)(u+2v)}{\delta},\qquad X+Y+Z=1.
+\]
+三者均非零。展开式 (2) 的六、五、四次项，得到
+\[
+ e_1(a)=2+12X,\qquad
+ e_2(a)=51X^2+30X-1-\frac{5X(X-1)^2}{YZ}.
+ \tag{3}
+\]
+这里 \(e_i(a)\) 表示六个 \(a\) 坐标的第 \(i\) 个基本对称函数。
+要复算式 (3)，将式 (1) 的 \(t^i\) 逐一模 \(t^2-ut+v\) 约化即可；两个剩余多项式关于 \(b\) 次数分别为四、至多三。附带的 Wolfram 脚本以未特化的 \(u,v\) 计算结式，精确验证两个有理函数恒等式。
+
+\textbf{为什么式 (3) 可轮换使用。} 引入第三个整数坐标 \(c=3-a-b\)，无需它在物理区域非负。式 (1) 满足多项式恒等式
+\[
+ F(a,b;t)=t^4F(b,a;1/t)=F(a,c;-1-t).
+ \tag{4}
+\]
+第二个等式可由取系数时作代换 \(z=w/(1+w)\) 得到。
+十个已知点就是 \(a,b,c\) 非负且和为 3 的所有三元组，所以在轮换下保持不变。将 \(b\) 放到第一坐标，对应参数 \(t\mapsto1/t\)；将 \(c\) 放到第一坐标、\(a\) 放到第二坐标，对应 \(t\mapsto-1/(1+t)\)。这两次变换把 \((X,Y,Z)\) 分别变成
+\((Y,X,Z)\) 和 \((Z,X,Y)\)。故对 \(b,c\) 的投影，式 (3) 中的变量也随之轮换；这两组计算仍在同一批六个整数点上。
+
+\newpage
+\section*{3\quad 一个素数不可能只整除一个坐标}
+取任意素数 \(\ell>5\)；这里的 \(\ell\)-整指分母不被 \(\ell\) 整除。
+三个 \(e_1\) 的整数性和式 (3) 表明 \(X,Y,Z\) 全部 \(\ell\)-整。三个 \(e_2\) 的整数性进一步表明
+\[
+ \frac{X(X-1)^2}{YZ},\qquad
+ \frac{Y(Y-1)^2}{XZ},\qquad
+ \frac{Z(Z-1)^2}{XY}
+ \quad\text{全部 \(\ell\)-整。} \tag{5}
+\]
+考察 \(\ell\)-进赋值。因 \(X+Y+Z=1\)，至少一个是单位。若仅 \(Z\) 被 \(\ell\) 整除，则前两个分式要求 \(X\equiv Y\equiv1\pmod\ell\)，与 \(X+Y+Z\equiv1\) 矛盾。若恰有两个被整除，例如 \(X,Z\)，则其各自减一皆是单位；第一、第三个分式分别给出
+\(\ord_\ell X\ge\ord_\ell Z\) 和反向不等式。两赋值必相等。剩下一种可能是三者全为单位。由此，
+\[
+  XY/Z,\quad XZ/Y,\quad YZ/X \quad\text{均为 \(\ell\)-整。}
+\]
+
+传回最小多项式。以本原整系数写作 \(A t^2-B t+C\)，
+\(\gcd(A,B,C)=1\)，\(A>0\)，记其判别式 \(\mathcal D=B^2-4AC\)。
+直接代入有
+\[
+ -\frac{XY}{Z}=\frac{B^2}{\mathcal D},\qquad
+ -\frac{XZ}{Y}=\frac{(B+2A)^2}{\mathcal D},\qquad
+ -\frac{YZ}{X}=\frac{(B+2C)^2}{\mathcal D}.
+ \tag{6}
+\]
+若 \(\ell\mid\mathcal D\)，则 \(\ell\) 同时整除 \(B,B+2A,B+2C\)，
+进而同时整除 \(A,B,C\)，与本原性矛盾。因此 \(\mathcal D\) 没有大于 5 的素因子。
+它为正且不是平方，其无平方因子部分只能是
+\[
+                 D\in\{2,3,5,6,10,15,30\}.
+ \tag{7}
+\]
+式 (7) 是六点取等的必要条件，对光子数与参数高度均未加上限。
+
+\subsection*{怎样用有限域排除这七个域}
+选奇素数 \(p\)，使 \(D\) 在 \(\F_p\) 中为二次非剩余，且 \(p\nmid\mathcal D\)。
+于是 \(p\nmid A\)（否则 \(\mathcal D\equiv B^2\)），可以约化 \(u=B/A,\ v=C/A\)。约化得到某个不可约首一二次式 \(t^2-u t+v\)，且 \(\delta\) 是单位。式 (2) 给出的首一 \(H\) 可逐系数约化。若六个根原来是整数，它在 \(\F_p\) 中必须完全分裂。对于 \(b\) 坐标，将参数换成 \((u/v,1/v)\)，也必须完全分裂。约化后重复根是允许的；下页的判据已保留全部重数。
+
+\newpage
+\section*{4\quad 有限域证书与结论}
+采用 \(p=7,13,47\)。第 3 页证明整个本原多项式判别式 \(\mathcal D\) 的素因子至多为 5，因而这三个素数都可作良好约化。在此条件下，\(D\) 的二次特征与 \(\mathcal D\) 的二次特征相同。
+
+\begin{center}
+\begin{tabular}{ccc}
+\toprule 无平方因子部分 \(D\) & 采用的 \(p\) & 判据\\\midrule
+\(2,5,6,15\) & 13 & \(D^{(p-1)/2}\equiv-1\bmod p\)\\
+\(3\) & 7 & 同上\\
+\(10,30\) & 47 & 同上\\\bottomrule
+\end{tabular}
+\end{center}
+对每个 \(p\)，枚举全部 \(p(p-1)/2\) 个不可约首一二次式，即遍历 \((u,v)\in\F_p^2\)，保留 \(u^2-4v\) 为非平方者。测试 \(H_{u,v}(a)\mid(a^p-a)^6\)，等价于六个根全在 \(\F_p\) 中，允许任意重数。得到下表；数对均为该域中的 \((u,v)\)。
+\begin{center}\small
+\begin{tabular}{rccl}
+\toprule \(p\) & 不可约式数 & 通过两次投影 & 通过第一次投影的全部数对\\\midrule
+7 &21&0& \((6,3)\)\\
+13&78&0& 无\\
+47&1081&0& \((46,7),(46,20),(46,39),(46,44)\)\\\bottomrule
+\end{tabular}
+\end{center}
+对于 7 和 47，第一次通过的数对均有 \(u=-1\) 且 \(v\ne1\)，轮换后 \(u/v\ne-1\)，故第二次不会通过。结合式 (7)，每一种候选二次域都导出矛盾。该障碍只用到六个剩余交点的坐标为整数，允许非物理点及重数。取 \(T=(1\pm1/\sqrt7)/2\)，输入 \(\lvert4,4\rangle\) 时，\((2,6),(6,2)\) 两个暗输出确实存在。由此得到的上界为五；后续的分母引理将全局范围收紧为 \([2,4]\)。
+
+\subsection*{如何复算}
+\texttt{six\_zero\_obstruction.wl} 从 (1) 计算符号结式，校验 (2)--(6)，并通过有限域多项式带余除法复算上表。
+\texttt{check\_six\_zero\_certificate.py} 只依赖 Python 标准库。它在特征零的七个代数插值节点 \(a=4,\ldots,10\) 上，用四阶整数行列式计算 \(S(a)\)，以精确有限差分重建六次式，然后在有限域中反复除去所有线性因子。两份证书各自从式 (1) 出发。七个插值节点只用于还原已证明次数的多项式，不限制物理计数。
+
+\subsection*{与已有工作的关系}
+双端口完全相消的物理模型可参见
+\href{https://arxiv.org/abs/2110.02089}{Alsing 等}及
+\href{https://arxiv.org/abs/2301.02192}{Bezerra 与 Shchesnovich}；
+\href{https://www-users.cse.umn.edu/~stant001/PAPERS/krhab.pdf}{Habsieger 与 Stanton}
+研究编码参数下的 Krawtchouk 整数零点。这里研究的是固定无理透射率、跨所有总计数的六点取等问题。本证明含可穷尽的精确计算，未主张文献优先权。
+\end{document}

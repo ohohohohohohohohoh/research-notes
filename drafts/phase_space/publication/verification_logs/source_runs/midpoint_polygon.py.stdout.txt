@@ -1,0 +1,6 @@
+coarse/fine maxima (0.7294276684312572, 1, 0.035851600354721326) (0.7293569451288748, 1, 0.0)
+1 b=0 adaptive ratio=0.72898926 quadrature est.=7.2e-09
+2 b=0 adaptive ratio=0.71480549 quadrature est.=1.4e-08
+4 b=0 adaptive ratio=0.70499141 quadrature est.=1.1e-08
+8 b=0 adaptive ratio=0.69867435 quadrature est.=1.4e-08
+16 b=0 adaptive ratio=0.69466296 quadrature est.=1.4e-08

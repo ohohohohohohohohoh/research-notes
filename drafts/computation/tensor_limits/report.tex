@@ -1,0 +1,288 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=20mm,right=20mm,top=23mm,bottom=21mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,xcolor,booktabs,xeCJK}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\setmainfont{Georgia}
+\setsansfont{Arial}
+\setCJKmainfont[BoldFont=Microsoft YaHei Bold]{Microsoft YaHei}
+\setCJKsansfont[BoldFont=Microsoft YaHei Bold]{Microsoft YaHei}
+\definecolor{ink}{HTML}{132E46}\definecolor{accent}{HTML}{00776D}
+\definecolor{muted}{HTML}{465F70}\definecolor{orange}{HTML}{AD4826}
+\hypersetup{urlcolor=accent,linkcolor=accent,pdftitle={神经网络离计算下界有多远},pdfauthor={OpenAI Codex}}
+\pagestyle{empty}\setlength{\parindent}{0pt}\setlength{\parskip}{5.4pt}
+\linespread{1.31}\raggedbottom
+\newcommand{\head}[2]{\noindent{\sffamily\bfseries\color{accent}\small #1}\par\vspace{3pt}{\fontsize{21}{27}\selectfont\bfseries #2\par}\vspace{5pt}}
+\newcommand{\sub}[1]{\par\vspace{5pt}{\large\bfseries\color{accent}#1\par}\vspace{-2pt}}
+\newcommand{\hi}[1]{{\bfseries\color{orange}#1}}
+\newcommand{\note}[1]{\par{\small\color{muted}#1\par}}
+\newcommand{\lo}[1]{{\color{accent}\bfseries #1}}
+\newcommand{\norm}[1]{\lVert #1\rVert_\infty}
+\newcommand{\R}{\mathbb R}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\rt}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\opt}{\mathrm{opt}}
+\newcommand{\kv}{\mathrm{KV}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\refa}[3]{\par\noindent{\small\hangindent=2.7em\makebox[2.7em][l]{\textcolor{muted}{[#1]}}\href{#2}{#3}\par}}
+\newcommand{\oa}{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{8pt}\setlength{\belowdisplayskip}{8pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}
+\head{01 \quad 研究结论}{神经网络离计算下界有多远}
+在同一个在线注意力问题上，只改变误差要求，就能把完整 KV 缓存从\hi{恰好最优}变为最优状态的\hi{约 820 至 826 倍}。决定这个差距的是，未来的查询还能区分过去的哪些信息。以下给出可证明的实例，并说明何时结论会反转。
+
+\sub{四个可比较的结果}
+{\small\renewcommand{\arraystretch}{1.49}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+任务与资源 & 理论最小量 & 实现与最小量之比\\\midrule
+精确在线注意力，实数状态 & 528,384 个 & 完整 KV 为 $1$ 倍\\
+同一任务，允许 $0.0003$ 误差 & 640 至 644 个 & 五特征递推至多 $1.00625$ 倍\\
+固定地址检索，每次查询读取 & 1 个字 & 顺序全扫为 $4{,}096$ 倍\\
+8 个专家分布在两个远端节点 & 32 KiB & 逐专家收发为 $4$ 倍\\\bottomrule
+\end{tabular*}}
+\note{KV 指保存历史的键和值。前两行取 4,096 个历史位置，单头标量查询和键，值维度 128，各分量在 $[-1,1]$。第三行是独立的二进制检索任务，第四行是固定部署的树形通信问题。各行只在行内比较。}
+
+\sub{历史越长，哪些状态必须继续增长？}
+\includegraphics[width=\linewidth]{tmp/pdfs/state.pdf}
+\note{横轴为已读位置数 $t$，纵轴为跨步保留的实数个数，均用对数刻度，$1\mathrm{k}=1024$。深蓝为自由查询下的精确最小值，橙色为只允许 8 个指定查询的精确最小值，绿色为自由查询允许上述误差时的构造上界。}
+
+\sub{比较口径}
+固定目标 $T$、允许的输入、误差 $\epsilon$ 与资源模型 $\mathcal M$。定义
+\[
+ C_*=\inf_{\mathcal G:\,\sup_x\|\mathcal G(x)-T(x)\|\le\epsilon}
+ C_{\mathcal M}(\mathcal G),\qquad
+ \rho(\mathcal G)=C_{\mathcal M}(\mathcal G)/C_* \quad(C_*>0).
+\]
+若 $0<L\le C_*\le U$，则 $\rho\in[C/U,C/L]$。若只有下界，$C/L$ 只能给出差距的上限。本文的比值均由同一任务下的下界与实现共同确定，不能直接换算为耗时或能耗。
+\newpage
+
+\begingroup\linespread{1.19}\selectfont\setlength{\parskip}{4pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\head{02 \quad 从算术张量到计算图}{位置如何改变信息的成本}
+\sub{OpenAI 原稿中的三个层次 \textnormal{[1--4]}}
+把张量指标放在辅助空间的点上，同一点的指标可以联合处理。几何泛函 $H_p$ 在各点分别施加线性映射时不增加，在独立张量积下相加。下标 $p$ 在这里表示位置配置。对共享的 $q$ 元标签，
+\[
+ \Delta_S(q)=\sum_{j=1}^q\bigotimes_{s\in S}e_j,\qquad
+ H_p(\Delta_S(q))=W(S)\log_2 q.
+\]
+在平面上 $W$ 为凸包周长的一半，线段按其长度计。一个比特从单位线段扩展到正三角形的三个顶点，泛函由 $1$ 增至 $3/2$。三个顶点间各共享一个独立比特，泛函为 $3$。这个数给出下界，实际广播协议还受网络拓扑限制。
+
+《算术张量几何》还处理实数范数小误差与高次整除误差并存的情形。扩展黎曼猜想手稿把不同素数处的局部损失用乘积公式约束，再与额外数位带来的张量泛函增益比较。手稿第 2 节对整数张量 $U\ne0$ 给出的归一化示意式为
+\[
+ 0\le\sum_{\ell\ {\rm prime}}\big(H(U)-B_\ell(U)\big)\le\log\|U\|_2.
+\]
+这里的 $B_\ell$ 是指定局部泛函的上确界。该比较依赖算术结构。下文的实数核近似问题另行证明误差界。MIT 的独立检查记录覆盖相关 Lean 命题，本文没有重跑形式化证明。
+
+\sub{有限精度的非线性门也可以进入张量网络}
+将循环沿时间展开。假设门、连线和时序固定，所有控制位计入通信。将每个离散门 $f$ 写为真值表张量 $\one[y=f(x)]$，扇出用等值约束表示。逐个收缩内部指标，确定性保证对合法输入只有一条内部轨迹。得到的目标是输入输出关系张量 $F_T$。于是
+\[
+ H_p(F_T)\ \le\ \sum_e \|p_{u_e}-p_{v_e}\|_2\log_2 D_e,\qquad
+ \log_2\rt F_T^{S\mid S^c}\ \le\ \sum_{e\in\delta(S)}\log_2 D_e .
+\]
+边字母表大小为 $D_e$。后一式由切断连线后的矩阵分解直接得到。拓扑、端点与初始数据位置须固定，否则所有点可以重合。对不相容的割不能随意求和。
+
+\sub{一个可直接使用的算术例子}
+在模 $2^b$ 的运算里，令 $U_s=\left(\begin{smallmatrix}1&1\\1&1+2^s\end{smallmatrix}\right)$，$b\ge1,s\ge0$ 为整数。行列相减给出 $\diag(1,2^s)$。若一端独有输入，另一端必须还原 $U_s x$，则像集大小的二进制对数恰为 $b+\max(0,b-s)$。发送像集编号即可取等。实数秩一直是 2，却看不到整除性节约的比特。这个结论只适用于该模运算。
+
+\lo{推广到整条时间链。} 对固定因果整数矩阵 $A$，令 $y=Ax\bmod 2^b$。取 $A_{>t,\le t}$ 的非零 Smith 因子 $s_{it}$。设 $\ell_t$ 为保存一比特跨过第 $t$ 个切面的成本，则精确最小总成本为
+\[
+ C_*=\sum_t\ell_t\log_2|\operatorname{im}(A_{>t,\le t}\bmod 2^b)|
+     =\sum_t\ell_t\sum_i\max\{0,b-v_2(s_{it})\}.
+\]
+Smith 变换在模环上可逆，每个因子贡献对应像集的比特数。两个不同的历史贡献在未来输入全零时已可区分。保存贡献的编号，下一步解码、加上新输入的贡献、输出首项并对余项重编码，便同时取到各切面下界。此处允许时变编码且不计局部计算。\par\endgroup
+\newpage
+
+\head{03 \quad Transformer 与循环状态}{什么时候完整 KV 恰好最优？}
+考虑单头因果 softmax。历史有 $t\ge1$ 个对 $(k_i,v_i)\in\R^h\times\R^d$。下一步的查询 $q$、当前键 $k$ 和当前值 $v$ 可独立选取。各坐标允许取 $[-1,1]$，缩放吸收到 $q$。记
+\[
+ Z(q)=\sum_{i=1}^t e^{q^\top k_i},\qquad
+ S(q)=\sum_{i=1}^t e^{q^\top k_i}v_i,\qquad
+ y=\frac{S(q)+e^{q^\top k}v}{Z(q)+e^{q^\top k}}.
+\]
+每一步输出都计入要求。时钟 $t$ 公开，初态为空，过去只能通过连续编码的 $m_t$ 个实数进入未来。禁止免费回读，包括旧输出。局部临时工作区与算术次数另计。
+
+\sub{定理一 \quad 精确状态的最小维数}
+对于自由查询，\hi{$m_t^*=t(h+d)$}。若 $h=1$，只允许 $q\in\{1/r,2/r,\ldots,1\}$，则\hi{$m_t^*=(d+1)\min(t,r)$}。这里 $r$ 是正整数。两式都允许任意连续状态编码，解码无需线性。
+
+\lo{第一步，观察分母。} 令下一键为零，分别测试 $v=0$ 与 $v=e_1$。两次输出之差为 $e_1/(Z(q)+1)$，所以能恢复 $Z(q)$ 和 $S(q)$。这是对同一历史的两个可能后续。若两段历史状态相同，它们在所有这些测试上都必须相同。[5]
+
+\lo{第二步，恢复历史。} 先看标量键。令 $q_j=j\eta$，$j=1,\ldots,t$，且 $0<\eta\le1/t$。此时 $Z(q_j)$ 是 $z_i=e^{\eta k_i}$ 的前 $t$ 个幂和。牛顿恒等式确定根的多重集。限制到 $k_1<\cdots<k_t$ 的开集，顺序也已知。对值向量的每一列，由 $S(q_j)$ 解线性方程，其系数行列式为
+\[
+ \det[z_i^j]_{j,i=1}^t=\Big(\prod_i z_i\Big)\prod_{a<b}(z_b-z_a)\ne0 .
+\]
+多维时，限制每个键坐标都按相同次序严格递增，仍是非空开集。沿每个坐标轴做上述测试即可。状态编码遂在 $t(h+d)$ 维开集上单射。若维数更低，在开集内一个小球的球面上用 Borsuk--Ulam 定理会得到重合的对径点，矛盾。[6]
+
+\lo{第三步，取到下界。} 自由查询直接存 KV。有限查询取 $a=\min(t,r)$，固定其余历史，用前 $a$ 个查询恢复 $a$ 对未知量。反过来，前 $r$ 步可保存 KV，此后改存 $r$ 组 $(S,Z)$，逐项累加。转换时可用临时工作区。于是对 $n>r$ 个位置，单位时间间隔的状态维数总和最少为 $(d+1)r(2n-r-1)/2$。
+
+\note{例如 $t=4096,r=8$ 时，完整 KV 在这个切面使用最优状态的 512 倍。若查询始终为零，直接存累计值向量即可，由下一步测试也知 $d$ 个实数已最小。这里的循环结构允许指数运算和加法，未限定为特定激活函数的 RNN。}
+
+\lo{直观解释。} 查询可自由变化时，即使历史中的每个键只差一点，也可能在某个合法后续中被区分。精确计算必须保留这种区别。把查询限制成固定的 $r$ 种后，只需为每种查询预存分子和分母。两种程序输出完全一致，却在“保存原值”和“提前汇总”之间做出不同选择。
+\newpage
+
+\head{04 \quad 允许近似时的上界}{用五组累计量替代整段历史}
+沿用第 3 页的输入域和在线模型，令 $h=1$，查询仍可取 $[-1,1]$ 内任意实数。要求所有位置、所有允许输入的最大分量误差不超过 $\epsilon=3/10000$。计算采用精确实数。下面的构造与下页的下界针对\lo{同一个问题}。
+
+\sub{定理二 \quad 对任意 $t\ge15$，有 $5d\le m_t^*(\epsilon)\le5d+4$}
+令 $u_a=\cos((2a-1)\pi/10)$，$1\le a\le5$。取 $b(x)_a=e^{u_a x}$，$G_{ab}=e^{u_a u_b}$。用五个固定点对指数核做 Nyström 近似
+\[
+ K(q,k)=e^{qk},\qquad \widehat K(q,k)=b(q)^\top G^{-1}b(k).
+\]
+以零初始化。每到一个新位置，先累加 $M=\sum_i b(k_i)v_i^\top$ 和 $z=\sum_i b(k_i)$，再输出 $M^\top a/(a^\top z)$，其中 $a=G^{-1}b(q)$。$u_3=0$，故 $z_3$ 就是公开的时钟。需要 $5d+4$ 个跨步实数。每步只更新五行，$G$ 固定。
+
+\sub{为什么误差不会随序列长度增长}
+在平方可和序列空间中令 $\phi(x)=(x^j/\sqrt{j!})_{j\ge0}$。内积恰是 $K$。前五个分量的 Vandermonde 矩阵可逆，故 $G$ 正定。若 $P$ 为到五个 $\phi(u_a)$ 张成空间的正交投影，则
+\[
+ K(q,k)-\widehat K(q,k)=\langle(I-P)\phi(q),(I-P)\phi(k)\rangle .
+\]
+投影残差不超过五点拉格朗日插值的残差。各分量中，次数低于 5 的项插值精确。对 $x^{5+l}$，插值误差为 $\omega(x)h_l(x,u_1,\ldots,u_5)$，其中
+\[
+ \omega(x)=\prod_a(x-u_a)=T_5(x)/16,\qquad
+ \sum_{l\ge0}h_l s^l=\frac{1}{(1-xs)\prod_a(1-u_a s)} .
+\]
+前式中的 $T_5$ 为第一类切比雪夫多项式。误差恒等式可由 $x^{5+l}$ 除以 $\omega$ 得到，商即上式系数。节点有两对相反数及一个零。对生成函数逐项取系数绝对值，可用 $1/[(1-s)(1-s^2)^2]$ 的系数 $c_l=\binom{\lfloor l/2\rfloor+2}{2}$ 控制。
+
+因 $|\omega|\le1/16$，且 $c_l^2/(5+l)!$ 从 $l=2$ 起相邻项比至多 $1/2$，故
+\[
+ |K-\widehat K|\le\sup_x\|(I-P)\phi(x)\|_2^2
+ \le\frac{1}{256}\left(\frac1{5!}+\frac1{6!}+\frac{18}{7!}\right)=\frac{67}{1290240}.
+\]
+由 $K\ge1/e$ 和 $e<11/4$，相对误差至多 $\delta=737/5160960<1$。分母仍为正。归一化输出误差至多 $2\delta/(1-\delta)<0.000286$。
+
+\lo{归一化这一步为何安全。} 记真实分母为 $Z$，真实分子某分量为 $S_j$。逐项相对误差给出 $|\widehat Z-Z|\le\delta Z$、$|\widehat S_j-S_j|\le\delta Z$，而 $|S_j|\le Z$。通分后分子绝对值至多 $2\delta Z^2$，分母至少 $(1-\delta)Z^2$。这个比值与位置数无关。
+\newpage
+
+\head{05 \quad 允许近似时的下界}{为什么至少要保留五组值的信息}
+\sub{构造五个可能的未来查询}
+将 $t\ge15$ 个历史位置均分为五组，各组大小 $n_i$ 为 $f=\lfloor t/5\rfloor$ 或 $f+1$。第 $i$ 组共享键 $x_i$ 与值 $V_i\in[-1,1]^d$。下一步键、值都为零，只改变查询。令
+\[
+ x=(-1,-7/10,0,7/10,1),\qquad A_{ji}=e^{x_jx_i},\qquad
+ B=\diag(A n+\one)^{-1} A\diag(n).
+\]
+五个查询 $q=x_j$ 对应的真实输出堆叠为 $BV$。下文对矩阵算子使用最大绝对行和范数，对值和输出阵列用 $\|\cdot\|_{\max}$ 表示最大元素绝对值。
+
+\sub{一个可以用有理数复核的界}
+用 16 阶指数泰勒多项式逐项替代指数，得到有理矩阵 $A_0$。设 $P_0=A_0^{-1}$，$s=A_0\one$，$e_0=11/(4\cdot17!)$，$\eta=5e_0\norm{P_0}$。各元素误差至多 $e_0$。Mathematica 精确算得 $\eta<1.6\times10^{-11}$。由
+\[
+ A^{-1}=(I+P_0(A-A_0))^{-1}P_0,\qquad
+ B^{-1}=\diag(n)^{-1}A^{-1}\diag(An+\one)
+\]
+和 Neumann 级数，代入 $(f+1)/f\le4/3$、$1/f\le1/3$，得到
+\[
+ \norm{B^{-1}}\le
+ \frac{\big\|\,|P_0|\big[\tfrac43(s+5e_0\one)+\tfrac13\one\big]\big\|_\infty}{1-\eta}
+ <3294<3300.
+\]
+绝对值按元素取。最后的不等式通过有理数比较验证，显示小数约为 $3293.63207$。因此 $\|BV\|_{\max}\ge\|V\|_{\max}/3300$。
+
+\sub{把输出可辨性转成状态下界}
+若跨步状态少于 $5d$ 维，连续编码限制在立方体 $\|V\|_{\max}=1$ 的边界上。该边界通过径向映射与 $S^{5d-1}$ 对径等价。Borsuk--Ulam 定理给出状态相同的一对 $V,-V$。于是相同查询只会得到同一预测，但真实答案间距离至少 $2/3300>2\epsilon$。至少一边必然失败。这就证明了下界。
+
+\sub{代入 4,096 个历史位置、128 维值}
+完整 KV 保存 $4096(128+1)=528384$ 个实数。由 $640\le m_t^*(\epsilon)\le644$ 可知
+\[
+ \frac{528384}{644}\le \rho_{\kv}\le\frac{528384}{640}=825.6,\qquad
+ \rho_{\rm recurrent}\le\frac{644}{640}=1.00625.
+\]
+这里 $\rho_{\rm recurrent}$ 指第 4 页的具体递推。差距以连续状态维度计。对 128 维查询和键，五点核近似的证明不再适用，更不能把此比值直接当成服务器加速倍数。
+\newpage
+
+\head{06 \quad 读写与回路规模}{同样允许误差，检索却需要完整记忆}
+令 $t=2^h$，$h\ge2$。过去每个位置有一个公开固定的不同地址 $c_i\in\{-1,1\}^h$，以及一条任意的 $d$ 比特记录 $v_i\in\{-1,1\}^d$。下一步要找地址 $c_j$，用查询 $\beta c_j$ 和零自键、零自值做 softmax。取 $0<\epsilon<1/2$，$\beta=\frac12\log(4t/\epsilon)$，此处为自然对数。
+
+\sub{下界由检索任务本身决定}
+目标得分为 $\beta h$，其余历史得分至多 $\beta(h-2)$，自键得分为零。非目标总权重与目标权重之比至多 $t e^{-2\beta}$。故 $\|y-v_j\|_{\max}\le2t e^{-2\beta}=\epsilon/2$。直接返回 $v_j$ 就满足误差要求，任何达到 $\epsilon$ 的算法取符号都必须逐比特还原 $v_j$。
+
+\lo{存储。} 地址最后才出现，过去不可免费重读。任意两个不同数据库总有一个地址能区分它们，故最少有 $2^{td}$ 种状态，等价于 $td$ 比特。按地址保存原值恰好充分。有限精度循环网络若状态少于 $td$ 比特，则无论训练多久都无法保证成功。[7,8]
+
+\lo{读取。} 若数据只保存在每字 $d$ 比特的随机访问存储器，查询时没有免费驻留的历史信息，最少读一个字。按地址访问达到下界，逐项读取全部值需要 $t$ 个字。这里地址计算、寻址线路和局部算术另计。这个例子不能推出任意注意力都只需读一项。
+
+\sub{把寻址本身算进电路}
+考虑输出 $d$ 个符号位的布尔电路，门为二输入 AND、OR 与一输入 NOT，扇出免费，地址直接给出。每个输出依赖 $t$ 个数据位，深度至少 $h$。全部输出的祖先子图含 $td+h$ 个必需输入、$g$ 个门，至多有 $d$ 个弱连通分量。边数既不少于 $td+h+g-d$ 又不超过 $2g$。平衡选择树每个二选一用两个 AND 和一个 OR，共享地址取反，即得
+\[
+ d(t-1)+h\le g_*\le3d(t-1)+h,\qquad h\le D_*\le2h+1.
+\]
+\lo{工程含义。} 按地址读一次的硬件仍要实现选择。给该门模型一棵平衡选择树，门数与深度都在最小值的常数倍内。若已有随机访问硬件，单次读请求无须重新搭建这棵树。
+
+{\small\renewcommand{\arraystretch}{1.4}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llll@{}}
+\toprule
+$t=4096,\ d=128$ & 最小存储 & 最小门数区间 & 最小深度区间\\\midrule
+地址宽度 12 位 & 64 KiB & 524,172 至 1,572,492 & 12 至 25\\\bottomrule
+\end{tabular*}}
+\note{这里有离散公开地址和足够强的选择性。上一页的标量有界核不具备同等选择性。所用误差阈值可以完全相同。}
+\newpage
+
+\head{07 \quad MoE 与组织结构}{让一次激活只穿过每条必要链路一次}
+MoE 可以替换 Transformer 的前馈子层，也可以接在循环模块后。它选择由谁计算，注意力或循环模块决定如何处理历史。要研究前者的通信下界，须把专家的初始位置写入问题。
+
+\sub{定理三 \quad 树形拓扑上的最优通信}
+根节点持有 $a$ 比特的输入 $x$。公开路由已选定 $k$ 个远端专家，每个持有独立私有函数 $f_j:\{0,1\}^a\to\{0,1\}^b$，$a,b\ge1$。根要求得到所有 $f_j(x)$ 在一个 $2^b$ 阶阿贝尔群中的和，例如逐坐标模加。函数可任意变化，无预先复制、缓存或侧信道。协议是确定性的，逐边固定比特预算，允许交互。对连接根与入选专家的最小子树 $E_T$，每比特成本为 $\ell_e>0$，则
+\[
+ \boxed{\displaystyle C_*=(a+b)\sum_{e\in E_T}\ell_e.}
+\]
+\lo{下界。} 对任一必要树边，仅保留对岸一个任意函数，其余置零。令 $U=2^a,W=2^b$。根侧指标为 $(x,y)$，远端指标为函数 $f$，展开矩阵为 $M_{(x,y),f}=\one[y=f(x)]$。每列的每个输入块之和均为 1，故秩至多 $1+U(W-1)$。常零函数列，加上只改一个输入的各列与它的差，给出同样多的独立向量。于是
+\[
+  2^{a+b-1}<\rt M=1+U(W-1)\le 2^{a+b}.
+\]
+与第 6 页是同一张查表关系，这里允许地址传到对岸。切断该边后，$c$ 个固定二进制线位最多给出 $2^c$ 个秩一项，包括多轮消息。故每条必要边都需至少 $a+b$ 比特。各项是不同物理边的预算，可以直接相加。
+
+\lo{上界。} 输入沿子树向外每边发一次。各节点合并自身和下游贡献，再沿父边返回一个 $b$ 比特结果。根与 $g$ 个远端节点构成星形、链路同价时，逐专家收发相对最优的倍数恰为 $k/g$。
+\par\noindent\includegraphics[width=\linewidth]{tmp/pdfs/route.pdf}
+\note{输入与返回值各为 4,096 个 16 比特分量，$k=8,g=2$。图中只统计跨节点流量。若允许复制固定权重，专家存在共享结构，或批内可复用信息，下界可能降低。实数加权求和与浮点舍入也需另建模型。DeepSeek-V3 的节点受限路由和 PlaceMoE 的分层去重体现了相同的部署考虑。[9,10]}
+\newpage
+
+\head{08 \quad 用于实际模型}{怎样测一套给定网络还有多少余量}
+\sub{先写出跨时间的可观测量}
+把历史 $x$ 对一组合法未来输入 $u_1,\ldots,u_m$ 的响应堆为 $F(x)$。对离散精确任务，若两段历史对\lo{所有}合法未来的响应一致，就归入同一类。固定位置、合法后续集合相同且可任意更新时，$N_t$ 类所需的最少固定存储是 $\lceil\log_2 N_t\rceil$ 比特。必要性来自可区分性，充分性来自读入相同后续会进入同一新类。该编码的计算量可能很大。
+
+对连续精确状态，若 $F$ 在邻域内光滑，某一点的雅可比矩阵秩为 $r$，可选 $r$ 个输入与输出坐标，使局部映射可逆。因此任何连续跨步状态至少有 $r$ 维。若要求近似，需另给一个有限半径的证据。以一致的欧氏范数度量堆叠响应，设 $J$ 为该雅可比，若在某 $r$ 维子空间上
+\[
+ \sigma_{\min}(J|_r)\ge s,\qquad
+ \sup_{\|w\|_2=R}\|F(x+w)-F(x)-Jw\|_2\le b,\qquad Rs-b>\epsilon_F ,
+\]
+则对径响应至少相距 $2(Rs-b)$，再用第 5 页的证明得到 $m_t\ge r$。探测的后续固定，整个球须在合法输入域内。若有 $p$ 个标量输出，各误差至多 $\epsilon$，可取 $\epsilon_F=\sqrt p\,\epsilon$。随机采样到的小奇异值本身不能保证最坏误差。
+
+\sub{把局部结论对应到架构}
+\lo{循环网络。} 对固定的已知因果线性算子 $y=Ax$，最优的时变连续状态维度恰为 $r_t=\rt A_{>t,\le t}$。历史对所有未来输出的贡献处在这个维数的像空间内，保存基坐标即可。下一步删去已输出行，加入新输入贡献，再换到下一组基。反向由上面的秩下界成立。这与半可分矩阵和状态空间模型的联系一致。[11]
+
+\lo{Transformer。} 要从状态转向实际读写，可单独分析整段预填充。对序列长 $n$、头宽 $d$、快存 $M$ 个字且 $d^2\le M\le nd$，在标准矩阵乘法的精确注意力两级存储模型中，FlashAttention 的读写量达到 $\Theta(n^2d^2/M)$。若把完整分数矩阵写回慢存，光这一步就要 $n^2$ 个字，相当于该最优量级的 $\Theta(M/d^2)$。这与逐步解码的容量下界是两个问题。[12]
+
+\lo{MoE。} 对每个 token 记录它实际访问的远端节点、拓扑和返回路径。优化共同激活的专家位置时，同时检查峰值负载、显存容量和热点链路。对固定模型，远端函数族若受限制，应重新算第 7 页的矩阵秩。
+
+\note{真实模型的 Q、K、V 多由相同隐状态产生，分组查询还会共享 KV。须对可实现的历史和后续做测试。不同层的下界不能直接相加，除非证明它们需要独立的存储或通信。}
+\newpage
+
+\head{09 \quad 来源与复现}{哪些结论经过了哪种验证}
+\sub{解析证明、符号核验和数值测试}
+第 2 页末至第 7 页给出本文在指定模型下的推导，不作首创性主张。第 3、5 页用到的连续性与拓扑论证，以及第 7 页的一般秩证明，均由文中论证完成。Mathematica 15.0.1 运行 \texttt{verify.wl} 通过 60 项检查，包含有理误差界、Neumann 估计、求和及小尺寸行列式、有限表秩、模像集及 Smith 递推实例。它们不构成对全文的形式化证明。
+
+\texttt{check\_stream.py} 用 NumPy 1.26.4 测试第 4 页递推。每组长度 4,096、值维度 128，每 64 步比较一次含当前项的直接双精度 softmax，共 64 个切面。下表给出最大分量绝对误差。均匀样本使用固定种子 20261214，端点样本的键与值在正负 1 间交替，查询恒为 1。
+
+{\small\renewcommand{\arraystretch}{1.36}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+输入 & 双精度累加 & 单精度累加\\\midrule
+独立均匀样本 & $2.052\times10^{-6}$ & $2.084\times10^{-6}$\\
+正负端点交替 & $1.923\times10^{-5}$ & $3.294\times10^{-5}$\\\bottomrule
+\end{tabular*}}
+\note{查询系数先用双精度求解再转目标精度。数值抽查没有覆盖所有浮点舍入路径，没有测试商业模型、硬件加速或语言任务质量。在源码目录分别执行 \texttt{wolframscript -file verify.wl} 和 \texttt{python check\_stream.py} 即可复核。}
+
+\sub{原稿与相关文献 \quad \textnormal{\small 点击条目可打开来源}}
+\begingroup\setlength{\parskip}{3.5pt}
+\refa{1}{\oa Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}{OpenAI (2026). Euclidean geometry in the asymptotic spectrum of tensors. Thms. 1.1, 5.3.}
+\refa{2}{\oa Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{OpenAI (2026). Arithmetic tensor geometry. Sections 1--2 and Appendix A.}
+\refa{3}{\oa The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf}{OpenAI (2026). The extended Riemann hypothesis for Dedekind zeta functions. Section 2.}
+\refa{4}{https://math.mit.edu/~drew/erh/}{A. Sutherland (2026). The extended Riemann hypothesis, verification status. MIT.}
+\refa{5}{https://arxiv.org/abs/2612.10650}{He \& Yu (2026). Finite-Horizon Observability and Streaming Complexity of Softmax Attention.}
+\refa{6}{https://people.clas.ufl.edu/henry-adams/files/NotesChp9-Sec57-60-MTG4303-5317.pdf}{H. Adams. Topology notes, Section 57. The Borsuk--Ulam theorem.}
+\refa{7}{https://arxiv.org/abs/2406.09347}{Bhattamishra et al. (2024). Separations in the Representational Capabilities of Transformers and Recurrent Architectures.}
+\refa{8}{https://arxiv.org/abs/2606.07205}{Chen et al. (2026). Towards Tight Bounds for Streaming Attention.}
+\refa{9}{https://arxiv.org/abs/2412.19437}{DeepSeek-AI (2024). DeepSeek-V3 Technical Report. Sections 2.1.2 and 3.2.2.}
+\refa{10}{https://arxiv.org/abs/2610.14798}{Tan et al. (2026). Accelerating MoE Training through Expert Placement and Replica Coordination.}
+\refa{11}{https://arxiv.org/abs/2405.21060}{Dao \& Gu (2024). Transformers are SSMs. ICML.}
+\refa{12}{https://proceedings.mlr.press/v235/saha24a.html}{Saha \& Ye (2024). I/O Complexity of Attention, or How Optimal is FlashAttention? ICML.}
+\endgroup
+\end{document}

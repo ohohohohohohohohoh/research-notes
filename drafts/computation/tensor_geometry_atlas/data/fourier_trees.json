@@ -1,0 +1,77 @@
+[
+  {
+    "n": 4,
+    "minimum": 10,
+    "trees": 3,
+    "optimal_trees": 1,
+    "minima": [
+      1,
+      1
+    ],
+    "maxima": [
+      1,
+      2
+    ],
+    "contiguous": 12,
+    "central": [
+      2,
+      1
+    ],
+    "general_cuts_tested": 52
+  },
+  {
+    "n": 8,
+    "minimum": 36,
+    "trees": 10395,
+    "optimal_trees": 9,
+    "minima": [
+      1,
+      2,
+      3,
+      2
+    ],
+    "maxima": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "contiguous": 40,
+    "central": [
+      4,
+      2
+    ],
+    "general_cuts_tested": 8884
+  },
+  {
+    "n": 16,
+    "minimum": 96,
+    "trees": 213458046676875,
+    "optimal_trees": 243,
+    "minima": [
+      1,
+      2,
+      3,
+      3,
+      4,
+      4,
+      5,
+      4
+    ],
+    "maxima": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "contiguous": 112,
+    "central": [
+      8,
+      4
+    ]
+  }
+]

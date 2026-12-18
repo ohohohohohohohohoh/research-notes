@@ -1,0 +1,34 @@
+热发射 CPA 串扰研究复算包
+==========================
+工作目录中的 PDF 为六页中文研究札记。所有功率转移率、计数均值、热占据数均为无量纲；角度按弧度。阈值以二元等先验平均判错概率 1/3 为目标，单次指一个独立时间模式。
+
+Wolfram Language
+----------------
+在解压后的目录打开 PowerShell。每个脚本自包含。以下命令使用开发时的本机 Mathematica 15.0.1 入口。
+
+$wl = 'C:\Program Files\Wolfram Research\WolframScript\wolframscript.exe'
+& $wl -file verify.wl
+& $wl -file weak_crosstalk.wl
+& $wl -file bath_crosstalk.wl
+& $wl -file pair_coupler.wl
+& $wl -file crosstalk.wl
+& $wl -file threshold_bound.wl
+
+verify.wl           理想十端口计数、吸收谱、奇环
+weak_crosstalk.wl   同相局域耦合和弱光交叉律的关键代数
+bath_crosstalk.wl   改动内部耗散路径的两个实现
+pair_coupler.wl     局部耦合与五根辐条同时耦合的有限样本界
+crosstalk.wl        部分均匀合束、单口似然、共同本征模最优读取
+threshold_bound.wl  整个均匀合束角区间的 Bernstein 证书及四次不可行界
+
+五次全端口最优计数
+------------------
+用 Python 3.10 或更高版本执行，计数认证程序只需标准库。
+
+python crosstalk_numerics.py --threshold --wolfram
+
+此命令复现连续区间的严格不可行证书、右侧可行点，并调用 Mathematica 核验。以 crosstalk.wl 的单口达到点收紧右端后，首次达标的总功率转移率位于 0.628406031282… 与 0.630777886592… 之间。各截断的尾质量纳入上下界。该结果仅针对文中定义的两模实旋转；它在十个物理端口上实现第一端口与另外九端口等幅叠加的混合。
+
+札记和图
+--------
+crosstalk_figure.pdf 已包含在包内。若要重画，运行 python crosstalk_figure.py，需要 numpy、scipy 和 matplotlib。用 XeLaTeX 编译 crosstalk_note.tex 可重建札记；源文件使用 Windows 的 SimSun 与 Microsoft YaHei 字体。未使用随机抽样方法来认证阈值。

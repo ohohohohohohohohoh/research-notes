@@ -1,0 +1,565 @@
+\documentclass[10.5pt,a4paper]{ctexart}
+\usepackage[margin=2.1cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{0.42em}
+
+\newcommand{\D}{\mathcal D}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Loss}{\mathcal L}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+
+\title{\textbf{相干态附近 Wigner 负性的普适标度律与奇异极限}\\[4pt]
+\large （完整长文版 · 与英文长稿 \texttt{manuscript\_long.tex} 逐节对应）}
+\author{内部审阅稿}
+\date{作者名单、单位与声明待人类作者确认}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent 相干态是玻色量子光学的经典基准：它们的 Wigner 函数处处非负且为高斯分布，同时其理想外差探测（Husimi $Q$）分布使 Wehrl 熵及广义 R\'enyi 熵达到极小值。由此产生一个基本的定量科学问题：当一个量子态的外差分布仅比相干态的熵极小值略微展宽时，它最多还能隐藏多少负 Wigner 体积？我们以半阶 R\'enyi Husimi 熵相对相干态极小值的指数化超越量（即有效相空间面积相对增量，称为 Husimi 缺陷 $\D$）刻画偏离程度，以两倍负 Wigner 体积（$\N$）刻画 Wigner 负性，在无穷维全状态空间上确定了相干态附近的尖锐转换效率 $\N/\D$，并揭示了一个同时支配理想效率、光学退相干与有限维截断的统一相空间机制。首先，对任意固定的有限模式数 $s\ge 1$，满足 $0<\D\le\delta$ 的全部态上 $\N/\D$ 的上确界随 $\delta\downarrow 0$ 收敛到普适常数 $2/\pi$——不仅对纯态成立（并具有显式对数收敛率 $O_s(1/\ln(1/\delta))$），而且对多模真纠缠态和任意秩混合态同样成立。由于 $2/\pi<1$，相干态在固定 $s$ 下严格局部极大化 $(1+\N)/(1+\D)$，完整回答了 Gagatsos 提出的局部问题，而任意大缺陷下的全局无损猜想 $\N\le\D$ 仍保持开放。其次，在单模情形下，局域低光子微扰会被正的真空主峰完全淹没，主导阶 Wigner 负性只能源于被推至对数径向壁垒 $u=|z|^2/2\gtrsim\ln(1/\delta)$ 之外的微弱线性真空干涉。这一被迫退居远区的几何机制在纯光学损耗（功率透射率 $\eta\in[0,1]$）下诱导出显著奇异性：在纯输入按输入缺陷约束的协议中，极限 $\delta\downarrow 0$ 与 $\eta\uparrow 1$ 互不对易（$0$ 与 $2/\pi$），沿联合标度 $(1-\eta)\ln(1/\delta)\to\lambda\in[0,\infty]$ 解析地过渡为指数交叉律 $(2/\pi)e^{-\lambda}$，并由显式不等幅薛定谔猫态和二能级真空--Fock 叠加态饱和；若改为在损耗输出 $\sigma=\Loss_\eta\rho$ 上测量缺陷（允许任意混合输入），则在每个固定 $1/2<\eta<1$ 下负性按超线性幂律消失，且进一步证明存在严格超过 Wigner 正性阈值（$\eta=1/2$）的透射率阈值 $\eta_0>1/2$，使得 $0\le\eta\le\eta_0$ 上的全部损耗输出全局满足 $\N(\sigma)\le\D(\sigma)$。第三，同一径向壁垒支配着中心化 Fock 空间截断（最大光子数 $M$）：只要 $\limsup M/\ln(1/\delta)<1$，相对负性效率就彻底塌缩至零；当 $\liminf M/\ln(1/\delta)\ge 2$ 时完全恢复 $2/\pi$；中间区间则满足显式欧拉 Beta 函数下界。最后，这些标度律给出了单份近相干资源在预报式光学协议中制备 Wigner 负性目标态的严格成功率上限，并揭示了一类隐蔽的数值模拟陷阱——即使态的所有固定阶光子数矩全部趋零且迹距离收敛到真空，只要截断维数低于 $\ln(1/\delta)$，相对 Wigner 负性仍会被完全抹除。
+\end{abstract}
+
+\section{引言}\label{sec:intro}
+
+\subsection{“看起来像经典”的测量与真正的量子负性}
+
+连续变量量子物理的一个核心议题，是识别究竟哪些相空间特征将量子光场与经典概率论真正区分开来。在这条分界线的中心矗立着两个准概率分布：Wigner 函数 $W_\rho$ 与 Husimi $Q$ 函数 $q_\rho$。尽管 $q_\rho$ 仅仅是 $W_\rho$ 经过高斯平滑后的结果——因而恒为良定义的非负概率密度，且可由实验室中的理想外差探测直接采样——未经平滑的 Wigner 函数却能够取负值。这种负性绝非形式上的数学奇观，而是划定经典与量子能力的实质操作边界：凡初态、演化与测量响应函数均具备可高效采样的非负 Wigner 表示的连续变量线路，都可以被经典算法高效模拟~\cite{MariEisert2012,PashayanWallmanBartlett2015}；在非高斯光学资源理论中，负相空间体积构成真正的资源单调量~\cite{Tan2020,AlbarelliEtAl2018,TakagiZhuang2018}；而在两个及以上模式的完整正交分量测量情景中，可积 Wigner 函数的非负性与非上下文性严格等价~\cite{Booth2022}。
+
+相干态则以两种相互独立的方式占据相空间中最经典的一端。第一，它们的 Wigner 函数是处处为正的高斯分布；事实上，对单个纯玻色模式而言，Hudson 定理证明高斯纯态是\emph{唯一}具有非负 Wigner 函数的纯态~\cite{Hudson1974}。第二，相干态在外差相空间中具有极致的局域化程度：Lieb 对 Wehrl 猜想的证明~\cite{Lieb1978} 以及 Lieb 与 Solovej 的广义化定理~\cite{LiebSolovej2014} 表明，相干态同时使 Husimi $Q$ 分布的所有凹相空间熵（包括整族 R\'enyi 熵）达到极小值。
+
+这种双重极值性引出了一个自然却极为微妙的定量问题：\emph{假设一个玻色量子态在理想外差探测下几乎与相干态无法区分——也就是说，它的 Husimi 熵仅比相干态极小值高出一丁点——那么这个态最多还能藏匿多少 Wigner 负性？} 朴素的直觉可能会猜测：既然 $q_\rho$ 只是 $W_\rho$ 的高斯平滑，那么把 $q_\rho$ 的相空间展宽几乎压到相干态极限，应该会迫使 Wigner 负性比相空间面积增量更快地趋零。令人意外的是，这一朴素直觉并不正确：极其微弱的高频量子干涉可以在 $q_\rho$ 仅产生微小展宽的同时，贡献出与之同阶的负 Wigner 体积。因此，真正深刻的问题是定量的：在相干态流形附近，Wigner 负性与 Husimi 熵增量之比最高能达到多少？哪些物理态能够饱和这一极限？它在光学损耗与有限维数值截断下又有多脆弱？
+
+\subsection{Gagatsos 猜想与无穷维空间的数学挑战}
+
+Gagatsos 近期为这一比较建立了清晰的定量框架~\cite{Gagatsos2026}。用半阶 R\'enyi Husimi 熵超越相干态极小值的指数化增量 $\D(\rho)$（它直接度量 $q_\rho$ 相对相干态的有效相空间面积相对增量）衡量“相空间展宽”，用两倍负 Wigner 体积 $\N(\rho)$ 衡量“Wigner 负性”，Gagatsos 提出了如下引人入胜的全局猜想：
+\begin{equation}
+ \N(\rho)\le \D(\rho)\qquad \text{（等价于 } \int |W_\rho|\,\dd\mu \le 1+\D(\rho)\text{）},
+ \label{eq:gagatsos-conj}
+\end{equation}
+其物理意涵可概括为“Wigner 负性必然消耗相空间面积”。在同一工作中，Gagatsos 证明了带额外因子 $2$ 的弱全局界 $1+\N(\rho)\le 2[1+\D(\rho)]$，并通过“真空态叠加远距弱相干包”的不等幅猫态说明 $\N(\rho)$ 确实可以随 $\D(\rho)$ 线性增长，同时明确提出问题：相干态是否局部极大化范数比 $(1+\N)/(1+\D)$~\cite{Gagatsos2026}？
+
+回答这一局部问题，远不是算几个解析波函数就能解决的。构造一只远距不等幅猫态，立即可得 $\D\downarrow 0$ 时比值 $\N/\D$ 的一个下界（$2/\pi\approx 0.637$）；然而，要证明与之匹配的\emph{一致上界}，必须排除整个无穷维玻色 Hilbert 空间中一切可能的竞争者——包括任意高光子数态、平均能量发散态、多模真纠缠态以及无穷秩混合态。Frank、Nicola 与 Tilli 近期建立的定量 Wehrl 稳定性定理~\cite{FrankNicolaTilli2023} 证明，微小的 Husimi 熵缺陷确实能迫使量子态在迹范数（及最大相干重叠）意义下紧靠相干态流形。然而，在无穷维空间中，迹范数接近并不能控制 Wigner $L^1$ 范数：高光子数处极微弱的波函数涟漪可以制造剧烈变号的 Wigner 振荡，甚至存在归一化的 $L^2$ 波函数，其 Wigner 函数连绝对可积性都不具备。要填补这一鸿沟，必须在相空间中直接控制 $W_\rho$ 的符号结构。
+
+\subsection{统一的物理故事与主要结果总览}
+
+本文对任意固定有限模式数 $s\ge 1$ 下的全部纯态与混合态完整解决了上述局部问题，并证明\emph{同一个}相空间机制同时支配着三个表面上迥然不同的物理情景：理想无损效率、光学损耗退相干，以及有限维 Fock 空间截断。
+
+整篇论文的核心物理故事可以用一句话概括：\textbf{在相干态附近，局域低光子微扰完全被正的真空主峰压制；主导阶 Wigner 负性只能源于被迫退居对数径向壁垒 $u=|z|^2/2\gtrsim\ln(1/\delta)$ 之外的微弱量子干涉}（其中 $\delta$ 为 Husimi 缺陷上限）。一旦看清这一共同几何机制，本文的全部核心结论便水到渠成：
+
+\begin{enumerate}
+\item \textbf{无损边界的普适常数 $2/\pi$（结果~I，第~\ref{sec:result1}~节）。} 由于主导阶负性由正高斯背景上的线性真空干涉决定，在复值平面上将单一实投影（Wigner 负性）与全相位绝对投影平均（Husimi 增量）相比较，直接给出纯态一致上界 $\N/\D\le 2/\pi + O_s(1/\ln(1/\delta))$，以及固定有限模式数 $s$ 下全体迹一混合态的同一极限 $\lim_{\delta\downarrow 0} B_s^{\rm all}(\delta)=2/\pi$。无论高光子数、多模纠缠还是混合度，都无法突破远区干涉条纹的相位均值 $\langle|\cos\theta|\rangle=2/\pi$。因为 $2/\pi<1$，相干态在固定 $s$ 下严格局部极大化 $(1+\N)/(1+\D)$。
+
+\item \textbf{光学损耗诱导的奇异极限与超越 $\eta=1/2$ 的全局界（结果~II，第~\ref{sec:result2}~节）。} 将单模光场送入功率透射率为 $\eta$ 的纯损耗分束器，会把处于 $u\gtrsim\ln(1/\delta)$ 的远区分支与真空环境纠缠，使其相干性按 $\sim e^{-(1-\eta)u}$ 指数衰减。在纯输入按输入缺陷约束的协议下，任何固定损耗 $\eta<1$ 均使极限效率归零，导致 $\delta\downarrow 0$ 与 $\eta\uparrow 1$ 两种累次极限不对易（$0$ 与 $2/\pi$）；唯有沿联合标度 $(1-\eta)\ln(1/\delta)\to\lambda$ 同时取极限，才能解析地呈现指数交叉律 $(2/\pi)e^{-\lambda}$。若改按损耗输出 $\sigma=\Loss_\eta\rho$ 的缺陷归一化（允许任意混合输入），则在任意固定 $1/2<\eta<1$ 下负性按超线性幂律消失；更出人意料的是，将这一局部压制与全局范数界结合，可证明 Gagatsos 全局不等式 $\N(\sigma)\le\D(\sigma)$ 在直达某阈值 $\eta_0>1/2$ 的区间上对\emph{所有}损耗输出普遍成立，严格跨越了 $\eta=1/2$ 的 Wigner 非负阈值。
+
+\item \textbf{中心化 Fock 截断的对数阈值（结果~III，第~\ref{sec:result3}~节）。} 将单模纯态平移至其全局 Husimi 极大值点并截断至光子数 $\le M$ 后，其径向振幅尾由均值为 $M+1$ 的 Gamma 分布支配。只要 $M$ 增长慢于 $\ln(1/\delta)$，波函数便无法抵达必要负区 $u\gtrsim\ln(1/\delta)$，效率彻底归零；当 $M\ge 2\ln(1/\delta)$ 时保证完整恢复 $2/\pi$；中间窗口 $1<M/\ln(1/\delta)<2$ 则给出显式欧拉 Beta 函数下界。
+
+\item \textbf{操作应用与数值警示（第~\ref{sec:discussion}~节）。} 借助选择性资源单调性，损耗交叉律直接转化为单份近相干资源预报制备 Wigner 负性目标态的成功率上限。同时，我们的显式见证态族表明：所有固定阶光子数矩 $\langle\hat n^q\rangle$ 及到真空的迹距离均可一致趋零，但只要截断维数低于 $\ln(1/\delta)$，相对 Wigner 负性就会被彻底抹去。
+\end{enumerate}
+
+表~\ref{tab:overview} 汇总了全部主要结果的适用态类、精确量词、尖锐公式与开放边界。完整的形式化证明与高精度误差包络计算见补充材料~\cite{SupplementalMaterial}；本文旨在提供一份逻辑自洽、物理图景清晰、数学脉络完整的系统阐述。
+
+\begin{table}[!htbp]
+\centering
+\caption{本文主要结果、严格状态类量词、已证结论与开放边界一览。全文记 $\delta>0$ 为 Husimi 缺陷上限，$L_\delta=\ln(1/\delta)$，$\eta\in[0,1]$ 为单模纯损耗通道 $\Loss_\eta$ 的功率透射率。完整形式化证明索引见补充材料~\cite{SupplementalMaterial}。}
+\label{tab:overview}
+\small
+\renewcommand{\arraystretch}{1.32}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{5.0cm}>{\raggedright\arraybackslash}p{4.0cm}@{}}
+\toprule
+\textbf{物理情景} & \textbf{态类与约束条件} & \textbf{已证核心结论} & \textbf{开放边界} \\
+\midrule
+\textbf{结果~I} \newline 无损边界 \newline (Thm.~S1, Cor.~S4) &
+固定有限模数 $s\ge 1$；纯态 ($B_s$) 或任意迹一混合态 ($B_s^{\rm all}$)，$0<\D(\rho)\le\delta$；无能量截断。 &
+$\frac{2}{\pi}\le B_s(\delta)\le\frac{2}{\pi}+\frac{K_s}{L_\delta}$ ($\delta<\delta_s$)； \newline $\lim_{\delta\downarrow 0} B_s^{\rm all}(\delta)=\frac{2}{\pi}<1$。 \newline 猫态、Schmidt 秩 2 纠缠态与秩 2 混态均可饱和。 &
+大缺陷全局猜想 $\N\le\D$；$s\to\infty$ 一致性；混态有限缺陷收敛率。 \\
+\addlinespace[4pt]
+\textbf{结果~IIa} \newline 损耗·输入缺陷 \newline (Thm.~S2, Cor.~S3) &
+单模 ($s=1$)；纯输入 $\rho$，$0<\D(\rho)\le\delta$；比值 $\N(\Loss_\eta\rho)/\D(\rho)$ ($B_{\rm in}$)。 &
+固定 $\eta<1$：$B_{\rm in}\to 0$。 \newline 联合极限 $(1-\eta)L_\delta\to\lambda\in[0,\infty]$： \newline $B_{\rm in}(\delta,\eta)\to\frac{2}{\pi}e^{-\lambda}$。 \newline 两种累次极限不对易（$0$ vs.\ $2/\pi$）。 &
+推广至混合输入、多模损耗，或热态/压缩态等非真空环境。 \\
+\addlinespace[4pt]
+\textbf{结果~IIb} \newline 损耗·输出缺陷 \newline (Thm.~S3, Cor.~S2) &
+单模 ($s=1$)；任意（纯或混）迹一输入 $\rho$，输出 $\sigma=\Loss_\eta\rho$，$0<\D(\sigma)\le\delta$ ($B_{\rm out}$)。 &
+固定 $1/2<\eta<1$：$\N(\sigma)\le C_\eta\D(\sigma)^{1+a_\eta}$，$a_\eta=\min\{\frac{1}{16},\frac{1-\eta}{2(1+\eta)}\}$，故 $B_{\rm out}\to 0$。 \newline 全局界：$\exists\,\eta_0>1/2$ 使 $0\le\eta\le\eta_0$ 上所有输出全局满足 $\N(\sigma)\le\D(\sigma)$。 &
+$\eta\uparrow 1$ 时的输出缺陷联合交叉律；最优指数 $a_\eta$；$\eta_0$ 的精确数值。 \\
+\addlinespace[4pt]
+\textbf{结果~III} \newline 中心化截断 \newline (Thm.~S4) &
+单模 ($s=1$) 无损纯态；将 $q_\rho$ 全局极大点移至原点后限制光子数 $\le M$ ($B^{[M]}$)。 &
+$\limsup M/L_\delta<1 \implies B^{[M]}\to 0$； \newline $M/L_\delta\to c\in(1,2) \implies \liminf B^{[M]}\ge \frac{2^{2/c}}{\mathrm B(1/2,1-1/c)}$； \newline $\liminf M/L_\delta\ge 2 \implies B^{[M]}\to\frac{2}{\pi}$。 &
+临界端点 $c=1$；$1<c<2$ 真实最优曲线；$[1,2]$ 内最小恢复斜率。 \\
+\addlinespace[4pt]
+\textbf{操作应用} \newline 预报态制备 \newline (Cor.~S5) &
+单份资源 $\sigma$；次随机非负 Wigner 核；目标负性 $\N(\tau)\ge\nu>0$。 &
+$p\nu\le\N(\sigma)$；对联合极限下的纯损耗输入，$p\le[(2/\pi)e^{-\lambda}+o(1)]\D_{\rm in}/\nu$（固定 $\eta<1$ 时 $p=o(\D_{\rm in})$）。 &
+具体目标态的可达协议；多拷贝资源或非正测量核。 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{相空间框架、核心观测量与定义域}\label{sec:setup}
+
+\subsection{玻色模式、Husimi $Q$ 分布与 Wigner 函数}
+
+考虑 $s\ge 1$ 个玻色光学模式（取 $\hbar=1$），其正则正交分量算符 $(x_j,p_j)$ 满足对易关系 $[x_j,p_k]=i\delta_{jk}$。我们用无量纲复相干振幅标记相空间：
+\begin{equation}
+ \alpha_j = \frac{x_j + i p_j}{\sqrt{2}}, \qquad \alpha = (\alpha_1,\dots,\alpha_s)\in\mathbb C^s,
+\end{equation}
+并配以相空间测度 $\dd\mu(\alpha)=\pi^{-s}\dd^{2s}\alpha$，使相干态 $\ket{\alpha}=D(\alpha)\ket{0}$ 满足完备性关系 $\int_{\mathbb C^s}\ket{\alpha}\bra{\alpha}\,\dd\mu(\alpha)=I$。对任意迹一密度算符 $\rho$，理想外差探测采样得到的概率密度——即 Husimi $Q$ 分布——定义为
+\begin{equation}
+ q_\rho(\alpha) = \bra{\alpha}\rho\ket{\alpha} \ge 0, \qquad \int_{\mathbb C^s} q_\rho(\alpha)\,\dd\mu(\alpha)=1.
+\end{equation}
+Wigner 准概率密度则由 Royer 的位移宇称公式给出~\cite{Royer1977}：
+\begin{equation}
+ W_\rho(\alpha) = 2^s \operatorname{Tr}(\rho\,\Pi_\alpha), \qquad \Pi_\alpha = D(\alpha)(-1)^{\hat N}D(\alpha)^\dagger,
+\end{equation}
+其中 $\hat N = \sum_{j=1}^s \hat a_j^\dagger \hat a_j$ 为总光子数算符。
+
+在全文的物理讨论与解析推导中，引入重标度无量纲 Wigner 坐标极具威力：
+\begin{equation}
+ z = 2\bar\alpha \in \mathbb C^s \qquad \text{（单模写作 } z = X + iY\text{）}.
+\end{equation}
+由于 $\dd^{2s}\alpha = 4^{-s}\dd^{2s}z$，真空 Wigner 密度 $W_{\ket0}(\alpha) = 2^s e^{-2|\alpha|^2}$ 在 $z$ 坐标下恰好化为 $\mathbb R^{2s}$ 上的标准各向同性高斯概率测度：
+\begin{equation}
+ W_{\ket0}(\alpha)\,\dd\mu(\alpha) = \rho_s(z)\,\dd^{2s}z = \dd\gamma_s(z), \qquad \rho_s(z) = (2\pi)^{-s}e^{-|z|^2/2}.
+ \label{eq:gaussian-measure}
+\end{equation}
+特别在单模情形下，按 $\dd X\,\dd Y$ 计的 Wigner 密度 $W(X,Y)$ 在真空处峰值为 $(2\pi)^{-1}$，即 $2\pi W(0,0)=1$；图~\ref{fig:mechanism} 及后文 Bargmann 空间分析均采用这一统一归一化。
+
+\subsection{Husimi 熵缺陷 $\D$ 与 Wigner 负性 $\N$}
+
+全文均使用自然对数（$\ln$）。Husimi 分布的半阶 R\'enyi 熵定义为 $h_{1/2}(q_\rho) = 2\ln\int \sqrt{q_\rho(\alpha)}\,\dd\mu(\alpha)$。对真空态（以及任意相干态），$q_0(\alpha)=e^{-|\alpha|^2}$ 满足 $\int e^{-|\alpha|^2/2}\,\dd\mu(\alpha)=2^s$，故 $h_{1/2}(q_{\ket0})=2s\ln 2$。由广义 Wehrl 不等式~\cite{LiebSolovej2014}，一切量子态均满足 $h_{1/2}(q_\rho)\ge 2s\ln 2$，且等号成立当且仅当 $\rho$ 为纯相干态。
+
+由于 R\'enyi 熵的指数自然充当有效相空间体积（此处已按相干态占单位体积归一化），我们把有效相空间面积的相对增量——称为\emph{半阶 Husimi 缺陷}——定义为 $\D(\rho)=\exp[h_{1/2}(q_\rho)-2s\ln 2]-1$。它与两倍负 Wigner 体积~\cite{KenfackZyczkowski2004} 共同构成本文的两个核心观测量：
+\begin{align}
+ \D(\rho) &= \left(2^{-s}\int \sqrt{q_\rho}\,\dd\mu\right)^2 - 1 \ge 0, \nonumber\\
+ \N(\rho) &= \int |W_\rho|\,\dd\mu - 1 = 2\int W_\rho^-\,\dd\mu \ge 0,
+ \label{eq:defs}
+\end{align}
+其中 $W_\rho^-=\max(-W_\rho,0)$ 为 $W_\rho$ 的负部（只要 $W_\rho\in L^1(\dd\mu)$ 且 $\int W_\rho\,\dd\mu=1$，由 $\int(W_\rho^+-W_\rho^-)=1$ 立得 $\int(W_\rho^++W_\rho^-)=1+2\int W_\rho^-$）。
+
+有三条基本性质构成了后文全部讨论的坐标系：
+\begin{itemize}
+\item \emph{相空间位移不变性：} $\D(\rho)$ 与 $\N(\rho)$ 在相空间位移 $\rho\mapsto D(\beta)\rho D(\beta)^\dagger$ 下完全不变，因此我们可以自由平移任意态，使其 Husimi 分布的最大峰落在原点。
+\item \emph{相干态校准与穿孔邻域：} 在所有相干态 $\ket{\alpha}\bra{\alpha}$ 上，$\D=\N=0$，因此比值 $\N/\D$ 在相干流形本身呈 $0/0$ 不定式。研究“相干边界效率”，严格来说就是在穿孔缺陷邻域 $0<\D(\rho)\le\delta$ 上先取上确界，再令 $\delta\downarrow 0$。
+\item \emph{高斯态参照：} 任何高斯态（包括任意强度的压缩真空）都满足 $\N(\rho)=0$，即便 $\D(\rho)>0$。因此，在相干态附近并非所有小缺陷态都具有相同的 $\N/\D$；本文定理刻画的是该邻域内全体态所能达到的\emph{最大}转换效率。
+\end{itemize}
+
+\subsection{为什么仅需有限 $\D$ 就无需任何能量截断（Wigner 可积性）}
+
+在进入主结果前，必须厘清一个常被忽视的数学前提：\emph{并非所有归一化量子态的 Wigner 函数都绝对可积！} 例如，一维归一化箱式波函数 $\psi(x)=\mathbf 1_{[0,1]}(x)$ 的 Wigner 函数沿动量 $p$ 带有 $\sin(2ap)/(\pi p)$ 长尾，导致 $\int|W_\psi|\,\dd\mu=\infty$。读者难免会问：如果不事先限制平均光子数或做 Fock 截断，研究 $\N(\rho)$ 会不会碰到不可积的病态 Wigner 函数？
+
+令人欣喜的是，只要 $\D(\rho)$ 有限，这一病态便被彻底排除，甚至对无穷秩、平均能量发散的混合态依然成立。具体地，补充材料引理~S1~\cite{SupplementalMaterial} 对任意密度算符 $\rho$ 取一个纯化 $\ket{\Upsilon}$，并在 $\langle\Upsilon|(\Pi_\alpha\otimes I)|\Upsilon\rangle$ 中插入相干态完备性。由于位移宇称把 $\ket{u}$ 映到 $\ket{2\alpha-u}$（至多差一个相位），换元 $\alpha=(u+v)/2$ 并应用 Tonelli 定理，仅三行即可得到普适范数界：
+\begin{equation}
+ \|W_\rho\|_1 = \int |W_\rho|\,\dd\mu \le 2^s\bigl[1+\D(\rho)\bigr] < \infty.
+ \label{eq:L1-bound}
+\end{equation}
+绝对可积性进而通过 Weyl 特征函数在原点取值自动保证 $\int W_\rho\,\dd\mu=1$。注意式~(\ref{eq:L1-bound}) 在 $s=1$ 时直接重现了 Gagatsos 的因子 $2$ 全局界，并将其推广至任意有限模数与任意秩。对纯态 $\ket{\psi}$ 而言，有限缺陷域 $\D(\psi)<\infty$ 恰好就是相干重叠振幅绝对可积的态空间 $\int|\langle\alpha|\psi\rangle|\,\dd\mu<\infty$——即 Bargmann 空间 $\mathcal F^1_s$。除结果~III 显式施加中心化截断外，本文全程在严格正的有限缺陷域 $0<\D<\infty$ 上工作，不加任何能量或光子数截断假设。
+
+\section{结果 I：无损相干边界的普适 $2/\pi$ 极限}\label{sec:result1}
+
+\subsection{物理直觉：为什么局域微扰失效，而远区干涉胜出？}
+
+在陈述一般定理之前，不妨先问一个朴素而关键的物理问题：\emph{如果从真空态 $\ket{0}$ 出发，你想以尽可能小的 Husimi 缺陷 $\D$ 换取尽可能多的 Wigner 负性 $\N$，应该怎样微扰真空？}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.58\textwidth]{figures/fig1.pdf}
+\caption{重标度坐标 $z=X+iY=2\bar\alpha$ 下的局域 Fock 微扰与远区相干干涉对比，绘出按 $\dd X\,\dd Y$ 计的 Wigner 密度 $2\pi W$（真空峰值为 $1$）。(a) $Y=0$ 截面对比真空 $\ket{0}$ 与局域微扰 $\propto\ket{0}-\varepsilon\ket{2}$（$\varepsilon=0.06$），后者仅轻微压低中心峰，在整个所绘中心窗口 $|X|\le 3$ 内严格为正。(b) 不等幅猫态 $\propto\ket{0}+t\ket{a}$（$a=5.2,t=0.035$）的二维有符号 Wigner 分布；真空对角峰（$X=0$）、中点干涉包络（$X=a$）与远区卫星峰（$X=2a$）三个加和分量的峰值之比为 $1:2t:t^2=1:0.070:0.001225$。(c) 中点（$X=a$）竖直切片，阴影标出贡献主导阶 Wigner 负性的高频负干涉条纹。}\label{fig:mechanism}
+\end{figure}
+
+先尝试\emph{局域低光子微扰}，例如在真空中混入一小部分双光子态：$\ket{\psi_\varepsilon}\propto\ket{0}-\varepsilon\ket{2}$，取 $\varepsilon=0.06$ [图~\ref{fig:mechanism}(a)]。在 $z=X+iY$ 坐标下，沿 $Y=0$ 的 Wigner 密度与真空高斯之比为 $1-\sqrt{2}\varepsilon X^2+\varepsilon^2(1-2X^2+\frac{1}{2}X^4)$。在整个中心窗口 $|X|\le 3$ 内，真空常数项 $1$ 占据压倒性优势，保持 $W(X,0)>0$（实际上在 $\varepsilon=0.06$ 下，该比值直到很远的 $|X|\approx 5$ 处才略微转负，而那里的高斯因子 $e^{-X^2/2}\sim 10^{-6}$ 已把负体积压低到远低于 $\D$ 的线性阶）。这给出一条普适教训：\emph{在原点附近，任何弱微扰都斗不过正的真空主峰。}
+
+现在尝试截然相反的策略：把微扰搬到\emph{远离原点}的地方——那里真空高斯尾已经指数衰减殆尽。在远距实位移 $a\gg 1$ 处叠加一个实振幅极小（$t>0$）的相干卫星包，构成归一化不等幅薛定谔猫态：
+\begin{equation}
+ \ket{\psi_{t,a}} = \frac{\ket{0} + t\ket{a}}{\sqrt{m}}, \qquad m = 1 + t^2 + 2t e^{-a^2/2}.
+ \label{eq:cat-def-main}
+\end{equation}
+在重标度坐标 $z=X+iY=2\bar\alpha$ 中，令 $g(x)=(2\pi)^{-1/2}e^{-x^2/2}$，其按 $\dd X\,\dd Y$ 计的精确 Wigner 密度整齐地分解为三团高斯包 [图~\ref{fig:mechanism}(b)]：
+\begin{equation}
+ m W(X,Y) = g(Y)\Bigl\{ g(X) + t^2 g(X-2a) + 2t\,g(X-a)\cos(aY) \Bigr\}.
+ \label{eq:cat-wigner}
+\end{equation}
+请仔细观察这三项的相对量级：
+\begin{itemize}
+\item 真空对角包位于 $X=0$，峰值为 $1$；
+\item 卫星对角包位于 $X=2a$，概率权重极小，峰值仅为 $t^2$；
+\item 两者的量子干涉包恰好位于中点 $X=a$，其包络峰值却高达 \textbf{$2t$}——与 $t$ 呈线性关系，比卫星自身高出整整 $2/t\gg 1$ 倍！并且沿 $Y$ 方向叠加高频余弦条纹 $\cos(aY)$ [图~\ref{fig:mechanism}(c)]。
+\end{itemize}
+这一尺度分离使效率计算仅需三行便一清二楚。先固定小 $t>0$ 并令 $a\to\infty$：由于真空与卫星的 Husimi 高斯彻底分离，$\int\sqrt{q}\,\dd\mu$ 直接把两支振幅相加，给出 $2^{-1}\int\sqrt{q}\,\dd\mu\to (1+t)/\sqrt{1+t^2}$，从而
+\begin{equation}
+ \D(\ket{\psi_{t,a}}) \longrightarrow \frac{2t}{1+t^2} \approx 2t.
+\end{equation}
+与此同时，在中点 $X=a$ 处，对角高斯尾 $g(a)\sim e^{-a^2/2}$ 相对于 $2t$ 消失，只剩纯粹的振荡条纹 $2t\,g(X-a)g(Y)\cos(aY)$。随 $a\to\infty$，相位 $aY\pmod{2\pi}$ 趋于 $[0,2\pi)$ 上的均匀分布。余弦函数负半周的均值是 $\frac{1}{2\pi}\int_0^{2\pi}[-\cos\theta]_+\,\dd\theta = 1/\pi$（等价地，绝对值平均为 $\langle|\cos\theta|\rangle=2/\pi$），因此两倍负 Wigner 体积趋于
+\begin{equation}
+ \N(\ket{\psi_{t,a}}) \longrightarrow \frac{4t}{\pi(1+t^2)} \approx \frac{4}{\pi}t.
+\end{equation}
+两式相除并令 $t\downarrow 0$，即得极限转换效率：
+\begin{equation}
+ \frac{\N(\ket{\psi_{t,a}})}{\D(\ket{\psi_{t,a}})} \longrightarrow \frac{2}{\pi} \approx 0.6366.
+\end{equation}
+请特别注意此处取极限的次序：必须保证 $e^{-a^2/2}\ll t$（粗略地说即 $a^2/2>\ln(1/t)$），中点处的真空高斯尾才不会把振幅为 $2t$ 的条纹淹没。如果反过来固定 $a$ 而令 $t\downarrow 0$，真空尾终将吞噬中点条纹，使效率塌缩至零。
+
+\subsection{纯态与混合态的普适 $2/\pi$ 锐上界}
+
+上述简单的猫态构造只给出了下界 $2/\pi$。我们的第一项主定理证明：\emph{在整个无穷维玻色 Hilbert 空间中，没有任何量子态}——无论光子数多高、相空间干涉图案多复杂、模式间如何纠缠，或是任意秩的混合态——能在相干流形附近突破 $2/\pi$。
+
+对任意固定有限模式数 $s\ge 1$ 及缺陷上限 $\delta>0$，定义纯态与全体迹一态的局部上确界：
+\begin{equation}
+ B_s(\delta) := \sup_{\substack{\rho\text{ 为纯态}\\ 0<\D(\rho)\le\delta}} \frac{\N(\rho)}{\D(\rho)},
+ \qquad
+ B_s^{\rm all}(\delta) := \sup_{\substack{\operatorname{Tr}\rho=1,\ \rho\ge 0\\ 0<\D(\rho)\le\delta}} \frac{\N(\rho)}{\D(\rho)}.
+\end{equation}
+补充材料定理~S1 与推论~S4~\cite{SupplementalMaterial} 确立了如下尖锐的相干边界定律：
+\begin{align}
+ \frac{2}{\pi} \le B_s(\delta) &\le \frac{2}{\pi} + \frac{K_s}{\ln(1/\delta)} \qquad (0 < \delta < \delta_s), \nonumber\\
+ \lim_{\delta\downarrow 0} B_s^{\rm all}(\delta) &= \frac{2}{\pi}.
+ \label{eq:result1}
+\end{align}
+其中 $K_s<\infty$ 与 $\delta_s>0$ 依赖于模式数 $s$，且显式对数收敛率 $O_s(1/\ln(1/\delta))$ 系对纯态证明（混合态的有限缺陷收敛率及 $s\to\infty$ 时的一致性仍为开放问题）。
+
+式~(\ref{eq:result1}) 直接带来三项重要物理推论：
+\begin{enumerate}
+\item \emph{解答 Gagatsos 局部猜想：} 因为 $2/\pi<1$，在相干态流形充分小的穿孔缺陷邻域内，\emph{每一个}纯态或混合 $s$ 模量子态都严格满足 $\N(\rho)<\D(\rho)$。换言之，相干态在固定 $s$ 下严格局部极大化 $(1+\N)/(1+\D)$。
+\item \emph{严格是局部边界斜率，而非全局天花板：} 读者或许会问，$\N/\D\le 2/\pi$ 是否对所有有限缺陷态全局成立？答案是否定的。单光子 Fock 态 $\ket{1}$ 的 Wigner 函数为 $W_{\ket1}(z)=(|z|^2-1)\rho_1(z)$，直接解析积分即得（推论~S1~\cite{SupplementalMaterial}）：
+\begin{equation}
+ \N(\ket{1}) = 4e^{-1/2}-2 \approx 0.4261, \qquad
+ \D(\ket{1}) = \frac{\pi}{2}-1 \approx 0.5708, \qquad
+ \frac{\N(\ket{1})}{\D(\ket{1})} \approx 0.7465 > \frac{2}{\pi}.
+\end{equation}
+将其在其余 $s-1$ 个模式上直积真空，$\N$ 与 $\D$ 保持不变。把这一基准与式~(\ref{eq:result1}) 结合，便证明了固定 $s$ 下任何全局极大化 $\N/\D$ 的序列都不可能逃逸到相干流形上（必有 $\liminf\D>0$）。与此同时，任意大缺陷处的无损全局猜想 $\N\le\D$ 依然开放。
+\item \emph{多模纠缠态与严格混合态同样饱和 $2/\pi$：} $2/\pi$ 并非单模可分纯态的专利。在 $s$ 个正交模式坐标轴上分别放置弱相干卫星包，构造归一化多模态
+\begin{equation}
+ \ket{\Psi_{t,a}^{(s)}} \propto \ket{0} + t\sum_{j=1}^s \ket{a e_j}.
+\end{equation}
+当 $a\to\infty$ 时，全部 $\binom{s+1}{2}$ 个中点干涉包两两分离，给出 $\D\to 2P_s(t)/(1+st^2)$ 与 $\N\to (4/\pi)P_s(t)/(1+st^2)$，其中 $P_s(t)=st+\binom{s}{2}t^2$，故 $\N/\D\to 2/\pi$。跨任意非平凡模式二分 $A|B$，该态显式写作 $\ket{u}_A\ket{0}_B+\ket{0}_A\ket{v}_B$（且 $u,v$ 非常数），由此直接证明它对每个二分均具有 Schmidt 秩 $2$（属于直接结构判定，与基于阈值化 Wigner 切片的多体纠缠判据~\cite{Zaw2026} 不同），且在被动线性光学下必须动用全部 $s$ 个模式。同样地，把单模无损猫态 $\rho_t$（其余模式直积真空）与真空以概率 $\varepsilon=t^4$ 混合，所得严格混合的秩 $2$ 态其 Husimi 振幅仅变动 $O(\sqrt{\varepsilon})=O(t^2)$（使 $\D\sim 2t$ 只改变量级 $t^2$），Wigner $L^1$ 范数变动至多 $O(t^4)$，因而同样精确趋近 $2/\pi$（推论~S4~\cite{SupplementalMaterial}）。
+\end{enumerate}
+
+更深刻的是，第~\ref{sec:mechanism}~节将证明：退居相空间远区并非只是构造 $2/\pi$ 的一种“巧合技巧”——在单模下，缺陷上限为 $\delta$ 的态，其负的线性真空干涉在平方半径 $u=|z|^2/2\lesssim\ln(1/\delta)$ 之内\emph{根本不可能出现}。正是这一被迫远迁的几何机制，立刻揭示了光学损耗与光子截断下的剧烈奇异性。
+
+\section{结果 II：纯光学损耗 —— 奇异极限与超越 $\eta=1/2$ 的全局界}\label{sec:result2}
+
+\subsection{真空损耗如何精准打击远区干涉}
+
+为刻画单模（$s=1$）中的现实光学衰减，将信号模式与真空辅助模式在功率透射率为 $\eta\in[0,1]$ 的分束器上耦合，并对环境求偏迹，定义纯损耗通道 $\Loss_\eta$~\cite{IvanSabapathySimon2011}。对于猫态叠加 $\ket{0}+t\ket{a}$，分束器演化给出
+\begin{equation}
+ (\ket{0}+t\ket{a})\ket{0}_E \longmapsto \ket{0}\ket{0}_E + t\ket{\sqrt{\eta}\,a}\ket{\sqrt{1-\eta}\,a}_E.
+\end{equation}
+对环境求偏迹后，两个对角支移至 $0$ 与 $\sqrt{\eta}\,a$，而两支之间的非对角干涉项被乘上环境态重叠因子：
+\begin{equation}
+ q = \langle 0 \vert \sqrt{1-\eta}\,a\rangle = e^{-(1-\eta)a^2/2}.
+ \label{eq:env-overlap}
+\end{equation}
+既然任何近相干态都必须把负的线性干涉推至 $u=a^2/2\gtrsim\ln(1/\delta)$ 之外，式~(\ref{eq:env-overlap}) 立即可预告量级为 $e^{-(1-\eta)\ln(1/\delta)}$ 的指数压制。与此同时，损耗也会同时缩小分子 $\N$ 和 Husimi 缺陷 $\D$，因此必须严格区分两种操作协议——取决于究竟在损耗前的纯\emph{输入态}测量缺陷，还是在损耗后的\emph{输出态}测量缺陷。
+
+\subsection{输入缺陷协议：不对易的累次极限与尖锐交叉律 $(2/\pi)e^{-\lambda}$}
+
+首先考察\emph{输入缺陷协议}：对满足 $0<\D(\rho)\le\delta$ 的单模纯输入态 $\rho$，最大化输出 Wigner 负性与输入 Husimi 缺陷之比：
+\begin{equation}
+ B_{\rm in}(\delta,\eta) := \sup_{\substack{\rho\text{ 为纯态}\\ 0<\D(\rho)\le\delta}} \frac{\N(\Loss_\eta\rho)}{\D(\rho)}.
+\end{equation}
+补充材料定理~S2~\cite{SupplementalMaterial} 揭示了无损相干角点 $(\delta,\eta)=(0,1)$ 处的剧烈奇异性：
+\begin{itemize}
+\item \emph{固定损耗（先取 $\delta\downarrow 0$）：} 对任意固定的 $0\le\eta<1$，远区干涉的指数衰减迫使 $\lim_{\delta\downarrow 0} B_{\rm in}(\delta,\eta)=0$。
+\item \emph{固定缺陷（先取 $\eta\uparrow 1$）：} 对任意固定的 $\delta>0$，随 $\eta\uparrow 1$，通道 $\Loss_\eta$ 在每个允许输入态上均按 Wigner $L^1$ 范数收敛到恒等通道。测试 $B_1(\delta)$ 的近极大态并利用 $\Loss_\eta$ 的 $L^1$ 收缩性，即得 $\lim_{\eta\uparrow 1} B_{\rm in}(\delta,\eta)=B_1(\delta)$，进而随 $\delta\downarrow 0$ 趋于 $2/\pi$。
+\end{itemize}
+于是两种累次极限严格不对易：
+\begin{equation}
+ \lim_{\eta\uparrow 1}\lim_{\delta\downarrow 0} B_{\rm in}(\delta,\eta) = 0 \;\neq\; \frac{2}{\pi} = \lim_{\delta\downarrow 0}\lim_{\eta\uparrow 1} B_{\rm in}(\delta,\eta).
+\end{equation}
+只有沿对数联合标度路径 $(1-\eta)\ln(1/\delta)\to\lambda\in[0,\infty]$ 同时取 $\delta\downarrow 0$ 与 $\eta\uparrow 1$，这一奇异跳变才解析地展开为普适指数交叉函数：
+\begin{equation}
+ B_{\rm in}(\delta,\eta) \longrightarrow C(\lambda) := \frac{2}{\pi}e^{-\lambda} \qquad (e^{-\infty}:=0).
+ \label{eq:result2-in}
+\end{equation}
+
+两类显式纯态族只需把干涉恰好放置在径向壁垒外侧，就能渐近饱和式~(\ref{eq:result2-in})：
+
+\emph{1. 不等幅位移猫态（推论~S3~\cite{SupplementalMaterial}）。} 取 $\ket{\psi_{t,a}}\propto\ket{0}+t\ket{a}$，令 $t=e^{-L}=\delta/3$（保证 $\D_{\rm in}\sim 2t<\delta$ 落入允许域）并选平方间距 $U_0=a^2/2=L+L^{3/4}$。记 $b=\sqrt{\eta}\,a$ 与 $q=e^{-(1-\eta)U_0}$，输出态在 $z=X+iY$ 坐标下的精确 Wigner 密度为
+\begin{equation}
+ m W_{\rm out}(X,Y) = g(Y)\Bigl\{ g(X) + t^2 g(X-2b) + 2tq\,g(X-b)\cos(bY) \Bigr\}.
+\end{equation}
+在 $X=b+S$ 处将密度除以干涉包络，可把输出负性写成关于独立标准正态随机变量 $S,Y$ 的精确期望：
+\begin{equation}
+ \frac{m\,\N(\Loss_\eta\rho)}{4tq} = \mathbb E\bigl[-r(S)-\cos(bY)\bigr]_+, \qquad r(S) = \frac{e^{-b^2/2}}{q}\cosh(bS-L).
+ \label{eq:cat-exact-neg}
+\end{equation}
+式~(\ref{eq:cat-exact-neg}) 把 $L^{3/4}$ 这项“安全余量”的精妙作用暴露无遗：一方面，$U_0-L=L^{3/4}$ 远大于 $b\sim\sqrt{2L}$，使归一化对角背景 $r(S)$ 对每个固定 $S$ 均趋于零（防止真空尾遮盖中点条纹），同时 $b\to\infty$ 使折叠相位 $bY\pmod{2\pi}$ 趋于均匀分布，从而期望趋于 $\langle[-\cos\theta]_+\rangle=1/\pi$；另一方面，$L^{3/4}=o(L)$ 足够小，使环境重叠 $q=\exp[-(1-\eta)(L+L^{3/4})]$ 依然精确收敛至 $e^{-\lambda}$！结合 $\D_{\rm in}\sim 2t$，有限 $\lambda$ 下立得 $\N(\Loss_\eta\rho)/\D_{\rm in}\to(2/\pi)e^{-\lambda}$（$\lambda=\infty$ 时由 $\N\le 4tq/m$ 与 $q\to 0$ 直接归零）。
+
+\emph{2. 二能级真空--Fock 叠加态（定理~S2~\cite{SupplementalMaterial}）。} 取 Bargmann 微扰 $h_t(z)=t\,z^{2k}/(2^k k!)$，对应归一化二能级态 $\propto\ket{0}+t\,2^{-k}\sqrt{\binom{2k}{k}}\ket{2k}$，其中 $t=e^{-L}=\delta/3$ 且 $k=\lceil L+L^{3/4}\rceil$。该态的径向干涉集中在壳层 $u\approx k\approx L$ 上，满足 $\D_{\rm in}=2t+o(t)$，且真空与 $\ket{2k}$ 的相干项在损耗下精确衰减 $\eta^k\to e^{-\lambda}$，同样达到 $(2/\pi)e^{-\lambda}$。
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.60\textwidth]{figures/fig2.pdf}
+\caption{纯不等幅猫态 $\propto\ket{0}+e^{-L}\ket{a}$（$a^2/2=L+L^{3/4}$）的输入缺陷损耗交叉。(a) 归一化效率 $\pi\N(\Loss_\eta\rho)/(2\D_{\rm in})$ 随 $\lambda=(1-\eta)\ln(1/\D_{\rm in})$ 变化与渐近极限 $e^{-\lambda}$（虚线）的对比，含 $L=16,64,256,1024$ 共 244 个严格包络计算点。有限 $L$ 曲线在大 $\lambda$ 处的系统性滞后由 $L^{3/4}$ 径向余量带来的 $\exp(-\lambda L^{-1/4})$ 因子精确解释；在 $L=16,\lambda=0$ 处有限缺陷值略高于 $1$（约 $1.00228$），这与式~(\ref{eq:result1}) 的正有限缺陷修正 $+K_1/\ln(1/\delta)$ 完全自洽。(b) 对应实验文献~\cite{Gerrits2010} 已报道光学猫态振幅 $a/2=1.32,1.76$（$\D_{\rm in}=0.1683,0.03831$）的线性透射率扫描，两条曲线在 $\eta=1/2$ 处均严格归零。全部标记点均为个体模型猫态的理论计算值（非实验重构数据，亦非全空间数值优化）；解析离散化与折叠相位误差包络半径在 (a) 中不超过 $6.8\times 10^{-6}$，在 (b) 中不超过 $0.0074$（S4 节~\cite{SupplementalMaterial}）。}\label{fig:loss}
+\end{figure}
+
+图~\ref{fig:loss} 定量展示了上述交叉律。图~\ref{fig:loss}(a) 绘制了 $L$ 从 $16$ 增至 $1024$ 的 244 个经严格误差包络验证的不等幅猫态计算点（最小缺陷达 $\D_{\rm in}\simeq 3.8\times 10^{-445}$，经对数标度稳定计算，误差包络 $<6.8\times 10^{-6}$；见 S4 节~\cite{SupplementalMaterial}）。有两个视觉细节值得特别说明：第一，有限 $L$ 曲线在大 $\lambda$ 处系统性低于虚线 $e^{-\lambda}$，正是 $L^{3/4}$ 安全余量带来的额外因子 $\exp[-(1-\eta)L^{3/4}]\approx\exp(-\lambda L^{-1/4})$ 所致；第二，在 $L=16,\lambda=0$ 处纵坐标达到 $1.00228>1$，这并不违背式~(\ref{eq:result1})，因为 $2/\pi$ 是 $\delta\downarrow 0$ 的渐近上确界，有限非零缺陷下允许存在 $+K_1/\ln(1/\delta)$ 的正余量。图~\ref{fig:loss}(b) 则选取 Gerrits 等~\cite{Gerrits2010} 表~I 报道的猫态振幅 $a/2=1.32$ 与 $1.76$，反解 $L+L^{3/4}=a^2/2$（得 $\D_{\rm in}=0.1683$ 与 $0.03831$），并在 $\eta\in[0.5,1]$ 上作线性扫描（误差半径 $<0.0074$）。须明确说明，图~\ref{fig:loss}(b) 的所有数据点均为我们所构造的不等幅纯猫态的理论数值，不含任何实验密度矩阵数据或全空间优化。
+
+最后，必须点明有损与无损极值态之间一个微妙而重要的区别（S4 节~\cite{SupplementalMaterial}）。在有限正损耗（$\lambda>0$）下，最优态被死死钉在最小径向壁垒 $u\approx\ln(1/\delta)$ 附近：若把猫态放得更远（$U_0=\kappa L,\ \kappa>1$），将遭受额外衰减，使比值降至 $(2/\pi)e^{-\kappa\lambda}$。然而，在严格无损（$\eta=1$）下却完全不存在半径上界惩罚：取 $U_0=L^2$ 时依然满足 $(U_0-L)/a\to\infty$ 并达到尖锐斜率 $2/\pi$，但其归一化负体积集中在 $u/L^2\to 1$——可以比 $\ln(1/\delta)$ 任意更远！可见，$u\gtrsim\ln(1/\delta)$ 是负线性干涉的一道普适\emph{下}壁垒，而非无损极值序列必须停留的上界。
+
+\subsection{输出缺陷协议：超线性消失与严格跨过 $\eta=1/2$ 的全局不等式}
+
+如果我们改而在损耗后的\emph{输出态} $\sigma=\Loss_\eta\rho$ 上测量 Husimi 缺陷，并允许任意（包括混合的）迹一输入 $\rho$，则定义
+\begin{equation}
+ B_{\rm out}(\delta,\eta) := \sup_{\substack{\sigma=\Loss_\eta\rho,\ \operatorname{Tr}\rho=1\\ 0<\D(\sigma)\le\delta}} \frac{\N(\sigma)}{\D(\sigma)}.
+\end{equation}
+必须严正区分：式~(\ref{eq:result2-in}) 仅适用于输入缺陷协议下的纯输入，绝不可未经证明地套用于 $B_{\rm out}$ 或混合输入。
+
+对任意固定的 $0<\eta<1$，定理~S3~\cite{SupplementalMaterial} 证明 $\lim_{\delta\downarrow 0} B_{\rm out}(\delta,\eta)=0$。更定量地，对任意固定的 $1/2<\eta<1$，存在依赖 $\eta$ 的常数 $C_\eta<\infty$ 与邻域 $\delta_\eta>0$，使得所有满足 $0<\D(\sigma)\le\delta_\eta$ 的损耗输出 $\sigma=\Loss_\eta\rho$ 均满足超线性压制界：
+\begin{equation}
+ \N(\sigma) \le C_\eta\,\D(\sigma)^{1+a_\eta}, \qquad a_\eta = \min\!\left\{\frac{1}{16},\,\frac{1-\eta}{2(1+\eta)}\right\}.
+ \label{eq:result2-out}
+\end{equation}
+当 $\eta=1/2$ 时，位移宇称的海森堡像给出经典恒等式 $W_{\Loss_{1/2}\rho}(\alpha)=2q_\rho(\sqrt{2}\alpha)\ge 0$~\cite{CahillGlauber1969Distribution,Lee1991,LutkenhausBarnett1995}，故在 $0\le\eta\le 1/2$ 上恒有 $\N(\sigma)=0$（而在 $\eta=0$ 处输出恒为真空，正输出缺陷域为空）。
+
+这里常引发一个直观疑问：\emph{既然对每个固定 $\eta<1$ 都有 $\N(\sigma)/\D(\sigma)\to 0$，为什么 $1/2<\eta<1$ 的输出态依然可以具有 Wigner 负性？} 答案在于：式~(\ref{eq:result2-out}) 断言的是负性相对于 $\D(\sigma)$ 的高阶衰减，而非负性恒为零。事实上，$\eta=1/2$ 是精确的普适 Wigner 正性阈值：对任意 $1/2<\eta\le 1$，简单的纯输入 $(\ket{0}+\varepsilon\ket{1})/\sqrt{1+\varepsilon^2}$（$\varepsilon>0$）所产生的输出态，其相对于 $\gamma_1$ 的 Wigner 密度为 $[|1+\varepsilon\sqrt{\eta}\,z|^2+(1-2\eta)\varepsilon^2]/(1+\varepsilon^2)$，它在以 $-1/(\varepsilon\sqrt{\eta})$ 为圆心、半径 $\sqrt{(2\eta-1)/\eta}$ 的圆盘内严格为负，而其输出缺陷随 $\varepsilon\downarrow 0$ 趋于零（推论~S2~\cite{SupplementalMaterial}）。
+
+尽管在 $\eta=1/2$ 之上 Wigner 负性立刻复活，Gagatsos 的\emph{全局}不等式 $\N(\sigma)\le\D(\sigma)$ 却能严格跨过半透射正性壁垒！推论~S2~\cite{SupplementalMaterial} 的证明异常明快，仅三步便打通局部与全局：
+\begin{enumerate}
+\item \emph{$\eta=1/2$ 附近的全局范数封顶：} 由位移宇称海森堡像 $W_{\Loss_\eta\rho}(\alpha)=2\operatorname{Tr}[\rho\,D(\alpha/\sqrt{\eta})(1-2\eta)^{\hat n}D(\alpha/\sqrt{\eta})^\dagger]$ 在位移 Fock 基中取绝对值，对任意 $1/2<\eta<1$ 及任意输入能量立得 $\|W_{\Loss_\eta\rho}\|_1\le 2\eta\sum_{n\ge 0}(2\eta-1)^n=\eta/(1-\eta)$，从而 $\N(\sigma)\le B_\eta:=(2\eta-1)/(1-\eta)\to 0$（$\eta\downarrow 1/2$）。
+\item \emph{$0<\eta\le 3/4$ 上的一致局部界：} 利用半群复合 $\Loss_\eta=\Loss_{3/4}\circ\Loss_{4\eta/3}$（$0<\eta\le 3/4$），凡 $\Loss_\eta$ 的输出必同时是 $\Loss_{3/4}$ 的输出。将定理~S3 应用于固定点 $\eta=3/4$（此处 $a_{3/4}=1/16$），即得在 $0<\eta\le 3/4$ 上\emph{不依赖 $\eta$} 的一致局部界 $\N(\sigma)/\D(\sigma)\le C_*\D(\sigma)^{1/16}$。
+\item \emph{无缝衔接小缺陷与大缺陷：} 以 $d=B_\eta^{16/17}$ 为分界点：当 $d\le B_\eta^{16/17}$ 时有 $\N(\sigma)/d\le C_* B_\eta^{1/17}$；当 $d>B_\eta^{16/17}$ 时有 $\N(\sigma)/d\le B_\eta/B_\eta^{16/17}=B_\eta^{1/17}$。因 $B_\eta^{1/17}\to 0$（$\eta\downarrow 1/2$），必存在严格大于 $1/2$ 的阈值 $\eta_0>1/2$，使得 $0\le\eta\le\eta_0$ 上的\emph{全部}损耗输出 $\sigma=\Loss_\eta\rho$（无论输入能量多高、秩多大）均全局满足 $\N(\sigma)\le\D(\sigma)$，且有限缺陷处取等当且仅当 $\sigma$ 为相干态。
+\end{enumerate}
+确定 $\eta_0$ 的最大精确值、优化固定损耗幂次 $a_\eta$，以及求解 $B_{\rm out}(\delta,\eta)$ 在 $\eta\uparrow 1$ 时的联合标度交叉函数，仍是开放问题。
+
+\section{结果 III：中心化 Fock 空间截断的对数阈值}\label{sec:result3}
+
+\subsection{为什么必须在截断前进行中心化？}
+
+在连续变量量子光学的数值模拟中，通常需要将无穷维玻色模式截断到有限维 Fock 子空间（即 $\operatorname{span}\{\ket{0},\dots,\ket{M}\}$）。然而，若在固定的实验室原点直接截断，就会混淆两种截然不同的效应：即便是一个完全经典的相干态 $\ket{\alpha}$，只要位移振幅 $|\alpha|$ 较大，在实验室参考系下也需要 $M\gtrsim|\alpha|^2$ 个光子才能表达。为剥离平凡的相空间位移、提取内禀非高斯复杂度——与恒星表示（stellar representation）的精神一脉相承~\cite{ChabaudMarkhamGrosshans2020}——我们考虑无损单模纯态 $\rho$，先将其 Husimi 分布 $q_\rho(\alpha)$ 的一个\emph{全局}极大值点平移至原点，再把中心化后的态限制在光子数不超过 $M$ 的子空间内。（强调“全局”极大值点而非一般驻点至关重要，因为定量 Wehrl 稳定性将 $\D(\rho)$ 直接绑定在 $1-\max_\alpha q_\rho(\alpha)$ 上。）
+
+记 $B^{[M]}(\delta)$ 为此类中心化纯态在 $0<\D(\rho)\le\delta$ 上 $\N(\rho)/\D(\rho)$ 的无损上确界（当允许集合为空时记为零；特别地，因中心化消去一次项，对 $M\le 1$ 仅存在真空态，集合为空）。
+
+\subsection{三个对数截断区域}
+
+由于径向壁垒迫使负线性干涉退居 $u\gtrsim L_\delta:=\ln(1/\delta)$ 之外，而次数不超过 $M$ 的中心化多项式的径向权重分布在尺度 $u\sim M+1$ 附近，自然控制参量正是比值 $M/L_\delta$。补充材料定理~S4~\cite{SupplementalMaterial} 证明，沿任意整数序列或族 $M=M(\delta)\in\mathbb N_0$（$\delta\downarrow 0$），中心化截断效率清晰地分为三个区域（图~\ref{fig:cut}）：
+\begin{enumerate}
+\item \emph{次临界塌缩（$\limsup M/L_\delta<1$）：}
+\begin{equation}
+ B^{[M]}(\delta) \longrightarrow 0.
+\end{equation}
+任何增长慢于 $\ln(1/\delta)$ 的中心化光子截断，都会彻底抹除主导阶相对 Wigner 负性。
+\item \emph{中间过渡窗口（$M/L_\delta\to c\in(1,2)$）：} 显式中心化真空--Fock 态给出解析下界
+\begin{equation}
+ \liminf_{\delta\downarrow 0} B^{[M]}(\delta) \ge \frac{2^{2/c}}{\mathrm B(1/2,\,1-1/c)},
+ \label{eq:result3-beta}
+\end{equation}
+其中 $\mathrm B(x,y)=\Gamma(x)\Gamma(y)/\Gamma(x+y)$ 为欧拉 Beta 函数。
+\item \emph{完全恢复区（$\liminf M/L_\delta\ge 2$）：}
+\begin{equation}
+ B^{[M]}(\delta) \longrightarrow \frac{2}{\pi}.
+\end{equation}
+当 $c\uparrow 2$ 时，式~(\ref{eq:result3-beta}) 右端单调增至 $2/\mathrm B(1/2,1/2)=2/\pi$，与定理~S1 的普适上界严丝合缝，确保一旦 $M\ge 2\ln(1/\delta)$ 即完整恢复 $2/\pi$ 效率。
+\end{enumerate}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.62\textwidth]{figures/fig3.pdf}
+\caption{中心化 Fock 截断渐近区域（示意图）与 34 个有限缺陷中心化单项式 $h(z)=(z/\sqrt{2U})^{2k}$（$M=2k$，$U=30,80,240$；按实际 $c=M/\ln(1/\D)$ 绘出）的严格包络计算值。蓝色实线段标出已证极限（$c<1$ 为 $0$，$c\ge 2$ 为 $2/\pi$），青色实线为解析下界式~(\ref{eq:result3-beta})，$2/\pi$ 下方的阴影带与 $c=1$ 处空心圆仍未解决。标记点仅代表单项式态族的取值（非次数 $\le M$ 的最优值）；含引理~S1 二次项界的纵向误差半径均 $<0.0014$（最大二次项裕量 $4.4\times 10^{-5}$），并经 Wolfram 35 位高精度精确 Laguerre 积分独立核验（S4 节~\cite{SupplementalMaterial}）。}\label{fig:cut}
+\end{figure}
+
+图~\ref{fig:cut} 将上述相图与 34 个中心化单项式 $h(z)=(z/\sqrt{2U})^{2k}$（$M=2k$，$U=30,80,240$）的有限缺陷实算点叠合呈现。这组单项式可解析证明全局中心化于原点，随 $U$ 增大紧密逼近 Beta 曲线式~(\ref{eq:result3-beta})（含引理~S1 二次 Fock 项误差的纵向包络半径均 $<0.0014$，并经 Wolfram Language 35 位高精度精确 Laguerre 积分交叉检验；见 S4 节~\cite{SupplementalMaterial}）。
+
+图~\ref{fig:cut} 同时把三个清晰的开放问题摆在台面上：
+\begin{itemize}
+\item \emph{临界端点 $c=1$：} 恰好在 $M\approx L_\delta$ 处，支配多项式尾部的 $\mathrm{Gamma}(M+1,1)$ 分布标准差为 $\sqrt{M+1}$，它与径向壁垒 $b(\ell)$ 中的对数修正项 $\ln(1+\ell)$ 竞争，导致 Chebyshev 尾界失效；同时，导出式~(\ref{eq:result3-beta}) 的 Mellin 积分在 $c\downarrow 1$ 处失去可积性。
+\item \emph{$1<c<2$ 阴影带内的最优曲线：} 式~(\ref{eq:result3-beta}) 是由单项式给出的构造下界，而非任意次数 $\le M$ 中心化多项式的全空间上界；多光子项组合能否突破式~(\ref{eq:result3-beta}) 仍未确定。
+\item \emph{最小完全恢复斜率：} 目前已证 $c\ge 2$ 足以恢复 $2/\pi$ 而 $c<1$ 必归零，最小恢复斜率被锁定在 $[1,2]$ 区间内。
+\end{itemize}
+
+\section{统一相空间机制：深入 Bargmann 证明脉络}\label{sec:mechanism}
+
+结果~I--III 最迷人之处，在于它们并非由三套互不相干的技巧拼凑而成，而是从 Bargmann 空间中的同一幅解析图景自然生长出来的~\cite{SupplementalMaterial}。本节逐一拆解证明链条中的关键环节，使其物理直觉与数学必然性一目了然。
+
+\subsection{Bargmann 表示、中心化与为什么 $\deg h\ge 2$ 不可或缺}
+
+对任意归一化纯态 $\ket{\psi}\in\mathcal F^1_s$，其相干态重叠 $\langle\alpha|\psi\rangle=e^{-|\alpha|^2/2}f(\bar\alpha)$ 定义了 $\mathbb C^s$ 上的整函数 $f$。在此 Bargmann 表示下，Hilbert 范数平方为 $m(f)=\int|f(a)|^2 e^{-|a|^2}\,\dd\mu(a)$，平方根 Husimi 积分为 $A(f)=\int|f(z)|\,\dd\gamma_s(z)=2^{-s}\int|\langle\alpha|\psi\rangle|\,\dd\mu(\alpha)$，齐次缺陷为 $D(f)=A(f)^2-m(f)=m(f)\D(\psi)$。
+
+由于有限 Fock 逼近的相干重叠在无穷远趋零且在 Hilbert 范数下一致收敛，全局最大值 $T(f)=\sup_\alpha q_\psi(\alpha)$ 必在某点取到。将该全局极大值点平移至原点并除以非零真空系数，即得中心化代表元：
+\begin{equation}
+ f(z) = 1 + h(z), \qquad h(0) = 0, \qquad \nabla h(0) = 0.
+ \label{eq:centered-rep}
+\end{equation}
+梯度消失 $\nabla h(0)=0$ 正是 $e^{-|z|^2}|1+h(z)|^2$ 在 $z=0$ 取极大值的一阶必要条件。关键在于，它同时消除了\emph{零次项与一次项}，使 $h=\sum_{n\ge 2} H_n$ 完全由总次数 $n\ge 2$ 的齐次多项式组成。
+
+将 Frank--Nicola--Tilli 定量 Wehrl 定理~\cite{FrankNicolaTilli2023} 应用于凸函数 $\Phi(\tau)=-\sqrt{\tau}$，立即以齐次缺陷 $d:=D(1+h)=[1+m(h)]\D(\psi)$ 控制微扰的 Hilbert 范数平方：
+\begin{equation}
+ m(h) \le \kappa_s^{-1} d.
+ \label{eq:wehrl-mass}
+\end{equation}
+进一步记 $x:=A(1+h)-1\ge 0$，引入凸 Orlicz 函数 $\psi(r):=\sqrt{1+r^2}-1$（小 $r$ 时呈二次 $\sim r^2/2$，大 $r$ 时呈线性 $\sim r$），可直接验算 $w\mapsto|1+w|-\psi(|w|)/(2\sqrt{2})$ 在 $\mathbb C$ 上次调和。沿过原点的复直线作次调和平均，即得（引理~S2~\cite{SupplementalMaterial}）：
+\begin{equation}
+ 2x + x^2 = d + m(h), \qquad
+ J_h := \int \psi(|h|)\,\dd\gamma_s \le 2\sqrt{2}\,x = O_s(d),
+ \label{eq:orlicz-control}
+\end{equation}
+再由 Cauchy--Schwarz 不等式立得高斯振幅尾估计：
+\begin{equation}
+ A_L(h) := \int_{|z|>L} |h|\,\dd\gamma_s \le C_s\sqrt{d}\bigl(\sqrt{d} + e^{-L^2/8}\bigr)
+ \label{eq:amp-tail}
+\end{equation}
+（单模下指数可改进为 $e^{-L^2/4}$）。这一步的高明之处在于：$J_h=O_s(d)$ 在不作任何有限能量假设的前提下，同时控制了小振幅区的二次行为与大振幅区的线性尾部。
+
+\subsection{精确 Wigner 分解与一致线性化}
+
+在 $z=2\bar\alpha$ 坐标下，展开 $\ket{0}+\ket{h}$ 的位移宇称期望，把精确 Wigner 密度分成三项（引理~S1~\cite{SupplementalMaterial}）：
+\begin{equation}
+ W_{1+h}(z) = \rho_s(z)\bigl[1 + 2\operatorname{Re}h(z)\bigr] + W_h(z).
+ \label{eq:exact-wigner-split}
+\end{equation}
+第一项是正的真空高斯 $\rho_s(z)$，第二项是线性真空--激发干涉项 $2\rho_s(z)\operatorname{Re}h(z)$，第三项是二次微扰 $W_h(z)$，后者满足逐点界 $|W_h(z)|\le(2\pi)^{-s}m(h)$ 及球外尾界 $\int_{|z|>S}|W_h|\,\dd^{2s}z\le 2^{s+1}A(h)A_{S/2}(h)$。
+
+选取随小缺陷增长的中心球半径 $S^2=\frac{1}{8}\ln(1/d)$。在球内 $|z|\le S$，Bargmann 再生核界 $|h(z)|\le\sqrt{m(h)}\,e^{|z|^2/2}\le O_s(d^{1/4})$ 与 $|W_h|/\rho_s\le e^{S^2/2}m(h)=O_s(d^{15/16})$ 保证当 $d$ 足够小时，精确密度 $W_{1+h}$ 与线性近似 $\rho_s(1+2\operatorname{Re}h)$ 均\emph{严格为正}，于是两者的负部在球内恒为零！在球外 $|z|>S$，两者负部质量之差至多为 $W_h$ 的 $L^1$ 尾部积分的两倍，由式~(\ref{eq:amp-tail}) 控制为 $C_s d(\sqrt{d}+e^{-S^2/32})=o(d)$。除以 $1+m(h)=1+O_s(d)$ 即得一致的加法线性化公式：
+\begin{equation}
+ \N(\rho) = I_1(h) + o(d), \qquad I_1(h) := 2\int [-1 - 2\operatorname{Re}h(z)]_+\,\dd\gamma_s(z).
+ \label{eq:linear}
+\end{equation}
+式~(\ref{eq:linear}) 从数学上印证了图~\ref{fig:mechanism} 所展示的物理直觉：相干态附近的所有主导阶 Wigner 负性，均完全来自正真空背景上的线性干涉。
+
+\subsection{$2/\pi$ 的几何起源：复直线切片、相切圆盘与内区导数能量}
+
+为什么式~(\ref{eq:linear}) 中的线性积分 $I_1(h)$ 在主导阶绝不可能超过 $(2/\pi)d$？答案藏在复 $h$ 值平面中一个令人拍案叫绝的二维几何对偶里（S1.2--S1.3 节~\cite{SupplementalMaterial}）。
+
+把 $\mathbb C^s$ 切分成过原点的复直线 $\zeta\mapsto\zeta\omega$（$\omega$ 在 $\mathbb C^s$ 单位球面上均匀平均），令 $p_\omega(\zeta)=h(\zeta\omega)$。在每条直线上，平方半径 $u=|\zeta|^2/2$ 服从 $\mathrm{Gamma}(s,1)$ 径向密度 $q_s(\zeta)=e^{-u}u^{s-1}/[2\pi\Gamma(s)]$。现在把两个被积函数看作复值 $w=p_\omega(\zeta)$ 的函数并加以对比：
+\begin{itemize}
+\item 对 \emph{Wigner 负性} 而言，$[-1-2\operatorname{Re}w]_+=2\ell_{b_0}(w)$ 仅仅度量 $w$ 越过\emph{单条}竖直线 $\operatorname{Re}w=-1/2$ 的超额，对应值平面中的单点 $b_0=-1/2$。
+\item 对 \emph{Husimi 增量} 而言，回顾初等 Cauchy 投影恒等式 $|v|=\frac{1}{2}\int_0^\pi|\operatorname{Re}(e^{-i\theta}v)|\,\dd\theta$。令 $v=1+w$，立即可把 $|1+w|-1-\operatorname{Re}w$ 表示成半平面超额沿一整族点的角积分 $\int_0^\pi\ell_{b_\theta}(w)\,\dd\theta$，这族点为
+\begin{equation}
+ b_\theta = -\frac{1 + e^{2i\theta}}{2} \qquad (0 \le \theta < \pi),
+\end{equation}
+它们恰好描出以 $b_0=-1/2$ 为圆心、半径为 $1/2$ 且与原点 $w=0$ 相切的\emph{圆盘边界}！
+\end{itemize}
+这一相切圆盘图景彻底揭开了 $2/\pi$ 的几何本质：\emph{Wigner 负性测量的是某个值平面泛函 $J(b)$ 在圆心 $b_0=-1/2$ 处的值，而 Husimi 增量测量的则是同一个泛函在相切圆周 $b_\theta$ 上的角平均！} 因 $I_1$ 带系数 $4J(b_0)$，而 Husimi 角积分为 $\int_0^\pi J(b_\theta)\,\dd\theta=\pi\cdot\frac{1}{\pi}\int_0^\pi J(b_\theta)\,\dd\theta$，一旦用圆周均值控制圆心值，便自然析出常数 $4/(2\pi)=2/\pi$——这正是高频条纹绝对均值 $\langle|\cos\theta|\rangle=2/\pi$ 的全局几何化身。
+
+以下两大解析支柱使这一几何比较滴水不漏：
+\begin{enumerate}
+\item \emph{光滑截断 Jensen 势与值平面次调和比较（引理~S3~\cite{SupplementalMaterial}）：} 在每条复直线上构造径向 Jensen 势 $G_s(r)=\frac{1}{2\pi}\mathbb E_\varrho\ln^+(\varrho/r)$（满足 $\Delta G_s=q_s-\delta_0$），并在内区 $|\zeta|\le S$ 处乘以 $C^2$ 截断函数得 $k=G_s\sigma(r/S)^2$。沿全纯映射 $B_t=p_\omega/(1+it)$ 推前测度，可将 $J_k(b)$ 写成逆像加权和，其在值平面上的分布 Laplacian 满足 $\Delta J_k\ge -\nu$，总曲率误差仅 $O(S^{-2})=O(1/\ln(1/d))$。在远离原点切点奇异性 $b=0$ 的截断对数 Green 核 $\mathcal G_{\rho,a}$ 上磨光取极限（并用全纯面积公式排除临界值处的原子质量），即得：
+\begin{equation}
+ J_k(b_0) \le \frac{1}{\pi}\int_0^\pi J_k(b_\theta)\,\dd\theta + \frac{373}{S^2}\int_{|\zeta|>S}\min(|p_\omega|^2,|p_\omega|)q_s\,\dd^2\zeta.
+ \label{eq:value-plane-comp}
+\end{equation}
+\item \emph{内区导数能量吸收 $m(h)$（为什么必须 $\deg h\ge 2$）：} 回看式~(\ref{eq:orlicz-control})：Husimi 增量展开式是 $2x\le d+m(h)$，也就是说全圆周均值“看见”的是 $d+m(h)$ 而非单纯的 $d$！若不能抵消多出来的 $m(h)$，上界将被放大 $1+m(h)/d$ 倍。奇妙之处恰在于截断核 $k$ 在内区 $|\zeta|\le S$ 主动让出了一块正能量——即内区径向 Jensen 导数能量 $E_S(h)=\iint_{|\zeta|\le S}G_s|p_\omega'|^2\,\dd^2\zeta\,\dd\tau(\omega)$。将 $h=\sum_{n\ge 2} H_n$ 按齐次次数展开并对 $|p_\omega|^2$ 用圆盘 Jensen 公式，可得：
+\begin{equation}
+ E_S(h) \ge \frac{1}{4}\int_{|z|\le S}|h|^2\,\dd\gamma_s = \sum_{n\ge 2} 2^{n-2}\,m(H_n;\,|z|\le S/\sqrt{2}) \ge m(h;\,|z|\le S/\sqrt{2}).
+ \label{eq:inner-energy}
+\end{equation}
+请盯住系数 $2^{n-2}$：\emph{正因为中心化消去了 $n=0$ 与 $n=1$，所有留存项均满足 $2^{n-2}\ge 1$！} 从 $2x\le d+m(h)$ 中减去 $E_S(h)$，不仅完全抵消了 $+m(h)$，甚至还多赚了一个负修正项：
+\begin{equation}
+ \frac{\N(1+h)}{d} \le \frac{2}{\pi}\left(1 - \frac{m(h)}{d}\right) + O_s\!\left(\frac{1}{\ln(1/d)}\right).
+ \label{eq:quant-surplus}
+\end{equation}
+（试想如果未做中心化而保留一次项 $n=1$，其系数将是 $2^{1-2}=1/2<1$，无法吸收 $m(h)$，整个证明立时崩塌！）作为额外收获，式~(\ref{eq:quant-surplus}) 还迫使任何达到 $2/\pi$ 的无损极值序列必满足切向消失 $h_\nu/\sqrt{d_\nu}\to 0$（在 $\mathcal F^1_s$ 中）。最后，对 $f(e^{i\theta}z)$ 取公共相位 Fej\'er 多项式平均，它在 $A$-范数下收敛（故由引理~S1 保证 $\N,\D$ 连续收敛），且全程保持 $h(0)=0,\nabla h(0)=0$ 与 $|1+h(z)|\le e^{|z|^2/2}$，从而将式~(\ref{eq:result1}) 从多项式无缝延拓至整个无穷维空间 $\mathcal F^1_s$。
+\end{enumerate}
+
+\subsection{无需紧性的任意秩混合态延拓}
+
+将锐常数 $2/\pi$ 从纯态推广到任意迹一密度算符 $\rho$ 绝非平凡推论（推论~S4~\cite{SupplementalMaterial}）。两种看似省事的思路都会失败：(i) 若试图把 $\rho=\sum_j p_j\ket{\psi_j}\bra{\psi_j}$ 拆成纯态凸组合，各纯态分量 $\ket{\psi_j}$ 的缺陷完全可能远大于 $\D(\rho)$（而在大缺陷处 $\N/\D$ 可以超过 $2/\pi$，如单光子态）；(ii) 若在纯化后直接丢掉与真空正交的辅助分支，同样危险，因为这些正交分支的 Wigner $L^1$ 总质量可达 $O(d)$——与主信号同阶！
+
+真正的破局之道是直接在中心化纯化上工作。利用 Frank--Nicola--Tilli 定量 Wehrl 稳定性对一般密度算符的直接线性重叠估计（文献~\cite{FrankNicolaTilli2023} arXiv v3 定理~3 证明式~(36) 及 Remark~12），最大 Husimi 重叠 $T=\max_\alpha q_\rho(\alpha)$ 满足 $1-T=O_s(\D(\rho))$。将极大值点移至原点，在辅助空间纯化 $\rho$ 并除以 $\sqrt{T}$，得到向量值 Bargmann 表示 $F=e+H$，其中 $e=F(0)$ 为单位辅助向量，$H(0)=0$ 且 $m(H)=(1-T)/T=O_s(d)$。将 $H$ 分解为沿 $e$ 方向与逐点正交分量 $H=he+G$（$h=\langle e,H\rangle,\ G\perp e$），写作 $F=fe+G$（$f=1+h$）。
+
+对辅助空间求偏迹给出精确加法分解 $W_F=W_f+W_G$。在任意固定球 $|z|\le R$ 内，当 $d\to 0$ 时 $W_F$ 与 $W_f$ 均一致严格为正；在球外 $|z|>R$，两者负体积之差受 $W_G$ 球外 $L^1$ 积分控制，由引理~S1 的向量宇称界得：
+\begin{equation}
+ |N(F) - N(f)| \le 2^{s+2} A(G) A_{R/2}(G) \le C_s d\Bigl(\sqrt{d} + \sqrt{\gamma_s(|z|>R/2)}\Bigr).
+\end{equation}
+先固定 $R$ 对左侧除以 $d$ 取 $\limsup_{d\downarrow 0}$，再令 $R\to\infty$，便证明 $|N(F)-N(f)|=o_s(d)$ 关于密度矩阵的秩完全一致——全程无需无穷维辅助单位球的紧性！与此同时，积分振幅的三角不等式给出 $A(F)^2\ge A(f)^2+A(G)^2\ge A(f)^2+m(G)$，从而 $0\le D(f)\le d$。对标量纯态 $f$ 调用定理~S1，即证得 $\lim_{\delta\downarrow 0} B_s^{\rm all}(\delta)=2/\pi$。
+
+\subsection{单模径向逃逸壁垒：同时驱动损耗与截断的引擎}
+
+现在我们仅用四行推导，呈现同时打通光学损耗（结果~II）与中心化 Fock 截断（结果~III）的核心定位引理（引理~S4~\cite{SupplementalMaterial}）。
+
+设 $s=1$，假设线性真空干涉在某点 $w\in\mathbb C$ 处取负，即 $\operatorname{Re}h(w)<-1/2$。则必有 $|h(w)|>1/2$，从而 $\psi(|h(w)|)>\psi(1/2)>0$。因 $\psi(|h|)=\sqrt{1+|h|^2}-1$ 次调和，它在 $w$ 处的值不超过其在小圆盘 $B(w,r_0)$（半径 $r_0=(1+r)^{-1},\ r=|w|$）上的均值。在此小圆盘上，$|z|^2/2$ 超出 $r^2/2$ 至多 $3/2$，故高斯权重与 $e^{-r^2/2}$ 同阶。结合式~(\ref{eq:orlicz-control}) 中的 $J_h=\int\psi(|h|)\,\dd\gamma_1=O(d)$，立得
+\begin{equation}
+ C d \ge \int_{B(w,r_0)} \psi(|h|)\,\dd\gamma_1 \ge \frac{1}{2} r_0^2 e^{-r^2/2-3/2}\,\psi(1/2).
+\end{equation}
+令 $u=r^2/2$ 与 $\ell=\ln(1/d)$，两边取对数即强制给出径向定位下界：
+\begin{equation}
+ u = \frac{|w|^2}{2} \ge b(\ell) := \ell - \ln(1+\ell) - c_0.
+ \label{eq:radial-barrier}
+\end{equation}
+因此，凡能让线性真空干涉转负的相空间点，都必须逃逸到平方半径 $\ln(1/d)-O(\ln\ln(1/d))$ 之外！
+
+结果~II 与结果~III 的上界几乎瞬间从式~(\ref{eq:radial-barrier}) 涌现：
+\begin{itemize}
+\item \emph{输入缺陷损耗上界（定理~S2）：} 在纯损耗 $\Loss_\eta$ 下，相空间 Markov 核 $K_\eta$ 把真空--$\ket{n}$ 相干项乘以 $\eta^{n/2}$，从而把式~(\ref{eq:linear}) 中的 $h(z)$ 替换为 $h(\sqrt{\eta}\,z)$（且余项 $o(d)$ 关于 $\eta\in[0,1]$ 一致；引理~S4）。记该线性积分为 $I_\eta(h)=2\int[-1-2\operatorname{Re}h(\sqrt{\eta}\,z)]_+\,\dd\gamma_1(z)$，作换元 $w=\sqrt{\eta}\,z$ 后，高斯测度多出因子 $\eta^{-1}e^{-(\eta^{-1}-1)|w|^2/2}$。因被积函数仅支承在 $|w|^2/2\ge b(\ell)$ 上，对所有 $\eta>0$（包括 $I_1(h)=0$）均成立：
+\begin{equation}
+ 0 \le I_\eta(h) \le \eta^{-1} e^{-(\eta^{-1}-1)b(\ell)}\,I_1(h).
+ \label{eq:loss-push}
+\end{equation}
+结合定理~S1（$I_1/d\le 2/\pi+o(1)$）与 $\ell\ge\ln(1/\delta)-O(\delta)$，直接证得式~(\ref{eq:result2-in}) 的上界 $(2/\pi)e^{-\lambda}$（以及固定 $\eta<1$ 时归零）。
+
+\item \emph{输出缺陷固定损耗幂律界（定理~S3）：} 当缺陷施加在损耗输出 $\sigma=\Loss_\eta\rho$ 上（允许混合输入）时，Frank--Nicola--Tilli 给出 $1-\max q_\sigma\le C\D(\sigma)$，而二项光子丢失律 $\eta(1-p_0)\le 1-\max q_\sigma$ 迫使输入真空布居 $p_0=\bra{0}\rho\ket{0}$ 逼近 $1$。将输入纯化为 $e+h$，输出纯化变为 $E_0+H(z)$，其中环境移位宗量为 $H(z)(v)=h(\sqrt{\eta}\,z+\sqrt{1-\eta}\,v)$。在最优移位参数 $l=2\eta/(1+\eta)$ 处取 $v=\sqrt{\eta/(1-\eta)}(1-l)z$ 评估 $H(lz)$，即可析出精确尾衰减 $e^{-b_\eta S^2}$（$b_\eta=(1-\eta)/[2(1+\eta)]$），从而在 $1/2<\eta<1$ 证得 $\N(\sigma)\le C_\eta\D(\sigma)^{1+a_\eta}$。
+
+\item \emph{中心化 Fock 截断次临界塌缩（定理~S4）：} 对次数不超过 $M$ 的中心化多项式 $h$，构造反转多项式 $P(z)=z^M\overline{h(1/\bar z)}$（在 $z=0$ 处全纯）。对 $r_2\ge r_1>0$，由 $\psi(r_1^M|P|)$ 的次调和圆周均值单调性，圆周平均 $F(r):=\mathbb E_\theta\psi(|h(re^{i\theta})|)$ 满足 $F(r_2)/r_2^{2M}\le F(r_1)/r_1^{2M}$。于是 $\psi$-径向概率密度与 $\mathrm{Gamma}(M+1,1)$ 密度之比随 $u=r^2/2$ 单调递减。利用它与递增示性函数 $\mathbf 1_{\{u\ge b(\ell)\}}$ 的非正协方差，负区 $u\ge b(\ell)$ 上的 $\psi$ 总质量至多为 $J_h\,\Pr[\mathrm{Gamma}(M+1,1)\ge b(\ell)]$。由于 $\mathrm{Gamma}(M+1,1)$ 的均值与方差均为 $M+1$，只要 $\limsup M/L_\delta<1$，Chebyshev 不等式即迫使该尾概率一致趋零。
+
+\item \emph{中间 Beta 下界（$1<c<2$）：} 固定辅助斜率 $c'\in(1,2)$（令 $p=c'/2$，$q=1/p=2/c'\in(1,2)$），在边界层 $u=U+y$ 中考察中心化单项式 $h(z)=(z/\sqrt{2U})^{2k}$（$k/U\to p$）。因 $|h|=(1+y/U)^k\to e^{py}$，控制收敛把 Husimi 增量与线性负性化为关于 $b=e^{py}$、测度 $b^{-q-1}\dd b$ 的精确 Mellin 积分。再用 $|1+be^{i\phi}|-1$ 的 Cauchy 投影表示，分子分母中共同的角期望 $\mathbb E[(\cos\phi)_+^q]$ 精确对消，只剩精确 Beta 比值 $2^q/\int_0^\pi|\cos\theta|^{1-q}\,\dd\theta=2^{2/c'}/\mathrm B(1/2,1-1/c')$。先取 $\delta\downarrow 0$ 再令 $c'\uparrow c$（或 $c'\uparrow 2$），即完成定理~S4 证明。
+\end{itemize}
+
+\section{操作意义：预报式态制备、实验语境与数值模拟警示}\label{sec:discussion}
+
+\subsection{单资源预报式光学协议的成功率上限}
+
+本文的尖锐标度律直接限定了从单份近相干资源态 $\sigma$ 预报制备非高斯量子态的速度上限。考虑任意光学协议，其成功预报分支对 Wigner 测度的作用由非负核 $K(B|z)$ 刻画，且对每个输入相空间点 $z$ 满足总输出质量 $K(\text{all}|z)\le 1$。这一大类涵盖所有由 Wigner 非负辅助态、高斯变换与正交分量测量条件化（包括依赖测量结果的高斯前馈）构成的协议——只要整个成功分支具备此类次随机非负 Wigner 表示。
+
+将输入有符号 Wigner 测度作 Jordan 分解 $\omega=\omega^+-\omega^-$，由 $K$ 的非负性与次随机性立得 $(K\omega)^-(B)\le(K\omega^-)(B)\le\omega^-(\text{all})$。因成功分支输出满足 $K\omega=p W_\tau$（$\tau$ 为归一化目标态，$p$ 为成功概率），两边乘以 $2$ 即重现选择性资源单调界~\cite{AlbarelliEtAl2018,TakagiZhuang2018}：
+\begin{equation}
+ p\,\N(\tau) \le \N(\sigma)
+\end{equation}
+（推论~S5~\cite{SupplementalMaterial}）。于是，只要目标态要求负性至少达到 $\N(\tau)\ge\nu>0$，代入结果~II [式~(\ref{eq:result2-in})] 便给出单份纯近相干资源经真空损耗后在联合极限下的制备成功率上限：
+\begin{equation}
+ p \le \left[\frac{2}{\pi}e^{-\lambda} + o(1)\right]\frac{\D_{\rm in}}{\nu}.
+ \label{eq:heralding-bound}
+\end{equation}
+举个具体例子：若目标是预报制备精确单光子 Fock 态，其负性为 $\nu=4e^{-1/2}-2\approx 0.426$（推论~S1），则联合极限下成功概率上限约为 $p\lesssim 1.49\,e^{-\lambda}\,\D_{\rm in}$。在任意固定损耗 $\eta<1$ 与固定 $\nu>0$ 下，上界骤然收紧为 $p=o(\D_{\rm in})$；而对受小输出缺陷约束的任意（含混合）输入（固定 $1/2<\eta<1$），定理~S3 给出 $p\le C_\eta\D(\sigma)^{1+a_\eta}/\nu$。须强调，式~(\ref{eq:heralding-bound}) 给出的仅是成功概率的必要上限；如何设计具体线路达到该速率，以及多拷贝输入或光子数分辨探测等非正测量核的情形，属于独立的研究问题。
+
+\subsection{与光学实验及相空间层析的关系}
+
+光学薛定谔猫态制备与腔量子电动力学场层析实验，早已直接观测到负 Wigner 干涉条纹及其在损耗下的退相干演化~\cite{Ourjoumtsev2007,Deleglise2008}。另一方面，联合 Wigner 与 Husimi 测量的相空间不等式在损耗已经把 Wigner 函数完全抹正之后，仍可认证光场的非经典性~\cite{Biagi2021}。本文的工作与这两类研究形成互补，定量刻画了相干态附近理想外差熵与负 Wigner 体积之间的尖锐权衡。
+
+不过，在实验语境下解读图~\ref{fig:loss}(a) 这类渐近曲线时必须保持审慎。由于 $L=1024$ 曲线探测的缺陷小至 $\D_{\rm in}\simeq 3.8\times 10^{-445}$，这些计算旨在高精度数值验证渐近标度律 $C(\lambda)$，绝非主张在实验室中直接测量如此微弱的缺陷。在有限次外差采样、探测器不完美与热噪声背景下估计式~(\ref{eq:defs}) 的微小差值，需要专门的统计推断与误差分析。
+
+\subsection{Fock 基数值模拟中的隐蔽陷阱}
+
+结果~III 为采用截断 Fock 基模拟连续变量玻色系统的研究者敲响了具体警钟。在动力学量子模拟中，已有的截断误差界针对特定哈密顿量与有界初始光子占据提供态逼近保证~\cite{Tong2022}。与之形成鲜明对照的是我们的静态二能级见证态族 $\propto\ket{0}+t\,2^{-k}\sqrt{\binom{2k}{k}}\ket{2k}$（$t=\delta/3,\ k=\lceil L+L^{3/4}\rceil$）。由于其微扰的 Hilbert 范数平方满足 $m(h_t)\le t^2$，\emph{每一阶}固定的正光子数矩均随 $\delta\downarrow 0$ 迅速归零：
+\begin{equation}
+ \langle \hat n^q \rangle \le t^2 (2k)^q = O\Bigl(\delta^2\,[\ln(1/\delta)]^q\Bigr) \longrightarrow 0 \qquad (\forall\, q > 0),
+\end{equation}
+且态到真空的迹距离按 $O(\delta)$ 消失——然而其相对 Wigner 负性 $\N/\D$ 却稳居理论极限 $(2/\pi)e^{-\lambda}$！
+
+即便经过最优平移将态中心化至 Husimi 极大值点，必需的截断尺度 $\ln(1/\delta)$ 在 $\delta=10^{-4}$ 时已达 $\approx 9.2$，$\delta=10^{-6}$ 时达 $\approx 13.8$，$\delta=10^{-8}$ 时达 $\approx 18.4$（而保证完全恢复 $2/\pi$ 需两倍于此，即 $2\ln(1/\delta)$）。若量子态在实验室参考系中还带有位移，固定原点 Fock 截断需要的维数更将大幅攀升。因此，极高的真空保真度与低阶光子数矩的完美收敛，完全可能与截断下相对 Wigner 负性的彻底蒸发并存。
+
+\section{开放问题与结论}\label{sec:conclusion}
+
+本文在无损、有损与 Fock 截断三大情景下确立了相干态附近 Wigner 负性的尖锐局部标度律，同时也清晰勾勒出五项值得进一步攻关的数学物理开放问题：
+\begin{enumerate}
+\item \emph{无损全局不等式：} Gagatsos 的无限制全局猜想 $\N(\rho)\le\D(\rho)$ 在单模乃至多模任意有限缺陷处是否普遍成立？刻画全局极值态并建立远离相干边界的紧性仍待解决。
+\item \emph{模式数标度与混合态收敛率：} 式~(\ref{eq:result1}) 中的常数 $K_s$ 与邻域半径 $\delta_s$ 随模式数 $s\to\infty$ 如何标度？一般混合态在相干边界附近是否也具有显式对数收敛率？
+\item \emph{输出缺陷交叉律与全局损耗阈值：} $B_{\rm out}(\delta,\eta)$ 在 $\eta\uparrow 1$ 与 $\delta\downarrow 0$ 联合极限下的精确交叉函数是什么？定理~S3 中的最优幂次 $a_\eta$ 以及使 $\N(\Loss_\eta\rho)\le\D(\Loss_\eta\rho)$ 全局成立的最大透射率 $\eta_0>1/2$ 究竟是多少？
+\item \emph{中心化 Fock 截断完整相图：} 临界端点 $c=\lim M/\ln(1/\delta)=1$（含 $M\approx\ln(1/\delta)$ 附近的涨落窗口）的精确行为如何？$1<c<2$ 区间内的全空间最优曲线以及完全恢复 $2/\pi$ 所需的最小斜率（位于 $[1,2]$ 内）是多少？
+\item \emph{非真空环境与有限样本统计：} 热噪声或压缩环境、多模损耗网络以及有限样本外差统计会如何改写上述标度律？
+\end{enumerate}
+
+综上所述，理想外差熵在相干态附近以普适无损斜率 $2/\pi$ 尖锐约束了负 Wigner 体积，这一常数对任意固定有限模式数下的纯态、纠缠态及任意秩混合态普遍成立。在单模情形下，负线性干涉被迫逃逸至平方相空间半径 $\ln(1/\delta)$ 之外的统一机制，把两类奇异现象紧密串联起来：真空光学损耗沿 $(1-\eta)\ln(1/\delta)\to\lambda$ 指数压制纯输入效率，同时在直达 $\eta_0>1/2$ 的区间上全局确立 $\N\le\D$；中心化 Fock 截断在斜率低于 $1$ 时彻底抹去主导阶效率，并在斜率达到 $2$ 时恢复 $2/\pi$。这些规律不仅为预报式非高斯态制备设定了严格上限，也明晰了有限维玻色数值截断的可信边界。
+
+\medskip
+\noindent\textbf{致谢。} 基金资助与个人致谢待人类作者确认。
+
+\noindent\textbf{数据可用性。} 绘图脚本、二维相空间 Wigner 网格、266 组猫态数据、34 组有限缺陷单项式数据、解析积分误差界及 Wolfram Language 符号核验日志均包含于审阅包内；公开仓储地址待作者确认。
+
+\noindent\textbf{利益冲突。} 待作者声明。
+
+\noindent\textbf{AI 使用披露。} 项目记录表明，AI 在本研究中提供了实质性辅助：OpenAI Codex（GPT-6 系列）参与了历史探索（原始日志不全）、证明发展、数值积分、核验与早期起草；Google Antigravity（Gemini 模型）参与了完整长文重写、图表设计、单项式积分、记号统一与模拟审稿；Mathematica 核验了文中约化恒等式与样例积分。在任何外部投稿前，独立的人类数学核验、作者署名确认与科学责任承担仍待完成。
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+\end{document}

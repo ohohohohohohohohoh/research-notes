@@ -1,0 +1,9 @@
+index 1 group [(0, 0, 0)] mandatory 3 optional 10
+contact counts and recognized tests: {(6, 'U1'): 16}
+missing-test examples: 0 []
+index 2 group [(0, 0, 0), (0, 1, 1)] mandatory 5 optional 12
+contact counts and recognized tests: {(8, 'U1'): 20, (9, 'U1'): 5, (7, None): 6, (6, None): 8, (7, 'U1'): 12}
+missing-test examples: 14 [((0, 0, 2), (0, 1, -1), (0, 1, 1), (0, 2, 0), (2, -2, -2), (2, -1, -1), (2, 0, 0)), ((0, 0, 2), (0, 1, -1), (0, 1, 1), (0, 2, 0), (2, -2, 0), (2, 0, 0)), ((0, 0, 2), (0, 1, -1), (0, 1, 1), (0, 2, 0), (2, -2, 2), (2, -1, 1), (2, 0, 0))]
+index 2 group [(0, 0, 0), (1, 1, 1)] mandatory 3 optional 10
+contact counts and recognized tests: {(7, 'U1'): 13, (8, 'U1'): 18, (9, 'U1'): 4, (6, None): 6, (6, 'U2'): 4}
+missing-test examples: 6 [((0, 0, 2), (0, 2, -2), (0, 2, 0), (1, -1, 1), (1, 1, -1), (2, 0, 0)), ((0, 0, 2), (0, 2, 0), (0, 2, 2), (1, -1, -1), (1, 1, 1), (2, 0, 0)), ((0, 0, 2), (0, 2, 0), (1, -1, -1), (1, -1, 1), (2, -2, 0), (2, 0, 0))]

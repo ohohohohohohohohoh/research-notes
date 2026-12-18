@@ -1,0 +1,27 @@
+15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)
+PASS pivot average
+PASS opposite directions
+PASS pivot count symmetric
+PASS small cut powers
+PASS half-grid Fourier butterfly
+PASS support interpolation anchors
+PASS even odd support induction
+PASS support excludes subcritical central interval
+PASS rank at odd-log central interval by chord
+PASS interpolated rank at odd-log middle endpoints
+PASS quadratic dominates chord
+PASS slope increment of branch bound
+PASS centroid linearization
+PASS thresholds of rank chord by enumeration
+PASS nondecreasing rank at powers
+PASS optimal tree costs
+PASS contiguous tree and savings
+PASS any shape DP agrees
+PASS primitive root N=16
+PASS invertible Fourier matrix N=16
+PASS all dyadic blocks in two placements N=16
+PASS primitive root N=32
+PASS invertible Fourier matrix N=32
+PASS all dyadic blocks in two placements N=32
+cost and ordinary at powers of two {{2, 2, 2}, {4, 10, 12}, {8, 36, 40}, {16, 96, 112}, {32, 256, 288}, {64, 624, 704}, {128, 1504, 1664}, {256, 3488, 3840}, {512, 8000, 8704}, {1024, 17984, 19456}, {2048, 40064, 43008}, {4096, 88192, 94208}}
+DONE 24 Fourier checks

@@ -1,0 +1,368 @@
+\section{Sharp coherent boundary at fixed mode number}
+\label{sec:sup:coh}
+
+Fix an integer \(s\ge 1\) and take \(\hbar=1\). For physical quadratures
+\((x_j,p_j)\), the coherent amplitude is \(\alpha_j=(x_j+ip_j)/\sqrt2\).
+The corresponding Bargmann kernel label is \(a_j=\overline{\alpha_j}\),
+so the normalized kernel is
+\(K_a(w)=\exp(\bar a\cdot w-|a|^2/2)\).
+The Wigner coordinate for the parity center of amplitude \(\alpha\) is
+\(z=2\bar\alpha\in\mathbb C^s\). All these complex coordinates are
+dimensionless. Let \(\dd V\) be Lebesgue measure on \(\mathbb C^s\), and put
+\[
+ \dd\mu(z)=\pi^{-s}\dd V(z),\qquad
+ \dd\gamma_s(z)=\rho_s(z)\,\dd V(z),\qquad
+ \rho_s(z)=(2\pi)^{-s}e^{-|z|^2/2}.
+\]
+For an entire \(f\), set \(A(f)=\int |f|\,\dd\gamma_s\) and
+\(m(f)=\int |f|^2e^{-|z|^2}\,\dd\mu\). The space \(\mathcal F^1_s\)
+consists of the entire functions with \(A(f)<\infty\). The Bargmann
+inner product uses the weight in \(m\) and is linear in its second argument.
+For the pure state represented by \(f\neq 0\), write
+\begin{align*}
+ D(f)&=A(f)^2-m(f),& N(f)&=\|W_f\|_1-m(f),\\
+ R(f)&=N(f)/D(f)\quad(D(f)>0).
+\end{align*}
+The parity center has kernel label \(z/2\). The volume element is
+\[
+ \dd V(z)=2^s\prod_{j=1}^s \dd x_j\,\dd p_j .
+\]
+Thus \(W_f(z)=(2\pi)^{-s}\langle f,\Pi_{z/2}f\rangle\) (where \(\Pi_{z/2}\) denotes physical parity displaced by \(\bar z/2\), indexed by its Bargmann kernel label) and
+\(\int W_f\,\dd V=m(f)\). Both \(R\) and \(\widehat D=D/A^2\) are
+invariant under nonzero scalar multiplication and displacement. On the
+physical normalization \(m(f)=1\), write \(D_{\mathrm{phys}}=A(f)^2-1\).
+The relations between neighborhood parameters are
+\[
+ \widehat D=\frac{D}{A^2}=\frac{D_{\mathrm{phys}}}{1+D_{\mathrm{phys}}},
+ \qquad
+ 0<D_{\mathrm{phys}}\le\delta
+ \quad\Longleftrightarrow\quad
+ 0<\widehat D\le\frac{\delta}{1+\delta}.
+\]
+Under the projective normalization \(A=1\) the defect becomes
+\(D=\widehat D\). Passing between these normalizations leaves \(R\) unchanged.
+
+\begin{theorem}[Coherent boundary at fixed mode number]\label{thm:sup:coh}
+For each fixed \(s\ge 1\), there exist \(K_s<\infty\) and \(0<\delta_s<1\) such that, defining the projective supremum
+\begin{equation}
+ \widehat B_s(\delta):=\sup_{\substack{f\in\mathcal F^1_s,\ A(f)=1\\
+                             0<D(f)\le\delta}}R(f),
+ \qquad
+ \frac2\pi\le \widehat B_s(\delta)\le\frac2\pi+\frac{K_s}{\ln(1/\delta)}
+ \quad (0<\delta<\delta_s).
+ \label{eq:sup:coh:main}
+\end{equation}
+For the physical trace-one defect supremum \(B_s(\delta)\) in the Letter, \(B_s(\delta)=\widehat B_s(\delta/(1+\delta))\le \widehat B_s(\delta)\), so \eqref{eq:sup:coh:main} holds for \(B_s(\delta)\) with the displayed upper bound; its lower bound follows by applying the projective lower bound at \(\delta/(1+\delta)\). The supremum includes all pure states in \(\mathcal F^1_s\), including entangled multimode states; in particular \(B_s(\delta)\to 2/\pi\) as \(\delta\downarrow0\) at fixed \(s\). Furthermore, if \(R(f_\nu)\to 2/\pi\) and \(\widehat D(f_\nu)\to0\) through positive values, centering each \(f_\nu\) at a coherent-overlap maximum and dividing by its value there gives \(1+h_\nu\) satisfying \(h_\nu/D(1+h_\nu)^{1/2}\to0\) in \(\mathcal F^1_s\).
+\end{theorem}
+
+\subsection{Integrability, centering, and tails}\label{sec:sup:coh:center}
+
+\begin{lemma}[Wigner integrability and polarized parity bound]\label{lem:sup:integrability}
+Let \(\sigma\) be any trace-one \(s\)-mode state with finite Husimi defect \(\D(\sigma)<\infty\), and let \(\Upsilon\) be a purification of \(\sigma\) with vector-valued Bargmann representative \(F\). Writing \(A(F)=\int\|F\|\,\dd\gamma_s=2^{-s}\int\sqrt{q_\sigma(\alpha)}\,\dd\mu_{\rm ph}(\alpha)\) (where \(\dd\mu_{\rm ph}(\alpha)=\pi^{-s}\dd^{2s}\alpha\)), one has
+\begin{equation}
+ \|W_\sigma\|_1\le 2^s A(F)^2 = 2^s\bigl[1+\D(\sigma)\bigr]<\infty,
+ \label{eq:sup:coh:mixedL1}
+\end{equation}
+and \(\int W_\sigma\,\dd\mu_{\rm ph}=\operatorname{Tr}\sigma=1\). In particular, for pure states \(f,g\in\mathcal F^1_s\), the polarized parity form obeys
+\[
+ \|(2\pi)^{-s}\langle f,\Pi_{\cdot/2}g\rangle\|_1 \le 2^s A(f)A(g),
+\]
+so \(N\) and \(D\) are continuous in \(A\), and for any centered \(1+h\in\mathcal F^1_s\) and \(L>0\),
+\begin{equation}
+ W_{1+h}=\rho_s(1+2\operatorname{Re}h)+W_h,\qquad
+ |W_h|\le(2\pi)^{-s}m(h),\qquad
+ \int_{|z|>L}|W_h(z)|\,\dd V(z)\le 2^{s+1}A(h)A_{L/2}(h),
+ \label{eq:sup:coh:parity}
+\end{equation}
+where \(A_L(h)=\int_{|z|>L}|h|\,\dd\gamma_s\).
+\end{lemma}
+
+\begin{proof}
+For the purification \(\Upsilon\), the vector-valued coherent amplitude \(c_F(u)=(\bra{\bar u}\otimes I)\Upsilon=e^{-|u|^2/2}F(u)\) satisfies \(q_\sigma(\alpha)=\|c_F(\bar\alpha)\|^2\) and \(\int\|c_F\|\,\dd\mu_{\rm ph}=2^s A(F)\). Displaced parity sends \(\ket{\bar u}\) to \(\ket{\bar v}\) up to a phase with \(v=2\bar\alpha-u\). Inserting \(\int\ket{\bar u}\bra{\bar u}\,\dd\mu_{\rm ph}(u)=I\) into \(\langle\Upsilon|(\Pi_\alpha\otimes I)|\Upsilon\rangle\), bounding the inner product by \(\|c_F(u)\|\,\|c_F(v)\|\), changing variables \(\bar\alpha=(u+v)/2\) (Jacobian \(4^{-s}\)) with parity prefactor \(2^s\), and applying Tonelli's theorem gives
+\[
+ \|W_\sigma\|_1\le 2^{-s}\iint \|c_F(u)\|\,\|c_F(v)\|\,\dd\mu_{\rm ph}(u)\,\dd\mu_{\rm ph}(v)=2^s A(F)^2.
+\]
+Absolute integrability ensures \(\int W_\sigma\,\dd\mu_{\rm ph}=\operatorname{Tr}\sigma=1\) by evaluating the Weyl characteristic function at zero. The polarized pure-state bound and \eqref{eq:sup:coh:parity} follow identically using \(\Pi_{z/2}f(w)=K_z(w)f(z-w)\), unitarity of \(\Pi_{z/2}\) at the vacuum, \(c_h(u)=\langle K_u,h\rangle\), and the implication \(|u+v|>L\implies |u|>L/2\text{ or }|v|>L/2\).
+\end{proof}
+
+\begin{lemma}[Centering, quantitative Wehrl bound, and Orlicz tails]\label{lem:sup:center}
+For every \(f\in\mathcal F^1_s\) with \(T(f)=\sup_a|c_f(a)|^2\) (where \(c_f(a)=\langle K_a,f\rangle=e^{-|a|^2/2}f(a)\)), \(T(f)\) is attained for \(f\neq 0\), \(\sqrt{m(f)}\le A(f)\), and there exists \(\kappa_s>0\) such that
+\begin{equation}
+ D(f)\ge\kappa_s\big(m(f)-T(f)\big).
+ \label{eq:sup:coh:wehrl}
+\end{equation}
+For \(A(f)=1\) and \(D_0=D(f)\), displacing an overlap maximum to the origin and dividing by the constant coefficient yields \(1+h\) satisfying
+\begin{equation}
+ h(0)=0,\qquad \partial_jh(0)=0,\qquad
+ d:=D(1+h)=D_0/T(f),\qquad m(h)\le d/\kappa_s .
+ \label{eq:sup:coh:center}
+\end{equation}
+Set \(x=A(1+h)-1\), \(\psi(r)=\sqrt{1+r^2}-1\) (\(r\ge 0\)), and \(J_h=\int\psi(|h|)\,\dd\gamma_s\). Then \(w\mapsto |1+w|-\psi(|w|)/(2\sqrt2)\) is subharmonic on \(\mathbb C\), \(x\ge 0\), and for every measurable \(E\subset\mathbb C^s\) and \(L>0\),
+\begin{equation}
+ \begin{split}
+  2x+x^2&=d+m(h),\qquad J_h\le2\sqrt2\, x=O_s(d),\\
+  \int\min(|h|^2,|h|)\,\dd\gamma_s&\le(1+\sqrt2)J_h,\qquad
+  \left(\int_E|h|\,\dd\gamma_s\right)^2
+     \le J_h\big(J_h+2\gamma_s(E)\big),
+ \end{split}
+ \label{eq:sup:coh:orlicz}
+\end{equation}
+\begin{equation}
+ A_L(h)\le C_s\sqrt d\big(\sqrt d+e^{-L^2/8}\big),\qquad
+ m(h;|z|>L)\le2^s\sqrt{m(h)}\,A_L(h).
+ \label{eq:sup:coh:amptail}
+\end{equation}
+For \(s=1\), \(\gamma_1(\{|z|>L\})=e^{-L^2/2}\) sharpens the exponent in the first bound of \eqref{eq:sup:coh:amptail} to \(e^{-L^2/4}\).
+\end{lemma}
+
+\begin{proof}
+Since \(|c_f(a)|\le\sqrt{m(f)}\) and \(A(f)=2^{-s}\int |c_f|\,\dd\mu\), Theorem~3 and Remark~12 of Frank, Nicola, and Tilli \cite{FrankNicolaTilli2023} apply with the continuous convex function \(\Phi(\tau)=-\sqrt{\tau}\). For \(m(f)=1\), the integrals of \(\Phi\) are \(-2^sA(f)\) for \(f\) and \(-2^s\) for the vacuum, while the squared trace-norm distance of the pure state to the closest coherent projection is \(4(1-T(f))\) (by diagonalizing the difference of the two projections in their span). Consequently \(A(f)\ge1\); multiplying the bound on \(A(f)-1\) by \(A(f)+1\ge2\) and restoring homogeneity gives \eqref{eq:sup:coh:wehrl} first for polynomials, with \(\sqrt{m}\le A\). The Fej\'er means of \(f(e^{i\theta}z)\) are polynomials converging in \(A\) (rotations act continuously in \(L^1(\dd\gamma_s)\)), hence are Cauchy in \(m\), and their limit is \(f\) by local uniform convergence. This proves \(\sqrt m\le A\) on \(\mathcal F^1_s\). Hilbert-norm polynomial approximation yields uniform convergence of overlaps (which vanish at infinity for polynomials), so \(T\) is attained for \(f\neq 0\) and \eqref{eq:sup:coh:wehrl} extends to \(\mathcal F^1_s\). Equality \(D=0\) forces \(T=m\), i.e., coherent states.
+
+For \(A(f)=1\), \eqref{eq:sup:coh:wehrl} gives \(T(f)\ge1-(1+\kappa_s^{-1})D_0\). Taking the \(2s\) real first derivatives of \(e^{-|z|^2}|1+h(z)|^2\) at the origin gives \(h(0)=0\) and \(\partial_j h(0)=0\); using \(T(1+h)=1\) and \(m(1+h)=1+m(h)\) gives \(m(h)\le d/\kappa_s\), proving \eqref{eq:sup:coh:center}. For subharmonicity of \(|1+w|-\psi(|w|)/(2\sqrt2)\), away from \(-1\) we have \(\Delta|1+w|=1/|1+w|\) (valid distributionally across the locally integrable singularity) and \(\Delta\psi(|w|)=(2+|w|^2)/(1+|w|^2)^{3/2}\); the inequalities \(|1+w|\le\sqrt{2(1+|w|^2)}\) and \(2+|w|^2\le2(1+|w|^2)\) yield the comparison. Subharmonic averaging on complex lines through the origin gives \(x\ge0\) and \(J_h\le2\sqrt2\,x=O_s(d)\). The remaining bounds in \eqref{eq:sup:coh:orlicz} follow from \(|h|^2=\psi(|h|)(\psi(|h|)+2)\) and Cauchy--Schwarz. Finally, \(\int e^{|z|^2/4}\,\dd\gamma_s=2^s\), Markov's inequality, and the reproducing-kernel bound \(|h(z)|\le\sqrt{m(h)}\,e^{|z|^2/2}\) imply \eqref{eq:sup:coh:amptail} (writing \(m(h;E)\) for the integral restricted to \(E\), and bounding one factor \(|h|e^{-|z|^2/2}\) by \(\sqrt{m(h)}\)).
+\end{proof}
+
+By Lemma~\ref{lem:sup:integrability}, \(N\) and \(D\) are continuous in \(A\). We may derive the remaining estimates for polynomials and extend them by common-phase Fej\'er approximation: after centering, the Fej\'er means preserve constant coefficient \(1\), zero linear coefficients, and \(|1+h(z)|\le e^{|z|^2/2}\) (since it holds for every common rotation), so every approximant still satisfies \(T=1\).
+
+\subsection{The potential on each complex line}\label{sec:sup:coh:potential}
+
+Let \(\tau\) be the uniform probability measure on the unit sphere in
+\(\mathbb C^s\). On the line \(\zeta\mapsto\zeta\omega\), put
+\(p_\omega(\zeta)=h(\zeta\omega)\). In polar coordinates the random
+variable \(u=|z|^2/2\) under \(\gamma_s\) has the
+\(\mathrm{Gamma}(s,1)\) law, and the angle of \(\zeta\) acts by a
+measure-preserving phase rotation on \(\omega\). Thus for every
+nonnegative or integrable \(F\),
+\begin{equation}
+ \int F\,\dd\gamma_s=
+ \int\!\!\int_{\mathbb C}F(\zeta\omega)q_s(\zeta)\,\dd^2\zeta\,\dd\tau(\omega),
+ \qquad q_s(\zeta)=\frac{e^{-u}u^{s-1}}{2\pi\Gamma(s)},
+ \quad u=|\zeta|^2/2 .
+ \label{eq:sup:coh:slice}
+\end{equation}
+Here \(\dd^2\zeta\) is planar Lebesgue measure. With \(r=|\zeta|>0\)
+and \(\varrho\) a random radius distributed according to \(q_s\), the Jensen
+potential is
+\begin{equation}
+ G_s(r)=\frac{1}{2\pi}\mathbb E_\varrho\ln^+(\varrho/r)
+       =\frac{1}{4\pi}\int_{r^2/2}^{\infty}\frac{T_s(y)}{y}\,\dd y,\qquad
+ T_s(y)=e^{-y}\sum_{j=0}^{s-1}\frac{y^j}{j!}.
+ \label{eq:sup:coh:jensen}
+\end{equation}
+In the slice plane \(\Delta G_s=q_s-\delta_0\). The ordinary radial
+Laplacian is \(2\partial_u+2u\partial_u^2\), giving \(q_s\) for \(r>0\)
+since \(T_s'=-e^{-u}u^{s-1}/\Gamma(s)\). The radial flux is
+\(2\pi rG_s'(r)=-T_s(r^2/2)\to-1\).
+Averaging the disk Jensen formula over \(\varrho\) gives
+\(\int G_s\Delta V=\int V q_s\,\dd^2\zeta-V(0)\) for the subharmonic
+functions of polynomial growth used below. It also gives the identity
+for \(V=|p|^2\) with values in \([0,\infty]\) when \(p(0)=0\).
+
+Fix \(S\ge S_s:=\max(2,2\sqrt{s-1})\). On \(r\ge S\),
+\begin{equation}
+ G_s(r)\le\frac{4q_s(r)}{r^2},\qquad
+ \Delta\ln G_s\ge-\frac52.
+ \label{eq:sup:coh:curvature}
+\end{equation}
+For the first bound put \(m_*=s-1\). For \(y\ge u\ge2m_*\) the terms
+in the sum in \eqref{eq:sup:coh:jensen} are bounded by a geometric
+series from the top term, giving \(\sum y^j/j!\le 2 y^{m_*}/m_*!\).
+Also \((y/u)^{m_*}\le e^{(y-u)/2}\). Integration of the resulting
+\(e^{-(y-u)/2}/u\) majorant gives \(G_s\le2q_s/u\).
+For curvature substitute \(y=u+v\) in \eqref{eq:sup:coh:jensen}.
+Each positive summand of the integrand is proportional to
+\(F_{j,v}(u)=e^{-u-v}(u+v)^{j-1}/j!\), and
+\[
+ \Delta\ln F_{j,v}=-2+\frac{2(j-1)v}{(u+v)^2}\ge-\frac52
+ \quad (u\ge1,\ v\ge0).
+\]
+The estimate uses \(v/(u+v)^2\le1/(4u)\). Averaging with weights
+proportional to \(F_{j,v}\) expresses \(\Delta\ln G_s\) as the
+weighted mean of \(\Delta\ln F_{j,v}\) plus the weighted variance of
+\(\nabla\ln F_{j,v}\), which is nonnegative. The exponential tail in
+\(v\) justifies differentiation on every exterior compact annulus.
+
+Write \(k=G_s\sigma(r/S)^2\), where \(\sigma(\tau)=0\) for \(\tau\le1\),
+equals \(1\) for \(\tau\ge2\), and is \(10v^3-15v^4+6v^5\) for
+\(v=\tau-1\in[0,1]\). This cutoff is \(C^2\), with
+\(0\le\sigma\le1\), \(|\sigma'|\le2\), \(|\sigma''|\le15\).
+In the transition annulus \(|\Delta\sigma(r/S)|\le17/S^2\).
+Using
+\(-\sigma^2\Delta\ln(\sigma^2)=2|\nabla\sigma|^2-2\sigma\Delta\sigma\)
+for the radial composition and \(S\ge2\) gives
+\begin{equation}
+ -k\Delta\ln k\le Q:=\frac{52}{S^2}q_s\mathbf 1_{\{r>S\}}
+ \quad(k>0),
+ \label{eq:sup:coh:Q}
+\end{equation}
+since the curvature loss is bounded by
+\((5/2+42/S^2)G_s\le(52/S^2)q_s\).
+
+\subsection{Value-plane circle comparison}\label{sec:sup:coh:circle}
+
+For a polynomial slice \(p\) with \(p(0)=0\), and \(b\ne0\), define
+\[
+ \ell_b(w)=\big(\operatorname{Re}(\bar b w)/|b|-|b|\big)_+,\qquad
+ J_\lambda(b)=\int_{\mathbb C}\lambda\,\Delta_\zeta(\ell_b\circ p).
+\]
+The Laplacian of \(\ell_b\) in the value plane is arclength on the
+line \(w=b(1+it)\) with \(t\in\mathbb R\).
+For \(b_0=-1/2\) and \(b_\theta=-(1+e^{2i\theta})/2\),
+\(0\le\theta<\pi\), Jensen's identity and the projection formula
+\(\int_0^\pi|\operatorname{Re}(e^{-i\theta}w)|\,\dd\theta=2|w|\) give
+\begin{align}
+ 4J_{G_s}(b_0)&=2\int(-1-2\operatorname{Re}p)_+q_s\,\dd^2\zeta,\label{eq:sup:coh:j0}\\
+ \int_0^\pi J_\lambda(b_\theta)\,\dd\theta
+ &=\int_{\mathbb C}\lambda\frac{|p'|^2}{|1+p|}\,\dd^2\zeta
+ \quad(\lambda=k,G_s).
+ \label{eq:sup:coh:circleid}
+\end{align}
+For the second identity,
+\(\ell_{b_\theta}(w)=(|\operatorname{Re}[e^{-i\theta}(1+w)]|
+ -\operatorname{sgn}(\cos\theta)\operatorname{Re}[e^{-i\theta}(1+w)])/2\)
+at \(\cos\theta\ne0\). Its angular integral equals
+\(|1+w|-1-\operatorname{Re} w\), since the sign-weighted projection
+integrates to \(2(1+\operatorname{Re}w)\). Distributional differentiation
+after composition with \(p\) gives \eqref{eq:sup:coh:circleid}. A zero of
+\(1+p\) of order \(n\ge1\) gives a density of order
+\(|\zeta-\zeta_0|^{n-2}\) and the flux at the zero tends to zero. The
+density is therefore locally integrable and has zero atomic part.
+
+\begin{lemma}[Value-plane comparison]\label{lem:sup:circle}
+For every polynomial slice \(p\) with \(p(0)=0\) and every \(S\ge S_s\),
+\begin{equation}
+ J_k(b_0)\le\frac1\pi\int_0^\pi J_k(b_\theta)\,\dd\theta+
+ \frac{373}{S^2}\int_{|\zeta|>S}\min(|p|^2,|p|)q_s\,\dd^2\zeta .
+ \label{eq:sup:coh:circlebound}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The case \(p\equiv0\) contributes zero. For nonconstant \(p\), put
+\(B_t=p/(1+it)\). By holomorphic change of variables,
+\[
+ J_k(b)=\int_{\mathbb R}V_t(b)\,\dd t,\qquad
+ V_t(b)=|b|\sum_{B_t(\zeta)=b} k(\zeta).
+\]
+The factor \(|b|\) is the arclength Jacobian of \(t\mapsto b(1+it)\).
+Off the finitely many critical values the identity follows on regular
+branches. It extends across the critical values as a line integral:
+the composition has Laplacian carried by the level set of the
+real affine projection, equal away from critical points to
+\(|\nabla\operatorname{Re}(\bar b p/|b|)|\) times level-set arclength.
+In a disk of radius \(r\) about a critical point of order \(n-1\) the
+positive part of the projected polynomial varies by \(O(r^n)\) about
+its value at the critical point, so testing its Laplacian with a rescaled
+disk bump bounds the mass there by \(O(r^n)\), excluding atoms.
+Root multiplicities in the sum affect at most a finite set of \(t\) on the line.
+
+For nonnegative \(\varphi\in C^\infty_c(\mathbb C\setminus\{0\})\),
+the analytic area formula and the chain rule give
+\begin{align*}
+ \int V_t\,\Delta\varphi\,\dd^2b
+ &=\int |B_t|k\,\Delta_\zeta(\varphi\circ B_t)\,\dd^2\zeta\\
+ &=\int \Delta_\zeta(|B_t|k)\,\varphi(B_t)\,\dd^2\zeta
+ \ge-\int |B_t|Q\,\varphi(B_t)\,\dd^2\zeta.
+\end{align*}
+The test pullback has compact support since \(B_t\) is a nonconstant
+polynomial. Where \(k>0\), \(\ln|B_t|\) is harmonic on this support
+and the positive gradient-square term in
+\(\Delta(|B_t|k)/(|B_t|k)\) proves the bound using
+\eqref{eq:sup:coh:Q}. Where \(k=0\) the nonnegative \(C^2\) product
+has nonnegative Laplacian. Integrating in \(t\) gives
+\(\Delta J_k\ge-\nu\), where
+\(\nu=\int_{\mathbb R}(B_t)_*(|B_t|Q\,\dd^2\zeta)\,\dd t\).
+This measure is locally finite away from zero: if
+\(c\le |B_t|\le C\), then \(|t|\le |p|/c\), and \(Q\) has Gaussian
+tails. Also \(J_k\) is continuous for \(b\ne0\) by integration by
+parts against \(\Delta k\) and dominated convergence (for \(r>2S\), \(\Delta k=q_s\), integrable against a polynomial). We have
+\(0\le J_k(b)\le J_{G_s}(b)=\int\ell_b(p)q_s\,\dd^2\zeta
+ \le\int|p|q_s\,\dd^2\zeta\).
+
+For \(0<\rho<a<1/2\) let \(\lambda_r\) be the uniform probability
+measure on the circle of radius \(r\) about \(b_0\), and define
+\[
+ \mathcal G_{\rho,a}(b)=
+ \min\!\left(\ln(a/\rho),\ \ln^+(a/|b-b_0|)\right),\qquad
+ \Delta\mathcal G_{\rho,a}=2\pi(\lambda_a-\lambda_\rho).
+\]
+The kernel has support in \(\overline B(b_0,a)\), at distance \(1/2-a>0\) from \(b=0\). Convolution with a nonnegative smooth mollifier of support radius smaller than \((1/2-a)/2\) is therefore admissible for \(\Delta J_k\ge-\nu\). Sending the mollifier radius to zero by uniform convergence of the kernel, local finiteness of \(\nu\), and continuity of \(J_k\) on a common compact set yields
+\[
+ \int J_k\,\dd\lambda_\rho\le
+ \int J_k\,\dd\lambda_a+\frac{1}{2\pi}\int\mathcal G_{\rho,a}\,\dd\nu.
+\]
+Letting \(\rho\downarrow0\) at fixed \(a\) gives \(J_k(b_0)\) on the left and \(\ln^+(a/|b-b_0|)\) in the error kernel. Letting \(a\uparrow1/2\), the boundary means converge by bounded convergence (since \(J_k\le\int|p|q_s\,\dd^2\zeta\) and the tangency at \(b=0\) affects one angle), while monotone convergence and Tonelli identify the error limit as \((2\pi)^{-1}\int Q I(p)\,\dd^2\zeta\), where
+\[
+ I(w)=|w|\int_{\mathbb R}\frac{1}{|1+it|}
+          \ln^+\frac{|1+it|}{|1+it+2w|}\,\dd t\le45\min(|w|^2,|w|).
+\]
+With \(r=|w|\) and \(a_t=|1+it|\), the logarithmic positive part vanishes on \(a_t\le r\), since \(|1+it+2w|\ge2r-a_t\ge a_t\). On \(a_t>4r\), \(-\ln(1-v)\le2v\) (\(0\le v\le1/2\)) bounds the integrand by \(4r^2/(1+t^2)\). For \(r<a_t\le4r\) its integral is at most \(\int_{\mathbb R}\ln^+(4r/|t+2\operatorname{Im}w|)\,\dd t=8r\). For \(r\le1/4\) the far region contributes at most \(4\pi r^2\) (middle interval empty); for \(1/4<r\le1\) both contribute at most \((4\pi+32)r^2<45r^2\); for \(r\ge1\) the far region \(|t|>3r\) contributes at most \(8r/3\) (covering any isolated logarithmic singularity). Since \(52\cdot45/(2\pi)<373\), this proves \eqref{eq:sup:coh:circlebound}.
+\end{proof}
+
+\subsection{Interior energy, tangential limits, and proof of Theorem~\ref{thm:sup:coh}}\label{sec:sup:coh:proof}
+
+For \(p_\omega(\zeta)=h(\zeta\omega)\) define
+\[
+ E_S(h)=\int\!\!\int_{|\zeta|\le S}G_s(|\zeta|)\,
+             |p_\omega'(\zeta)|^2\,\dd^2\zeta\,\dd\tau(\omega).
+\]
+Writing \(h=\sum_{n\ge2}H_n\) in homogeneous pieces of total degree \(n\) by \eqref{eq:sup:coh:center}, retaining radii \(\varrho\le S\) in \eqref{eq:sup:coh:jensen}, applying disk Jensen to \(|p_\omega|^2\) (\(\Delta|p_\omega|^2=4|p_\omega'|^2\)), rescaling \(z=\sqrt2\,w\), and using orthogonality under common phase rotation gives
+\begin{equation}
+ E_S(h)\ge\tfrac14\int_{|z|\le S}|h|^2\,\dd\gamma_s
+   =\sum_{n\ge2}2^{n-2} m(H_n;|z|\le S/\sqrt2)
+   \ge m(h;|z|\le S/\sqrt2).
+ \label{eq:sup:coh:inner}
+\end{equation}
+The first inequality becomes equality at \(S=\infty\) by monotone convergence and includes mixed monomials in all modes.
+
+For small \(d>0\) use \(S^2=\ln(1/d)/8\) so that \(S\ge S_s\). By the reproducing kernel bound,
+\[
+ \sup_{|z|\le2S}|h(z)|\le\varepsilon_d:=\kappa_s^{-1/2}d^{1/4}.
+\]
+Take \(d\) small enough that \(\varepsilon_d<1/4\) and \(2\varepsilon_d+e^{S^2/2}m(h)<1\). By \eqref{eq:sup:coh:parity} both \(W_{1+h}\) and \(\rho_s(1+2\operatorname{Re}h)\) are positive on \(|z|\le S\). Since \(N=2\int(-W)_+\,\dd V\), the Lipschitz bound for the negative part applies only outside that ball:
+\begin{equation}
+ \begin{aligned}
+ \left|N(1+h)-2\int(-1-2\operatorname{Re}h)_+\,\dd\gamma_s\right|
+ &\le2\int_{|z|>S}|W_h|\,\dd V\\
+ &\le C_s d\big(\sqrt d+e^{-S^2/32}\big),
+ \end{aligned}
+ \label{eq:sup:coh:linear}
+\end{equation}
+using \eqref{eq:sup:coh:amptail} and \eqref{eq:sup:coh:parity} to control \(A(h)A_{S/2}(h)\) (with sharper exponent \(e^{-S^2/16}\) for \(s=1\)). Also \(\operatorname{Re}p_\omega>-1/2\) on \(|\zeta|\le2S\) for all \(\omega\), so \(J_{G_s}(b_0)=J_k(b_0)\). In the circle average \(k\) vanishes on \(|\zeta|\le S\) and is at most \(G_s\) everywhere. Averaging \eqref{eq:sup:coh:circlebound} in \(\omega\) and using \eqref{eq:sup:coh:j0}--\eqref{eq:sup:coh:circleid} and \eqref{eq:sup:coh:orlicz}, we obtain
+\begin{equation}
+ N(1+h)\le\frac4\pi\left(x-\frac{E_S(h)}{1+\varepsilon_d}\right)
+       +C_s d\big(S^{-2}+\sqrt d+e^{-S^2/32}\big).
+ \label{eq:sup:coh:master}
+\end{equation}
+Indeed the full angular integral averaged over slices is \(x\) (since \(\int\operatorname{Re}h\,\dd\gamma_s=0\)), and its interior contribution is at least \(E_S(h)/(1+\varepsilon_d)\). By \eqref{eq:sup:coh:inner} and \eqref{eq:sup:coh:amptail}, \(E_S(h)\ge m(h)-C_s d(\sqrt d+e^{-S^2/16})\). Dividing \eqref{eq:sup:coh:master} by \(d\) and using \(2x\le d+m(h)\) and \(m(h)\le d/\kappa_s\) gives
+\begin{equation}
+ R(1+h)\le\frac2\pi\left(1-\frac{m(h)}d\right)+
+ C_s\left(\frac1{\ln(1/d)}+d^{1/256}\right),
+ \label{eq:sup:coh:quant}
+\end{equation}
+with one-mode exponent \(1/128\). Common-phase Fej\'er approximation extends \eqref{eq:sup:coh:quant} to every centered \(1+h\in\mathcal F^1_s\). Since \(d=D_0/T(f)\), \(T(f)\ge 1/2\) for sufficiently small \(\delta_s\) gives \(D_0\le d\le 2D_0\le 2\delta\) uniformly over \(0<D_0\le\delta\), and \(d^{1/256}=O_s(1/\ln(1/d))\), proving the upper bound in Theorem~\ref{thm:sup:coh}.
+
+For the tangential limit in Theorem~\ref{thm:sup:coh}, let \(g_\nu=h_\nu/\sqrt{d_\nu}\) with \(d_\nu\to0\). By \eqref{eq:sup:coh:center} and Montel's theorem, a subsequence converges locally uniformly to \(g\) (with \(g(0)=0\) and \(\nabla g(0)=0\)); by \eqref{eq:sup:coh:amptail}, \(\limsup_\nu A_L(g_\nu)\le C_s e^{-L^2/8}\), giving convergence in \(A\) and \(m\). Fatou applied to \(\psi(|h_\nu|)/d_\nu\) yields \(\int|g|^2\,\dd\gamma_s<\infty\). At fixed \(S\ge S_s\), \(\varepsilon_\nu=\kappa_s^{-1/2}\sqrt{d_\nu}e^{2S^2}\to0\) and local uniform convergence give \(E_S(h_\nu)/d_\nu\to E_S(g)\). Using \(2x_\nu/d_\nu\to1+m(g)\), letting \(\nu\to\infty\) and then \(S\to\infty\) in \eqref{eq:sup:coh:master} yields
+\[
+ \limsup_\nu R(1+h_\nu)
+ \le\frac2\pi\left(1+m(g)-\tfrac12\int|g|^2\,\dd\gamma_s\right)
+ \le\frac2\pi\big(1-m(g)\big),
+\]
+using \(\int|g|^2\,\dd\gamma_s=\sum_{n\ge2}2^n m(H_n(g))\ge4m(g)\). Hence \(R(1+h_\nu)\to 2/\pi\) forces every subsequential limit \(g\) to vanish, so \(g_\nu\to0\) in \(\mathcal F^1_s\).
+
+For sharpness in Theorem~\ref{thm:sup:coh}, fix \(t>0\), let \(a_0=0\), \(a_j=Le_j\) (\(1\le j\le s\)), \(c_0=1\), \(c_j=t\), and \(f_{t,L}=\sum_{j=0}^s c_j K_{a_j}\). As \(L\to\infty\) at fixed \(t\), \(|K_a|\rho_s=\rho_s(\cdot-a)\) and disjoint balls of radius \(L/3\) give \(A(f_{t,L})\to 1+st\) and \(m(f_{t,L})\to 1+st^2\). The parity matrix element for a pair is
+\begin{equation}
+ (2\pi)^{-s}\langle K_a,\Pi_{z/2}K_b\rangle
+ =\rho_s(z-a-b)
+   \exp\!\big(i\,\operatorname{Im}[(\bar b-\bar a)\cdot z-\bar b\cdot a]\big).
+ \label{eq:sup:coh:pair}
+\end{equation}
+The centers \(a_i+a_j\) (\(i\le j\)) are separated by at least \(L\), so disjoint balls of radius \(L/3\) separate the absolute integrals: diagonal terms integrate to \(c_i^2\), while each off-diagonal pair has frequency \(|a_i-a_j|\to\infty\) and absolute Fourier mean \(\langle|\cos\theta|\rangle=2/\pi\), contributing \(4c_i c_j/\pi\). With \(P_s(t)=st+\binom s2t^2\),
+\[
+ \|W_{f_{t,L}}\|_1\longrightarrow1+st^2+\frac4\pi P_s(t),\qquad
+ D(f_{t,L})\longrightarrow2P_s(t),
+\]
+so \(R(f_{t,L})\to 2/\pi\), while \(\widehat D(f_{t,L})\to 2P_s(t)/(1+st)^2>0\) and \(D_{\mathrm{phys}}\to 2P_s(t)/(1+st^2)>0\). Fixing \(t\) with limiting defect below \(\delta\) and sending \(L\to\infty\) proves \(\widehat B_s(\delta)\ge 2/\pi\) and \(B_s(\delta)\ge 2/\pi\). For \(s\ge 2\), across any mode bipartition \(A|B\) the state has the form \(u_A\otimes 1_B + 1_A\otimes v_B\) with nonconstant \(u_A,v_B\), hence Schmidt rank two, and requires \(s\) active directions under passive unitaries (\(\sum_j v_j e^{Lz_j}=0\implies v_j=0\)). \qed
+
+\begin{corollary}[No maximizing escape to the coherent manifold]\label{cor:sup:global}
+For the normalized single photon \(f(z)=z\), \(W_f(z)=(|z|^2-1)\rho_1(z)\) gives \(A(f)^2=\pi/2\), \(N(f)=4e^{-1/2}-2\), and \(R_1=(4e^{-1/2}-2)/(\pi/2-1)>2/\pi\). Tensoring with vacuum in the remaining \(s-1\) modes preserves \(A,m,\|W\|_1\). Choosing \(c\in(2/\pi,R_1)\) in Theorem~\ref{thm:sup:coh} gives \(\delta_c>0\) with \(R(f)\le c\) whenever \(A(f)=1\) and \(0<D(f)\le\delta_c\); hence every global maximizing sequence at fixed \(s\) with \(A=1\) satisfies \(\liminf D>0\).
+\end{corollary}

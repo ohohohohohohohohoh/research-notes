@@ -1,0 +1,19 @@
+15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)
+PASS unlabeled partitions
+PASS independent splits
+PASS same optima
+PASS move frontier
+PASS exact regret factors
+PASS holdout values
+PASS holdout screening
+PASS code screening
+PASS mixing scenarios preserves guarantee
+{moved, excess percent, holdout} {{0, 77.7231044509058376202`7., 11388}, {2, 42.2909618173030449492`7., 12341}, {3, 39.5884589577275777231`7., 12368}, {4, 34.6454931782598971148`7., 12469}, {5, 24.6979217013049782503`7., 13104}, {6, 17.0613823102948284195`7., 12079}, {7, 15.7080715321411309812`7., 11868}, {8, 13.6781053649105848236`7., 12859}}
+PASS tree count
+PASS exact minimizer count and savings
+PASS 3-photon polarization construction
+PASS optimal three-port sector probabilities
+PASS spectral lower examples four-agent selection
+PASS legal support for exact cut parity examples
+PASS HOM rates in the optimum
+DONE 16 empirical accounting checks

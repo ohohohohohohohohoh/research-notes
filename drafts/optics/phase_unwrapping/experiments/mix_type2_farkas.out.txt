@@ -1,0 +1,5 @@
+15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)
+Covering facet permutations: 12
+Exact parameterized certificates by type: <|bound -> 1104, zero_r -> 12, exception -> 4|>
+Largest denominator: 28
+All 1120 rational certificates verified.

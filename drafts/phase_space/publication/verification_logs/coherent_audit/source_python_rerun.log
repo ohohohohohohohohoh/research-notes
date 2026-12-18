@@ -1,0 +1,3 @@
+Exact outward intervals: 0.63661977 < 2/pi < 0.63661978; 0.74654 < R1 < 0.74655; gap > 0.1099
+Green prefactor < 237; independent odd-series enclosure contains pi^2/8.
+Critical-value diagnostic: physical 25.218471003, inverse 25.218471002, absolute difference 4.9e-10 (floating quadrature).

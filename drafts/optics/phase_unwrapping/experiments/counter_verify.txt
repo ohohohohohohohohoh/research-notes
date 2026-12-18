@@ -1,0 +1,14 @@
+15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)
+lifted interval intersection => True
+maximal calibration radius for fixed separation => True
+midpoint estimator and necessity => True
+exact critical R for delta > 0 => True
+calibration tolerance sandwich => True
+continuous-time to nearest denominator bound => True
+normalized range at a calibration-axis collision => True
+boundary counterexample, first admissible separation => True
+strict versus closed cutoff at an exact period => True
+simultaneous and dual lattice bases, dimensions 1 through 6 => True
+simultaneous and dual lattice coordinate balancing => True
+Liouville truncation tail, geometric majorant => True
+Liouville powers, exact difference quotient => True

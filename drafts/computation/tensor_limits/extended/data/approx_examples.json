@@ -1,0 +1,13 @@
+{
+  "max_abs_error": {
+    "random": 3.489551808059932e-06,
+    "corners": 2.946857441668907e-05,
+    "interior": 3.948793248305404e-05
+  },
+  "boundary": {
+    "rounding_trials": 140,
+    "largest_loss": 0.15845379613801924,
+    "smallest_mass_margin": 0.007215630335108384
+  },
+  "code": "4096 x 4096 inner products checked"
+}

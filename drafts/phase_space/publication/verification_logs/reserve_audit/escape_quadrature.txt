@@ -1,0 +1,18 @@
+beta 3/5 K/d0 [0.54738, 0.54755]
+beta 2/3 K/d0 [0.59865, 0.59883]
+beta 3/4 K/d0 [0.68219, 0.68239]
+finite beta=3/4 L=10^6: 0.6820 < (R-R1)/S < 0.6826
+beta 9/10 K/d0 [0.91628, 0.91652]
+Multi-scale gap > 0.02693 and R < 0.98328
+Asymmetric annulus: T_cross_only/u^2 < -1; strict rational margin [1.70067, 1.70068]
+vacuum ring limit at s=3/2 [0.53926, 0.53943]
+sharp separated Gaussian packet bound [0.68665, 0.68680]
+diagnostic beta 0.66667 L  8: 0.37871738 0.37872129; limit 0.34175845
+diagnostic beta 0.66667 L 16: 0.35246429 0.35246440; limit 0.34175845
+diagnostic beta 0.66667 L 32: 0.34455654 0.34455673; limit 0.34175845
+diagnostic beta 0.75000 L  8: 0.46098451 0.46098559; limit 0.38944796
+diagnostic beta 0.75000 L 16: 0.41122070 0.41122257; limit 0.38944796
+diagnostic beta 0.75000 L 32: 0.39525812 0.39525947; limit 0.38944796
+diagnostic beta 0.90000 L  8: 0.90691067 0.90691223; limit 0.52307554
+diagnostic beta 0.90000 L 16: 0.67060866 0.67061090; limit 0.52307554
+diagnostic beta 0.90000 L 32: 0.56862995 0.56863477; limit 0.52307554

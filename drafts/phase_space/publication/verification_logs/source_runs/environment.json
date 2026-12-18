@@ -1,0 +1,89 @@
+{
+  "utc": "2026-12-02T11:25:22.411934+00:00",
+  "source_dir": "wigner_husimi",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.7 | packaged by Anaconda, Inc. | (main, Oct  4 2024, 13:17:27) [MSC v.1929 64 bit (AMD64)]",
+  "python_executable": "python",
+  "packages": {
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "torch": "2.11.0+cu128",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0"
+  },
+  "device": {
+    "argv": [
+      "nvidia-smi",
+      "--query-gpu=name,driver_version,memory.total",
+      "--format=csv,noheader"
+    ],
+    "exit_code": 0,
+    "stdout": "NVIDIA GeForce RTX 4060 Laptop GPU, 572.60, 8188 MiB",
+    "stderr": ""
+  },
+  "wolfram": {
+    "argv": [
+      "C:\\Program Files\\Wolfram Research\\WolframScript\\wolframscript.exe",
+      "-code",
+      "Print[$Version];Print[$SystemID]"
+    ],
+    "exit_code": 0,
+    "stdout": "15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)\r\nWindows-x86-64\r\nNull",
+    "stderr": ""
+  },
+  "python_environment_overrides": {
+    "PYTHONOPTIMIZE": "0",
+    "PYTHONIOENCODING": "utf-8",
+    "OPENBLAS_NUM_THREADS": "2",
+    "OMP_NUM_THREADS": "2",
+    "MKL_NUM_THREADS": "2"
+  },
+  "cuda_visible_devices": null,
+  "source_sha256": {
+    "coherent_cutoff.wl": "3d177c6a71695e19ff79aebe077ca0ed0b689d882afc6dac089677c125b3cc94",
+    "coherent_multimode.wl": "c0542139acb13a16628f1d1cbfd0512665ff057217c6d55fc74e871418e3d28c",
+    "coherent_uniform.wl": "06ac6ef6b5fc25276e2984e1935ef61f28c93aea1068d9ade63abba8e7b7fe3e",
+    "coherent_uniform_check.py": "0461d7dd3e53eab8a3e4acfe141b9b808d5570331272e0b4421ace9db44168ad",
+    "escape_check.py": "e12034025ef7bf064d3c8e008cb22a51df145416aa2306c054836f2c5936eebb",
+    "escape_variation.wl": "1a19335bc674217c64282cea3ef64db4d9ac2c30466724df7abc88a9f94f20ad",
+    "global_half.wl": "8ffdae54544ddca498a301a8b51470353d6d96357655b2d98eba8ef18003eb71",
+    "half_order_search.py": "6fc9707617e843f5a89eb2abc0a0a987fdedfc3eb2bdfada92e42644d61e45ba",
+    "loss_cutoff.wl": "01bd5e33137f346b151fbde56ae9f08dca9c5f3378102fb2c1c6ec4b8242ad75",
+    "loss_output.wl": "5addaae7ce3cd304782d087f319602b31c32730cd2f8213be37a80cfa1ca146e",
+    "midpoint.wl": "45e79782d1314184ec55af71c5e1ac46dc889e0afa1fc4edd616992aa86757f9",
+    "midpoint_certificate.py": "b926ae12cc58dabcfeaa2566a5de7189a4887aa9218e4dee869d1a127c883a09",
+    "midpoint_polygon.py": "fd467042100feba98338e1d4a38e4d2243162938c18816838d99102a39116b36",
+    "midpoint_quadratic.py": "291ae013aa86fce758fa0697403436ac41c93c85b2ec054b29fcd47558e53ff8",
+    "photon_variation.wl": "5d2bda25708ffe6fed132a8f4eab4b617980387564e73d1062e7c1982aa3ba83",
+    "squeeze_endpoints.npz": "52814dc8c07c183479b28aec861e1200e4b5713427fb6894d92d626e1a186cbe",
+    "squeeze_orbits.py": "79531f23d999f05d10ef468cdd92f753824b391d6bf610d50febd166273522bb",
+    "squeeze_seeds.py": "1339a5c04c641653e60cc01852776ac81b5e0140718d5368e7fa7847e338a866",
+    "structured_far.py": "ce04be50a2b46c75250d5e2f42d7423aaa68f8801acb34a8df7620eed3438304",
+    "verify.wl": "5d616b991574765bfadeee915eae6170de38c1472f7b3e87ab6b3392bcf9624b"
+  },
+  "selected_records": [
+    "coherent_cutoff.wl",
+    "coherent_multimode.wl",
+    "coherent_uniform.wl",
+    "coherent_uniform_check.py",
+    "escape_check.py",
+    "escape_check.quadrature",
+    "escape_variation.wl",
+    "global_half.wl",
+    "half_order_search.py",
+    "loss_cutoff.wl",
+    "loss_output.wl",
+    "midpoint.wl",
+    "midpoint_certificate.extended",
+    "midpoint_certificate.py",
+    "midpoint_polygon.py",
+    "midpoint_quadratic.py",
+    "photon_variation.wl",
+    "squeeze_orbits.endpoints",
+    "squeeze_orbits.py",
+    "squeeze_seeds.py",
+    "structured_far.py",
+    "verify.wl"
+  ],
+  "timeout_scale": 1.0
+}

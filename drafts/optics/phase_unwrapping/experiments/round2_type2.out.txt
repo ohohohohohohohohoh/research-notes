@@ -1,0 +1,23 @@
+15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)
+Representative count: 5186; interval tested: {1, 5186}
+Progress: 250 {no_joint_contact -> 196, full_sum_never_outside -> 48, inconsistent_faces -> 6}
+Progress: 500 {no_joint_contact -> 424, full_sum_never_outside -> 48, inconsistent_faces -> 28}
+Progress: 750 {no_joint_contact -> 634, full_sum_never_outside -> 85, inconsistent_faces -> 31}
+Progress: 1000 {no_joint_contact -> 809, full_sum_never_outside -> 155, inconsistent_faces -> 36}
+Progress: 1250 {no_joint_contact -> 1025, full_sum_never_outside -> 186, inconsistent_faces -> 39}
+Progress: 1500 {no_joint_contact -> 1190, full_sum_never_outside -> 259, inconsistent_faces -> 51}
+Progress: 1750 {no_joint_contact -> 1419, full_sum_never_outside -> 276, inconsistent_faces -> 55}
+Progress: 2000 {no_joint_contact -> 1619, full_sum_never_outside -> 323, inconsistent_faces -> 58}
+Progress: 2250 {no_joint_contact -> 1867, full_sum_never_outside -> 323, inconsistent_faces -> 60}
+Progress: 2500 {no_joint_contact -> 2083, full_sum_never_outside -> 355, inconsistent_faces -> 62}
+Progress: 2750 {no_joint_contact -> 2301, full_sum_never_outside -> 387, inconsistent_faces -> 62}
+Progress: 3000 {no_joint_contact -> 2509, full_sum_never_outside -> 427, inconsistent_faces -> 64}
+Progress: 3250 {no_joint_contact -> 2744, full_sum_never_outside -> 439, inconsistent_faces -> 67}
+Progress: 3500 {no_joint_contact -> 2953, full_sum_never_outside -> 477, inconsistent_faces -> 70}
+Progress: 3750 {no_joint_contact -> 3133, full_sum_never_outside -> 546, inconsistent_faces -> 71}
+Progress: 4000 {no_joint_contact -> 3343, full_sum_never_outside -> 586, inconsistent_faces -> 71}
+Progress: 4250 {no_joint_contact -> 3537, full_sum_never_outside -> 641, inconsistent_faces -> 72}
+Progress: 4500 {no_joint_contact -> 3750, full_sum_never_outside -> 674, inconsistent_faces -> 76}
+Progress: 4750 {no_joint_contact -> 3965, full_sum_never_outside -> 708, inconsistent_faces -> 77}
+Progress: 5000 {no_joint_contact -> 4165, full_sum_never_outside -> 756, inconsistent_faces -> 79}
+Final counts: InputForm[{no_joint_contact -> 4276, full_sum_never_outside -> 828, inconsistent_faces -> 82}]

@@ -1,0 +1,15 @@
+Exact endpoint control: known Type I basis has six contacts, admissible test vectors, and stationary determinant G0.
+Input U1 orbits: 921; 15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)
+Progress 100/921 <|constant-outside -> 12, inconsistent-linear-gradient -> 18, inconsistent-affine -> 5, inconsistent-curvature -> 41, cubic-on-flat-directions -> 24|>
+Progress 200/921 <|constant-outside -> 18, inconsistent-linear-gradient -> 46, inconsistent-affine -> 9, inconsistent-curvature -> 83, cubic-on-flat-directions -> 44|>
+Progress 300/921 <|constant-outside -> 25, inconsistent-linear-gradient -> 75, inconsistent-affine -> 9, inconsistent-curvature -> 114, cubic-on-flat-directions -> 67, eliminated-critical-values -> 10|>
+Progress 400/921 <|constant-outside -> 32, inconsistent-linear-gradient -> 101, inconsistent-affine -> 14, inconsistent-curvature -> 144, cubic-on-flat-directions -> 98, eliminated-critical-values -> 11|>
+Progress 500/921 <|constant-outside -> 76, inconsistent-linear-gradient -> 116, inconsistent-affine -> 14, inconsistent-curvature -> 179, cubic-on-flat-directions -> 102, eliminated-critical-values -> 13|>
+Progress 600/921 <|constant-outside -> 76, inconsistent-linear-gradient -> 137, inconsistent-affine -> 14, inconsistent-curvature -> 217, cubic-on-flat-directions -> 143, eliminated-critical-values -> 13|>
+Progress 700/921 <|constant-outside -> 76, inconsistent-linear-gradient -> 164, inconsistent-affine -> 14, inconsistent-curvature -> 267, cubic-on-flat-directions -> 166, eliminated-critical-values -> 13|>
+Progress 800/921 <|constant-outside -> 80, inconsistent-linear-gradient -> 208, inconsistent-affine -> 14, inconsistent-curvature -> 299, cubic-on-flat-directions -> 186, eliminated-critical-values -> 13|>
+Progress 900/921 <|constant-outside -> 80, inconsistent-linear-gradient -> 250, inconsistent-affine -> 14, inconsistent-curvature -> 322, cubic-on-flat-directions -> 199, eliminated-critical-values -> 35|>
+Exact outcomes: <|constant-outside -> 80, inconsistent-linear-gradient -> 260, inconsistent-affine -> 14, inconsistent-curvature -> 322, cubic-on-flat-directions -> 202, eliminated-critical-values -> 43|>
+Orbits with G0 or -G0 among algebraic critical values: {{1, 3, 4, 8, 10, 6}}
+Unresolved cases: {}
+All supplied Type I assignments exclude admissible local minima with determinant below G0.

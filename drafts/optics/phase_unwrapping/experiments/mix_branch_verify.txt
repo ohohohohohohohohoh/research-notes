@@ -1,0 +1,30 @@
+B: {{1, x, y}, {c*(1 - 2*x), 2 - c*x, z}, {c*(1 - 2*y), 2 - 2*c*y - z, 2 - c*y}}
+det: 4 - 4*c*x + 4*c*x^2 - 2*c*y - 4*c*x*y + 3*c^2*x*y - 2*c^2*x^2*y + 4*c*y^2 - 2*c^2*y^2 + 2*c^2*x*y^2 - 2*z + c*x*z + c*y*z + z^2
+z-stationary rule: {z -> (2 - c*x - c*y)/2}
+det after z elimination: (12 - 4*c - 4*c*difference + 2*c^2*difference + 12*c*difference^2 - 5*c^2*difference^2 + 2*c^2*difference^3 + 4*c*sum^2 - 2*c^2*difference*sum^2)/4
+sum gradient: -(c*(-2 + c*difference)*sum)
+difference gradient: (c*(-2 + c + 12*difference - 5*c*difference + 3*c*difference^2 - c*sum^2))/2
+balanced stationary solutions: {{difference -> -1/6*(12 - 5*c + Sqrt[144 + c*(-96 + 13*c)])/c}, {difference -> (-12 + 5*c + Sqrt[144 + c*(-96 + 13*c)])/(6*c)}}
+unbalanced elimination: c^2*(-2 + c*difference)^2
+candidate B: {{1, (1 + dd)/2, (1 - dd)/2}, {-(c*dd), 2 - (c*(1 + dd))/2, 1 - c/2}, {c*dd, 1 + c/2 - c*(1 - dd), 2 - (c*(1 - dd))/2}}
+candidate det: ((6 - 2*c + c*dd)*(2 - c*dd + 2*c*dd^2))/4
+slack derivatives: {(12 - 8*c - 4*c*dd + 4*c^2*dd - 5*c^2*dd^2)/4, (2 - 6*dd + c*dd + c*dd^2)/4, (2 + 6*dd - 3*c*dd + 3*c*dd^2)/4, (2 - c + c*dd - c*dd^2)/2, (2 - 6*dd + c*dd + c*dd^2)/4, (2 + 6*dd - 3*c*dd + 3*c*dd^2)/4}
+transverse inverse cofactors: {{-1/4*((-2 + c*dd)*(6 - 2*c + c*dd)), (-2 - 6*dd + 3*c*dd - 3*c*dd^2)/4, (-2 + 6*dd - c*dd - c*dd^2)/4}, {(c*dd*(6 - 2*c + c*dd))/2, (4 - c + c*dd^2)/2, (-2 + c - c*dd + c*dd^2)/2}, {-1/2*(c*dd*(6 - 2*c + c*dd)), (-2 + c - c*dd + c*dd^2)/2, (4 - c + c*dd^2)/2}}
+Radical parametrizes the root in the exact certificate interval: PASS
+Rational reparametrization and its exact endpoint range: PASS
+Negative balanced root violates the time-coordinate test: PASS
+Unbalanced stationary equations have no time-feasible solution: PASS
+Factored determinant agrees and stays positive: PASS
+Both endpoint determinants: PASS
+Support slacks give an invertible full-dimensional basis chart: PASS
+Completed square separates the third tangent coordinate: PASS
+Determinant gap certifies unique minimum on the contact time-coordinate box: PASS
+Positive definite tangent Hessian: PASS
+All six slack derivatives are positive: PASS
+Adjugate identity: PASS
+Coefficient search is uniformly contained in the open box (-3,3)^3: PASS
+Exactly one support face is active at each nominated contact: PASS
+Noncontact coefficient pairs covered by a fixed bilinear facet separator: 56/56; real QE needed for {}
+Branch determinant decreases strictly with calibration fraction: PASS
+Small-c determinant expansion: SeriesData[c, 0, {3, -13/12, 11/216}, 0, 3, 1]
+Uniform strict local certificate passed for all 0 < lambda <= 1/2.

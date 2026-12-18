@@ -1,0 +1,18 @@
+[
+  {
+    "id": "service-station",
+    "title": "任意两户都能共用一座站，能否保证全体居民共用一座站？",
+    "roles": {"points": "居民位置", "center": "站址", "radius": "服务半径"},
+    "radius": "1",
+    "unit": "km",
+    "model": {"dimension": 2, "metric": "euclidean", "center_domain": "whole_plane", "boundary": "closed", "premise": "each_pair_has_a_center", "claim": "all_share_one_center"}
+  },
+  {
+    "id": "road-station",
+    "title": "按道路最短路计费时，两两可共用站能否保证全体可共用？",
+    "roles": {"points": "居民位置", "center": "站址", "radius": "道路服务距离"},
+    "radius": "1",
+    "unit": "km",
+    "model": {"dimension": 2, "metric": "road_distance", "center_domain": "road_network", "boundary": "closed", "premise": "each_pair_has_a_center", "claim": "all_share_one_center"}
+  }
+]

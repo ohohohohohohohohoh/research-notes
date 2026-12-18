@@ -1,0 +1,92 @@
+[
+  {
+    "source": "coherent_multimode.tex",
+    "compilation_exit": [
+      0,
+      0
+    ],
+    "original_pages": 7,
+    "rebuilt_pages": 7,
+    "changed_text_pages": []
+  },
+  {
+    "source": "coherent_uniform.tex",
+    "compilation_exit": [
+      0,
+      0
+    ],
+    "original_pages": 15,
+    "rebuilt_pages": 15,
+    "changed_text_pages": []
+  },
+  {
+    "source": "escape_variation.tex",
+    "compilation_exit": [
+      0,
+      0
+    ],
+    "original_pages": 12,
+    "rebuilt_pages": 12,
+    "changed_text_pages": []
+  },
+  {
+    "source": "global_half.tex",
+    "compilation_exit": [
+      0,
+      0
+    ],
+    "original_pages": 4,
+    "rebuilt_pages": 4,
+    "changed_text_pages": []
+  },
+  {
+    "source": "loss_cutoff.tex",
+    "compilation_exit": [
+      0,
+      0
+    ],
+    "original_pages": 6,
+    "rebuilt_pages": 6,
+    "changed_text_pages": []
+  },
+  {
+    "source": "loss_output.tex",
+    "compilation_exit": [
+      0,
+      0
+    ],
+    "original_pages": 5,
+    "rebuilt_pages": 5,
+    "changed_text_pages": []
+  },
+  {
+    "source": "midpoint.tex",
+    "compilation_exit": [
+      0,
+      0
+    ],
+    "original_pages": 8,
+    "rebuilt_pages": 8,
+    "changed_text_pages": []
+  },
+  {
+    "source": "photon_variation.tex",
+    "compilation_exit": [
+      0,
+      0
+    ],
+    "original_pages": 7,
+    "rebuilt_pages": 7,
+    "changed_text_pages": []
+  },
+  {
+    "source": "proof.tex",
+    "compilation_exit": [
+      0,
+      0
+    ],
+    "original_pages": 4,
+    "rebuilt_pages": 4,
+    "changed_text_pages": []
+  }
+]

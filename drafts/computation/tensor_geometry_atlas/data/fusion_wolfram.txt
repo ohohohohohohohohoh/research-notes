@@ -1,0 +1,25 @@
+15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)
+A. Distance-weighted residue fusion
+PASS full period
+PASS sphere cut multiplicities
+PASS digits meet all cuts
+PASS distinct spatial packets
+PASS each sender can compute its own digit
+PASS cheapest raw subset
+log2 costs digit, raw subset, send all and saved fraction {29.76327166853847352381466967011263028361`12., 51.10312167142309824962962544590389631865`12., 64.4429716743077229754445812216951623537`12., 0.41758407911150922756844900892486538796`12.}
+B. Three moduli and one erased sensor
+PASS each surviving pair sufficient
+PASS exclude every total of at most ten bits
+PASS encoders depend on legal local data
+PASS one-object alphabets
+PASS all 180 erasures decodable
+PASS raw packets
+PASS three-object lengths
+PASS chunk lengths
+PASS three-object lower bound
+PASS three ways to invert a binary parity triple
+PASS triangle condition for lengths
+PASS asymptotic chunk formula
+PASS asymptotic cost
+limit bits/object 8.86033589341277779398608756015581002694`12.
+DONE 19 fusion checks

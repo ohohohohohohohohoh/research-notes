@@ -1,0 +1,18 @@
+{
+  "script": "coherent_multimode.wl",
+  "argv": [
+    "wolframscript.exe",
+    "-file",
+    "coherent_multimode.wl"
+  ],
+  "timeout_seconds": 180.0,
+  "started_utc": "2026-12-02T11:25:42.154308+00:00",
+  "stdout": "coherent_multimode.wl.stdout.txt",
+  "stderr": "coherent_multimode.wl.stderr.txt",
+  "environment_overrides": {},
+  "status": "OK",
+  "exit_code": 0,
+  "cwd": "./.source-run",
+  "elapsed_seconds": 6.515,
+  "finished_utc": "2026-12-02T11:25:48.680733+00:00"
+}

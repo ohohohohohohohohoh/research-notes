@@ -1,0 +1,92 @@
+--- round1/supplement_parts/loss.tex
++++ delivered/supplement_parts/loss.tex
+@@ -6,5 +6,12 @@
+  \qquad \mathcal N(\rho)=\int |W_\rho|\,d\mu-1.
+ \]
+-Thus \(\mathcal N\) is twice the mass of the negative part of the Wigner measure. In a Wigner integral we use \(z=2\overline\alpha\), so the vacuum measure is \(d\gamma(z)=g_0(z)\,d^2z\) with \(g_0(z)=e^{-|z|^2/2}/(2\pi)\). For Bargmann functions \(f\), \(A(f)=\int|f|\,d\gamma\), \(m(f)=\int |f(z)|^2 e^{-|z|^2}\,d^2z/\pi\), and the homogeneous defect is \(\mathcal D(f)=A(f)^2-m(f)\). The physically normalized input defect is \(\mathcal D(f)/m(f)\). The homogeneous Wigner excess of \(f\) after loss is denoted by \(\mathcal N_\eta(f)=\|W_{\mathcal L_\eta(|f\rangle\langle f|)}\|_1-m(f)\). For \(f\neq0\) the ratio of homogeneous quantities equals the ratio of the two corresponding trace-one quantities.
++Thus \(\mathcal N\) is twice the mass of the negative part of the Wigner measure. The Bargmann evaluation label of the coherent state \(|\alpha\rangle\) is \(a=\bar\alpha\). In a Wigner integral we use \(z=2\bar\alpha\), so the vacuum measure is \(d\gamma(z)=g_0(z)\,d^2z\) with \(g_0(z)=e^{-|z|^2/2}/(2\pi)\). For Bargmann functions \(f\), \(A(f)=\int|f(a)|\,d\gamma(a)\), \(m(f)=\int |f(a)|^2 e^{-|a|^2}\,d^2a/\pi\), and the homogeneous defect is \(\mathcal D(f)=A(f)^2-m(f)\). The physically normalized input defect is \(\mathcal D(f)/m(f)\). The homogeneous Wigner excess of \(f\) after loss is denoted by \(\mathcal N_\eta(f)=\|W_{\mathcal L_\eta(|f\rangle\langle f|)}\|_1-m(f)\). For \(f\neq0\) the ratio of homogeneous quantities equals the ratio of the two corresponding trace-one quantities.
++
++For a mixed state \(\sigma\), choose a purification \(\Psi\) and let \(F\) be its vector-valued Bargmann function in the signal variable. The coherent amplitude \(c_F(u)=(\langle\bar u|\otimes I)\Psi=e^{-|u|^2/2}F(u)\) satisfies \(q_\sigma(\alpha)=\|c_F(\bar\alpha)\|^2\) and \(\int\|c_F\|\,d\mu=2A(F)\), where \(A(F)=\int\|F\|\,d\gamma\). Displaced parity sends \(|\bar u\rangle\) to \(|\bar v\rangle\) up to a phase with \(v=2\bar\alpha-u\). Insert the coherent-state resolution of identity in \(\langle\Psi|(\Pi_\alpha\otimes I)|\Psi\rangle\), bound the inner product of the two vector amplitudes by the product of their norms, and change variables \(\bar\alpha=(u+v)/2\). Tonelli's theorem gives
++\[
++ \|W_\sigma\|_1\le\tfrac12
++   \iint \|c_F(u)\|\,\|c_F(v)\|\,d\mu(u)\,d\mu(v)=2A(F)^2.
++\]
++Thus finite \(\mathcal D(\sigma)\) guarantees absolute integrability for arbitrary mixed states. The same argument in \(s\) modes gives \(\|W_\sigma\|_1\le 2^s A(F)^2\) with product measures, since the parity prefactor is \(2^s\), the Jacobian is \(4^{-s}\) and the coherent amplitude has \(L^1\) norm \(2^s A(F)\). The Wigner mass is the trace, given by the Weyl characteristic function at zero.
+ 
+ \subsection{Crossover with the input defect}\label{sec:supp-loss-input}
+@@ -17,5 +24,5 @@
+ 
+ \paragraph{Centering and uniform linearization.}
+-Weyl displacement changes the output by the corresponding displacement scaled by \(\sqrt\eta\). We may center at an input coherent-overlap maximum and divide by the resulting nonzero vacuum coefficient. Write \(f=1+h\), \(h(0)=h'(0)=0\), \(v=m(h)\), \(d=\mathcal D(1+h)\), and \(x=A(1+h)-1\). The coherent-overlap maximum exists by continuity and decay at infinity, which follow by approximation in Hilbert norm by finite Fock vectors. The vanishing first derivative at the maximum gives \(h'(0)=0\). The Frank--Nicola--Tilli quantitative Wehrl estimate for \(\Phi(s)=-\sqrt{s}\) gives \(1-\max q_\rho\le C\mathcal D(\rho)\) for a trace-one state with finite defect. Applied before the rescaling it gives \(v\le C d\). We have
++Weyl displacement changes the output by the corresponding displacement scaled by \(\sqrt\eta\). We may center at an input coherent-overlap maximum and divide by the resulting nonzero vacuum coefficient. Write \(f=1+h\), \(h(0)=h'(0)=0\), \(v=m(h)\), \(d=\mathcal D(1+h)\), and \(x=A(1+h)-1\). The coherent-overlap maximum exists by continuity and decay at infinity, which follow by approximation in Hilbert norm by finite Fock vectors. The vanishing first derivative at the maximum gives \(h'(0)=0\). The Frank--Nicola--Tilli quantitative Wehrl estimate (Eq.~(36) in the arXiv v3 proof of Theorem~3 in Ref.~\cite{FrankNicolaTilli2023}) for \(\Phi(s)=-\sqrt{s}\) gives \(1-\max q_\rho\le C\mathcal D(\rho)\) for a trace-one state with finite defect. Applied before the rescaling it gives \(v\le C d\). We have
+ \begin{equation}\label{eq:supp-loss-normalization}
+  2x+x^2=d+v,\qquad
+@@ -75,5 +82,5 @@
+ \subsection{Logarithmic growth of the centered Fock cutoff}\label{sec:supp-loss-cutoff}
+ 
+-At \(\eta=1\) let \(B_M(\delta,1)\) restrict the supremum to inputs for which the Bargmann polynomial after centering at a coherent-overlap maximum has degree at most \(M\). We take a supremum over an empty set of nonnegative efficiencies to be zero. The cutoff concerns the centered state, because Weyl displacement can change Fock support. The following bounds apply as \(\delta\downarrow0\):
++Let \(B_M(\delta,1)\) be the analogous supremum at \(\eta=1\), with one extra restriction. After centering at a coherent-overlap maximum, the input must be a Bargmann polynomial of degree at most \(M\). We take a supremum over an empty set of nonnegative efficiencies to be zero. The cutoff concerns the centered state, because Weyl displacement can change Fock support. The bounds below hold as \(\delta\downarrow0\).
+ \begin{align}
+  \limsup M/L_\delta<1
+@@ -107,15 +114,23 @@
+ \]
+ where \(\phi\) is uniform on \([0,2\pi)\). For \(b\ge0\), \(0\le J(b)\le\min(b,b^2/2)\) and \(T(b)\le2b\,\mathbf1_{\{b>1/2\}}\). At \(u=U+s\), \((1+s/U)^k\to e^{ps}\), and for \(s\ge-U\) the left side is at most \(e^{(k/U)s}\). Use the quadratic bounds at \(s\le0\) and the linear bounds at \(s\ge0\); \(1/2<p<1\) ensures integrable domination with respect to \(e^{-s}ds\). It follows that
+-\[
+- e^U(A(1+h)-1)\to J_p:=\int_{\mathbb R}e^{-s}J(e^{ps})\,ds,\qquad
+- \tfrac12e^U I_1(h)\to T_p:=\int_{\mathbb R}e^{-s}T(e^{ps})\,ds.
+-\]
++\begin{align*}
++ e^U(A(1+h)-1)&\to J_p:=\int_{\mathbb R}e^{-s}J(e^{ps})\,ds,\\
++ \tfrac12e^U I_1(h)&\to T_p:=\int_{\mathbb R}e^{-s}T(e^{ps})\,ds.
++\end{align*}
+ Both integrals are positive and finite. The diagonal term is \(O(A(h)^2)=o(e^{-U})\). Thus \(d_{\rm in}\sim2J_p e^{-U}\) and \(\mathcal N_1/\mathcal D\to T_p/J_p\).
+ 
+-Under \(b=e^{ps}\) the common measure is \(b^{-q-1}db/p\). The identity \(|v|=\frac12\int_0^\pi|\operatorname{Re}(e^{-i\theta}v)|\,d\theta\) and reflection symmetry of \(\cos\phi\) give \(J(b)=\int_0^\pi\mathbb E_\phi(b\cos\phi-|\cos\theta|)_+\,d\theta\). For \(a,x>0\), \(1<q<2\),
++Under \(b=e^{ps}\) the common measure is \(b^{-q-1}db/p\). The projection formula
++\[
++ |v|=\tfrac12\int_0^\pi|\operatorname{Re}(e^{-i\theta}v)|\,d\theta
++\]
++and the symmetry of \(\cos\phi\) give
++\[
++ J(b)=\int_0^\pi\mathbb E_\phi(b\cos\phi-|\cos\theta|)_+\,d\theta .
++\]
++For \(a,x>0\), \(1<q<2\), direct integration yields
+ \[
+  \int_0^\infty(ba-x)_+ b^{-q-1}\,db=\frac{a^q x^{1-q}}{q(q-1)} .
+ \]
+-Tonelli's theorem cancels the common positive angular moment \(\mathbb E(\cos\phi)_+^q\); the zero set \(\cos\theta=0\) has angular measure zero and its singular neighbourhood is integrable for \(q<2\). The threshold \(1/2\) in \(T\) gives
++Tonelli's theorem cancels the common positive angular moment \(\mathbb E(\cos\phi)_+^q\). The zero set \(\cos\theta=0\) has angular measure zero and its singular neighbourhood is integrable for \(q<2\). The threshold \(1/2\) in \(T\) gives
+ \[
+  \frac{T_p}{J_p}=\frac{2^q}{\int_0^\pi|\cos\theta|^{1-q}\,d\theta}
+@@ -133,5 +148,5 @@
+ 
+ \paragraph{Purification from the output overlap.}
+-Center the output at a point attaining \(T=\max q_\sigma\), and displace the input by the corresponding displacement scaled by \(1/\sqrt\eta\). The Frank--Nicola--Tilli estimate gives \(1-T\le Cd\): the \(-\sqrt{s}\) Wehrl integral gap is \(2(\sqrt{1+d}-1)\le d\), and their Theorem 3 proof, Eq.~(36), bounds \(1-T\) by a constant multiple of this gap. If the input vacuum population is \(p_0\), the binomial loss law gives
++The maximum of the continuous Husimi density is attained because the coherent-state matrix elements vanish at infinity (by finite-rank approximation in trace norm). Center the output at a point attaining \(T=\max q_\sigma\), and displace the input by the corresponding displacement scaled by \(1/\sqrt\eta\). The Frank--Nicola--Tilli estimate gives \(1-T\le Cd\): the \(-\sqrt{s}\) Wehrl integral gap is \(2(\sqrt{1+d}-1)\le d\), and Eq.~(36) of the arXiv v3 proof of Theorem~3 in Ref.~\cite{FrankNicolaTilli2023} bounds \(1-T\) by a constant multiple of this gap. If the input vacuum population is \(p_0\), the binomial loss law gives
+ \[
+  T=\sum_{n\ge0}(1-\eta)^n\langle n|\rho|n\rangle,\qquad
+@@ -163,13 +178,19 @@
+  [1+2\operatorname{Re}w(z)]\,d\gamma(z)+W_H(z)\,d^2z .
+ \]
+-For real \(0<l<1\), evaluate \(H(lz)\) at the environment point \(v=\sqrt{\eta/(1-\eta)}(1-l)z\). Bargmann evaluation has norm \(e^{|v|^2/2}\), so \(\psi(|w(z)|)\le e^{|v|^2}\psi(\|H(lz)\|)\) by the quadratic dilation bound for \(\psi\). On changing variables \(u=lz\),
+-\[
+- \int_{|z|>S}\psi(|w|)\,d\gamma\le l^{-2} e^{-b(l)S^2}J_H
+- \quad\text{when }b(l)>0,\qquad
++For real \(0<l<1\), evaluate \(H(lz)\) at the environment point
++\[
++ v=\sqrt{\eta/(1-\eta)}(1-l)z .
++\]
++Bargmann evaluation has norm \(e^{|v|^2/2}\), so \(\psi(|w(z)|)\le e^{|v|^2}\psi(\|H(lz)\|)\) by the quadratic dilation bound for \(\psi\). After changing variables to \(u=lz\), the Gaussian gains the exponent coefficient
++\[
+  b(l)=\frac{1-l^2}{2}-\frac{\eta(1-l)^2}{1-\eta}.
+ \]
++For \(b(l)>0\) this gives
++\[
++ \int_{|z|>S}\psi(|w|)\,d\gamma\le l^{-2} e^{-b(l)S^2}J_H .
++\]
+ The choice \(l=2\eta/(1+\eta)\) maximizes this quadratic and gives \(b_\eta=(1-\eta)/(2(1+\eta))>0\).
+ 
+-For the other term insert the coherent-state resolution of identity in displaced parity. It reflects \(u\) to \(v=2\alpha-u\), up to a phase. The vector-valued coherent amplitude \(c(u)=e^{-|u|^2/2}H(\bar u)\) has integrated norm \(2A_H\) under \(d\mu\). The Jacobian of \(\alpha=(u+v)/2\) supplies \(1/4\) and the parity normalization gives \(2\), yielding
++For the other term use the same coherent-state resolution of identity with the restriction \(|z|>S\). In Bargmann labels displaced parity reflects \(u\) to \(v=2\bar\alpha-u\), up to a phase, so \(z=u+v\). The vector-valued coherent amplitude \(c(u)=e^{-|u|^2/2}H(u)\) has integrated norm \(2A_H\) under \(d\mu\). The Jacobian of \(\bar\alpha=(u+v)/2\) supplies \(1/4\) and the parity normalization gives \(2\), yielding
+ \[
+  \int_{|z|>S}|W_H(z)|\,d^2z

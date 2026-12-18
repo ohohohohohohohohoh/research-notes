@@ -1,0 +1,67 @@
+Reproducing "Counting exact dark outputs of a fixed beam splitter"
+Wenrui Ma
+
+Unpack all the files into one directory and run the commands there. In
+the arXiv source archive the ancillary files are in anc/. The manuscript
+and the explanatory PDF are readable without any computational software.
+
+1. The irrational-transmission bound at order four
+
+   wolframscript -file three_zero_bound.wl
+   python -B check_three_zero_bound.py
+
+   These certify the local calculations in Theorem 2. Three physical
+   outputs require primitive discriminant exactly 21. The independent
+   Python script reconstructs the sextic by interpolation of integer
+   determinants. At 5 the counts for bounds 0,1,2 are 1,6,3. At 13
+   the counts for bounds 0,1,2,3 are 12,24,36,6. The dyadic recursion
+   ends on 48 cells with a root bound and four with the slope bound.
+   No cutoff on photon counts enters the theorem.
+
+   The earlier bound of four has its own independent certificates:
+
+   wolframscript -file five_zero_obstruction.wl
+   python -B check_five_zero_certificate.py
+
+   The Wolfram script loads six_zero_obstruction.wl, reconstructs the
+   resultant symbolically, verifies the two identities and checks the three
+   finite fields. The Python standard-library script imports
+   check_six_zero_certificate.py. It computes determinants from the
+   original amplitudes, certifies both identities by interpolation at
+   85 x 85 nodes and checks splitting by repeated exact linear division.
+   Expected numbers of simultaneous survivors at 7, 13 and 47: 0, 0, 0.
+
+2. The 75:25 quartic
+
+   magma quartic_basis.m
+   wolframscript -file quartic_model.wl
+   python -m pip install python-flint==0.9.0 gmpy2==2.3.2
+   python -B quartic_integral.py
+
+   quartic_proof.pdf supplies the height inequalities and David bound.
+   Magma must report true for both the rank and full-group flags and certify
+   a unimodular change to the basis in the paper. The Python computation
+   uses Arb enclosures and exact integer Gram minors. Expected reduced
+   bounds: 169, 31, 28. The final sieve checks 1295 rational group sums.
+   All 17 pairs (s,abs(y)) lie within |s| <= 25000. Wolfram separately
+   verifies the model, differential, inverse identity and the four physical
+   events in the original binomial coefficient sum. Do not use python -O:
+   the certificates use assertions. Ordinary integral points of the
+   Weierstrass model do not by themselves certify this quartic.
+
+3. Lower orders, factorization window, tritter and probability tables
+
+   wolframscript -file verify.wl
+   wolframscript -file extensions.wl export-cubics
+
+   The optional argument regenerates cubic_factors.tsv. The columns a,b
+   are ordered counts. The last four columns are coefficients in ascending
+   order of x=2T-1. Expected: 29151 physical pairs checked, 480 distinct
+   cubic factors, each occurring exactly once. The normalized leakage
+   coefficients are (50,3/2) and (8,1) for the six- and two-photon events.
+
+Verified with Wolfram 15.0.1, Magma V2.29-10, CPython 3.12.7,
+python-flint 0.9.0 and gmpy2 2.3.2. The software license applies to the
+original scripts. Third-party software retains its own licenses. The
+article and the supplementary proof are distributed under the selected
+arXiv non-exclusive distribution license.

@@ -1,0 +1,398 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{xeCJK,amsmath,amssymb,xcolor}
+\usepackage[margin=21mm,top=18mm,bottom=20mm]{geometry}
+\setCJKmainfont[BoldFont=Microsoft YaHei Bold]{SimSun}
+\setCJKmonofont{SimSun}
+\definecolor{ink}{HTML}{20435A}
+\newcommand{\head}[1]{\par\medskip{\Large\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\N}{\mathcal N}\newcommand{\D}{\mathcal D}\newcommand{\W}{\mathcal W}
+\newcommand{\B}{\mathcal B}\newcommand{\F}{\mathcal F}\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\norm}[1]{\left\|#1\right\|}\newcommand{\re}{\operatorname{Re}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}\linespread{1.10}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+{\LARGE\bfseries\color{ink}逃向无穷远的 Wigner 负性}\par
+{\large 单模半阶不等式的高次数变分、边界层与极大化序列}\par
+研究记录\quad 2026 年 11 月 27 日
+
+\head{1\quad 有限 Fock 支撑不能取局部最大值}
+用无量纲坐标，$\hbar=1$，$Z=X+iY$，$X,Y$ 独立服从 $N(0,1)$，
+$\dd\gamma=e^{-|z|^2/2}\dd^2z/(2\pi)$。对纯态 Bargmann 整函数 $f$ 记
+\[
+ A(f)=\int |f|\dd\gamma,\quad m(f)=\int |f|^2e^{-|z|^2}\dd^2z/\pi,\quad
+ \B=A^2,\quad\N=\W-m,\quad\D=\B-m,\quad R=\N/\D .
+\]
+$\W=\int|W_f|$，$W_f$ 的积分为 $m$。变分在 Banach 空间 $\F^1=\{f\text{ 整}:A(f)<\infty\}$ 中进行，采用 $A$ 范数。$m^{1/2}\le A$，归一化后属于物理 Hilbert 空间。仅在 $\D>0$ 定义 $R$；非零相干态恰有 $\D=0$。对有限多项式，
+\[
+ C(g,f)=\sum_{j\ge0}(-1)^j g^{(j)}\overline{f^{(j)}}/j!,\quad
+ T_f=C(f,f),\qquad \N(f)=2\E(-T_f(Z))_+ .
+\]
+写 $W(g,f)$ 为极化的 Wigner 密度。反射相干态的宇称矩阵元，插入相干态恒等分解并在中点与端点间换元，即得
+$\|W(g,f)\|_1\le2A(g)A(f)$。特别地 $\W,\B,m$ 在 $\F^1$ 连续。多项式在此空间稠密（对 $f(e^{i\theta}z)$ 作 Fejér 平均），所以比值的上确界与有限多项式的上确界相同。
+
+\textbf{定理 1.} 固定任意 $P(z)=p_dz^d+\cdots$，$d\ge1$，$p_d\ne0$。令
+\[
+ U=3n/2,\qquad \lambda=U^{(d-n)/2},\qquad g=\lambda e^{i\phi}z^n .
+\]
+存在 $c_P,C_P>0$ 和 $n_0(P)$，使得对所有整数 $n\ge n_0$ 及所有实 $\phi$，
+\[
+ \N(P+g)-\N(P)\ge c_P U^d e^{-U/2},\qquad
+ |\D(P+g)-\D(P)|\le C_P U^{d/2}e^{-U/2}.
+\]
+因此 $R(P+g)>R(P)$ 且 $A(g)\to0$。结论同样适用于归一化态的 Hilbert 范数和纯态迹范数局部性。位移保持这些比较，故任何可位移为有限多项式的态都不能取得最大值。这里的局部最大指允许任意单模扰动。固定次数子空间的二阶变分可有不同符号。
+
+第 9、10 页进一步给出任意固定 $U/n\in(1,2)$ 的两端精确首项，以及原态为常数时的极限比值。第 3、4 页给出另一条固定物理方向的精确非解析系数。
+第 11、12 页证明了异形压缩高斯束远距分裂的锐上界。关于原猜想还有一个直接推论：若某非常数有限多项式满足 $\W=\B$，定理 1 立即给出附近的严格反例。因此若原猜想成立，它在这些点必须严格成立。
+
+\textbf{新增负区的位置。} 令 $u=|z|^2=U+h$，$h$ 在有界区间内。有限导数和给出
+\[
+ \frac{C(z^n,P)}{z^n\bar p_d\bar z^d}
+ =(1-n/u)^d+O_{P,h}(n^{-1/2}),\qquad
+ T_P/U^d\to|p_d|^2,\qquad \lambda |z|^{n-d}\to e^{h/3}.
+\]
+第一式的最高次项为 $\sum_{j=0}^d(-1)^j\binom dj(n)_{\underline j}/u^j$；每降一次幂多出 $O(1/|z|)$。余项对环带和角度一致。极限符号为 $3^{-d}>0$。
+
+\newpage
+\head{2\quad 圆环以外的损失和分母的一阶项}
+选固定 $h_0$ 使 $2e^{h_0/3}3^{-d}$ 充分大于 $|p_d|$。在 $h_0\le h\le h_0+1$ 和 $\cos((n-d)\arg z+\phi-\arg p_d)\le-3/4$ 上，
+$T_P+2\re C(g,P)\le-cU^d$。每个相位得到相同的角比例，环带的高斯质量为常数乘 $e^{-U/2}$。原 $T_P$ 在某固定圆盘外为正；去掉 $T_g$ 时，圆盘外其余部分不可能损失原有负部。圆盘内交叉项的绝对积分为 $O_P(\lambda K^n n^d)$，取固定 $K>1$ 足够大即可。恢复对角项至多损失 $2\W(g)\le4A(g)^2$。由
+\[
+ M_n=\E|Z|^n=2^{n/2}\Gamma(1+n/2),\qquad
+ A(g)^2=\lambda^2 M_n^2=O_d(n^{d+1}(2/(3e))^n)
+\]
+可知两项均为 $o(e^{-U/2})$。这就给出定理中的分子下界。
+
+\textbf{分母。} 除去 $P$ 的有限零点，写 $\ell=\re(g\,\bar P/|P|)$。由模的支撑线和平方根的切线界，
+\[
+ 0\le |P+g|-|P|-\ell\le\min(2|g|,\ |g|^2/(2|P|)).
+\]
+对 $|z|\le K$ 积分是 $O_P(\lambda K^n)$。增大 $K$ 使盘外 $|P|\ge c_P r^d$。在 $K^2\le u\le U$ 用第二项，在 $u\ge U$ 用第一项。在两段分别将 $\log(u/U)$ 上界为 $(u-U)/U$，得到
+\[
+ C_P U^{d/2} e^{-U/2}\!
+ \left(\frac1{(n-d/2)/U-1/2}+\frac1{1/2-n/(2U)}\right).
+\]
+两分母均趋于 $1/6$。若只求相位平均，$\ell$ 直接消失。要让每个相位都有效，另需 $\int\ell\dd\gamma$ 本身足够小。
+
+将 $P=p_d\prod_j(z-a_j)$ 分解。对 $w=e^{i\theta}$、$r\ge K>2+2\max|a_j|$ 有
+\[
+ \frac{\bar P(rw)}{|P(rw)|}=\frac{\bar p_d}{|p_d|}w^{-d}H_r(w),
+ \quad H_r(w)=\prod_{j=1}^d
+ \left(\frac{1-\bar a_j w/r}{1-a_j/(rw)}\right)^{1/2}.
+\]
+各因子用从 $1$ 展开的对数定义，内外两圆 $K/r\le|w|\le1$ 上单值，$|H_r|\le C_P$。在 $|w|=K/r$ 作 Laurent 系数估计，
+$|[w^{-(n-d)}]H_r|\le C_P(K/r)^{n-d}$。乘 $\lambda r^n$ 后积分只剩有限的 $r^d$ 矩。因此 $|\int\ell\dd\gamma|\le C_P\lambda K^n$，包含盘内贡献。最后 $\Delta m=\lambda^2 n!\le A(g)^2$。展开 $\Delta\B=2A(P)\Delta A+(\Delta A)^2$ 即证。定理中的常数均允许依赖固定的原多项式。
+
+\textbf{定向核验。} 对含复系数且根不对称的 $P=z^2+(1+i)z+2i$，取 $n=2^{20}$。在 $14\le h\le15$ 的上述角扇区，精确有理估计给出 $(T_P+2\re C(g,P))/u^2<-1.70067$。估计把最高项写成 $(1-n/u)^2-n/u^2$，其余交叉项至多 $2/\sqrt U+2/U$（相对于 $r^{n+2}$）。独立脚本只需放大因子二项展开的前三项。此检查针对圆环；全空间的损失由以上证明控制。
+
+\newpage
+\head{3\quad 压缩真空扰动的非解析渐近式}
+令 $f=z+\epsilon q$，$q=\exp(\beta z^2/2)$，固定实参数 $1/2<\beta<1$，$\epsilon\in\C$。当 $|\epsilon|\downarrow0$，取方程 $|\epsilon|=L e^{-\beta L^2/2}$ 的大根 $L>1/\sqrt\beta$。以下余项对 $\arg\epsilon$ 一致。记 $d_0=\pi/2-1$，$R_1=(4e^{-1/2}-2)/d_0$，$p=1/\beta$。
+
+\textbf{定理 2.} 定义
+\[
+ K_\beta=\frac{\beta [2(1-\beta)]^{1/\beta}}{\pi(1-\beta)}
+ \frac{\Gamma((1+1/\beta)/2)}{\Gamma(1+1/(2\beta))}.
+\]
+则有两种等价的首项表示
+\begin{align*}
+ R(f)-R_1
+ &=\frac{K_\beta}{d_0} L e^{-L^2/2}\bigl(1+O_\beta(L^{-1})\bigr)\\
+ &\sim\frac{K_\beta}{d_0}|\epsilon|^{p}
+ \left(\frac{2}{\beta}\log\frac1{|\epsilon|}\right)^{(1-p)/2}.
+\end{align*}
+所以对每个这样的 $\beta$，二阶差商发散到正无穷。略去对数因子会得到错误的首项系数。两端点需要各自的尺度分析。
+
+\textbf{配对和边界层。} 设 $z=x+iy$、$r=|z|$、$\varphi=\arg\epsilon$、$\theta=\beta xy+\varphi$。交叉项与原对角项分别是
+\[
+ b=2|\epsilon|e^{\beta(x^2-y^2)/2}
+ [(1-\beta)x\cos\theta+(1+\beta)y\sin\theta],
+ \qquad v=r^2-1 .
+\]
+由 $q'=\beta zq$ 得此式。$b$ 在 $z\mapsto-z$ 下变号。两点配对给出删去 $|\epsilon|^2W_q$ 后的精确增量
+$\Delta\N_*=\E(|b|-|v|)_+$。恢复对角项误差至多 $2|\epsilon|^2/\sqrt{1-\beta^2}$，因为纯高斯 Wigner 密度非负且 $m(q)=(1-\beta^2)^{-1/2}$。在 $r\le2$，$|b|\le B_\beta|\epsilon|$，$B_\beta=4(1+\beta)e^{2\beta}$。只有 $|r^2-1|\le B_\beta|\epsilon|$ 能贡献，此区对增量至多 $B_\beta^2|\epsilon|^2$。
+
+用两点对称性只积 $x>0$，面积权重加倍。在 $r\ge2$，$|v|\ge3r^2/4$、$|b|\le4Lr e^{\beta(t-y^2/2)}$，其中 $t=(x^2-L^2)/2$。对充分大的 $L$，$x<L/2$ 时无贡献。其余要有贡献须 $t\ge y^2/2-C$，$C=\log(32/3)/\beta$。设 $a=2(1-\beta)$。作精确换元 $\dd x=\dd t/x$，将 $\Delta\N$ 除以 $S=L e^{-L^2/2}$，其主积分为
+\[
+ I_L=\frac1\pi\int_{\R^2}e^{-t-y^2/2}
+      \left(a e^{\beta(t-y^2/2)}|\cos(\beta Ly+\varphi)|-1\right)_+
+       \dd t\dd y .
+\]
+产生首项的两叶区域有 $|x|\simeq L$，厚度为 $O(1/L)$。下页给出将精确余弦换成此主积分所付误差的可积上界。
+
+\newpage
+\head{4\quad 边界层余项与系数的误差认证}
+取 $L\ge\max(4,2\sqrt C)$ 且 $4L e^{-3\beta L^2/8}<3/2$。在 $t\ge-C$ 上，$x\ge L/2$ 且 $|x-L|\le2|t|/L$。精确正部括号中的振幅为
+$2 e^{\beta(t-y^2/2)} |(1-\beta)\cos\theta+(1+\beta)(y/x)\sin\theta|$，
+阈值是 $|r^2-1|/(Lx)$。用正部与绝对值的 Lipschitz 性，得到
+\begin{align*}
+ |\Delta\N/S-I_L|&\le (B_\beta^2+2/\sqrt{1-\beta^2})|\epsilon|^2/S\\
+ &+\frac{1}{\pi L}\int_{-C}^\infty\!\int_\R
+ e^{-(1-\beta)t-(1+\beta)y^2/2}
+ [4\beta(1-\beta)|t|+4(1+\beta)]|y|\dd y\dd t\\
+ &+\frac{2}{\pi L^2}\int_{-C}^\infty\!\int_\R
+ e^{-t-y^2/2}(|t|+1+y^2)\dd y\dd t .
+\end{align*}
+主积分在 $t<-C$ 为零。上界对每个指定 $\beta,L$ 可直接计算。两端点处没有使用一致余项。
+
+先积 $t$。若 $k>0$，则
+$\int e^{-t}(ke^{\beta t}-1)_+\dd t=\beta k^{1/\beta}/(1-\beta)$，下限是 $-\log k/\beta$；$k=0$ 时两边为零。因此
+\[
+ I_L=\frac{\beta a^p}{\pi(1-\beta)}
+ \int_{\R}e^{-y^2}|\cos(\beta Ly+\varphi)|^p\dd y .
+\]
+周期为 $\pi$ 的角函数均值为 $M_p=\Gamma((p+1)/2)/(\sqrt\pi\,\Gamma(1+p/2))$。其每个复 Fourier 系数模长至多 $1$。与高斯卷积后 Fourier 级数绝对收敛（也可先用 Fejér 和），故积分偏离 $\sqrt\pi M_p$ 至多
+$2\sqrt\pi\, e^{-\beta^2 L^2}/(1-e^{-3\beta^2 L^2})$。这给出 $I_L$ 的常数和误差。
+
+\textbf{分母的阶数。} 同一配对及平方根的凹性给
+$0\le\Delta A\le\E\min(|\epsilon q|,|\epsilon q|^2/(2r))$。把积分按 $|x|\ge L$、$L/2\le |x|<L$、$|x|<L/2$ 三段分割。设 $k=\beta-1/2>0$，$J_s=\sqrt{2\pi/s}$。各段上界依次为
+\[
+ \frac{J_{1+\beta}}{\pi(1-\beta)}e^{-L^2/2},\qquad
+ \frac{J_{1+2\beta}}{\pi k}e^{-L^2/2},\qquad
+ |\epsilon|^2\left(\frac{e^k}{2}+
+ \frac{L J_{1+2\beta}}{4\pi}e^{kL^2/4}\right).
+\]
+第一项用高斯尾界，第二项用 $1/(2r)\le1/L$ 及 $L^2-x^2\ge L(L-|x|)$；第三项在 $r<1$ 显式积分 $1/r$，其余用 $1/r\le1$。第三项为 $o(e^{-L^2/2})$。由奇偶正交 $\Delta m=|\epsilon|^2/\sqrt{1-\beta^2}$。代回精确商
+$(\Delta\N-R_1\Delta\D)/(d_0+\Delta\D)$ 得定理 2。还原 $\epsilon$ 用 $S=|\epsilon|^p L^{1-p}$ 和 $L^2\sim(2/\beta)\log(1/|\epsilon|)$。
+
+\textbf{一个有限扰动的严格数值夹逼。} 在 $\beta=3/4,\ L=10^6$，对所有相位有
+\[
+ 0.6820< (R(f)-R_1)/S <0.6826 .
+\]
+具体取 $C<4$。前面两个误差积分分别小于 $50/L$ 和 $700/L^2$：使用
+$\int_{-4}^\infty e^{-t/4}\dd t<12$、$\int_{-4}^\infty |t|e^{-t/4}\dd t<48$、
+$e^4<55$ 及高斯的一阶绝对矩和二阶矩。紧区误差系数小于 $1100$。分母的三段估计给 $\Delta A<7e^{-L^2/2}$、$|\Delta\D|<22e^{-L^2/2}$。余下指数用 $e^{-v}\le24/v^4<L^{-7}$（$v\ge L^2/8$）向外取界，再将第 8 页 $K_\beta/d_0$ 的有理区间代回商即可。普通浮点下的 $R(f)-R_1$ 在这个例子中无法直接分辨。
+
+\newpage
+\head{5\quad 分母退化时，比值仍有有限上界}
+令 $M=\sup_{\F^1,\,\D>0}R$。以下给出绝对有限的先验界；它离阈值 $1$ 尚远。使用 Frank、Nicola、Tilli 的定量广义 Wehrl 定理（文末文献），取凸函数 $\Phi(u)=-\sqrt u$。存在普适 $\kappa>0$ 使
+\[
+ \D(f)\ge\kappa\bigl(m(f)-\sup_\alpha|\langle\alpha|f\rangle|^2\bigr).
+\]
+具体地，单位向量的 Wehrl 积分是 $-2A$，到相干轨道的最小平方向量距离为 $2(1-\sqrt T)$，$T=\sup_\alpha|\langle\alpha|f\rangle|^2$。用 $A+1\ge2$、$2(1-\sqrt T)\ge1-T$ 后齐次化。相干重叠在无穷远趋零（Hilbert 范数下先逼近多项式），故非零态可位移到重叠最大点，再缩放为 $f=1+h,\ h(0)=0$。此时
+$\D\ge\kappa m(h)$、$m(f)=1+m(h)$。
+
+\textbf{次调和比较。} 置 $\Psi(w)=\sqrt{1+|w|^2}-1$、
+$x=A(f)-1\ge0$、$H=\E\Psi(h)$。函数
+$|1+w|-\Psi(w)/(2\sqrt2)$ 次调和，因为
+\[
+ \Delta |1+w|=1/|1+w|,\qquad
+ \Delta\Psi=(2+|w|^2)/(1+|w|^2)^{3/2}
+ \le2/\sqrt{1+|w|^2}.
+\]
+$|1+w|\le\sqrt2\sqrt{1+|w|^2}$，奇点的分布 Laplacian 局部可积。与整函数 $h$ 复合后取圆周平均，再作径向积分，得 $H\le2\sqrt2\,x$。另由 Cauchy--Schwarz，
+$A(h)^2\le H(H+2)$。
+
+真空交叉核为 $h$（相对于 $\gamma$ 的密度）。删除 $W_h$，用
+$2(2r-1)_+\le5(\sqrt{1+r^2}-1)$，得到
+\[
+ \N(f)\le5H+2\W(h)\le13H+4H^2
+ \le32(2x+x^2)=32(\D(f)+m(h)).
+\]
+从而 $\boxed{\ M\le32(1+1/\kappa)<\infty\ }$。这一步处理了 $\D\downarrow0$ 时弱界 $\W\le2\B$ 除以 $\D$ 所留下的奇性。谱分解下 $\N$ 凸、$\D$ 凹（归一化态）；任意纯态上的同一非负系数界也适用于混合态。纯态给出同一个总上确界。
+
+\textbf{紧性判据。} 固定齐次规范 $A(f_j)=1$，允许逐项作 Weyl 位移。位移后的序列在 $\F^1$ 相对紧，当且仅当
+\[
+ \lim_{s\to\infty}\ \sup_j\int_{|z|>s}|f_j(z)|\dd\gamma(z)=0 .
+\]
+必要性来自有限球覆盖和每个中心的可积尾；充分性用 $|f_j(z)|\le e^{|z|^2/2}\sqrt{m(f_j)}\le e^{|z|^2/2}$、Montel 定理和盘内一致收敛。若某极大化序列可如此紧化且 $\liminf\D(f_j)>0$，则强子列给出实现 $M$ 的物理纯态，且其任何位移都有无限 Fock 支撑。尚未证明极大化序列同时具有这两个性质。定理 1 中的态强收敛，整态概率质量留在原处，逃逸的是产生正增量的负区。
+
+\newpage
+\head{6\quad 位移分裂和无限维驻点方程}
+设固定的 $f,g\in\F^1$ 含各自的复振幅，$f_L=D_L f+D_{-L}g$，$L$ 沿固定实相空间方向趋于无穷。记 $q_0=2/\pi$。当极限分母为正，有
+\[
+ \lim R(f_L)=
+ \frac{\N(f)+\N(g)+2q_0\|W(f,g)\|_1}
+ {\D(f)+\D(g)+2A(f)A(g)} .
+\]
+理由是两个 Husimi 振幅的绝对值在位移后 $L^1$ 分离（先截成紧支撑，尾部一致控制）。$m$ 的交叉内积趋零。Wigner 两个对角密度在 $\pm L$，交叉项位于中点，由平移协变性其形式为 $2\re(e^{i\xi_L\cdot z+i\theta_L}W(f,g)(z))$，$|\xi_L|\to\infty$。三个包络亦在 $L^1$ 分离。将 $|\cos|$ 展开 Fourier 级数，对可积振幅 $|W(f,g)|e^{2ik\arg W(f,g)}$ 应用 Riemann--Lebesgue 引理即得 $q_0$。同理，对固定有限个分量且所有自项中心及无序对中点两两分离的序列，分子、分母各自对所有自项及无序对项求和即可。
+
+\textbf{两项推论。} 一束为相干态时，$\|W(f,g)\|_1=A(f)A(g)$；位移回真空后由真空交叉核立得，单独平移只平移并调制交叉密度。两束为同一形状 $f$ 的倍数时，交叉比值为 $q_0\W(f)/\B(f)$，总极限是它与 $R(f)$ 按分母加权的平均。由于
+$\W/\B=(1-m/\B)R+m/\B$，若 $R(f)>q_0$ 则分裂严格降低比值；若 $R(f)\le q_0$ 则极限至多 $q_0$。$M>R_1>q_0$，故固定比例分出相干束，或将固定种子拆为两个相同形状，均不能取得 $M$。异形束的交叉范数尚无足以排除所有分裂的界。若两自项已满足猜想，记 $G_i=\B_i-\W_i\ge0$，$J=q_0\|W(f,g)\|_1-A(f)A(g)$。允许调两束的相对振幅，分裂极限能严格跨 $1$ 的充要条件为 $J>\sqrt{G_fG_g}$（对非负振幅的一元二次式配方）。这是检验异形束的具体条件。
+
+归一化的等权两相干束展示了任何位移均无法恢复强紧性的真实质量分裂，但其极限比值仅为 $q_0$。若取一束权重 $t\downarrow0$，对每个 $t$ 先将两束充分拉开再取对角序列，则可强收敛到真空而 $R\to q_0$。因此仅有强紧性也不能许可在 $\D=0$ 处对商取极限。
+
+\textbf{假设极大态存在。} 取其代表 $f$。对每个实 $\sigma$，$|\sigma|\le1$，$\sigma=\operatorname{sgn}W_f$ 于非零处，$\int\sigma W_v\le\W(v)$ 在 $v=f$ 取等。于是 $\int\sigma W_v-M A(v)^2-(1-M)m(v)$ 在 $f$ 处为全局最大值零。对任意 $h\in\F^1$ 作实方向微分，
+\[
+ \re\!\int\sigma W(h,f)=M A(f)\re\!\int h\,\bar f/|f|\dd\gamma
+             +(1-M)\re\langle f,h\rangle .
+\]
+整函数的零点面积为零，$A$ 的方向导数由 $|h|$ 支配。此等式对所有允许的 $\sigma$ 都须成立。若 Wigner 零集有正测度，在其上任取符号改变 $\sigma$，再用 $h,ih$，会迫使所有 $W(h,f)$ 在该集几乎处处为零。取可数 Fock 基，除去零测集后所有基向量都与同一非零位移宇称向量 $\Pi_z f$ 正交，矛盾。因此任何这样的极大态须满足 $W_f\ne0$ 几乎处处。此必要条件没有给出驻点的存在性。
+
+\newpage
+\head{7\quad 多尺度严格上升与显式增益预算}
+从任意固定非常数多项式 $P_0$ 出发。迭代时将定理 1 施于\emph{完整}的 $P_{j-1}$，总能选择严格递增的 $n_j$，使 $P_j=P_{j-1}+g_j$ 有 $R(P_j)>R(P_{j-1})$，且 $a_j=A(g_j)<\delta 2^{-j}$。先选 $\delta$ 使原态的 $\delta$ 球上 $\D$ 有正下界。于是级数强收敛到具有无限 Fock 支撑的 $f$，$R(f)=\lim R(P_j)>R(P_0)$。对任意指定的有限阶 Hilbert 光子数矩，还可令每步相应加权 Hilbert 范数充分小；取对角选择可使极限的每阶光子数矩均有限，因为固定 $d$ 时任意固定的 $n^k\lambda\sqrt{n!}$ 都趋零。
+
+各级自项的 Wigner 范数之和至多 $2\sum a_j^2$；不同新增模态的全部交叉项绝对范数之和至多 $4\sum_{i<j}a_i a_j$，与原态的交叉项总范数至多 $4A(P_0)\sum a_j$。所以极限与总量估计已包含每对干涉。设 $a=\sum a_j\le A_0=A(P_0)$，则
+\[
+ \W(f)-\B(f)\le \W(P_0)-\B(P_0)+6A_0a+a^2 .
+\]
+确切地，$\W$ 可增加至多 $4A_0a+2a^2$，而 $\B(f)\ge(A_0-a)^2$。取 $P_0=z$、$a\le1/64$，得到对每个中间态及极限都成立的界
+\[
+ G=\frac{\pi}{2}-(4e^{-1/2}-1)-\frac{6\sqrt{\pi/2}}{64}-\frac1{64^2}
+ >0.02693,\qquad R\le1-\frac{G}{(\sqrt{\pi/2}+1/64)^2}<0.98328 .
+\]
+这里用 $\D\le\B\le(A_0+a)^2$。该数是排除越界的上界，不是构造出的比值。
+
+\textbf{两种无需逐步估计预算的尺度选择。} 若使用题目的原系数且每步 $n\ge64,\ n\ge4d\log(2n)$（$d$ 是上一步次数），则 $a_j\le e^{-n/4}$。由偶数径向矩和算术几何均值，$M_n\le(\lceil n/2\rceil+1)^{n/2}$，奇数次用相邻较高偶阶的概率范数。$n\ge64$ 时 $(\lceil n/2\rceil+1)/(3n/2)<e^{-1}$，代回 $\lambda M_n$ 即得。因此即使取所有合格次数，其总和也小于 $\sum_{n\ge64}e^{-n/4}<1/64$。
+
+另一种选择是按上一步的\emph{首项系数}匹配，固定从单光子和上一份报告的 $768^{-256}z^{513}$ 开始，随后只取递增的奇数 $n_j$，令
+$|\lambda_j/\lambda_{j-1}|=(3n_j/2)^{(n_{j-1}-n_j)/2}$。
+径向矩递推 $M_{k+2}=(k+2)M_k$ 给出
+$a_j/a_{j-1}\le(2/3)^{(n_j-n_{j-1})/2}$。继而总尾预算至多 $3a_{513}<1/64$（用上面的矩界）。这种归一化规则和原系数规则不同；两者各自有上述可验证的适用范围。若相邻次数下照搬原系数、或总预算大于所证范围，不能由逐步严格增长推出能逼近 $1$，也未排除其他构造。
+
+\newpage
+\head{8\quad 复核记录与尚未解决的问题}
+\textbf{实际运算。} 同目录 \texttt{escape\_variation.wl} 可由
+\texttt{wolframscript -file escape\_variation.wl} 运行。Wolfram 15.0.1 核验了阈值 Mellin 积分、角 Beta 积分、高斯 Fourier 模、交叉核实部、奇偶配对、换元、径向极限、次调和计算及多尺度预算。有限导数符号对 $d=1,\ldots,12$ 另外按降阶阶乘计算；任意次数由第 1 页的有限和证明。各代数检验均返回 True。软件不负责证明紧性、极限交换或渐近余项。
+
+独立运行 \texttt{python escape\_check.py}。用 Machin 反正切交错级数夹住 $\pi$，用整数幂与整根夹住有理数幂，令 $t=\tan(\theta/2)$ 把角积分改写为 $[0,1]$ 上单调递减的 $2(1-t^2)^p/(1+t^2)^{p+1}$。以 $8192$ 个有理小区间的左右端点给出积分的严格夹逼。下表中区间已向外取整，右列独立来自 Gamma 闭式。
+\[
+\begin{array}{c|c|c}
+ \beta & K_\beta/d_0\text{ 的有理夹逼} & \text{Gamma 闭式数值}\\\hline
+ 3/5 &[0.54738,0.54755]&0.54746235\\
+ 2/3 &[0.59865,0.59883]&0.59873975\\
+ 3/4 &[0.68219,0.68239]&0.68228883\\
+ 9/10 &[0.91628,0.91652]&0.91639613
+\end{array}
+\]
+可选的 \texttt{--quadrature} 直接积分第 4 页换元后的精确交叉核；它只测逃逸部分，排除原点附近的变号圈及压缩对角项。两套网格的差是数值诊断，严格误差取第 4 页的积分上界。脚本还独立核验了非对称多项式的负扇区和单光子的总尾预算。
+
+以 $\beta=3/4$ 为例，细网格上的逃逸分子除以 $S$，在 $L=8,16,32$ 时分别为 $0.460986,0.411223,0.395259$，闭式极限为 $0.389448$。$\beta=9/10$ 时相同三个诊断值为 $0.906912,0.670611,0.568635$，极限为 $0.523076$；较小的 $L$ 容易高估首项。
+
+\textbf{未走通的路线及原因。}
+
+（1）直接用 $|\Delta A|\le A(g)$，指数衰减太慢，无法与新增负部比较。只做相位平均则不能指定相位；根因子 Laurent 系数估计补上了线性项。若把中心改取 $U=n$，首项 $(1-n/u)^d$ 消失，固定宽度圆环的上述机制失效。
+
+（2）固定相空间圆盘内求二阶导数会漏掉 $|x|\simeq L$ 的主项；单纯拟合 $|\epsilon|^{1/\beta}$ 也漏掉对数幂。直接在正部内把余弦换成其均值会改变系数。先积分 $t$ 才产生正确的角矩 $M_p$。$\beta=1/2$ 时对角误差不再低阶，$\beta=1$ 时该方向不可归一化。
+
+（3）最大化序列的 Hilbert 有界性只带来弱子列；相干束分裂和分母退化都能破坏取商论证。单凭高次扰动从每个有限点上升，无法推出极限自身是驻点。两种不同压缩高斯的交叉范数可超过 $A(f)A(g)$，阻止用该乘积直接排除所有异形分裂。
+
+（4）把单步下界跨次数求和没有统一的 $c_P,n_0(P)$；相对尺度不足时前一级的交叉项与当前环带可能相交。第 7 页的结论使用整个前缀及绝对可和控制。尚无一般的越界构造、普适 $M\le1$ 证明，或极大态的存在与非存在证明。
+
+\textbf{文献。} C. N. Gagatsos，arXiv:2611.30969，第 V 节；R. L. Frank、F. Nicola、P. Tilli，\emph{The generalized Wehrl entropy bound in quantitative form}，arXiv:2307.14089，定理 3。前序计算参见同目录 \texttt{global\_half.tex}、\texttt{photon\_variation.tex}。
+
+\newpage
+\head{9\quad 任意非共振尺度的精确系数}
+令 $U=sn$，固定 $1<s<2$，保持 $\lambda=U^{(d-n)/2}$。记 $v=|p_d|$、$k=(1-1/s)^d$、
+$M_s^{\rm ang}=\Gamma((s+1)/2)/(\sqrt\pi\Gamma(1+s/2))$。本页也允许 $d=0,v>0$。对固定非零 $P$，以下首项在 $\phi$ 上一致：
+\begin{align*}
+ \frac{\Delta\N}{U^d e^{-U/2}}&\longrightarrow
+ H_N=\frac{v^2}{s-1}\left(\frac{2k}{v}\right)^s M_s^{\rm ang},\\
+ \frac{\Delta A}{U^{d/2} e^{-U/2}}&\longrightarrow
+ H_A=\frac{v^{1-s}\Gamma(1-s/2)\Gamma((s-1)/2)}
+ {2s\,\Gamma(s/2)\Gamma((3-s)/2)},\\
+ \frac{\Delta\D}{U^{d/2} e^{-U/2}}&\longrightarrow 2A(P)H_A .
+\end{align*}
+因此题目的两个阶数都是精确量级；分母增量的首项也严格为正。证明首先把整个径向积分收拢到 $h=u-U$ 坐标，然后消去角度。下面给出尾部的控制，避免仅从一个环带反推渐近等号。
+
+第 2 页的固定圆盘、线性项估计仍适用。扰动自项范数的上界变为 $O_d(n^{d+1}(1/(se))^n)=o(e^{-sn/2})$，因为 $1+\log s>s/2$。在固定盘外 $T_P\ge c r^{2d}$ 且
+\[
+ \frac{|C(g,P)|}{T_P}\le C_P (u/U)^{(n-d)/2}(1+n/u)^d .
+\]
+右边随 $u$ 递增（$n>3d$）。在 $u=U-H$ 其上极限至多 $C_P e^{-H/(2s)}(1+1/s)^d$；选固定大 $H$ 后，$u<U-H$ 的盘外部分不再新增负性。$h\ge0$ 时 $|C(g,P)|/U^d\le C_P\exp((n+d)h/(2U))$；乘以 $e^{-h/2}$ 后有一致指数可积上界。有限 $h$ 区间上，保留首项和相位后剩余误差一致趋零，且 $\psi=(n-d)\arg z+\phi-\arg p_d$ 在角积分下精确均匀。因此分子首项化成
+\[
+ \int_\R e^{-h/2}\E_\psi (-v^2-2vk\,e^{h/(2s)}\cos\psi)_+\dd h=H_N .
+\]
+积分同第 4 页的阈值 Mellin 积分，负半余弦的 $s$ 阶矩为 $M_s^{\rm ang}/2$。
+
+分母先减掉线性项 $\ell$。第 2 页的两个指数上界在 $h\le0$ 和 $h\ge0$ 给出可积控制，衰减率可分别取 $(1/s-1/2)/2$ 与 $(1/2-1/(2s))/2$。在每个有界 $h$ 区间，归一化后把 $P$ 替换为首项，线性项的主角平均为零。令 $r=e^{h/(2s)}/v$，得
+\[
+ H_A=s v^{1-s}\int_0^\infty F(r)r^{-s-1}\dd r,\qquad
+ F(r)=\E_\theta|1+r e^{i\theta}|-1 .
+\]
+在零处 $F=O(r^2)$，在正无穷处 $F=O(r)$。两端可积条件恰为 $1<s<2$。下一页借用二维势论求这个积分，并独立核验一个可退化为真空的例子。
+
+\newpage
+\head{10\quad 势论积分与趋于相干态的极限}
+在二维用 $\Delta|z|=1/|z|$。对 $F$ 的角平均作两次径向分部积分，得到
+\[
+ \int_0^\infty F(r)r^{-s-1}\dd r
+ =\frac1{2\pi s^2}\int_{\R^2}\frac{\dd^2 y}{|y|^s|e_1+y|},\qquad e_1=(1,0).
+\]
+原点处 $F'=O(r)$、无穷远处 $|F'|\le1$，所以无边界项。$r=1$ 处的对数奇性在角平均的 Laplacian 中局部可积，也可先对 $|z|$ 光滑化后取分布极限。对两个负幂分别插入 Gamma 高斯积分，作二维高斯卷积，再令两高斯参数之和为 $u$、第一参数占比为 $t$。由非负性可换序，平面积分得到
+\[
+ \frac{\pi}{\Gamma(s/2)\sqrt\pi}
+ \int_0^1\int_0^\infty t^{s/2-1}(1-t)^{-1/2}
+        u^{(s-3)/2}e^{-ut(1-t)}\dd u\dd t
+ =\frac{\pi\,\Gamma((s-1)/2)\Gamma(1-s/2)}
+ {\Gamma(s/2)\Gamma((3-s)/2)} .
+\]
+这给出上一页 $H_A$ 的闭式，余项已在取极限前控制。这里的二维 Riesz 核计算解释了分母中 Gamma 函数的来源。
+
+\textbf{相干态退化的一族精确例子。} 若 $P$ 是非零常数，则原分子、原分母都为零。取上页两个增量之比，有
+\[
+ \lim_{n\to\infty}R(P+\lambda e^{i\phi}z^n)=
+ V(s)=\frac{2^s\Gamma((3-s)/2)}{\sqrt\pi\,\Gamma(1-s/2)}
+ \quad(1<s<2).
+\]
+$V(s)$ 严格递减，端点极限分别为 $2/\pi$ 和 $0$。写 $x=1-s/2<1/2$，其对数导数为
+$\log 2-[\psi(x+1/2)-\psi(x)]/2$。方括号等于
+$\int_0^1 t^{x-1}(1-\sqrt t)/(1-t)\dd t$，严格大于在 $x=1/2$ 时的 $2\log2$。这给出强趋于同一相干态而 $R$ 极限遍历 $(0,2/\pi)$ 的序列，并排除这类单模态逃逸实现 $M$。结论对固定 $s$ 成立；它未覆盖 $s$ 随次数趋向端点的情形。
+
+\textbf{独立系数检查。} 对 $r<1$，$F(r)=\sum_{j\ge1}\binom{1/2}{j}^2 r^{2j}$，且 $F(r)+1=r(F(1/r)+1)$。故积分亦等于
+\[
+ \frac1{s-1}-\frac1s+
+ \sum_{j\ge1}\binom{1/2}{j}^2
+ \left(\frac1{2j-s}+\frac1{2j+s-1}\right).
+\]
+利用 $|\binom{1/2}{j}|\le1/(2j)$（由递推立得），截到 $J\ge1$ 后遗漏项在 $[0,1/(4J^2)]$。独立脚本在 $s=3/2$ 用 $J=80$ 和有理角积分验证 $V(s)$；它不调用上述势论积分或 Gamma 函数。Mathematica 另行化简了 Gaussian 参数积分、真空极限及其两个端点。
+
+\newpage
+\head{11\quad 任意远距压缩高斯束的锐上界}
+固定任意有限个单模纯高斯波包 $g_i$ 及复权重（已吸收到 $g_i$），各束允许独立选择压缩量和方向。让其中心两两远离，得到相干叠加 $f_L=\sum_i D_{a_i(L)}g_i$。只需最小中心距离趋于无穷。则只要存在两束非零分量，
+\[
+ \boxed{\quad\limsup_{L\to\infty} R(f_L)
+ \le C_{\rm G}=\frac{8\Gamma(3/4)^2}{\pi^{5/2}}<0.69<R_1.\quad}
+\]
+该常数是所有这类分离极限的上确界。上界允许许多干涉对有相同中点，锐性构造选用互异中点。此处先固定波包再分离；若压缩宽度与中心距离同步发散，则需要额外的分离误差估计。$C_{\rm G}$ 与前序高光子数 Fock 渐近常数相同。
+
+\textbf{把量子态数据化为单位圆盘上的核。} 位移不影响单束 $A$、$m$ 或每对交叉范数。中心化、归一化的高斯可写成
+$G_\eta=(1-|\eta|^2)^{1/4}e^{\eta z^2/2}$，$|\eta|<1$。置 $x_i=A(g_i)>0$，$\eta_i$ 为第 $i$ 束的压缩参数。定义
+\[
+ K(z,w)=|1-\bar z w|^{1/2}.
+\]
+则 $m_i=x_i^2 K(\eta_i,\eta_i)$，且 $\|W(g_i,g_j)\|_1=x_i x_j K(\eta_i,\eta_j)$。证明如下。对单位高斯 $G$，直接二维高斯积分给 $A(G)=1/|\langle0|G\rangle|$。用同一辛变换把一束送回真空，交叉 Wigner 的 $L^1$ 范数不变，此时另一束仍为中心化单位高斯，真空交叉范数等于其 $A$。故原交叉范数为 $1/|\langle G_i,G_j\rangle|$。用 Bargmann 高斯内积得到
+\[
+ |\langle G_\eta,G_\zeta\rangle|=
+ \frac{(1-|\eta|^2)^{1/4}(1-|\zeta|^2)^{1/4}}{|1-\bar\eta\zeta|^{1/2}} ,
+\]
+立即得到所述比值。对复振幅再齐次化即可。
+
+每个高斯的 $\N_i=0$。分母趋于 $(\sum x_i)^2-\sum m_i$。用第 6 页逐对的快速振荡平均以及三角不等式，分子的上极限至多 $q_0\sum_{i\ne j}x_i x_j K(\eta_i,\eta_j)$，$q_0=2/\pi$。若逐对中点和各中心均分离，这里有等号。逐项用 $K\le\sqrt2$ 只能得到 $2\sqrt2/\pi$，不足以排除单光子阈值。更强的估计须利用所有对的参数同处一个圆盘。
+
+在单位圆周 $\mathbb T$ 上记 $K_\partial(u,v)=|u-v|^{1/2}$，$m_\circ$ 为均匀概率。给定盘内点 $z$，以 $\mu_z$ 记其 Poisson 调和测度。定义
+\[
+ H(z,w)=\iint K_\partial(u,v)\dd\mu_z(u)\dd\mu_w(v).
+\]
+$K$ 对每个变量分别次调和，连续至边界，由两次 Poisson 比较得 $K(z,w)\le H(z,w)$。从这里到锐常数只用一个圆周能量界和一个对角项下界。
+
+\newpage
+\head{12\quad 圆周能量、对角项补偿与锐性}
+\textbf{圆周能量。} 对每个圆周概率 $\nu$，
+\[
+ \iint |u-v|^{1/2}\dd\nu(u)\dd\nu(v)\le c_\circ,\qquad
+ c_\circ=\int|1-u|^{1/2}\dd m_\circ(u)
+ =\frac{\sqrt2\,\Gamma(3/4)}{\sqrt\pi\,\Gamma(5/4)} .
+\]
+证明用 $a^{1/4}=c\int_0^\infty(1-e^{-ta})t^{-5/4}\dd t$，$a=|u-v|^2$、$c>0$。对每个 $t>0$，$e^{-ta}=e^{-2t}\exp(t e^{i\theta})\exp(t e^{-i\theta})$，$\theta=\arg u-\arg v$。其所有 Fourier 系数非负，因此对 $\nu\otimes\nu$ 的积分不小于均匀概率给出的常数项。对 $t$ 积分即证；$c_\circ$ 由半角正弦的 Beta 积分求得。
+
+\textbf{对角项。} 对任意盘内 $z$ 有
+$H(z,z)\ge c_\circ\sqrt{1-|z|^2}=c_\circ K(z,z)$。事实上，Poisson 核的 Fourier 系数为 $r^{|n|}$，故 $H(z,z)$ 是 $\rho=|z|^2$ 处 $|1-u|^{1/2}$ 的 Poisson 延拓。令 $u$ 在 $\mathbb T$ 上均匀，则 $(\rho+u)/(1+\rho u)$ 服从 $\mu_\rho$。由此
+\[
+ \frac{H(z,z)}{\sqrt{1-\rho}}=
+ \int_{\mathbb T}|1-u|^{1/2}|1+\rho u|^{-1/2}\dd m_\circ(u)
+ \ge c_\circ\int_{\mathbb T}|1+\rho u|^{-1/2}\dd m_\circ(u)\ge c_\circ.
+\]
+第一不等式是同向单调函数的积分比较，因为两个因子均随 $\re u$ 递减；第二个由解析函数 $(1+\rho u)^{-1/2}$ 的模在中心的次均值性质给出。此补偿保留了从 $\B$ 中减去的物理态质量。
+
+把圆周能量界用于 $\nu=(\sum x_i\mu_{\eta_i})/\sum x_i$。剔除对角项后有
+\[
+ \sum_{i\ne j}x_i x_j K(\eta_i,\eta_j)
+ \le c_\circ(\sum_i x_i)^2-\sum_i x_i^2 H(\eta_i,\eta_i)
+ \le c_\circ\big[(\sum_i x_i)^2-\sum_i m_i\big].
+\]
+故 $C_{\rm G}=q_0 c_\circ$；用 Gamma 反射公式得到第 11 页的形式。
+
+\textbf{锐性及极限次序。} 取 $m\ge2$ 束、$x_j=1/m$、$\eta_j=r e^{2\pi i j/m}$，相空间中心选为同一直线上的 $L\,3^j$。三进位表示保证所有无序中点及自项中心互异。对固定 $m,r<1$ 先令 $L\to\infty$，分裂公式此时有等号。再令 $r\uparrow1$，所有自质量之和趋零，得到离散均匀点的圆周能量乘 $q_0$。最后让 $m\to\infty$，弦长核连续，Riemann 和趋于 $q_0 c_\circ$。取对角序列即可用可归一化的物理态逼近此数。独立脚本通过有理角积分夹逼同一常数，不用 Gamma 反射公式。一般非高斯波包及强重叠的多尺度分裂尚未被这个界覆盖。
+\end{document}

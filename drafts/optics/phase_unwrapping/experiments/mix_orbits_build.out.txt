@@ -1,0 +1,5 @@
+The r=1 slice exactly reproduces the previous plus and minus tables.
+U1: body=20300, retained=11088, discarded_orbits=1538, representatives=510 vs r=1: 921
+U2: body=16981, retained=16981, discarded_orbits=0, representatives=2889 vs r=1: 5186
+U3: body=35512, retained=35512, discarded_orbits=0, representatives=1517 vs r=1: 3612
+U3_IV: representatives=17824 vs r=1: 42814

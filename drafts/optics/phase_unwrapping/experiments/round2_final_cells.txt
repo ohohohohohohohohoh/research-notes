@@ -1,0 +1,8 @@
+15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)
+{U1.281.0, False}
+{U1.282.0, False}
+{U1.282.1, False}
+{U1.282.2, False}
+{U1.282.3, False}
+{U1.307.0, False}
+{U1.307.1, False}

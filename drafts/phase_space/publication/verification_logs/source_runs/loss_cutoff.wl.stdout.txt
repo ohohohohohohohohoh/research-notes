@@ -1,0 +1,25 @@
+PASS vacuum Gaussian generating function
+PASS beam splitter joint Gaussian is reversible
+PASS analytic noise moments cancel in generating function
+PASS vacuum to Fock coherence
+PASS two-dimensional change of Gaussian density
+PASS subharmonic radial test
+PASS comparable Gaussian on the small disk
+PASS normalized and centered defects
+PASS logarithmic error in crossover exponent
+PASS radial exponential law
+PASS L1 monomial normalization
+PASS squared Hilbert norm
+PASS tilted radial mean and variance
+PASS angular absolute interference
+PASS photon cutoff and loss exponent
+PASS radial concentration margin
+PASS Orlicz radial scaling
+PASS gamma cutoff variance bound at a linear gap
+PASS intermediate monomial boundary profile
+PASS intermediate diagonal exponent
+PASS absolute projection representation
+PASS positive part Mellin integral
+PASS angular Mellin / beta identity
+PASS intermediate profile at its two ends
+Passed 24/24 scalar checks.

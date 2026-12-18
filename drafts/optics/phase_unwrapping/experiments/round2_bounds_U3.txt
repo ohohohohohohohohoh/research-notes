@@ -1,0 +1,2 @@
+Counts: {'box_empty': 3427, 'equalities_empty': 183, 'witness': 2}
+Affine dimensions: {3: 120, 'inconsistent': 183, 2: 3309}

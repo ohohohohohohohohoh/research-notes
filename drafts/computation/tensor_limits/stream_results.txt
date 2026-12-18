@@ -1,0 +1,7 @@
+NumPy 1.26.4. T=4096, d=128, tested 64 prefixes per case. Seed 20261214.
+Max absolute error vs float64 dense causal softmax; includes current pair.
+uniform                  float64    2.051870393e-06
+uniform                  float32    2.084204263e-06
+alternating endpoints    float64    1.922882578e-05
+alternating endpoints    float32    3.294103190e-05
+Query coefficients computed in float64 then cast. No hardware speed or real model measured.

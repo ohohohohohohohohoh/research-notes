@@ -1,0 +1,4 @@
+singleton (3, 6, 10, 5, 3, 1, 4) basis rows ('1/2', '3/2', '1/2', '1/2', '-3/2', '-1/2', '-1/2', '1/2', '3/2') absolute determinant 2
+singleton (3, 6, 10, 5, 4, 1, 4) basis rows ('1/2', '3/2', '1/2', '1/2', '-3/2', '-1/2', '-1/2', '1/2', '3/2') absolute determinant 2
+Independent exact orbit list equals shared list: 3612
+Counts by ambient free dimension and exact check: [((2, 'constant or opposed inequalities'), 2992), ((2, 'empty by exact clipping'), 315), ((2, 'singleton'), 2), ((3, 'constant or opposed inequalities'), 97), ((3, 'empty by Fourier-Motzkin'), 23), ((None, 'inconsistent equations'), 183)]

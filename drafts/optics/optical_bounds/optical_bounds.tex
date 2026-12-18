@@ -1,0 +1,127 @@
+\documentclass[UTF8,11pt,a4paper,fontset=windows]{ctexart}
+\usepackage[left=22mm,right=22mm,top=19mm,bottom=19mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,tikz,hyperref}
+\definecolor{ink}{HTML}{173945}
+\definecolor{teal}{HTML}{006B69}
+\definecolor{muted}{HTML}{49636B}
+\definecolor{grid}{HTML}{D1DFDD}
+\hypersetup{colorlinks=true,urlcolor=teal,pdftitle={宽带定向发射的耦合点极限与光子蒸馏的 Haar 比较}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\head}[1]{{\LARGE\bfseries\color{ink}#1}\par}
+\newcommand{\subh}[1]{\par\smallskip{\large\bfseries\color{teal}#1}\par}
+\newcommand{\src}[2]{\href{#1}{#2}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\dd}{\mathrm d}
+\raggedbottom
+\begin{document}
+\head{三个耦合点能把反向发射压低多少？}
+设一个相干激发源通过等距接点向一维波导发射。在同一段波数带里，两个相邻接点最多保证 $11.44$ dB 的正反向功率比；三个接点可保证 $28.89$ dB。下面同时给出做到它的复权重，以及任何其他同规模设计都越不过的上限。
+
+\subh{可直接复算的波导设计}
+波导无限长或末端无反射；每个频率有一对 $\pm k$ 传播模，二者的局部耦合包络和态密度相同且非零。接点位于 $0,d,\ldots,md$，$d>0$ 为长度，$\theta=kd$ 为弧度。各接点的复权重 $c_j$ 在测试带内恒定、可独立设定，共同归一化任意。比较同频、同激发条件下进入这两个导模的功率；在弱耦合自发发射模型中，亦即比较两方向的在壳衰减率。设
+\[
+ P(z)=\sum_{j=0}^{m}c_jz^j,\qquad
+ \eta(P)=\max_{\theta\in I}\frac{|P(\ee^{-\ii\theta})|^2}{|P(\ee^{\ii\theta})|^2},
+ \qquad I=[\pi/3,2\pi/3].
+\]
+要求前向振幅在闭区间内非零。表中 dB 值是 $-10\log_{10}\eta$，代表带内能保证的最小正反向功率比。这里度数描述相邻接点的传播相位。
+
+\begin{center}
+\begin{tabular}{@{}lccc@{}}\toprule
+接点位置 & 一组最优复权重 & 最坏反向/正向功率 & 保证值\\ \midrule
+$0,d$ & $(\ii,1)$ & $0.07179677$ & $11.44$ dB\\
+$0,d,2d$ & $(\ii g,1,-\ii g)$ & $0.00129203$ & $28.89$ dB\\ \bottomrule
+\end{tabular}
+\end{center}
+取 $s_0=\sin(\pi/3)=\sqrt3/2$，$g=1/(2\sqrt{s_0})\simeq0.537285$。三点设计去掉公共传播相位后，前后向振幅分别为 $1+2g\sin\theta$ 和 $1-2g\sin\theta$。反向场在两个带内波数完全相消；带左端、中心、右端的残余振幅比绝对值相等。这样就能在整段带内保证 $20$ dB，而两个相邻接点做不到。
+
+\begin{center}
+\begin{tikzpicture}[x=.178cm,y=.31cm]
+  \foreach \s in {-4,0,4} {
+    \draw[grid] (60,\s)--(120,\s);
+    \node[left,font=\small,text=muted] at (60,\s){$\s$};
+  }
+  \foreach \a in {60,75,90,105,120} {
+    \draw[grid] (\a,-4.4)--(\a,4.4);
+    \node[below,font=\small,text=muted] at (\a,-4.4){$\a^\circ$};
+  }
+  \draw[teal,very thick,samples=121,domain=60:120,smooth] plot (\x,{100*(sqrt(sin(60))-sin(\x))/(sqrt(sin(60))+sin(\x))});
+  \foreach \a in {60,90,120} {
+    \fill[teal] (\a,{100*(sqrt(sin(60))-sin(\a))/(sqrt(sin(60))+sin(\a))}) circle (2pt);
+  }
+\end{tikzpicture}\par
+{\small\color{muted}三点设计的有符号反向/正向振幅比（\%），横轴为传播相位 $kd$。}
+\end{center}
+这项设计与尚策等对非布洛赫界面定向传播的研究共享“如何读出方向性”这一物理问题。此处的干涉发生在激发源的接点；该比值表征发射方向，器件的双端口透射隔离度和绝对发射功率需另行计算。Wang 等已用数值方法设计宽带手性巨原子，同时考虑过不同接点位置和其他约束。这里求解固定等距网格上的最坏功率比。\src{https://doi.org/10.1103/r8hh-zz5c}{尚策参与的界面实验}；\src{https://doi.org/10.1103/PhysRevResearch.6.013279}{多点耦合的宽带手性设计}。
+
+\newpage
+\head{从波导方向性到 Zolotarev 极值}
+\subh{任意接点数的最优解}
+现在取任意 $I=[\theta_1,\theta_2]\subset(0,\pi)$，$\theta_1<\theta_2$，$m\ge1$。令 $x=\tan(\theta/2)$，$a=\tan(\theta_1/2)$，$b=\tan(\theta_2/2)$。两种传播方向被送到 $E=[a,b]$ 和 $-E=[-b,-a]$。写成
+\[
+ z(x)=\frac{1+\ii x}{1-\ii x},\quad
+ Q(x)=(1-\ii x)^mP(z(x)),\quad R(x)=\frac{Q(-x)}{Q(x)}.
+\]
+所有次数至多为 $m$ 的复多项式 $Q$ 都可如此得到（逆变换为分式线性代换后清除分母）。$R(-x)=1/R(x)$，且 $\eta(P)=\|R\|_E^2$，其中 $\|\cdot\|_E$ 为最大模。于是经典的 Zolotarev 数给出全体复权重共同的下界
+\[
+ Z_m(E,-E)=\inf_{\deg U,\deg V\le m}
+  \frac{\max_{x\in E}|U(x)/V(x)|}{\min_{x\in -E}|U(x)/V(x)|}
+ \ \le\ \eta(P).
+\]
+有理函数取非零、约分后的形式，允许在 $-E$ 内出现极点。经典对称区间极值解的零点是 $p_j$，极点是 $-p_j$，比例常数可取 $1$。因此该下界可以在物理设计类里取到。用椭圆积分的\textbf{参数} $M=1-(a/b)^2$（模数为 $\sqrt M$），其显式构造为
+\[
+ p_j=b\,\operatorname{dn}\!\left(\frac{2j-1}{2m}K(M)\,\middle|\,M\right),\quad
+ P_*(z)=\prod_{j=1}^m\big[p_j(1+z)-\ii(z-1)\big],\qquad j=1,\ldots,m .
+\]
+代入 $z(x)$ 后，第 $j$ 因子为 $(1+z(x))(p_j+x)$，故 $\eta(P_*)$ 正是经典极值有理函数在 $E$ 上最大模的平方。这里用到的是交替方向隐式迭代（ADI）中选择最优参数的已知定理。光学推导的关键在于两方向正好产生互为倒数的响应，而且最优解能还原成有限接点。\src{https://doi.org/10.1016/0898-1221(91)90124-M}{Lu 与 Wachspress}；\src{https://arxiv.org/html/1710.11259}{Fortunato 与 Townsend，定理 2.1}。
+
+\subh{三接点结论的独立初等证明}
+对称带 $I=[\theta_0,\pi-\theta_0]$，$0<\theta_0<\pi/2$，记 $s=\sin\theta$，$s_0=\sin\theta_0$。消去公共相位，任意三点响应为 $B\pm Ds$，其中 $B=c_1+(c_0+c_2)\cos\theta$，$D=\ii(c_2-c_0)$。$D=0$ 时功率比恒为一（前向非零）。若要振幅比不超过 $r<1$，则 $b'=B/D$ 必须在圆盘 $|b'-s|\le r|b'+s|$ 内。
+
+在 $\theta$ 与 $\pi-\theta$ 两点，该圆盘相同。圆盘凸且关于实轴对称，故两个 $b'$ 的平均值再取实部 $u=\Re(c_1/D)$ 仍在圆盘内。因此任何可行设计都给出一个实常数 $u$，对所有 $s\in[s_0,1]$ 满足同一约束。反过来，取 $c_0=-c_2$ 即可实现常数设计。对实数，约束等价于
+\[
+ s\frac{1-r}{1+r}\le u\le s\frac{1+r}{1-r}.
+\]
+把 $s=1$ 的下界与 $s=s_0$ 的上界合并，得到 $r\ge(1-\sqrt{s_0})/(1+\sqrt{s_0})$。取 $u=\sqrt{s_0}$ 时全带成立且两端取等。这证明了第一页的全局最优性。两点情形由 $m=1$ 的对称区间解 $p_1=\sqrt{ab}$ 得到，例中 $ab=1$。随附脚本亦独立检验了两点的端点下界。
+
+\newpage
+\head{光子蒸馏的 Haar 上界恰有一个例外}
+Saied 等在附录 D、式 (D.2) 后猜想，随机 Haar 干涉仪的平均理想成功率是同规模 Fourier 干涉仪的上界。按正文模型取整数 $n\ge3$，每个输入各有一个完全不可区分的光子，幺正网络无损，理想数分辨检测，比较指定端口恰留一个光子的概率。记 Fourier 概率为 $h_n$，Haar 平均为 $H_n$。结论为
+\[
+ h_3=\tfrac13>\tfrac3{10}=H_3,\qquad
+ h_n<H_n=\frac{n}{4n-2}\quad\text{对每个整数 }n\ge4 .
+\]
+这是附录猜想在其物理定义域的完整判定。原文的猜想 III.7 讨论 $h_n$ 随 $n$ 的单调性，已有公开形式化证明；该证明也使用了下面的主项与尾项分解。\src{https://arxiv.org/html/2404.14217v4}{原文定理 III.5 与附录 D}；\src{https://the-omega-institute.github.io/trureturing-mdbook/Blueprint/D5/S3/Quantum/FockSpace/IdealHeraldingRateMonotonicity.html}{单调性证明及积分分解}。
+
+\subh{把交错概率和变成拉普拉斯积分}
+原文的有限和逐项使用 $\int_0^\infty \ee^{-t}t^{j+1}\dd t=(j+1)!$，得到
+\[
+ h_n=\sum_{j=0}^{n-1}(-1)^j{n-1\choose j}\frac{(j+1)!}{n^j}
+     =\int_0^\infty t\ee^{-t}(1-t/n)^{n-1}\dd t
+     = A_n+(-1)^{n-1}T_n .
+\]
+$A_n$ 是从 $0$ 到 $n$ 的积分，$T_n=2n!\,\ee^{-n}/n^{n-1}$ 为其余部分的绝对值（令 $t=n(1+y)$ 后用 Gamma 积分）。在 $A_n$ 中令 $x=t/n$，再令 $s=x-\log(1-x)$。该代换把 $[0,1)$ 单调映到 $[0,\infty)$。定义 $f(s)=x/(2-x)$，则
+\[
+ A_n=n^2\int_0^\infty \ee^{-ns} f(s)\,\dd s
+     =\frac14+\int_0^\infty \ee^{-ns} f''(s)\,\dd s .
+\]
+第二步为两次分部积分。这里 $f(0)=0$，$f'(0)=1/4$，$s\to\infty$ 时 $f\to1$、$f'\to0$。利用 $\dd x/\dd s=(1-x)/(2-x)$ 得
+\[
+ f''(s)=\frac{2(1-2x)(1-x)}{(2-x)^5}\le\frac1{16},
+ \qquad A_n\le\frac14+\frac1{16n}.
+\]
+在 $0\le x\le1/2$，分子除以分母后的导数符号由 $-1-4x+6x^2<0$ 给出；在 $1/2\le x<1$，$f''\le0$。故上界对整个积分域有效。
+
+\subh{控制尾项并确定例外}
+对 $n\ge2$，有 $(n+1)T_{n+1}/(nT_n)=\ee^{-1}(n/(n+1))^{n-2}<1$。又 $5T_5=48/(25\ee^5)<1/16$，故对每个 $n\ge5$，
+\[
+ h_n\le A_n+T_n <\frac14+\frac1{8n}<\frac{n}{4n-2}.
+\]
+剩下两项直接用有限和计算：$h_4=1/4<2/7=H_4$，$h_3-H_3=1/30$。证明覆盖任意大 $n$；它比较的是无误差输入的指定端口事件，带噪蒸馏性能还涉及判收图样和输出光子质量。
+
+{\small\color{muted}复算：随附 \texttt{verify.wl}，运行 \texttt{wolframscript -file verify.wl}。Mathematica 15.0.1 精确核验了端点界、圆盘恒等式、积分核与尾项不等式。一般接点数的椭圆函数最优性引用上述极值定理。}
+\end{document}

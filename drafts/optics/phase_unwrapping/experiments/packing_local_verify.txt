@@ -1,0 +1,13 @@
+15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)
+active affine coordinate check: True
+full coordinate rank: 9
+coefficient bound strictly below 3: True {1.9481605456476732, 2.2457210048704543, 2.2457210048704543}
+finite vectors outside the contact set: 112
+minimum gauge among other vectors: (17 + Sqrt[61])/24 = 1.0337604031627772
+contact gauge values: {1, 1, 1, 1, 1, 1}
+gaps to next support normals: {5/3 - Sqrt[61]/6, (-4 + Sqrt[61])/12, 1/4, 1/4, (-4 + Sqrt[61])/12, (-7 + Sqrt[61])/6} = {0.3649583873488911, 0.31752080632555457, 0.25, 0.25, 0.31752080632555457, 0.13504161265110903}
+tangent gradient: {0, 0, 0}
+slack derivatives: {(7*(-29 + 5*Sqrt[61]))/72, (98 - 11*Sqrt[61])/36, (23 - 2*Sqrt[61])/12, (23 - 2*Sqrt[61])/12, (98 - 11*Sqrt[61])/36, (-29 + 5*Sqrt[61])/18} = {0.9772047035657346, 0.33575704347296664, 0.614958387348891, 0.614958387348891, 0.33575704347296664, 0.5584026877518483}
+tangent Hessian: {{(11 + Sqrt[61])/3, (-11 + 2*Sqrt[61])/3, 1}, {(-11 + 2*Sqrt[61])/3, (11 + Sqrt[61])/3, -1}, {1, -1, 2}}
+tangent Hessian leading principal minors: {(11 + Sqrt[61])/3, (-61 + 22*Sqrt[61])/3, (2*(-61 + 19*Sqrt[61]))/3} = {6.270083225302217, 36.9418309566488, 58.263162561484286}
+strict local minimum certificate: True

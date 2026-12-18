@@ -1,0 +1,15 @@
+15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)
+PASS all pairs once in every key
+PASS three-party recovery
+PASS disjoint supports for distinct notes
+PASS rank witness all labels
+PASS every two-party marginal has rank one
+PASS Fourier tensor decomposition
+PASS linear inverse both sides
+PASS periodic Hann tones, exact sidebands
+PASS pilot centers separated
+PASS no center aliases
+PASS timing at 48 kHz
+PASS PCM headroom
+carrier center frequencies Hz {250, 1000/3, 1250/3, 500, 1750/3, 2125/3, 2375/3, 875, 2875/3, 3125/3, 3500/3, 1250, 4000/3, 4250/3, 1500}
+DONE 12 audio score checks

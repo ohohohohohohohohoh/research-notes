@@ -1,0 +1,35 @@
+15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)
+36 ordered path pairs, coefficients by relative permutation <|{1, 2, 3} -> 2/9, {1, 3, 2} -> -1/9, {2, 1, 3} -> -1/9, {3, 1, 2} -> 2/9, {2, 3, 1} -> 2/9, {3, 2, 1} -> -1/9|>
+PASS three-port coefficients
+PASS HOM beamsplitter coefficients
+PASS four-port oriented cycle coefficients
+PASS cyclic phase exponent
+PASS Gram determinant
+PASS Gram corners
+PASS three Gram ranks
+PASS pair coincidence fixed
+PASS coincidence depends on full phase
+PASS two extreme probabilities and difference
+P111(phi) (5 + 2*Cos[ph])/36
+PASS symmetric unit trace {3, 2}
+PASS all proper cycle traces {3, 2}
+PASS full trace {3, 2}
+PASS only orientations of the ring depend on data {3, 2}
+PASS one matrix product from a scalar derivative n=2
+PASS baseline and join sum n=2
+PASS symmetric unit trace {3, 3}
+PASS all proper cycle traces {3, 3}
+PASS full trace {3, 3}
+PASS only orientations of the ring depend on data {3, 3}
+PASS one matrix product from a scalar derivative n=3
+PASS baseline and join sum n=3
+PASS symmetric unit trace {4, 2}
+PASS all proper cycle traces {4, 2}
+PASS full trace {4, 2}
+PASS only orientations of the ring depend on data {4, 2}
+PASS symmetric unit trace {5, 2}
+PASS all proper cycle traces {5, 2}
+PASS full trace {5, 2}
+PASS only orientations of the ring depend on data {5, 2}
+PASS trace amplitude scaling
+DONE 31 optical and cycle arithmetic checks

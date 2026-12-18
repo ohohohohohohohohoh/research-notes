@@ -1,0 +1,46 @@
+{
+  "hash": "7121486771cbfe218851513210c40b35dbdee93ab1ef43fe36283c883980f0df",
+  "token_policy": "character IDs or fixed-seed singleton IDs, no BOS",
+  "inputs": {
+    "cn_fit": {
+      "sequences": 128,
+      "length": 32,
+      "distinct_tokens": 22,
+      "unique_experts": 50,
+      "min_score_gap": 1.6465360941353424e-05,
+      "float32_same_set_rate": 1.0,
+      "torch_float64_prefix_residual": 1.0658141036401503e-14,
+      "rank_hash": "d5257ce8bfb0454e7e11283e75f2cc0d22a564b530741bc44ea5ebdb14b95284"
+    },
+    "cn_test": {
+      "sequences": 128,
+      "length": 32,
+      "distinct_tokens": 22,
+      "unique_experts": 50,
+      "min_score_gap": 1.8328224948849225e-05,
+      "float32_same_set_rate": 1.0,
+      "torch_float64_prefix_residual": 6.8833827526759706e-15,
+      "rank_hash": "2405b49275c69a002d47e377d91ed775e7133cc5705ba0e8a0074416fadb4ec4"
+    },
+    "code": {
+      "sequences": 128,
+      "length": 32,
+      "distinct_tokens": 21,
+      "unique_experts": 74,
+      "min_score_gap": 3.116875870512459e-05,
+      "float32_same_set_rate": 1.0,
+      "torch_float64_prefix_residual": 6.6058269965196814e-15,
+      "rank_hash": "7b7eb53bad4d56d2544048e0d87d3b1e1b58b314189b95709e86eb1f1953d0d7"
+    },
+    "single": {
+      "sequences": 4096,
+      "length": 1,
+      "distinct_tokens": 4096,
+      "unique_experts": 101,
+      "min_score_gap": 3.1851343811784005e-05,
+      "float32_same_set_rate": 1.0,
+      "torch_float64_prefix_residual": 2.6367796834847468e-15,
+      "rank_hash": "83ecf7eceafbecc00ed1cc2f4b75217a3eaa95e85d626d860a62cd195f1c4773"
+    }
+  }
+}

@@ -1,0 +1,110 @@
+\documentclass[UTF8,11pt,a4paper,fontset=windows]{ctexart}
+\usepackage[left=22mm,right=22mm,top=20mm,bottom=21mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{163F57}\definecolor{mid}{HTML}{426875}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdftitle={四光子分束器不可能有五个暗输出}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{mid}多光子干涉}\rhead{\small\color{mid}投影根的分母}
+\cfoot{\small\thepage}\renewcommand{\headrulewidth}{0.25pt}
+\ctexset{section={format=\Large\bfseries\color{ink},beforeskip=4pt,afterskip=6pt},
+ subsection={format=\normalsize\bfseries\color{ink},beforeskip=5pt,afterskip=1pt}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\F}{\mathbb F}
+\newcommand{\Res}{\operatorname{Res}}
+\begin{document}
+{\small\color{mid}研究笔记续篇\hfill 2026 年 11 月 27 日}\par
+{\LARGE\bfseries\color{ink} 四光子分束器不可能有五个暗输出}\par
+\textbf{定理。} 固定理想无损双端口分束器的无理功率透射率 \(0<T<1\)。一端固定输入四个光子，另一端输入任意非负整数个光子，所有光子完全不可区分。在所有总光子数中，精确相消的有序输出 \((a,b)\) 合计至多四组。
+
+\section*{1\quad 第六个点的分母必为一}
+令 \(r=T/(1-T)\)。对非负整数输出 \(a,b\) 取 \(N=a+b\ge4\)，输入为 \(\lvert4,N-4\rangle\)。以下参数及计数均无量纲。记
+\[
+ F(a,b;t)=24[z^4](1+tz)^a(1-z)^b .
+\]
+四光子振幅为零等价于 \(F(a,b;r)=0\)。先取二次无理数 \(r\)，其共轭为 \(r'\)，首一最小多项式为 \(t^2-ut+v\in\Q[t]\)。如有物理零点，\(r'>0\)：当 \(t<0\) 时 \(F\) 的所有非零项同号，且 \(r'=0\) 与不可约性矛盾。置 \(\delta=u^2-4v>0\)。
+
+两条共轭四次曲线的最高次项为 \((ra-b)^4,(r'a-b)^4\)，在无穷远处无交点，也无公共分支。贝祖定理给出总交数 16。在 \(\overline{\Q}\) 上从交点中各扣一次十个 \(a,b\ge0,\ a+b<4\) 的已知点。若另有五个不同的物理整点，也各扣一次，便余下次数一的有效零循环。两条曲线的无序对和十五个扣除项均在伽罗瓦作用下稳定，故唯一余点 \(P_*=(a_*,b_*)\) 为有理点。扣除按重数进行，允许 \(P_*\) 落在已经扣过的位置。
+
+\textbf{分母引理。} 扣掉十个已知点后，把所余六个 \(a\) 坐标按重数记作 \(\alpha_1,\ldots,\alpha_6\)。只要 \(\alpha_1,\ldots,\alpha_5\in\Z\)，便有 \(\alpha_6\in\Z\)。
+
+\textbf{证明。} 记 \(S=\sum_{i=1}^6\alpha_i\in\Q\)，\(e_j\) 为六个坐标的第 \(j\) 个基本对称函数。第 2 页由振幅推出两式
+\[
+\begin{aligned}
+0={}&-115S^3-146S^2+284S+360+96(4+5S)e_2-960e_3,\\
+0={}&-2729S^4-7968S^3+9816S^2+57280S+78000\\
+ &\quad+24(233S^2+868S+1220)e_2+12096e_2^2-172800e_4 .
+\end{aligned}\tag{1}
+\]
+令 \(k_j\in\Z\) 为前五个坐标的第 \(j\) 个基本对称函数，\(k_0=1\)。因 \(\alpha_6=S-k_1\)，
+\[
+ e_j=k_j+(S-k_1)k_{j-1}\qquad (j=2,3,4).
+\]
+右侧均为 \(S\) 的一次以下整系数式。代入 (1)，两式分别为首项系数 \(-115,-2729\) 的三次、四次整系数方程。有理根定理给出 \(S\) 的既约分母同时整除 115 和 2729。两数互素，所以 \(S\) 和 \(\alpha_6=S-k_1\) 均为整数。\(\square\)
+
+\newpage
+\section*{2\quad 从原始振幅复算两条恒等式}
+在多项式环中使用下降阶乘展开 \(F\)，模 \(t^2-ut+v\) 取余，得
+\[
+ F\equiv f_0(a,b)+t f_1(a,b),\qquad
+ H(a)=\frac{\Res_b(f_0,f_1)}
+ {\delta^6 a^4(a-1)^3(a-2)^2(a-3)} .
+ \tag{2}
+\]
+\(f_0\) 关于 \(b\) 首一四次，\(f_1\) 关于 \(b\) 至多三次。两余式生成的理想在 \(\overline{\Q}\) 上与两条共轭曲线相同，因为 \(r-r'\ne0\)。结式记录每个交点的投影及其交数：可将其写作在 \(\Q[a][b]/(f_0)\) 上乘以 \(f_1\) 的行列式，在 \(a=\alpha\) 处的零阶就是上方各交点局部长度之和。十个已知点贡献 (2) 中四个线性因子的指定次数，即使同一坐标另有交点，额外重数仍留在 \(H\) 中。展开可得 \(H\) 是首一六次式。
+
+令
+\[
+ X=\frac{u(u+2)}{\delta},\quad Y=\frac{u(u+2v)}{\delta},\quad
+ Z=-\frac{(u+2)(u+2v)}{\delta},\quad W=\frac{X(X-1)^2}{YZ}.
+\]
+有 \(X+Y+Z=1\)。在 \(r,r'>0\) 时 \(XYZ\ne0\) 且 \(X>1\)。提取 \(H\) 的前四个非首项系数，取交替符号，得到
+\[
+\begin{aligned}
+ S &=2+12X,\\
+ e_2&=51X^2+30X-1-5W,\\
+ e_3&=99X^3+126X^2+15X-2-(7+30X)W,\\
+ 4e_4&=369X^4+836X^3+330X^2+12X+1\\
+ &\qquad-4(2+36X+59X^2)W+7W^2 .
+\end{aligned}\tag{3}
+\]
+用前两行的 \(X=(S-2)/12\) 和 \(W=(51X^2+30X-1-e_2)/5\)，依次代入后两行，清分母并约去常数公因子，即得 (1)。整系数的两个首项系数正是这样产生的。
+
+\subsection*{交换两个端口}
+原振幅满足 \(F(a,b;t)=t^4 F(b,a;1/t)\)。交换参数后最小多项式的系数为 \((u/v,1/v)\)，而十个已知点在交换下保持不变。故分母引理同样适用于六个 \(b\) 坐标，推出 \(a_*,b_*\in\Z\)。第三个坐标 \(c_*=3-a_*-b_*\) 也自然为整数。
+
+此时六个剩余交点的三个坐标全为整数，计入重数。为使用有限域判据，无需对 \(P_*\) 的位置或物理性作进一步限制。第 3 页给出这一判据的算术细节。
+
+\newpage
+\section*{3\quad 有限域排除六个剩余交点均为整点}
+再用 \(F(a,b;t)=F(a,3-a-b;-1-t)\)，三个坐标 \(a,b,c=3-a-b\) 的投影公式 (3) 可由轮换 \(X,Y,Z\) 得到。六个 \(a,b,c\) 都取整数时，每一投影的 \(S,e_2\) 为整数。任取素数 \(\ell>5\)，由 (3) 的前两行，\(X,Y,Z\) 及
+\[
+ \frac{X(X-1)^2}{YZ},\qquad\frac{Y(Y-1)^2}{XZ},\qquad\frac{Z(Z-1)^2}{XY}
+\]
+皆为 \(\ell\)-整。因 \(X+Y+Z=1\)，三者至少有一个为单位。若恰有一个被 \(\ell\) 整除，另外两个由分式的整性都必须同余于 1，与和为 1 矛盾。若恰有两个被整除，其各自减一为单位，相应的两个分式给出相反的赋值不等式，故它们的赋值相同。因此 \(XY/Z,XZ/Y,YZ/X\) 都是 \(\ell\)-整。
+
+写本原最小多项式为 \(At^2-Bt+C\)，\(\mathcal D=B^2-4AC>0\)。上述三个比值的相反数依次等于
+\[
+ \frac{B^2}{\mathcal D},\quad
+ \frac{(B+2A)^2}{\mathcal D},\quad
+ \frac{(B+2C)^2}{\mathcal D}.
+\]
+若 \(\ell\mid\mathcal D\)，便有 \(\ell\mid A,B,C\)，与本原性矛盾。所以 \(\mathcal D\) 的无平方因子部分只可能为 \(D=2,3,5,6,10,15,30\)。下表为每个 \(D\) 选取一个大于 5 且使 \(D\) 为二次非剩余的素数 \(p\)。此时 \(p\nmid A C\mathcal D\)，系数均可良好约化。
+
+\begin{center}\small
+\begin{tabular}{ccrrr}
+\toprule \(D\) & \(p\) & 不可约首一二次式数 & \(H_a\) 完全分裂 & \(H_a,H_b\) 同时完全分裂\\
+\midrule
+3 & 7 & 21 & 1 & 0\\
+2,5,6,15 & 13 & 78 & 0 & 0\\
+10,30 & 47 & 1081 & 4 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+表中 \(H_a=H_{u,v}\)，\(H_b=H_{u/v,1/v}\)。逐个枚举 \(\F_p\) 中使 \(u^2-4v\) 非平方的 \((u,v)\)，检验 \(H\mid(a^p-a)^6\)，这一条件允许重复根。第一投影的通过者在 \(p=7\) 为 \((6,3)\)，在 \(p=47\) 为 \((46,v)\) 且 \(v\in\{7,20,39,44\}\)。交换后均不通过。六个整数投影根本应在每个良好约化处完全分裂，故五个物理整点的假设产生矛盾。
+
+对代数次数至少三的 \(r\)，取三个共轭；其最高项 \((r_i a-b)^4\) 在四次齐次空间占三维，乘线性式后张成全部五次齐次空间（对偶上次数至多五的多项式不能有三个不同的双根，除非恒零）。故三曲线的仿射商代数维数至多 \(1+2+3+4+2=12\)，扣十个已知点后至多余两个。超越 \(r\) 无物理零点。下界由 \(T=(1\pm1/\sqrt7)/2\) 在 \(\lvert4,4\rangle\) 下的 \((2,6),(6,2)\) 实现。综上，无理 \(T\) 的全局最大值属于 \(\{2,3,4\}\)。
+
+\subsection*{复算}
+同目录运行 \texttt{wolframscript -file five\_zero\_obstruction.wl}，从 (2) 校验 (1)、(3) 及有限域表。\texttt{python -B check\_five\_zero\_certificate.py} 另用整数行列式和精确插值复算。参数总次数在结式中至多 \(7\cdot3=21\)，清分母后在 (1) 中至多 84，故在每个变量上取 85 个不同节点足以证明恒等式。两个脚本分别调用同目录的六点证书。
+\end{document}

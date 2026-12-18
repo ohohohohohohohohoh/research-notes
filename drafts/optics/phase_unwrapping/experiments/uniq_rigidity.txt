@@ -1,0 +1,17 @@
+15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)
+rational-cell target strictly exceeds critical value = True
+exact tangent-cubic gap = True
+oriented covolume = True
+cap-preserving linear body group = True
+only the first contact pair meets the two caps = True
+at most four stabilizers from the unique cap contact = True
+both generators are actual lattice stabilizers = True
+number of distinct optimal lattices in fixed body coordinates = 6
+affine-regular hexagon metric = True
+ordinary coordinate-Euclidean group and its two oriented-lattice orbits = True
+quarter: strict separation from seven contacts = True
+pure calibration: strict separation from isolated seven-contact case = True
+special {lambda,stationary coordinate,det,seven-contact gap}: InputForm[{{1/4, (-19 + Sqrt[397])/6, (10045 - 397*Sqrt[397])/864, (-7453 + 397*Sqrt[397])/864}, {1/2, (-7 + Sqrt[61])/6, (901 - 61*Sqrt[61])/216, (-469 + 61*Sqrt[61])/216}}]
+two free shears at lambda zero = True
+no nonzero transverse coefficient in the open hexagon at lambda zero = True
+All rigidity, stabilizer and endpoint checks passed.

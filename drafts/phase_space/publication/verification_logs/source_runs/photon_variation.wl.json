@@ -1,0 +1,18 @@
+{
+  "script": "photon_variation.wl",
+  "argv": [
+    "wolframscript.exe",
+    "-file",
+    "photon_variation.wl"
+  ],
+  "timeout_seconds": 180.0,
+  "started_utc": "2026-12-02T11:26:12.101521+00:00",
+  "stdout": "photon_variation.wl.stdout.txt",
+  "stderr": "photon_variation.wl.stderr.txt",
+  "environment_overrides": {},
+  "status": "OK",
+  "exit_code": 0,
+  "cwd": "./.source-run",
+  "elapsed_seconds": 7.437,
+  "finished_utc": "2026-12-02T11:26:19.558228+00:00"
+}

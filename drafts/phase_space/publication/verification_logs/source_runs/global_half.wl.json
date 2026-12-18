@@ -1,0 +1,18 @@
+{
+  "script": "global_half.wl",
+  "argv": [
+    "wolframscript.exe",
+    "-file",
+    "global_half.wl"
+  ],
+  "timeout_seconds": 180.0,
+  "started_utc": "2026-12-02T11:25:31.312072+00:00",
+  "stdout": "global_half.wl.stdout.txt",
+  "stderr": "global_half.wl.stderr.txt",
+  "environment_overrides": {},
+  "status": "OK",
+  "exit_code": 0,
+  "cwd": "./.source-run",
+  "elapsed_seconds": 8.391,
+  "finished_utc": "2026-12-02T11:25:39.718909+00:00"
+}

@@ -1,0 +1,9 @@
+Wolfram Language 15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)
+Nonzero-lattice witness in the short lag window: False
+Zero-lattice witness criterion: True
+Projected-cube lattice interior cases (expect all False): {False, False, False}
+Projected-cube determinant residuals in dimensions 1 to 6: {0, 0, 0, 0, 0, 0}
+Longitudinal/transverse shear residual: {0, 0}
+Scaled transverse radius residual in general dimension: 0
+Swept-face Jacobian residuals in dimensions 1 to 6: {{0}, {0, 0}, {0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0}}
+Swept-face integral initial and derivative residuals: {0, 0}

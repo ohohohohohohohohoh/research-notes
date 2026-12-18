@@ -1,0 +1,86 @@
+\documentclass[aps,prl,reprint,amsmath,amssymb,superscriptaddress,nofootinbib]{revtex4-2}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\D}{\mathcal D}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Loss}{\mathcal L}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\begin{document}
+\title{Universal Scaling and Singular Limits of Wigner Negativity Near Coherent States}
+\author{Internal review draft}
+\affiliation{Author list and affiliations pending human confirmation}
+\begin{abstract}
+How much Wigner negativity can an optical state carry when its heterodyne distribution nearly attains the coherent-state minimum of the half-order R\'enyi entropy? For pure states of any fixed finite number of modes, the sharp limiting ratio of twice the negative volume to the half-order Husimi defect is $2/\pi$. In one mode any fixed pure loss suppresses this ratio to zero. As the power transmissivity $\eta$ approaches one and the input defect bound $\delta$ vanishes, its supremum tends to $(2/\pi)e^{-\lambda}$ at fixed $\lambda=(1-\eta)\log(1/\delta)$. A photon-number cutoff imposed after centering must grow on a logarithmic scale to retain positive limiting efficiency. Weak interference far from the coherent peak accounts for all three limits.
+\end{abstract}
+\maketitle
+\emph{Introduction.}---A weak satellite of an optical wave packet can be almost invisible in its photon statistics. Interference with the dominant packet can still give the Wigner function a negative part. The heterodyne distribution of the same state is positive. How small a broadening of this distribution can accompany a given Wigner negativity? The question connects a directly measurable distribution to a resource used in continuous-variable quantum information \cite{AlbarelliEtAl2018,TakagiZhuang2018}.
+
+The generalized Wehrl inequality identifies coherent states as minimizers of the half-order Husimi entropy, and its quantitative version controls distance to the coherent manifold \cite{LiebSolovej2014,FrankNicolaTilli2023}. Gagatsos conjectured a global single-mode bound on Wigner negativity by the excess Husimi entropy and asked whether coherent states at least maximize the corresponding ratio locally \cite{Gagatsos2026}. His separated-packet example exhibits interference linear in the weak packet amplitude. An example gives a lower bound on how efficiently broadening can produce negativity. The difficulty is to exclude a more efficient state, including one with arbitrarily high photon number. We obtain the sharp local bound and use it to quantify what environmental coupling and a finite Fock basis remove.
+
+\emph{Observables.}---Use dimensionless coherent amplitudes $\alpha_j=(x_j+ip_j)/\sqrt2$, with $\hbar=1$ and $s$ modes. Write $\dd\mu=\pi^{-s}\dd^{2s}\alpha$, $q_\rho(\alpha)=\langle\alpha|\rho|\alpha\rangle$, and $W_\rho(\alpha)=2^s\operatorname{Tr}(\rho\Pi_\alpha)$, where $\Pi_\alpha$ is total parity displaced to $\alpha$. Both densities have unit integral for a trace-one state. Define
+\begin{align}
+ \D(\rho)&=\left(2^{-s}\int\sqrt{q_\rho}\,\dd\mu\right)^2-1,\nonumber\\
+ \N(\rho)&=\int |W_\rho|\,\dd\mu-1 .\label{eq:defs}
+\end{align}
+The excess half-order R\'enyi entropy relative to vacuum is $\log(1+\D)$, and $\N$ is twice the negative Wigner volume. Logarithms are natural. Both observables vanish on coherent states. We take ratios only at positive, finite defect. For pure states the finite-defect domain comprises the Bargmann functions with integrable coherent-state amplitude. No energy or support bound enters the unrestricted supremum.
+
+\emph{I. The coherent boundary.}---For fixed $s\ge1$, let $B_s(\delta)$ be the supremum of $\N/\D$ over all normalized pure states of $s$ modes with $0<\D\le\delta$. There are constants $K_s,\delta_s>0$ such that for $0<\delta<\delta_s$,
+\begin{equation}
+ \frac{2}{\pi}\ \le B_s(\delta)\ \le\
+ \frac{2}{\pi}+\frac{K_s}{\log(1/\delta)} .\label{eq:pure}
+\end{equation}
+This includes states with entanglement between modes. Both the neighborhood and the error bound depend on $s$. Since $2/\pi<1$, Eq.~(\ref{eq:pure}) gives $\N<\D$ throughout a sufficiently small punctured pure-state defect neighborhood. The conjecture away from this neighborhood remains open.
+
+Consider one mode and a normalized superposition proportional to $\ket0+t\ket a$, with $t>0$ and $a$ real. For large $a$ the two diagonal Wigner packets separate from the interference packet, centered halfway between them. Its absolute fringe amplitude contains the phase mean $\langle|\cos\theta|\rangle=2/\pi$. In unnormalized units the excess absolute Wigner integral tends to $4t/\pi$ and the defect to $2t$. First separate the packets at fixed $t$, then send $t$ to zero. This realizes the sharp value as a limit. In several modes one can put a weak packet along each independent mode axis. All pairwise midpoints separate, and the resulting pure superposition has Schmidt rank two across each nontrivial partition of these modes. Figure~\ref{fig:mechanism} contrasts the satellite with a low-degree perturbation.
+\begin{figure}[tb]
+\includegraphics[width=\columnwidth]{figures/fig1.pdf}
+\caption{Local perturbation and separated packets. Wigner sections use dimensionless phase-space coordinates. The envelopes in the middle panel are scaled to their own peaks. The fringe section retains its sign. AI-assisted plotting used analytic phase-space expressions.}\label{fig:mechanism}
+\end{figure}
+
+Why does a separated pair bound the efficiency of \emph{every} pure state? Displace the largest coherent overlap to the origin. Dividing the Bargmann wave function by its value there gives $1+h(z)$ with zero constant and linear terms in $h$. Quantitative Wehrl stability bounds its squared Hilbert norm by a constant times the defect. In coordinates $z=2\bar\alpha$, the vacuum--perturbation Wigner term is exactly $2\operatorname{Re}h$ times the vacuum Gaussian. On a growing central ball the full Wigner function stays positive. Outside this ball the absolute integral of the quadratic Wigner term is smaller than the defect by a factor tending to zero. Hence the negative volume comes to leading order from interference below the vacuum background.
+
+The upper bound uses the complex values of $h$. On each complex line, negativity tests one real projection of $h$. The Husimi amplitude $|1+h|$ averages absolute projections over all directions. A Green-function estimate compares the negative projection with this angular average, with a tail error of order $\D/\log(1/\D)$. The positive inner contribution absorbs the quadratic Hilbert mass because the centered perturbation starts at degree two. For several modes the squared radial coordinate on a line must carry the full $2s$-dimensional radial weight. This changes the error bound while preserving the projection factor. The Supplemental Material gives the distributional comparison at critical values and the limiting argument for general entire functions.
+
+\emph{II. Pure loss.}---In one mode couple the field to the vacuum port of a beam splitter of power transmissivity $\eta$ and trace over the other output \cite{IvanSabapathySimon2011}. Define $B_{\rm in}(\delta,\eta)$ with the same pure inputs as in Eq.~(\ref{eq:pure}), numerator $\N(\Loss_\eta\rho)$ and denominator $\D(\rho)$. At each fixed $0\le\eta<1$ this supremum tends to zero as $\delta\downarrow0$. The return to the lossless value obeys
+\begin{align}
+ B_{\rm in}(\delta,\eta)&\longrightarrow (2/\pi)e^{-\lambda},\nonumber\\
+ (1-\eta)L_\delta&\longrightarrow\lambda,\qquad
+ L_\delta=\log(1/\delta),\label{eq:loss}
+\end{align}
+when $\delta\downarrow0$ and $\eta\to1$, including $\lambda=0,\infty$ with $e^{-\infty}=0$. Taking the coherent boundary first gives zero. Taking the lossless limit first gives $2/\pi$.
+
+The vacuum interference after loss samples $h(\sqrt{\eta}\,z)$. In the input coordinate $w=\sqrt{\eta}\,z$, the Gaussian acquires a factor $\eta^{-1}\exp[-(\eta^{-1}-1)|w|^2/2]$. A negative interference point requires $|h(w)|>1/2$. A local mean-value bound places it at $|w|^2/2\ge L_\delta-O(\log L_\delta)$. This yields the exponential suppression in Eq.~(\ref{eq:loss}) uniformly over the input neighborhood. The bound can be attained by a vacuum amplitude and a single even photon number $2k$ with $k/L_\delta\to1$. Their coherence is attenuated by $\eta^k$, which tends to $e^{-\lambda}$. All fixed positive integer moments of photon number can vanish along this construction. Small mean photon number alone therefore cannot select the relevant basis size.
+
+\begin{figure}[tb]
+\includegraphics[width=\columnwidth]{figures/fig2.pdf}
+\caption{Input-defect crossover. The limiting supremum and finite packet ratios use the normalization $\pi\N/(2\D_{\rm in})$. Each finite state uses its own input defect in the horizontal coordinate. The points are calculated states. AI-assisted integration and its error estimates are documented with the figure data.}\label{fig:loss}
+\end{figure}
+
+A different protocol determines both quantities after loss. For fixed $0<\eta<1$, the supremum of $\N(\sigma)/\D(\sigma)$ over outputs $\sigma=\Loss_\eta\rho$ with $0<\D(\sigma)\le\delta$ again tends to zero. The input $\rho$ may now be mixed. Large output vacuum overlap forces large input vacuum population after the corresponding displacement. Purifying the input then gives a tail estimate uniform over inputs at that $\eta$. At $\eta\le1/2$ all output Wigner functions are nonnegative. At $\eta=0$ the sole output is vacuum and the output-defect ratio has empty domain. The output-defect crossover as $\eta\to1$ remains undetermined.
+
+\emph{III. Photon-number truncation.}---Let $B^{[M]}(\delta)$ denote the one-mode lossless supremum with one additional condition. There must be a maximum of the coherent overlap such that displacement of this point to the origin leaves the state in $\mathrm{span}\{\ket0,\ldots,\ket M\}$. Displacement generally gives a finite polynomial an infinite Fock expansion. Thus a fixed laboratory basis and a basis centered at the overlap maximum define different constraints.
+
+If $\limsup M/L_\delta<1$, then $B^{[M]}(\delta)\to0$ (for $M=0,1$ the centered class contains no positive defect, and we assign its nonnegative supremum zero). For $M/L_\delta\to c$ with $1<c<2$, an explicit vacuum--Fock superposition gives
+\begin{equation}
+ \liminf B^{[M]}(\delta)\ \ge\
+ \frac{2^{2/c}}{\operatorname{B}(1/2,\,1-1/c)} ,\label{eq:cut}
+\end{equation}
+where $\operatorname B$ is Euler's beta function. If $\liminf M/L_\delta\ge2$, the limit is $2/\pi$. At $c=1$ the answer is open. The optimum in $1<c<2$ and the least coefficient for full recovery are also open (Fig.~\ref{fig:cut}).
+
+To see the obstruction, reverse the coefficients of the centered polynomial and use the subharmonic mean inequality. The fraction of its weighted Husimi perturbation beyond $u=|z|^2/2$ is bounded by a gamma-distribution tail of shape $M+1$. When $M$ falls below $L_\delta$ by a fixed fraction, this tail misses the negative region identified in the loss argument. For the lower bound take $h(z)=(z/\sqrt{2U})^{2k}$ with $U=L_\delta+O(1)$ and $2k/U\to c$. In the layer $u=U+y$ its magnitude tends to $\exp(cy/2)$. Integrating the negative projection and the Husimi amplitude through that layer gives Eq.~(\ref{eq:cut}). Its value approaches $2/\pi$ as $c$ increases to two. This also proves recovery for cutoffs approaching that coefficient from below with a subleading shortfall.
+
+\begin{figure}[tb]
+\includegraphics[width=\columnwidth]{figures/fig3.pdf}
+\caption{Centered cutoff versus the logarithm of the input defect bound. The middle curve gives the limiting efficiency of one family. The gap to the unrestricted upper bound represents an unresolved optimization. AI-assisted plotting evaluated the analytic expressions in the text.}\label{fig:cut}
+\end{figure}
+
+\emph{Discussion and conclusion.}---A local low-photon perturbation, a weak remote packet and a weak high-number amplitude can all have nearly vacuum heterodyne entropy while producing different integrated negativities. Pure loss damps the vacuum coherence precisely where it can beat the Gaussian background. A centered cutoff limits how far out this can occur. The resulting relative error in the negative volume can remain substantial after both observables have become small. These limits set a scale for testing convergence of continuous-variable calculations near a coherent state. Finite-sample heterodyne estimation, imperfections beyond vacuum loss, and experimental detection of the remote fringes require separate analyses.
+
+\emph{Methods and data availability.}---The derivation uses coherent-state parity identities, weighted complex analysis and asymptotic integration. Codex assisted with proof development and auditing, Wolfram Language checks, programming, figures, literature synthesis and manuscript drafting. The accompanying review package contains scripts, finite-state data, error records and verification logs. Public deposition and author verification are pending.
+
+\emph{Conflicts of interest.}---Pending author declaration.
+
+\emph{AI Use Disclosure.}---OpenAI Codex (GPT-6 family, including GPT-6.2-sol audit instances) assisted with the scientific reasoning and preparation described above. The original research workflow involved AI-generated arguments and computational tests. The internal AI-use record identifies the remaining human checks.
+\bibliography{references}
+\end{document}

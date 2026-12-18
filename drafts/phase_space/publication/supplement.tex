@@ -1,0 +1,31 @@
+\documentclass[aps,prl,reprint,onecolumn,notitlepage,amsmath,amssymb,nofootinbib]{revtex4-2}
+\usepackage{amsthm}
+\usepackage[hidelinks]{hyperref}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\setcounter{secnumdepth}{2}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\renewcommand{\thetheorem}{S\arabic{theorem}}
+\renewcommand{\thelemma}{S\arabic{lemma}}
+\renewcommand{\thecorollary}{S\arabic{corollary}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\D}{\mathcal D}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Loss}{\mathcal L}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\begin{document}
+\title{Supplemental Material for Universal Scaling and Singular Limits of Wigner Negativity Near Coherent States}
+\author{Internal review draft}
+\affiliation{Author list and affiliations pending human confirmation}
+\maketitle
+We use dimensionless coherent amplitudes, $\hbar=1$, and natural logarithms ($\ln$) throughout. The mode number $s$ is fixed before the coherent-boundary limit, while $M$ denotes the centered photon-number cutoff. All physical input states have trace one. Proofs use homogeneous Bargmann representatives and explicitly convert to the physical trace-one defect.
+\input{supplement_parts/coherent}
+\input{supplement_parts/loss}
+\input{supplement_parts/final_results}
+\smallskip\noindent\emph{AI Use Note.}---Substantive AI assistance (OpenAI Codex and Google Antigravity) supported derivations, counterexamples, numerical quadrature, and visualization code as detailed in the Letter's AI Use Disclosure and project record; independent human mathematical verification is pending before submission.
+\bibliography{references}
+\end{document}

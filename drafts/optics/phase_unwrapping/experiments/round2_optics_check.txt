@@ -1,0 +1,23 @@
+Wolfram Language 15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)
+candidate determinant = True
+normalized section area, body volume and packed-body volume = True
+positive strict packing loss = True
+exact finite-scale identity along the pure-calibration path = True
+critical equation and physical coefficient = True
+nondimensional cubic rescaling = True
+nondimensional range coefficient = True
+angular-wavenumber wavelength form = True
+cyclic-wavenumber wavelength form = True
+short window in optical path difference or reflection stand-off = True
+stand-off cubic law equals optical-path law after doubling length = True
+equal nominal wavenumbers have an admissible short-window collision beyond 2h = True
+G0 = (901 - 61*Sqrt[61])/216 ; decimal = 1.96562393411895408313929126443840191621`16.
+a times physical cubic coefficient = (4*(901 + 61*Sqrt[61])*Pi^3)/5415 ; decimal = 31.54853392055146466488060203875884909671`16.
+limit of (a R) (delta/a)^(2/3) = 6*(2/(901 - 61*Sqrt[61]))^(1/3)*Pi ; decimal = 3.15980096488975409213682767799572229663`16.
+limit of (R/lambdaMax) (delta/a)^(2/3) for optical path difference = Root[27 - 901*#1^3 + 5415*#1^6 & , 2, 0] ; decimal = 0.50289794274874478444944040504940741017`16.
+packing fraction of K/2 = (7*(901 + 61*Sqrt[61]))/10830 ; decimal = 0.8903025495486741852533140912436875609`16.
+unfilled volume fraction = (4523 - 427*Sqrt[61])/10830 ; decimal = 0.10969745045132581474668590875631243613`16.
+normalized range constant divided by the volume-bound range constant = Root[1323 - 6307*#1^3 + 5415*#1^6 & , 2, 0] ; decimal = 0.96200915643615757952779115518461752766`16.
+The optical constants use pure independent calibration errors and a fixed positive short window.
+The optimal coefficient allows a different nominal design at each budget.
+All optical conversion checks passed.

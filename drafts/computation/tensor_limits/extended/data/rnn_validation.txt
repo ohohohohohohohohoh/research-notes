@@ -1,0 +1,39 @@
+15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)
+A. Plain tanh and GRU witnesses
+PASS zero equilibrium
+PASS reachable linearization
+PASS one-step probe derivatives
+PASS sech tail
+B. LSTM, no peepholes. Local symbols aa,gg treated independently until substitution.
+PASS g and a identities
+PASS a strictly increases
+PASS a range
+PASS primer and equilibrium
+PASS 2x2 state and 2x1 input derivatives
+PASS left eigenvectors
+PASS positive modal input gains
+PASS probe sensitivity formulas
+PASS tail substitution
+PASS leading orders and limits
+PASS leading coefficients strictly positive
+LSTM slopes {(2*al*Sech[1/2 + al/4]^2*Tanh[1/2 + al/4])/E^(2*gg), 4*be*Coth[1/4]*Tanh[1/2 + al/4]}
+C. Linear algebra instances and adaptive probe accounting
+PASS Vandermonde and weighted linear reachability n=1
+PASS attention powers determinant n=1
+PASS Vandermonde and weighted linear reachability n=2
+PASS attention powers determinant n=2
+PASS Vandermonde and weighted linear reachability n=3
+PASS attention powers determinant n=3
+PASS Vandermonde and weighted linear reachability n=4
+PASS attention powers determinant n=4
+PASS Vandermonde and weighted linear reachability n=5
+PASS attention powers determinant n=5
+PASS self value yields a partition function
+PASS total reads and writes over n positions
+PASS scalar-gate formulas
+PASS gate and depth interval
+lower, direct, ratio, depth range {1048832, 2101888, 2.00402733707590920185501586526726873322`10., 20, 25}
+PASS traffic ratios
+PASS one-token table state factors
+PASS GPU history byte counts
+DONE 32 recurrence, algebra and resource checks

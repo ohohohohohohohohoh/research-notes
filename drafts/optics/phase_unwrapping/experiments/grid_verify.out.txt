@@ -1,0 +1,15 @@
+15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)
+uncertainty endpoint sum: True
+endpoint threshold bracket: True
+radix closest-integer reduction: True
+nonzero residue separation: True
+band inclusion from rounding and terminal offset: True
+phase-margin allocation: True
+nearest-lift inequalities: True
+exact interval form of a single wrapped inequality: True
+drift exponent from floor-scaled base: True
+exact exhaustive radix gaps for bases 2..7 and d=1..4: True
+exact rational and irrational grid feasibility examples: True
+exact grid period yields a collision at the boundary: True
+grid period equal to 2 h first causes failure at twice the period: True
+All checks passed.

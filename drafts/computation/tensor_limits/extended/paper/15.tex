@@ -1,0 +1,32 @@
+\head{05 \quad 循环网络 \qquad LSTM 的可达性与可观测性}{为什么一个隐藏输出需要两套状态}
+标准 LSTM 用遗忘门、输入门和输出门调制两条状态。定义 $\sigma(z)=1/(1+e^{-z})$。只需构造下列合法参数样本。令 $c_*=1/4$，$T=\tanh c_*$，$h_*=T/2$，并取互异的 $\alpha_i\in(1/4,1/2)$ 和互异的 $\beta_i\in(3/4,1)$。记
+\[
+ g_i=\operatorname{arctanh}\!\big(2(1-\alpha_i)c_*\big),\qquad
+ a_i=\operatorname{arctanh}(2c_*)-g_i .
+\]
+令遗忘门与输入门恒为 $\alpha_i$ 和 $1/2$，更新为
+\[
+ c'_i=\alpha_i c_i+\tfrac12\tanh(a_i x+g_i),\qquad
+ h'_i=\sigma(2\beta_i x+4\beta_i h_i/T-2\beta_i)\tanh(c'_i).
+\]
+输入 1 一次便将零初态送到每个坐标相同的 $(c_*,h_*)$，随后连续输入 0 可保持平衡。
+
+\sub{可达性 \quad 过去能独立改变全部 $2r$ 个坐标}
+省略下标 $i$。在平衡点和零输入处，记 $k=\sech^2(c_*)/2$，$p=a\sech^2(g)/2>0$。Mathematica 对上面的更新式分别求导，得到状态矩阵及输入列
+\[
+ A_i=\begin{pmatrix}\alpha&0\\k\alpha&\beta\end{pmatrix},\qquad
+ b_i=\begin{pmatrix}p\\kp+\beta T/2\end{pmatrix}.
+\]
+两个左特征向量可取 $(1,0)$ 和 $(k\alpha/(\beta-\alpha),1)$，它们与 $b_i$ 内积均为正。所有 $2r$ 个特征值不同，在特征基中，最后 $2r$ 个输入的导数矩阵又成为非零对角阵乘 Vandermonde 矩阵。
+
+\sub{可观测性 \quad 不同的下一个输入能读出全部坐标}
+令 $C_i(x)=\alpha_i c_*+\tfrac12\tanh(a_i x+g_i)$。标量输出对两类状态的导数分别是
+\[
+ u_i(x)=\alpha_i\sigma(2\beta_i x)\sech^2 C_i(x),\qquad
+ v_i(x)=\frac{4\beta_i}T\,\sigma'(2\beta_i x)\tanh C_i(x).
+\]
+令 $D_i=\alpha_i c_*+1/2$。在正无穷处，$u_i-u_i(\infty)$ 的首项为
+$2\alpha_i e^{-2g_i}\sech^2 D_i\tanh D_i\,e^{-2a_i x}$，$v_i$ 的首项为
+$(4\beta_i/T)\tanh D_i\,e^{-2\beta_i x}$。这些系数均为正。
+
+$a_i$ 随 $\alpha_i$ 严格增加，并满足 $0<a_i<\operatorname{arctanh}(1/2)<3/4<\beta_i$。因而 $2r$ 个首项衰减率互异，零线性组合的系数只能逐一为零。可选 $2r$ 个下一输入，使相应的观测矩阵可逆。结合上页的一般性论证，给出 $2r$ 的匹配下界。

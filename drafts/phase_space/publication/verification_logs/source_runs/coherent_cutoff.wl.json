@@ -1,0 +1,18 @@
+{
+  "script": "coherent_cutoff.wl",
+  "argv": [
+    "wolframscript.exe",
+    "-file",
+    "coherent_cutoff.wl"
+  ],
+  "timeout_seconds": 180.0,
+  "started_utc": "2026-12-02T11:25:48.687897+00:00",
+  "stdout": "coherent_cutoff.wl.stdout.txt",
+  "stderr": "coherent_cutoff.wl.stderr.txt",
+  "environment_overrides": {},
+  "status": "OK",
+  "exit_code": 0,
+  "cwd": "./.source-run",
+  "elapsed_seconds": 6.266,
+  "finished_utc": "2026-12-02T11:25:54.969965+00:00"
+}

@@ -1,0 +1,52 @@
+15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)
+I. Construct the 4096 base vectors by an exact finite enumeration.
+PASS field polynomial irreducible
+PASS orthogonal Walsh columns
+PASS sign alphabet and 4096 rows
+PASS U^T U=4096 I
+PASS Walsh XOR identity for every pair
+PASS all off-diagonal multiplicities
+Gram histogram for unscaled sign vectors {{-16, 868}, {0, 2111}, {16, 1116}, {128, 1}}
+II. Rational enclosures. No numerical decision on an exponential.
+PASS sqrt enclosure
+PASS unit angle
+PASS tilt can observe unit perturbation
+PASS square root bound
+PASS base and tilted off-mass bounds
+PASS hyperbolic sine and exp enclosure
+PASS both margins exceed .001
+base off-mass max, tilted max, key and value guaranteed half-separations {0.09775938639612380498210430839222085041`10., 0.20673392216411931224731399308319552592`10., 0.00104754202545602321777162132278494869`10., 0.32049784253662200965048334941449838586`10.}
+PASS two current values isolate self mass
+PASS public keys and packed values
+PASS public-key rate gap
+public-key visibility and log2 rates per scalar {0.84439239688115206347465625090480772613`10., 11.4589192069675919271`10., 11.7030383889864167947`10.}
+PASS matched precision 1e-4 packing and rounding
+PASS ceil bit counts because neither base is a power of 2
+public keys at 1e-4 lower, upper, ratio {6838662, 6966589, 1.0187064370194052579291095246409312231`10.}
+III. Exact state and projected multihead modules.
+PASS odd moduli used by the projection rank certificate
+PASS binary64 integer range for every 4096-term identity dot product
+PASS radial RMS with positive epsilon is invertible
+PASS Schur complement inverse, illustrative scalar blocks
+PASS projected-state factors
+PASS single head instance
+IV. Private GeGLU or SwiGLU with two intermediate channels.
+ratio derivative sw 1
+PASS gate local invertibility sw
+ratio derivative ge 2*Sqrt[2/Pi]
+PASS gate local invertibility ge
+ratio derivative gt 2*Sqrt[2/Pi]
+PASS gate local invertibility gt
+PASS crossed transcripts force zero squared distance
+PASS two-channel identity
+V. Private affine experts on a finite ring.
+PASS Fourier rank instance {1, 1, 1}
+PASS Fourier rank instance {1, 1, 2}
+PASS Fourier rank instance {1, 2, 1}
+PASS Fourier rank instance {1, 2, 2}
+PASS Fourier rank instance {2, 1, 1}
+PASS Fourier rank instance {2, 1, 2}
+PASS Fourier rank instance {2, 2, 1}
+PASS 2^b>=2 for integer b>=1, base and induction step
+PASS top-order characters already reach half
+DONE 38 exact checks

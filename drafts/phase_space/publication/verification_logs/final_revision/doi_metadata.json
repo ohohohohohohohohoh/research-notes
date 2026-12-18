@@ -1,0 +1,762 @@
+{
+  "Gagatsos2026": {
+    "doi": "10.48550/arXiv.2611.30969",
+    "title": "Wigner negativity costs phase-space area: A conjectured refinement of the Lieb--Solovej inequality at Rényi order one half",
+    "year": 2026,
+    "source": "https://api.datacite.org/dois/10.48550/arXiv.2611.30969"
+  },
+  "FrankNicolaTilli2023": {
+    "doi": "10.4171/JEMS/1674",
+    "title": "The generalized Wehrl entropy bound in quantitative form",
+    "year": 2025,
+    "journal": "Journal of the European Mathematical Society",
+    "volume": "",
+    "pages": "",
+    "source": "https://api.crossref.org/works/10.4171/JEMS/1674",
+    "authors": [
+      [
+        "Frank",
+        "Rupert L."
+      ],
+      [
+        "Nicola",
+        "Fabio"
+      ],
+      [
+        "Tilli",
+        "Paolo"
+      ]
+    ]
+  },
+  "LiebSolovej2014": {
+    "doi": "10.1007/s11511-014-0113-6",
+    "title": "Proof of an entropy conjecture for Bloch coherent spin states and its generalizations",
+    "year": 2014,
+    "journal": "Acta Mathematica",
+    "volume": "212",
+    "pages": "379-398",
+    "source": "https://api.crossref.org/works/10.1007/s11511-014-0113-6",
+    "authors": [
+      [
+        "Lieb",
+        "Elliott H."
+      ],
+      [
+        "Solovej",
+        "Jan Philip"
+      ]
+    ]
+  },
+  "Lieb1978": {
+    "doi": "10.1007/BF01940328",
+    "title": "Proof of an entropy conjecture of Wehrl",
+    "year": 1978,
+    "journal": "Communications in Mathematical Physics",
+    "volume": "62",
+    "pages": "35-41",
+    "source": "https://api.crossref.org/works/10.1007/BF01940328",
+    "authors": [
+      [
+        "Lieb",
+        "Elliott H."
+      ]
+    ]
+  },
+  "Carlen1991": {
+    "doi": "10.1016/0022-1236(91)90022-W",
+    "title": "Some integral identities and inequalities for entire functions and their application to the coherent state transform",
+    "year": 1991,
+    "journal": "Journal of Functional Analysis",
+    "volume": "97",
+    "pages": "231-249",
+    "source": "https://api.crossref.org/works/10.1016/0022-1236(91)90022-W",
+    "authors": [
+      [
+        "Carlen",
+        "Eric A"
+      ]
+    ]
+  },
+  "Lieb1990": {
+    "doi": "10.1063/1.528894",
+    "title": "Integral bounds for radar ambiguity functions and Wigner distributions",
+    "year": 1990,
+    "journal": "Journal of Mathematical Physics",
+    "volume": "31",
+    "pages": "594-599",
+    "source": "https://api.crossref.org/works/10.1063/1.528894",
+    "authors": [
+      [
+        "Lieb",
+        "Elliott H."
+      ]
+    ]
+  },
+  "IvanSabapathySimon2011": {
+    "doi": "10.1103/PhysRevA.84.042311",
+    "title": "Operator-sum representation for bosonic Gaussian channels",
+    "year": 2011,
+    "journal": "Physical Review A",
+    "volume": "84",
+    "pages": "042311",
+    "source": "https://api.crossref.org/works/10.1103/PhysRevA.84.042311",
+    "authors": [
+      [
+        "Ivan",
+        "J. Solomon"
+      ],
+      [
+        "Sabapathy",
+        "Krishna Kumar"
+      ],
+      [
+        "Simon",
+        "R."
+      ]
+    ]
+  },
+  "CahillGlauber1969Distribution": {
+    "doi": "10.1103/PhysRev.177.1882",
+    "title": "Density Operators and Quasiprobability Distributions",
+    "year": 1969,
+    "journal": "Physical Review",
+    "volume": "177",
+    "pages": "1882-1902",
+    "source": "https://api.crossref.org/works/10.1103/PhysRev.177.1882",
+    "authors": [
+      [
+        "Cahill",
+        "K. E."
+      ],
+      [
+        "Glauber",
+        "R. J."
+      ]
+    ]
+  },
+  "Royer1977": {
+    "doi": "10.1103/PhysRevA.15.449",
+    "title": "Wigner function as the expectation value of a parity operator",
+    "year": 1977,
+    "journal": "Physical Review A",
+    "volume": "15",
+    "pages": "449-450",
+    "source": "https://api.crossref.org/works/10.1103/PhysRevA.15.449",
+    "authors": [
+      [
+        "Royer",
+        "Antoine"
+      ]
+    ]
+  },
+  "AlbarelliEtAl2018": {
+    "doi": "10.1103/PhysRevA.98.052350",
+    "title": "Resource theory of quantum non-Gaussianity and Wigner negativity",
+    "year": 2018,
+    "journal": "Physical Review A",
+    "volume": "98",
+    "pages": "052350",
+    "source": "https://api.crossref.org/works/10.1103/PhysRevA.98.052350",
+    "authors": [
+      [
+        "Albarelli",
+        "Francesco"
+      ],
+      [
+        "Genoni",
+        "Marco G."
+      ],
+      [
+        "Paris",
+        "Matteo G. A."
+      ],
+      [
+        "Ferraro",
+        "Alessandro"
+      ]
+    ]
+  },
+  "TakagiZhuang2018": {
+    "doi": "10.1103/PhysRevA.97.062337",
+    "title": "Convex resource theory of non-Gaussianity",
+    "year": 2018,
+    "journal": "Physical Review A",
+    "volume": "97",
+    "pages": "062337",
+    "source": "https://api.crossref.org/works/10.1103/PhysRevA.97.062337",
+    "authors": [
+      [
+        "Takagi",
+        "Ryuji"
+      ],
+      [
+        "Zhuang",
+        "Quntao"
+      ]
+    ]
+  },
+  "PashayanWallmanBartlett2015": {
+    "doi": "10.1103/PhysRevLett.115.070501",
+    "title": "Estimating Outcome Probabilities of Quantum Circuits Using Quasiprobabilities",
+    "year": 2015,
+    "journal": "Physical Review Letters",
+    "volume": "115",
+    "pages": "070501",
+    "source": "https://api.crossref.org/works/10.1103/PhysRevLett.115.070501",
+    "authors": [
+      [
+        "Pashayan",
+        "Hakop"
+      ],
+      [
+        "Wallman",
+        "Joel J."
+      ],
+      [
+        "Bartlett",
+        "Stephen D."
+      ]
+    ]
+  },
+  "KenfackZyczkowski2004": {
+    "doi": "10.1088/1464-4266/6/10/003",
+    "title": "Negativity of the Wigner function as an indicator of non-classicality",
+    "year": 2004,
+    "journal": "Journal of Optics B: Quantum and Semiclassical Optics",
+    "volume": "6",
+    "pages": "396-404",
+    "source": "https://api.crossref.org/works/10.1088/1464-4266/6/10/003",
+    "authors": [
+      [
+        "Kenfack",
+        "Anatole"
+      ],
+      [
+        "yczkowski",
+        "Karol"
+      ]
+    ]
+  },
+  "LutkenhausBarnett1995": {
+    "doi": "10.1103/PhysRevA.51.3340",
+    "title": "Nonclassical effects in phase space",
+    "year": 1995,
+    "journal": "Physical Review A",
+    "volume": "51",
+    "pages": "3340-3342",
+    "source": "https://api.crossref.org/works/10.1103/PhysRevA.51.3340",
+    "authors": [
+      [
+        "Lütkenhaus",
+        "N."
+      ],
+      [
+        "Barnett",
+        "Stephen M."
+      ]
+    ]
+  },
+  "Lee1991": {
+    "doi": "10.1103/PhysRevA.44.R2775",
+    "title": "Measure of the nonclassicality of nonclassical states",
+    "year": 1991,
+    "journal": "Physical Review A",
+    "volume": "44",
+    "pages": "R2775-R2778",
+    "source": "https://api.crossref.org/works/10.1103/PhysRevA.44.R2775",
+    "authors": [
+      [
+        "Lee",
+        "Ching Tsung"
+      ]
+    ]
+  },
+  "ChabaudMarkhamGrosshans2020": {
+    "doi": "10.1103/PhysRevLett.124.063605",
+    "title": "Stellar Representation of Non-Gaussian Quantum States",
+    "year": 2020,
+    "journal": "Physical Review Letters",
+    "volume": "124",
+    "pages": "063605",
+    "source": "https://api.crossref.org/works/10.1103/PhysRevLett.124.063605",
+    "authors": [
+      [
+        "Chabaud",
+        "Ulysse"
+      ],
+      [
+        "Markham",
+        "Damian"
+      ],
+      [
+        "Grosshans",
+        "Frédéric"
+      ]
+    ]
+  },
+  "FeichtingerGrochenig2002": {
+    "doi": "10.4064/cm94-1-3",
+    "title": "Compactness criteria in function spaces",
+    "year": 2002,
+    "journal": "Colloquium Mathematicum",
+    "volume": "94",
+    "pages": "37-50",
+    "source": "https://api.crossref.org/works/10.4064/cm94-1-3",
+    "authors": [
+      [
+        "Dörfler",
+        "Monika"
+      ],
+      [
+        "Feichtinger",
+        "Hans G."
+      ],
+      [
+        "Gröchenig",
+        "Karlheinz"
+      ]
+    ]
+  },
+  "NicolaTilli2022": {
+    "doi": "10.1007/s00222-022-01119-8",
+    "title": "The Faber–Krahn inequality for the short-time Fourier transform",
+    "year": 2022,
+    "journal": "Inventiones mathematicae",
+    "volume": "230",
+    "pages": "1-30",
+    "source": "https://api.crossref.org/works/10.1007/s00222-022-01119-8",
+    "authors": [
+      [
+        "Nicola",
+        "Fabio"
+      ],
+      [
+        "Tilli",
+        "Paolo"
+      ]
+    ]
+  },
+  "GomezEtAl2024": {
+    "doi": "10.1007/s00222-024-01248-2",
+    "title": "Stability of the Faber-Krahn inequality for the short-time Fourier transform",
+    "year": 2024,
+    "journal": "Inventiones mathematicae",
+    "volume": "236",
+    "pages": "779-836",
+    "source": "https://api.crossref.org/works/10.1007/s00222-024-01248-2",
+    "authors": [
+      [
+        "Gómez",
+        "Jaime"
+      ],
+      [
+        "Guerra",
+        "André"
+      ],
+      [
+        "Ramos",
+        "João P. G."
+      ],
+      [
+        "Tilli",
+        "Paolo"
+      ]
+    ]
+  },
+  "StraSvelaTrapasso2026": {
+    "doi": "10.1016/j.matpur.2026.103919",
+    "title": "On the existence of optimizers for nonlinear time-frequency concentration problems: the Wigner distribution",
+    "year": 2026,
+    "journal": "Journal de Mathématiques Pures et Appliquées",
+    "volume": "212",
+    "pages": "103919",
+    "source": "https://api.crossref.org/works/10.1016/j.matpur.2026.103919",
+    "authors": [
+      [
+        "Stra",
+        "Federico"
+      ],
+      [
+        "Svela",
+        "Erling"
+      ],
+      [
+        "Ivan Trapasso",
+        "S."
+      ]
+    ]
+  },
+  "Ranade2013": {
+    "doi": "10.48550/arXiv.1305.7322",
+    "title": "Quantum phase space functions and relations of entropic localisation measures",
+    "year": 2013,
+    "source": "https://api.datacite.org/dois/10.48550/arXiv.1305.7322"
+  },
+  "He2026": {
+    "doi": "10.48550/arXiv.2609.13312",
+    "title": "Wigner entropy below vacuum: physical counterexamples and stability limits",
+    "year": 2026,
+    "source": "https://api.datacite.org/dois/10.48550/arXiv.2609.13312"
+  },
+  "VanHerstraetenCerfChabaud2026": {
+    "doi": "10.48550/arXiv.2609.24670",
+    "title": "Wigner-positive quantum states can have lower entropy than the vacuum",
+    "year": 2026,
+    "source": "https://api.datacite.org/dois/10.48550/arXiv.2609.24670"
+  },
+  "CarpenterVargaWaldvogel1991": {
+    "doi": "10.1216/rmjm/1181072998",
+    "title": "Asymptotics for the zeros of the partial sums of $\\bf e^z$. I.",
+    "year": 1991,
+    "journal": "Rocky Mountain Journal of Mathematics",
+    "volume": "21",
+    "pages": "99-120",
+    "source": "https://api.crossref.org/works/10.1216/rmjm/1181072998",
+    "authors": [
+      [
+        "Carpenter",
+        "A.J."
+      ],
+      [
+        "Varga",
+        "R.S."
+      ],
+      [
+        "Waldvogel",
+        "J."
+      ]
+    ]
+  },
+  "AptekarevTulyakov2015": {
+    "doi": "10.1070/RM2015v070n05ABEH004968",
+    "title": "Asymptotics of $ L_p$-norms of Laguerre polynomials",
+    "year": 2015,
+    "journal": "Russian Mathematical Surveys",
+    "volume": "70",
+    "pages": "955-957",
+    "source": "https://api.crossref.org/works/10.1070/RM2015v070n05ABEH004968",
+    "authors": [
+      [
+        "Aptekarev",
+        "A I"
+      ],
+      [
+        "Tulyakov",
+        "D N"
+      ]
+    ]
+  },
+  "MogilevtsevTycKorolkova2009": {
+    "doi": "10.1103/PhysRevA.79.053832",
+    "title": "Influence of modal loss on quantum state generation via cross-Kerr nonlinearity",
+    "year": 2009,
+    "journal": "Physical Review A",
+    "volume": "79",
+    "pages": "053832",
+    "source": "https://api.crossref.org/works/10.1103/PhysRevA.79.053832",
+    "authors": [
+      [
+        "Mogilevtsev",
+        "D."
+      ],
+      [
+        "Tyc",
+        "Tomáš"
+      ],
+      [
+        "Korolkova",
+        "N."
+      ]
+    ]
+  },
+  "Hudson1974": {
+    "doi": "10.1016/0034-4877(74)90007-X",
+    "title": "When is the wigner quasi-probability density non-negative?",
+    "year": 1974,
+    "journal": "Reports on Mathematical Physics",
+    "volume": "6",
+    "pages": "249-252",
+    "source": "https://api.crossref.org/works/10.1016/0034-4877(74)90007-X",
+    "authors": [
+      [
+        "Hudson",
+        "R.L."
+      ]
+    ]
+  },
+  "MariEisert2012": {
+    "doi": "10.1103/PhysRevLett.109.230503",
+    "title": "Positive Wigner Functions Render Classical Simulation of Quantum Computation Efficient",
+    "year": 2012,
+    "journal": "Physical Review Letters",
+    "volume": "109",
+    "pages": "230503",
+    "source": "https://api.crossref.org/works/10.1103/PhysRevLett.109.230503",
+    "authors": [
+      [
+        "Mari",
+        "A."
+      ],
+      [
+        "Eisert",
+        "J."
+      ]
+    ]
+  },
+  "Tan2020": {
+    "doi": "10.1103/PhysRevLett.124.110404",
+    "title": "Negativity of Quasiprobability Distributions as a Measure of Nonclassicality",
+    "year": 2020,
+    "journal": "Physical Review Letters",
+    "volume": "124",
+    "pages": "110404",
+    "source": "https://api.crossref.org/works/10.1103/PhysRevLett.124.110404",
+    "authors": [
+      [
+        "Tan",
+        "Kok Chuan"
+      ],
+      [
+        "Choi",
+        "Seongjeon"
+      ],
+      [
+        "Jeong",
+        "Hyunseok"
+      ]
+    ]
+  },
+  "Booth2022": {
+    "doi": "10.1103/PhysRevLett.129.230401",
+    "title": "Contextuality and Wigner Negativity Are Equivalent for Continuous-Variable Quantum Measurements",
+    "year": 2022,
+    "journal": "Physical Review Letters",
+    "volume": "129",
+    "pages": "230401",
+    "source": "https://api.crossref.org/works/10.1103/PhysRevLett.129.230401",
+    "authors": [
+      [
+        "Booth",
+        "Robert I."
+      ],
+      [
+        "Chabaud",
+        "Ulysse"
+      ],
+      [
+        "Emeriau",
+        "Pierre-Emmanuel"
+      ]
+    ]
+  },
+  "Biagi2021": {
+    "doi": "10.1103/PhysRevLett.126.023605",
+    "title": "Experimental Certification of Nonclassicality via Phase-Space Inequalities",
+    "year": 2021,
+    "journal": "Physical Review Letters",
+    "volume": "126",
+    "pages": "023605",
+    "source": "https://api.crossref.org/works/10.1103/PhysRevLett.126.023605",
+    "authors": [
+      [
+        "Biagi",
+        "Nicola"
+      ],
+      [
+        "Bohmann",
+        "Martin"
+      ],
+      [
+        "Agudelo",
+        "Elizabeth"
+      ],
+      [
+        "Bellini",
+        "Marco"
+      ],
+      [
+        "Zavatta",
+        "Alessandro"
+      ]
+    ]
+  },
+  "Zaw2026": {
+    "doi": "10.1103/bftw-qnbf",
+    "title": "Sufficient Wigner Negativity Implies Genuine Multipartite Entanglement",
+    "year": 2026,
+    "journal": "Physical Review Letters",
+    "volume": "137",
+    "pages": "040202",
+    "source": "https://api.crossref.org/works/10.1103/bftw-qnbf",
+    "authors": [
+      [
+        "Zaw",
+        "Lin Htoo"
+      ],
+      [
+        "Guo",
+        "Jiajie"
+      ],
+      [
+        "He",
+        "Qiongyi"
+      ],
+      [
+        "Fadel",
+        "Matteo"
+      ],
+      [
+        "Liu",
+        "Shuheng"
+      ]
+    ]
+  },
+  "Ourjoumtsev2007": {
+    "doi": "10.1038/nature06054",
+    "title": "Generation of optical ‘Schrödinger cats’ from photon number states",
+    "year": 2007,
+    "journal": "Nature",
+    "volume": "448",
+    "pages": "784-786",
+    "source": "https://api.crossref.org/works/10.1038/nature06054",
+    "authors": [
+      [
+        "Ourjoumtsev",
+        "Alexei"
+      ],
+      [
+        "Jeong",
+        "Hyunseok"
+      ],
+      [
+        "Tualle-Brouri",
+        "Rosa"
+      ],
+      [
+        "Grangier",
+        "Philippe"
+      ]
+    ]
+  },
+  "Deleglise2008": {
+    "doi": "10.1038/nature07288",
+    "title": "Reconstruction of non-classical cavity field states with snapshots of their decoherence",
+    "year": 2008,
+    "journal": "Nature",
+    "volume": "455",
+    "pages": "510-514",
+    "source": "https://api.crossref.org/works/10.1038/nature07288",
+    "authors": [
+      [
+        "Deléglise",
+        "Samuel"
+      ],
+      [
+        "Dotsenko",
+        "Igor"
+      ],
+      [
+        "Sayrin",
+        "Clément"
+      ],
+      [
+        "Bernu",
+        "Julien"
+      ],
+      [
+        "Brune",
+        "Michel"
+      ],
+      [
+        "Raimond",
+        "Jean-Michel"
+      ],
+      [
+        "Haroche",
+        "Serge"
+      ]
+    ]
+  },
+  "Tong2022": {
+    "doi": "10.22331/q-2022-09-22-816",
+    "title": "Provably accurate simulation of gauge theories and bosonic systems",
+    "year": 2022,
+    "journal": "Quantum",
+    "volume": "6",
+    "pages": "816",
+    "source": "https://api.crossref.org/works/10.22331/q-2022-09-22-816",
+    "authors": [
+      [
+        "Tong",
+        "Yu"
+      ],
+      [
+        "Albert",
+        "Victor V."
+      ],
+      [
+        "McClean",
+        "Jarrod R."
+      ],
+      [
+        "Preskill",
+        "John"
+      ],
+      [
+        "Su",
+        "Yuan"
+      ]
+    ]
+  },
+  "Gerrits2010": {
+    "doi": "10.1103/PhysRevA.82.031802",
+    "title": "Generation of optical coherent-state superpositions by number-resolved photon subtraction from the squeezed vacuum",
+    "year": 2010,
+    "journal": "Physical Review A",
+    "volume": "82",
+    "pages": "031802",
+    "source": "https://doi.org/10.1103/PhysRevA.82.031802",
+    "authors": [
+      [
+        "Gerrits",
+        "Thomas"
+      ],
+      [
+        "Glancy",
+        "Scott"
+      ],
+      [
+        "Clement",
+        "Tracy S."
+      ],
+      [
+        "Calkins",
+        "Brice"
+      ],
+      [
+        "Lita",
+        "Adriana E."
+      ],
+      [
+        "Miller",
+        "Aaron J."
+      ],
+      [
+        "Migdall",
+        "Alan L."
+      ],
+      [
+        "Nam",
+        "Sae Woo"
+      ],
+      [
+        "Mirin",
+        "Richard P."
+      ],
+      [
+        "Knill",
+        "Emanuel"
+      ]
+    ]
+  }
+}

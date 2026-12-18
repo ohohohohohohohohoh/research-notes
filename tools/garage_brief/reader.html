@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>车库瞭望 · 世界简报</title>
+<style>
+:root{color-scheme:light;--ink:#122735;--muted:#485d65;--line:#ccdadb;--teal:#006961;--paper:#fbfcfa;--sea:#e6f2ef;font-family:"Source Sans 3","Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;font-size:16px}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink)}.wrap{max-width:1260px;margin:auto;padding:0 clamp(18px,4vw,60px)}header{background:#122c39;color:#fff}.mast{padding-top:22px;padding-bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-weight:780;letter-spacing:.12em;font-size:1.25rem;display:flex;align-items:center;gap:12px}.mark{width:28px;height:22px;background:repeating-linear-gradient(-60deg,transparent 0 4px,#7ad3b8 4px 8px);border-left:2px solid #7ad3b8}.stamp{font: .86rem "IBM Plex Mono",Consolas,monospace;color:#c5dedc}.intro{padding:32px 0 22px;display:flex;align-items:end;justify-content:space-between;gap:20px}.intro h1{margin:0;font:700 clamp(2.25rem,5.2vw,4.6rem)/1.15 "STIX Two Text","Songti SC","SimSun",serif;letter-spacing:-.035em}.intro p,.muted{color:var(--muted);line-height:1.65}.intro p{margin:8px 0 0}.metrics{display:flex;gap:24px}.metrics strong{font:600 clamp(1.45rem,3vw,2.4rem)/1.2 "IBM Plex Mono",Consolas,monospace;display:block}.metrics small{color:var(--muted);font-size:.85rem;white-space:nowrap}nav{display:flex;border-bottom:2px solid var(--ink);gap:18px;overflow:auto}button,input{font:inherit}button{cursor:pointer;color:inherit}.tab{border:0;background:none;font-weight:650;color:var(--muted);padding:12px 1px 10px;border-bottom:4px solid transparent;white-space:nowrap}.tab[aria-pressed=true]{border-color:var(--teal);color:var(--teal)}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #bd621f;outline-offset:2px}.layout{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(245px,1fr);gap:clamp(20px,4vw,56px);padding:24px 0 58px}h2,h3,p{overflow-wrap:anywhere}h2{margin:0 0 8px;font-size:1.35rem}h3{font-size:1.05rem;margin:.55em 0}.news{padding:19px 0;border-top:1px solid var(--line)}.news h3{font:650 clamp(1.15rem,2.2vw,1.48rem)/1.38 "STIX Two Text","Songti SC","SimSun",Georgia,serif;margin:6px 0 8px}.news p{margin:6px 0 10px;line-height:1.55}.news a{color:var(--ink);text-decoration:none}.news a:hover,a:hover{text-decoration:underline}.news .tag{font-size:.87rem;color:var(--teal);font-weight:650}.meta,.evidence,.subtle{color:var(--muted);font-size:.875rem}.meta{display:flex;gap:8px 12px;align-items:center;flex-wrap:wrap}.small{background:transparent;border:1px solid var(--line);border-radius:4px;font-size:.85rem;padding:3px 8px}.small[aria-pressed=true]{color:var(--teal);background:var(--sea)}.evidence{margin:10px 0 0;line-height:1.55}summary{cursor:pointer;width:fit-content;color:var(--teal)}.evidence a,.panel a,a{color:var(--teal)}.evidence li{margin:8px 0}.panel{padding:19px 20px;background:#eaf2f0;margin-bottom:16px;border-top:3px solid var(--teal)}.panel.secondary{background:#eff2f3;border-color:#758992}.panel p,.case p{line-height:1.65;margin:8px 0}.panel button{margin-top:8px}.filter{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:8px 0 16px}.filter input[type=search]{min-width:0;max-width:100%;flex:1;border:1px solid #a7babc;border-radius:4px;padding:8px 10px;background:#fff;color:var(--ink)}label{display:flex;align-items:center;gap:6px;font-size:.875rem}.case{margin:18px 0 24px;border-left:4px solid var(--teal);padding-left:16px}.source{border-top:1px solid var(--line);padding:13px 0;display:flex;gap:16px;align-items:baseline;justify-content:space-between}.source p{margin:5px 0}.bad{color:#934318}.explain{margin:0 0 16px;color:var(--muted);font-size:.94rem;line-height:1.6}.empty{padding:26px 0;color:var(--muted)}.more{padding:8px 18px;background:var(--sea);border:1px solid var(--line);border-radius:3px}.quiet{color:var(--muted);font-size:.88rem}.case strong{color:var(--teal)}footer{border-top:1px solid var(--line);padding:18px 0 30px;color:var(--muted);font-size:.875rem}
+@media(max-width:780px){.layout{grid-template-columns:1fr}.intro{align-items:start;flex-direction:column}.metrics{gap:22px}.intro{padding-top:24px}.stamp{font-size:.76rem}.mast{flex-wrap:wrap}.layout{padding-top:18px}nav{gap:14px}}
+</style></head>
+<body><header><div class="wrap mast"><div class="brand"><span class="mark" aria-hidden="true"></span>车库瞭望</div><div id="stamp" class="stamp"></div></div></header>
+<div class="wrap"><section class="intro"><div><h1>世界简报</h1><p>近七天的公开报道、机构公告与观测修订</p></div><div class="metrics" id="metrics"></div></section>
+<nav aria-label="阅读视图" id="tabs"></nav><div class="layout"><main id="main"></main><aside id="aside"></aside></div>
+<footer>更新这份本地简报，请双击项目目录里的「更新简报.cmd」。时间均为北京时间。</footer></div>
+<script id="edition" type="application/json"><!--DATA--></script><script>
+"use strict";
+const data=JSON.parse(document.getElementById("edition").textContent);
+const src=new Map(data.sources.map(s=>[s.id,s])), cards=new Map(data.cards.map(c=>[c.id,c]));
+const reasons=new Map(data.chosen), changes=new Map(data.changes), names=["本期选读","全部线索","追踪问题","来源状态","本轮变化"];
+const main=document.getElementById("main"), sidebar=document.getElementById("aside");
+const fmt=new Intl.DateTimeFormat("zh-CN",{timeZone:"Asia/Shanghai",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false});
+function when(n){return n?fmt.format(new Date(n*1000)):"未知"}
+function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!=null)n.textContent=txt;return n}
+function link(txt,url){let a=el("a","",txt);a.href=url;a.target="_blank";a.rel="noopener noreferrer";return a}
+function button(txt,cls,action){let b=el("button",cls,txt);b.type="button";b.onclick=action;return b}
+let reads={};try{reads=JSON.parse(localStorage.getItem("garage-brief-reads-v1")||"{}")||{}}catch{}
+let audits={};try{audits=JSON.parse(localStorage.getItem("garage-brief-audits-v1")||"{}")||{}}catch{}
+let view=0, query="", unread=false, limit=40;
+function readKey(c){return c.lead.src+"|"+c.lead.ref}
+function version(c){return c.rows.filter(r=>r.version>1).map(r=>r.src+"|"+r.ref+"@"+r.version).sort().join(";")||"initial"}
+function isRead(c){return reads[readKey(c)]===version(c)}
+function doRead(c,btn){const k=readKey(c);if(isRead(c))delete reads[k];else reads[k]=version(c);
+  try{localStorage.setItem("garage-brief-reads-v1",JSON.stringify(reads))}catch{}
+  if(unread) drawList();else {btn.textContent=isRead(c)?"已读":"标为已读";btn.setAttribute("aria-pressed",String(isRead(c)))}}
+function show(i){view=i;limit=40;query="";unread=false;draw()}
+const tabs=document.getElementById("tabs");for(const i of [0,4,1,2,3]){const b=button(names[i],"tab",()=>show(i));b.dataset.view=i;tabs.append(b)}
+document.getElementById("stamp").textContent="采集于 "+new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Shanghai",dateStyle:"medium",timeStyle:"short"}).format(new Date(data.now*1000))+" UTC+8";
+for(const [num,title] of [[data.sources.length,"订阅源"],[data.rows,"候选记录"],[data.chosen.length,"本期选读"]]){
+  const d=el("div");d.append(el("strong","",num),el("small","",title));document.getElementById("metrics").append(d)}
+function article(c,reason){
+  const r=c.lead,s=src.get(r.src),a=el("article","news");
+  a.append(el("div","tag",reason||c.lane));const h=el("h3");h.append(link(r.title,r.url));a.append(h);
+  if(r.summary&&r.summary!==r.title)a.append(el("p","",r.summary));
+  const meta=el("div","meta");meta.append(el("span","",s.name+" · "+s.kind),el("span","",when(r.published)));
+  const read=button(isRead(c)?"已读":"标为已读","small",()=>doRead(c,read));read.setAttribute("aria-pressed",String(isRead(c)));meta.append(read);a.append(meta);
+  const d=el("details","evidence");d.append(el("summary","",c.revised?"查看原文与修订记录":"查看来源记录 ("+c.rows.length+")"));
+  const list=el("ul");for(const item of c.rows){const li=el("li");li.append(link(src.get(item.src).name+" · "+item.title,item.url));li.append(document.createTextNode(" · 发布 "+when(item.published)+" · 本机首见 "+when(item.first_seen)));
+    const versions=data.histories[item.id]||[];if(versions.length){const hist=el("ol");for(const v of versions){const l=el("li");l.append(el("strong","",when(v.seen)+" 本机记录 v"+v.version),el("div","",v.title),el("div","",v.summary));hist.append(l)}li.append(hist)}list.append(li)}
+  d.append(list);a.append(d);
+  if(reason==="落选池抽查"){const bar=el("div","meta"),key=new Date((data.now+28800)*1000).toISOString().slice(0,10)+"|"+readKey(c);
+    bar.append(el("span","quiet","这条值得占一个常规席位吗？"));
+    for(const [val,label] of [[1,"值得"],[0,"略过"]]){const btn=button(label,"small",()=>{
+      audits[key]=val;try{localStorage.setItem("garage-brief-audits-v1",JSON.stringify(audits))}catch{}
+      Array.from(bar.querySelectorAll("button")).forEach((b,i)=>b.setAttribute("aria-pressed",String(i===1-val)));updateAudit()});
+      btn.setAttribute("aria-pressed",String(audits[key]===val));bar.append(btn)}a.append(bar)}
+  if(c.related.length){const rel=el("details","evidence");rel.append(el("summary","","跨来源同题对照 ("+c.related.length+")"));
+    rel.append(el("p","quiet","标题命中相同主体和进展类别，发布时间相隔最多 36 小时。报道可能涉及不同事实，也可能共同引用同一消息。"));
+    const ul=el("ul");for(const [id,key] of c.related){const o=cards.get(id).lead,li=el("li","",key+" · ");li.append(link(src.get(o.src).name+" · "+o.title,o.url));ul.append(li)}rel.append(ul);a.append(rel)}return a}
+function drawList(){const target=document.getElementById("list");target.replaceChildren();
+  const pool=view===0?data.chosen.map(([id])=>cards.get(id)):view===4?data.changes.map(([id])=>cards.get(id)):data.cards;
+  const term=query.trim().toLocaleLowerCase();
+  const items=pool.filter(c=>(!unread||!isRead(c))&&(!term||c.rows.some(r=>
+    [r.title,r.summary,src.get(r.src).name,src.get(r.src).lane].join(" ").toLocaleLowerCase().includes(term))));
+  target.append(el("p","quiet",items.length+" 组线索"));
+  items.slice(0,limit).forEach(c=>target.append(article(c,view===0?reasons.get(c.id):view===4?changes.get(c.id):"")));
+  if(!items.length)target.append(el("p","empty","当前条件下没有线索。"));
+  if(items.length>limit)target.append(button("再显示 40 组","more",()=>{limit+=40;drawList()}))}
+function reading(){const note=view===0?"优先保留追踪问题、修订和可对照的报道，随后按栏目补齐。最后一席从其余线索中每日抽取。":view===4?"与各源上次成功采集相比，列出阅读窗口内首次收录或标题、摘要有修订的记录。初次接入只建立基线。":"相同链接或短时间内完全同题的长标题合看。不同措辞和跨语言报道可能分列。";
+  main.append(el("h2","",names[view]),el("p","explain",note));
+  const f=el("div","filter"),search=el("input");search.type="search";search.placeholder="搜标题、来源或栏目";search.setAttribute("aria-label","搜索线索");
+  search.oninput=()=>{query=search.value;limit=40;drawList()};const lab=el("label");const ch=el("input");ch.type="checkbox";ch.onchange=()=>{unread=ch.checked;drawList()};lab.append(ch,document.createTextNode("只看未读"));f.append(search,lab);main.append(f);
+  const list=el("div");list.id="list";main.append(list);drawList()}
+function tracking(){main.append(el("h2","","追踪问题"),el("p","explain","每个问题保留一份带日期的人工基线。新材料按关键词归入，结论需要对照原文更新。"));
+  data.questions.forEach((q,i)=>{const box=el("section","case");box.append(el("h3","",q.title),el("div","quiet","人工核对 · "+q.asof),el("p","",q.baseline),link(q.reference,q.url));
+    const n=el("p");n.append(el("strong","","下一项证据　"),document.createTextNode(q.next));box.append(n);main.append(box);
+    const found=data.cards.filter(c=>c.matches.includes(i));main.append(el("h3","","相关候选材料 · "+found.length+" 组"));found.forEach(c=>main.append(article(c,"关键词命中")));if(!found.length)main.append(el("p","empty","本期没有命中此问题的公开材料。"))})}
+function sources(){main.append(el("h2","","来源状态"),el("p","explain","逐源列出本次响应和源内最新发布日期。成功读取的旧订阅也会标出；失败时，阅读窗口内的旧记录仍可检索。"));
+  for(const s of data.sources){const h=data.health[s.id],row=el("div","source"),details=el("div");
+    details.append(link(s.name,s.url),el("p","quiet",[s.lane,s.kind,s.language].join(" · ")),
+      el("p","quiet","最近成功 "+when(h.success)+" · 源内最新 "+when(h.latest)+" · 上次成功返回 "+h.count+" 条"));
+    if(h.error)details.append(el("p","bad",h.error));row.append(details,el("strong",h.status==="已接收"?"":"bad",h.status));main.append(row)}}
+function draw(){[...tabs.children].forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.view)===view)));main.replaceChildren();sidebar.replaceChildren();
+  if(view<2||view===4)reading();else if(view===2)tracking();else sources();
+  const p=el("section","panel"),q=data.questions[0];
+  if(q&&view!==2){p.append(el("h2","","正在追踪"),el("h3","",q.title),el("p","",q.baseline),button("看依据与后续材料","small",()=>show(2)));sidebar.append(p)}
+  const h=el("section","panel secondary"),weak=data.sources.filter(s=>data.health[s.id].status!=="已接收");
+  h.append(el("h2","","覆盖缺口"));if(weak.length)for(const s of weak)h.append(el("p","",s.name+" · "+data.health[s.id].status));
+  else h.append(el("p","","本轮各源均有近七天记录。"));
+  h.append(el("p","quiet","地区栏目按媒体或机构分组。未接入的地区、语言和无公开记录的事件仍是盲区。"));
+  if(view!==3)h.append(button("查看各源时间","small",()=>show(3)));sidebar.append(h);
+  const a=el("section","panel secondary");a.append(el("h2","","落选条目抽查"));const n=el("p","quiet");n.id="audit-total";a.append(n);sidebar.append(a);updateAudit()}
+function updateAudit(){const n=document.getElementById("audit-total");if(n){const v=Object.values(audits);n.textContent=v.length?"你评过 "+v.length+" 条抽查线索，其中 "+v.filter(x=>x===1).length+" 条值得入选。":"读完抽查位后可评一次。反馈保存在当前浏览器，供你判断常规排序漏掉了哪些有用线索。"}}
+draw();
+</script></body></html>

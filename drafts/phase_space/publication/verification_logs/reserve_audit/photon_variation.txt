@@ -1,0 +1,25 @@
+displacement null block ... OK
+low transverse signs ... OK
+all higher signs by the common bound ... OK
+Husimi radial moment ... OK
+tail monotonicity ... OK
+transverse coefficients: {-0.02019903453463553463173158105558294522`12., -0.01009951726731776731586579052779147261`12., -0.29316581258899894448603397696779875411`12., -0.59121125125604114687243470494007322576`12.}
+angular sector ... OK
+exact witness rational-exponential bounds ... OK
+strict witness F excess ... OK
+witness below original threshold ... OK
+scaled lower gain / diagonal loss / scaled upper cost = {322.1300655608055847616`12., 5.900446845407011707079013135325002`12.*^-140, 233.97552202736489273431682439641221549209`12.}
+fixed squeezed direction envelope ... OK
+even-sector bound vs every displaced photon ... OK
+uniform diagonal mixture constant ... OK
+diagonal-mixture constant: 0.96731051583402126286031492381980837179`12.
+odd radial Laplacian ... OK
+odd and even midpoint weights ... OK
+Gaussian diagonal finite (squeezed direction) ... OK
+window lower bound for squeezed tail ... OK
+square spike leading contraction ... OK
+square Hankel-phase coefficients ... OK
+Rouche threshold ... OK
+radial mean inverse Laplacian moments ... OK
+correct rational lower bound for pi ... OK
+all checks passed.

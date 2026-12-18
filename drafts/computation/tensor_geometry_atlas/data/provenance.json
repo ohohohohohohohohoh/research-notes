@@ -1,0 +1,35 @@
+{
+  "weight_sha256": "7121486771cbfe218851513210c40b35dbdee93ab1ef43fe36283c883980f0df",
+  "token_policy": "character IDs or fixed-seed singleton IDs, no BOS",
+  "from_earlier_replay": {
+    "cn_fit": {
+      "sequences": 128,
+      "length": 32,
+      "distinct_tokens": 22,
+      "unique_experts": 50,
+      "float32_same_set_rate": 1.0
+    },
+    "cn_test": {
+      "sequences": 128,
+      "length": 32,
+      "distinct_tokens": 22,
+      "unique_experts": 50,
+      "float32_same_set_rate": 1.0
+    },
+    "code": {
+      "sequences": 128,
+      "length": 32,
+      "distinct_tokens": 21,
+      "unique_experts": 74,
+      "float32_same_set_rate": 1.0
+    },
+    "single": {
+      "sequences": 4096,
+      "length": 1,
+      "distinct_tokens": 4096,
+      "unique_experts": 101,
+      "float32_same_set_rate": 1.0
+    }
+  },
+  "data_note": "Routing labels for synthetic examples only. Earlier first-layer model reconstruction supplied the labels. No model or user text included."
+}

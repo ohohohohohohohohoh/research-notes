@@ -1,0 +1,43 @@
+{
+  "fig1": {
+    "epsilon": 0.06,
+    "cat_a": 5.2,
+    "cat_t": 0.035,
+    "eta": 1.0,
+    "minimum_local_cut_W_times_2pi": 0.0035523626128527966,
+    "minimum_midpoint_cut_W_times_2pi": -0.05862560301037372
+  },
+  "fig2": {
+    "L_values": [
+      16,
+      64,
+      256,
+      1024
+    ],
+    "lambda_min": 0.0,
+    "lambda_max": 4.5,
+    "points_per_curve": 61,
+    "quantile_bins": 262144,
+    "rounding_margin_per_expectation": 1e-09,
+    "largest_ratio_enclosure_radius": 6.726269335288748e-06,
+    "largest_lambda_enclosure_radius": 6.516856485998355e-07,
+    "largest_half_grid_ratio_change": 2.2383985851526234e-06,
+    "largest_adaptive_ratio_change_at_checked_points": 2.2230772704912027e-06,
+    "largest_relative_wrapped_gaussian_density_error": 8.136937979014468e-08
+  },
+  "fig3": {
+    "formula_domain": "1<c<2",
+    "zero_domain": "0<=c<1",
+    "open_endpoint": 1,
+    "full_recovery_domain": "c>=2",
+    "curve_samples_including_limit_values": 351,
+    "finite_monomial_points": 34,
+    "largest_monomial_ratio_enclosure_radius": 0.0013840211380279355,
+    "largest_monomial_lemma_s1_margin_over_D": 4.320430330343539e-05
+  },
+  "versions": {
+    "matplotlib": "3.9.2",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1"
+  }
+}

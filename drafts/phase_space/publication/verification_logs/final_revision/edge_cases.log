@@ -1,0 +1,15 @@
+15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)
+S3 critical root at b0 with arbitrary location = True
+S3 crossing carries no atom = True
+S3 tangent-log error near small amplitude = True
+S1 squeezed or displaced Gaussians positive = True
+S1 cannot use local coefficient globally = True
+mixed leakage example: excited component may stay fixed = True
+S2 exponents differ above the necessary radius = True
+S2 ratio-free at zero interference = True
+S3 output linear nuisance is strictly suppressed at fixed eta = True
+S3 parity threshold on all one-photon perturbations = True
+S4 finite gap is essential to the upper proof = True
+S4 collapse of construction at slope one = True
+S4 Gamma mean and variance = True
+ALL_TRUE = True

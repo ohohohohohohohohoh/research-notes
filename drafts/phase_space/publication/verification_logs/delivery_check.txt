@@ -1,0 +1,4 @@
+Deliverables OK; 40 frozen files, 9 historical PDFs (68 pages), 113 unique records, 22 source runs, 244 plot rows, 6 review reports.
+Status {'CHECKED': 54, 'NUMERIC_ONLY': 8, 'SOURCE_PROVED': 41, 'REJECTED': 7, 'CONJECTURE': 3} ; verified delivered PDFs by page count and SHA-256.
+Missing local Markdown paths: [] ; total 0
+Referenced original files outside the package: 0

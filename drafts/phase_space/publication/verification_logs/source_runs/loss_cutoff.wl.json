@@ -1,0 +1,18 @@
+{
+  "script": "loss_cutoff.wl",
+  "argv": [
+    "wolframscript.exe",
+    "-file",
+    "loss_cutoff.wl"
+  ],
+  "timeout_seconds": 180.0,
+  "started_utc": "2026-12-02T11:25:54.976480+00:00",
+  "stdout": "loss_cutoff.wl.stdout.txt",
+  "stderr": "loss_cutoff.wl.stderr.txt",
+  "environment_overrides": {},
+  "status": "OK",
+  "exit_code": 0,
+  "cwd": "./.source-run",
+  "elapsed_seconds": 5.39,
+  "finished_utc": "2026-12-02T11:26:00.374808+00:00"
+}

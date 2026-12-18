@@ -1,0 +1,22 @@
+15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)
+PASS  binomial photon generator
+PASS  vacuum and parity kernels
+PASS  integrated absolute parity weights
+PASS  vacuum leakage bound by monotonicity from n=1
+PASS  output amplitude and centering scale
+PASS  Orlicz radial Laplacian
+PASS  scalar subharmonic comparison
+PASS  orthogonal component denominator
+PASS  Orlicz dilation
+PASS  negative part paid by Orlicz norm
+PASS  tail Cauchy-Schwarz factor
+PASS  Bargmann evaluation norm
+PASS  Gaussian dilation optimum
+PASS  exact Gaussian density comparison
+PASS  two dimensional dilation Jacobian
+PASS  Gaussian endpoint tail
+PASS  growing disk powers
+PASS  qubit Wigner square and sign
+PASS  qubit Wigner mass
+PASS  uniform threshold exponent
+20/20 checks passed.

@@ -1,0 +1,31 @@
+15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)
+PASS legal queries and keys
+PASS softmax row mass and integer magnitudes
+PASS full inverse
+PASS full determinant
+PASS two and three restricted determinants
+PASS mixed restrictions are actual submatrices
+PASS all max-row inverse norms
+PASS uniform error leaves every cut distinguishable
+cut half-separations {1/8160, 1/96, 127/1052640, 127/1068960} approx {0.00012254901960784313725490196078431373`9., 0.01041666666666666666666666666666666666`9., 0.00012064903480772153822769417844657243`9., 0.00011880706481065708726238587037868582`9.}
+PASS initial rank inversion mod 256
+PASS star counting constants
+PASS write totals at breakpoints
+PASS strictly decreasing tradeoff
+PASS ordinary singleton bound at every legal boundary
+PASS last difficult singleton case has enough spare leaves
+PASS forced expensive groups strengthen the bound
+PASS pair construction has enough hosts
+PASS recover pivot from stored pair
+PASS no r between 2 and 128 beats the chord
+PASS three attained endpoints on the central chord
+PASS cumulative price thresholds
+PASS all three rate regimes
+PASS redundancy price bound
+PASS equal-price exact peak case
+PASS peak cost totals
+PASS peak and cumulative comparisons
+PASS storage count in real coordinates
+standard / best peak-cost ratios all prices one {61.6015037593984962406`11., 1.93233082706766917293233082706766917293`11., 1.93233082706766917293233082706766917293`11., 1.`11.}
+cumulative lower hull reads, writes {{1, 524288}, {2, 8192}, {65, 6144}, {128, 4096}}
+DONE 26 common-task checks

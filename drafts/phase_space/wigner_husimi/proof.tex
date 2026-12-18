@@ -1,0 +1,199 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{xeCJK}
+\setCJKmainfont[BoldFont=Microsoft YaHei Bold]{SimSun}
+\setCJKsansfont[BoldFont=Microsoft YaHei Bold]{Microsoft YaHei}
+\setCJKmonofont{SimSun}
+\usepackage[margin=24mm,top=22mm,bottom=22mm]{geometry}
+\usepackage{amsmath,amssymb,xcolor}
+\definecolor{ink}{HTML}{193952}
+\newcommand{\href}[2]{\leavevmode\hbox{\special{pdf:bann << /Type /Annot /Subtype /Link /Border [0 0 0] /A << /S /URI /URI (#1) >> >>}\textcolor{ink}{#2}\special{pdf:eann}}}
+\linespread{1.15}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\newcommand{\noteSection}[1]{\par\smallskip{\Large\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\W}{\mathcal W}
+\newcommand{\B}{\mathcal B}
+\newcommand{\pos}[1]{\bigl(#1\bigr)_{+}}
+\begin{document}
+{\color{ink}\LARGE\bfseries Wigner 负性与异相探测的 Rényi 熵}\par
+{\large 光子数态、真空与单光子叠加，以及高阶熵的反例}\par
+\small 研究笔记\quad 2026 年 11 月 27 日\normalsize
+
+\noteSection{命题与结论}
+取单模、$\hbar=1$、$[x,p]=i$，$\alpha=(x+ip)/\sqrt2$，$\dd r=\dd x\,\dd p$。
+以 $\int W_\rho\,\dd r=\int Q_\rho\,\dd r=1$ 归一化，
+$Q_\rho(r)=\langle\alpha|\rho|\alpha\rangle/(2\pi)$。记
+\[
+ \W(\rho)=\int |W_\rho|\,\dd r,\qquad
+ \B(\rho)=\frac{1}{8\pi}\left(\int\sqrt{Q_\rho}\,\dd r\right)^2 .
+\]
+Gagatsos 猜想对任意单模态有 $\W\le\B$，取等态为相干态。真空满足
+$\W=\B=1$。原文证明了通用界 $\W\le2\B$。
+
+\textbf{结果一。} 对每个数态 $\ket n$，均有 $\W\le\B$，且对所有 $n\ge1$ 都是严格不等式。
+
+\textbf{结果二。} 对 $\operatorname{span}\{\ket0,\ket1\}$ 中任何纯态，以及支撑于这个子空间的任何混合态，猜想成立。该子空间内只有真空取等。
+
+\textbf{推论。} 上述任一纯态允许独立作任意相空间位移和相位旋转。所得态的任意概率混合仍满足猜想，特别包括所有在光子数基底下对角的态。对无限混合，结论按非负积分解释；取等讨论限于两边有限的情形。
+
+\textbf{结果三。} 若把右侧对数形式中的 $1/2$ 阶 Husimi 熵换成任意固定的 $\eta>1/2$ 阶，并减去相应的真空熵，则存在反例。反例在迹距离上可以任意接近真空。原文第 VII 节给出了这一机制的启发式说明，第 4 页给出极限证明。
+
+\subsection*{为什么能推广到混合态}
+Wigner 函数对态线性，所以 $\W$ 是凸函数。若 $\rho=\sum_i p_i\rho_i$，在
+$Q_\rho>0$ 处用柯西不等式，有
+\[
+ \left(\int\sqrt{Q_i}\right)^2
+ \le \left(\int \frac{Q_i}{\sqrt{Q_\rho}}\right)\left(\int\sqrt{Q_\rho}\right).
+\]
+乘 $p_i$ 后相加即得 $\sum_i p_i\B(\rho_i)\le\B(\rho)$。连续混合可同样积分。若有限值下取等，各分量均须取等，且其归一化 $Q_i$ 几乎处处相同。Husimi 函数唯一确定量子态，所以这些分量是同一个相干态。位移和相位旋转只改变积分变量。
+
+\small 原问题及上述凸性论证见 C. N. Gagatsos，
+\href{https://arxiv.org/html/2611.30969v1}{arXiv:2611.30969v1，第 II、III、VII 节}。
+光子数态的 Wigner 函数亦见 K. Życzkowski 与 A. Kenfack 的
+\href{https://arxiv.org/abs/quant-ph/0406015}{数态负性分析}。以下给出本文推导，工作不主张已确定发表优先权。\normalsize
+
+\newpage
+\noteSection{任意光子数的证明}
+对数态 $\ket n$，积分的角变量可以消去。令 $L_n$ 为普通拉盖尔多项式，分别在两项积分中取径向变量，可得
+\[
+ \W_n=\tfrac12\int_0^\infty e^{-u/2}|L_n(u)|\,\dd u,\qquad
+ B_n:=\B_n=\frac{2^n\Gamma(1+n/2)^2}{n!}.
+\]
+第一式使用 $W_n=(-1)^n e^{-(x^2+p^2)}L_n(2x^2+2p^2)/\pi$；
+第二式使用 $Q_n=e^{-|\alpha|^2}|\alpha|^{2n}/(2\pi n!)$。
+困难在于 $L_n$ 的变号。用一个可以自由选择宽度的权函数，可绕开逐个求根。
+
+取 $s>0$，在柯西不等式中分别乘除 $\sqrt{1+(u/s)^4}$，得到
+\[
+ (2\W_n)^2
+ \le \frac{\pi s}{2\sqrt2}\left(1+\frac{M_4(n)}{s^4}\right),\qquad
+ M_4(n)=\int_0^\infty u^4 e^{-u}L_n(u)^2\,\dd u .
+\]
+其中 $\int_0^\infty(1+v^4)^{-1}\dd v=\pi/(2\sqrt2)$。利用正交归一性和三项递推
+\[
+ uL_n=-(n+1)L_{n+1}+(2n+1)L_n-nL_{n-1}
+\]
+计算 $u^4L_n$ 中 $L_n$ 的系数，得到
+\[
+ M_4(n)=70n^4+140n^3+170n^2+100n+24 .
+\]
+在 $s^4=3M_4(n)$ 处取最小值，记
+\[
+ U_n=\tfrac12\left[\frac{4}{3}\frac{\pi}{2\sqrt2}
+                 (3M_4(n))^{1/4}\right]^{1/2},\qquad \W_n\le U_n .
+\]
+现在只需证明 $U_n<B_n$。Gamma 递推给出 $B_{n+2}/B_n=(n+2)/(n+1)$，而
+\[
+ (n+2)^8M_4(n)-(n+1)^8 M_4(n+2)=2(2n+3)P(n)
+\]
+中，$P$ 从常数项到八次项的系数依次为
+\[
+ 500,\ 3054,\ 8065,\ 11664,\ 10179,\ 5562,\ 1878,\ 360,\ 30.
+\]
+因而 $U_{n+2}/B_{n+2}<U_n/B_n$。在 $n=1,2$ 直接代入，
+$U_1<\pi/2=B_1$、$U_2<2=B_2$，两条奇偶子序列的归纳即告完成。
+$n=0$ 直接积分取等。
+
+\textbf{物理含义。} 光子数态的 Wigner 函数随 $n$ 增加而出现更多正负环带，四阶矩在所有 $n$ 上同时控制了这些环带的绝对积分。其后作任意光子数概率混合，结论仍成立。
+
+\newpage
+\noteSection{带任意相干性的真空与单光子叠加}
+除真空外，吸收相位后可写成 $(R\ket0+\ket1)/\sqrt{1+R^2}$，$0\le R<\infty$。
+令 $X,Y$ 独立服从标准正态分布，$U=|R+X+iY|$，$\lambda=R^2/2$。
+在 Wigner 与 Husimi 积分中分别作高斯变量代换，所求严格不等式正好是
+\[
+       \EE|U^2-1| < (\EE U)^2 .
+\]
+两边同除 $1+R^2$ 分别得到 $\W,\B$。例如 Wigner 函数为
+\[
+ \frac{e^{-x^2-p^2}}{\pi(1+R^2)}
+     \big[(R+\sqrt2 x)^2+2p^2-1\big].
+\]
+$U$ 为通信理论中的莱斯幅度，其密度为
+$u e^{-(u^2+R^2)/2} I_0(Ru)$，$u\ge0$；$I_\nu$ 为修正贝塞尔函数。由密度积分，
+\begin{align*}
+ A(\lambda)&=(1+\lambda)I_0(\lambda/2)+\lambda I_1(\lambda/2),
+ &(\EE U)^2&=\tfrac{\pi}{2}e^{-\lambda}A(\lambda)^2,\\
+ H(\lambda)&=\int_0^1(1-v)e^{-v/2}I_0(\sqrt{2\lambda v})\,\dd v,
+ &\EE|U^2-1|&=1+2\lambda+e^{-\lambda}H(\lambda).
+\end{align*}
+第二行用到了 $\EE U^2=2+2\lambda$，负值贡献仅来自圆盘 $U<1$。
+令 $h_j=j![\lambda^j]A^2$、$b_j=j![\lambda^j]H$、$c_k=\binom{2k}{k}/4^k$。展开贝塞尔函数，可得
+\[
+ h_{2k}=(8k^2+4k+1)c_k^2,\quad
+ h_{2k+1}=2(2k+1)^2c_k^2,\quad
+ 0\le b_j\le\frac{1}{2^j j!(j+1)(j+2)} .
+\]
+前两式可由 $[\lambda^{2k}]A=(4k+1)/(16^k k!^2)$ 和
+$[\lambda^{2k+1}]A=1/(16^k k!^2)$ 卷积，再用范德蒙德恒等式得到。
+末式用 $e^{-v/2}\le1$ 后积分即可。
+
+令 $D_j=2j+1+1/[4(j+1)]$。两条子序列 $D_j/h_j$ 均严格递增，且由
+$c_k\sim1/\sqrt{\pi k}$ 知极限均为 $\pi/2$。为便于核查，偶、奇两列的相邻差乘以 $c_k^2$ 分别为
+\[
+\begin{aligned}
+ \text{偶数项}\quad &\frac{24k^2+60k+49}{4(2k+1)^2(2k+3)(8k^2+4k+1)(8k^2+20k+13)},\\[3pt]
+ \text{奇数项}\quad &\frac{3k+2}{16(k+1)(k+2)(2k+1)^2(2k+3)^2}.
+\end{aligned}
+\]
+故 $j\ge1$ 时 $\frac{\pi}{2}h_j-(2j+1)>1/[4(j+1)]>b_j$；
+$j=0$ 时 $\pi/2-1>1/2\ge b_0$。比较整函数的每一项系数就得到
+\[
+ \tfrac{\pi}{2}A(\lambda)^2>(1+2\lambda)e^\lambda+H(\lambda)
+ \qquad(\lambda\ge0).
+\]
+这证明了包括纯单光子、任意小单光子振幅在内的整族纯态。混合态回到第 1 页的凸性论证。
+
+\newpage
+\noteSection{把 Rényi 阶数升过一半会怎样}
+定义 $\Delta_\eta=h_\eta(Q_\rho)-h_\eta(Q_0)$，其中 $h_\eta(Q)=
+(1-\eta)^{-1}\log\int Q^\eta$，$\eta=1,\infty$ 按连续极限定义。取 $0<t<1$，
+令第二个相干态沿 $x$ 方向平移距离 $d>0$，构造
+\[
+ \ket{\psi_{d,t}}=
+ \frac{\ket0+t\ket{d/\sqrt2}}{\sqrt{1+t^2+2te^{-d^2/4}}}.
+\]
+这里 $d/\sqrt2$ 是相干振幅。Wigner 函数乘以 $\pi(1+t^2+2te^{-d^2/4})$ 后为
+\[
+ e^{-x^2-p^2}+t^2e^{-(x-d)^2-p^2}
+       +2te^{-(x-d/2)^2-p^2}\cos(dp).
+\]
+先固定 $t$，令 $d\to\infty$。三个高斯包分别集中在 $0,d/2,d$。
+用最近中心划分三个区域，各项落在自己区域之外的高斯尾积分都趋于零。
+中间项的 $|\cos(dp)|$ 在可积高斯权下趋于周期平均 $2/\pi$。于是
+\[
+ \lim_{d\to\infty}\log\W(\psi_{d,t})
+   =\log\left(1+\frac{4t}{\pi(1+t^2)}\right)
+   =\frac4\pi t+O(t^2).
+\]
+另一方面，Husimi 密度在极限里分成两个相同形状的包，权重为
+$w_0=1/(1+t^2)$ 和 $w_1=t^2/(1+t^2)$。在两个半平面中各以本侧中心为原点，振幅绝对值均由常数倍的本侧高斯控制，另一包逐点趋于零。对任意固定 $0<\eta<\infty$ 可用支配收敛。$\eta=1$ 用 $|s\log s|\le C_\epsilon(s^{1-\epsilon}+s^{1+\epsilon})$，$\eta=\infty$ 用另一包在本侧一致趋于零。因此
+\[
+ \lim_{d\to\infty}\Delta_\eta=
+ \begin{cases}
+ \displaystyle\frac{\log(1+t^{2\eta})-\eta\log(1+t^2)}{1-\eta},
+       &0<\eta<\infty,\ \eta\ne1,\\[4pt]
+ \displaystyle\log(1+t^2)-\frac{t^2\log(t^2)}{1+t^2},&\eta=1,\\[4pt]
+ \log(1+t^2),&\eta=\infty .
+ \end{cases}
+\]
+对每个固定 $\eta>1/2$，右侧是 $o(t)$。先选充分小的正 $t$，再取充分大的有限 $d$，就有
+$\log\W(\psi_{d,t})>\Delta_\eta$。归一化后，该态与真空的迹距离不超过 $t$。
+在 $\eta=1/2$，熵增的首项为 $2t$，大于 $4t/\pi$；这族反例说明的是升高阶数后的失败。
+
+\textbf{有限参数的例子。} 取 $\eta=3/4,\ d=12,\ t=1/100$，记 $Z=1+t^2+2te^{-36}$。
+按最近中心分区，用 $|\cos(dp)|\ge\cos^2(dp)$，再扣除至多两倍的越界高斯尾积分，得到
+\[
+ \W\ \ge\ \frac{1+t^2+t-(1+t^2+4t)\operatorname{erfc}(3)}{Z}.
+\]
+用 $(a+b)^{3/2}\le(a+b)(\sqrt a+\sqrt b)$ 估计两个相干振幅包络，两个交叉积分相对于单包积分均有因子 $e^{-d^2/12}$，所以
+\[
+ \Delta_{3/4}\le 4\log\frac{1+t^{3/2}+(t+\sqrt t)e^{-12}}{Z^{3/4}} .
+\]
+这给出 $\log\W>0.0098$、$\Delta_{3/4}<0.0041$，平均光子数 $72t^2/Z<0.0072$。
+
+\textbf{核验与范围。} 配套的 \texttt{verify.wl} 复算拉盖尔四阶矩、两步递推、莱斯均值恒等式、系数公式、沃利斯极限及干涉项系数。凸性、系数逐项比较及分离极限的理由在正文给出。任意多光子相干叠加在 $\eta=1/2$ 的一般命题仍待解决。
+\end{document}

@@ -1,0 +1,11 @@
+{
+  "side": 4096,
+  "h": 128,
+  "full_square_products": 992,
+  "winograd_tile_gates": 2991360,
+  "direct_tile_gates": 4177920,
+  "direct_gates": 4304926720,
+  "constructed_gates": 3127859200,
+  "max_int_diff": 0,
+  "max_abs_diff": 7.16093850883226e-15
+}

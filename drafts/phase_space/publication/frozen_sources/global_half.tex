@@ -1,0 +1,131 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{xeCJK,amsmath,amssymb,xcolor}
+\setCJKmainfont[BoldFont=Microsoft YaHei Bold]{SimSun}
+\setCJKsansfont[BoldFont=Microsoft YaHei Bold]{Microsoft YaHei}
+\setCJKmonofont{SimSun}
+\usepackage[margin=23mm,top=19mm,bottom=21mm]{geometry}
+\definecolor{ink}{HTML}{193952}
+\newcommand{\href}[2]{\leavevmode\hbox{\special{pdf:bann << /Type /Annot /Subtype /Link /Border [0 0 0] /A << /S /URI /URI (#1) >> >>}\textcolor{ink}{#2}\special{pdf:eann}}}
+\newcommand{\topic}[1]{\par\smallskip{\Large\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\ket}[1]{|#1\rangle}\newcommand{\W}{\mathcal W}\newcommand{\B}{\mathcal B}
+\newcommand{\dd}{\mathrm d}\newcommand{\E}{\mathbb E}\newcommand{\C}{\mathbb C}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}\linespread{1.12}
+\begin{document}
+{\color{ink}\LARGE\bfseries 半阶 Husimi 熵对 Wigner 负性的普适上界}\par
+{\large 干涉相位、有限光子数约化及两处精确成立的区域}\par
+\small 研究笔记\quad 2026 年 11 月 27 日\normalsize
+
+\topic{一个适用于任意单模态的界}
+取 $\hbar=1$，$[x,p]=i$，$z=(x+ip)/\sqrt2$，$\dd\mu(z)=\dd^2z/\pi$。$\rho$ 为迹为一的正算符；$W,Q$ 均按 $\dd x\,\dd p$ 归一化，$Q(x,p)=\langle z|\rho|z\rangle/(2\pi)$。记
+\[
+ \W=\int |W|\,\dd x\,\dd p,\qquad
+ \B=\frac{1}{8\pi}\left(\int\sqrt Q\,\dd x\,\dd p\right)^2 .
+\]
+\textbf{定理。} 对所有 $\B<\infty$ 的单模态，
+\[
+ \boxed{\displaystyle \W\le\frac4\pi\,\B+\frac{2(2\ln2-1)}{\pi}.}
+\]
+由于 $\B\ge1$，有 $\W/\B\le(2+4\ln2)/\pi \simeq 1.519162173$。$\B\to\infty$ 时比值的上极限至多是 $4/\pi$。Gagatsos 的命题 2 给出 $\W\le2\B$，其猜想 1 要求 $\W\le\B$。这里仍有常数差距。\href{https://arxiv.org/html/2611.30969v1}{原文第 II、III、V 节}。
+
+\textbf{证明。} 先考虑 $\ket\psi$。写 $c(u)=\langle u|\psi\rangle=L(u)e^{i\theta(u)}$，$S=\int L\,\dd\mu$，则 $\int L^2\,\dd\mu=1$、$\B=S^2/4$。$L=0$ 处可任取相位。令 $\Pi_z=D(2z)\Pi$ 为位移宇称算符，$v=2z-u$、$\sigma(u,v)=\mathrm{Im}(\bar uv)$。有
+\[
+ \Pi_z\ket u=e^{-i\sigma(u,v)}\ket v,\qquad
+ \langle\Pi_z\rangle=\int c(u)\overline{c(v)}e^{-i\sigma(u,v)}\,\dd\mu(u).
+\]
+这个积分为实数。先取实部，再取绝对值；在 $\W=2\int|\langle\Pi_z\rangle|\dd\mu(z)$ 中把 $z$ 换成 $v$，雅可比因子为 $1/4$。记 $\Phi=\theta(u)-\theta(v)-\sigma(u,v)$，得到
+\[
+ \W\le\tfrac12\iint L(u)L(v)|\cos\Phi|\,\dd\mu(u)\dd\mu(v).
+\]
+若直接用 $|\cos\Phi|\le1$，正好回到 $2\B$。保留下来的相位可以用傅里叶等距性控制。
+
+\newpage
+\topic{用傅里叶等距性控制全部相位谐波}
+绝对收敛的展开式为
+\[
+ |\cos t|=\frac2\pi+
+ \frac4\pi\sum_{k=1}^{\infty}\frac{(-1)^{k-1}\cos(2kt)}{4k^2-1}.
+\]
+令 $h_k(u)=L(u)e^{2ik\theta(u)}$，并定义
+\[
+ (K_kh)(u)=\int e^{2ik\sigma(u,v)}h(v)\,\dd\mu(v).
+\]
+$K_1$ 是二维幺正傅里叶变换再接一个旋转。$K_k h(u)=K_1 h(ku)$，所以
+$\|K_k h\|_2=\|h\|_2/k$。实谐波的积分等于相应内积的实部，因而
+\[
+ \left|\iint L(u)L(v)\cos(2k\Phi)\,\dd\mu(u)\dd\mu(v)\right|
+ \le \|h_k\|_2\|K_kh_k\|_2=\frac1k .
+\]
+$S$ 有限保证展开式可以逐项积分。常数项贡献 $S^2/\pi$；其余项由下式控制：
+\[
+ \sum_{k\ge1}\frac1{k(4k^2-1)}
+ =\sum_{k\ge1}\left(\frac1{2k-1}+\frac1{2k+1}-\frac1k\right)
+ =2\ln2-1 .
+\]
+代入即得定理。对混合态用 $\W(\sum p_i\rho_i)\le\sum p_i\W(\rho_i)$ 与
+$\sum p_i\B(\rho_i)\le\B(\sum p_i\rho_i)$。后一式是原文命题 1 中的柯西不等式；每项的加性常数按 $p_i$ 相加仍是同一个常数。$\B=\infty$ 时右端是扩展实数意义下的平凡界。
+
+\textbf{证明留下的差距。} $\cos\Phi$ 的符号同时依赖 $u,v$。原式只允许在固定中点 $z=(u+v)/2$ 完成积分后取绝对值。上面的估计允许每一对 $u,v$ 单独选符号，因而损失了同一中点处的相消。仅把各谐波取模之和进一步收紧，不能自动恢复这一信息。
+
+\textbf{另一条推广为何受阻。} 设两个独立的纯态波函数为
+$f_a(x)=(a/\pi)^{1/4} e^{-ax^2/2}$ 和 $f_{1/a}$。用 $W(f,g)$ 表示非对角算符 $\ket f\langle g|$ 的 Wigner 函数。高斯积分给出
+\[
+ \frac{\int|W(f_a,f_{1/a})|}{\sqrt{\B(f_a)\B(f_{1/a})}}
+ =\frac{\sqrt{2(a^2+1)}}{a+1}>1\qquad(a>0,\ a\ne1).
+\]
+因此把原命题推广成对两个独立态的同常数双线性不等式，会得到错误结论。这两个高斯态各自都满足原猜想。
+
+\newpage
+\topic{严格反例若存在，可以取有限光子数}
+取 $P(w)=\sum_{n=0}^N c_n w^n/\sqrt{n!}$，对应未归一化纯态 $\sum c_n\ket n$。令 $Z=X+iY$，其中 $X,Y$ 独立服从标准正态分布。$1/2$ 阶的原不等式准确等价于对每个这样的多项式验证
+\[
+ \boxed{\displaystyle
+ \E\left|\sum_{j=0}^N\frac{(-1)^j}{j!}|P^{(j)}(Z)|^2\right|
+ \ \le\ \big(\E|P(Z)|\big)^2 .}
+\]
+未归一化时两边按态向量范数的平方齐次缩放。右式来自
+$\langle z|\psi\rangle=e^{-|z|^2/2}P(\bar z)$。对左式，用未归一化相干向量的两个独立生成参数 $s,t$，取 $w=2\bar z$。位移宇称矩阵元除以 $e^{-2|z|^2}$ 为
+$e^{sw+t\bar w-st}$。展开 $e^{-st}$ 再比较 $s,t$ 的系数，就得到交错导数和。
+
+\textbf{约化为何没有遗漏严格反例。} 对 $S(\psi)<\infty$ 的态，把相位旋转后的态向量用圆周 Fejér 核（归一化的非负近似恒等核）平均。得到
+\[
+ \psi_N=\sum_{n=0}^N (1-n/(N+1))c_n\ket n .
+\]
+旋转在 $L^1$ 相干振幅上强连续，所以 $S(\psi_N-\psi)\to0$。同理在希尔伯特范数中也收敛。对两个态向量的宇称矩阵元直接取绝对值，可得
+$\|W(f,g)\|_1\le S(f)S(g)/2$。分解两个密度算符之差，可知两边的泛函值都收敛。如果有严格违反，充分大的某个有限 $N$ 仍会严格违反。由混合态的凸性论证，纯态足以检验。此处约化针对不等式本身；极限中的取等条件须另证。
+
+\textbf{固定截断时真空有一个安全邻域。} 设 $N\ge1$ 固定，态已归一化，$\delta=\sqrt{1-|c_0|^2}$。在上述交错多项式中，除 $|c_0|^2$ 外的项的绝对值之和至多为
+$C_N[\delta(1+|Z|)^N+\delta^2(1+|Z|)^{2N}]$。因此存在 $a_N>0$，在 $|Z|\le a_N\delta^{-1/N}$ 中，$\delta$ 足够小时多项式为正。高斯尾乘固定次数多项式的积分给出 $\W-1=O_N(\exp[-b_N\delta^{-2/N}])$，$b_N>0$。
+
+另一方面，Frank、Nicola 和 Tilli 的定量 Wehrl 定理取 $\Phi(u)=-\sqrt u$ 得 $\B-1\ge c D^2$，$D$ 可取到相干态集合的最小纯态迹距离（与去掉整体相位后的向量距离等价）。若相干态离真空不足 $\delta/2$，三角不等式给出它离当前态至少 $\delta/2$；否则其强度 $|\alpha|^2\ge\delta^2/4$，它在 $N$ 以上的泊松尾概率至少为 $e^{-\delta^2/4}(\delta^2/4)^{N+1}/(N+1)!$。故 $\B-1\ge c_N\delta^{2N+2}$。当 $0<\delta<\delta_N$ 时，原猜想严格成立。这里 $\delta_N$ 可依赖 $N$。\href{https://arxiv.org/html/2307.14089v2}{定量 Wehrl 不等式，定理 3}。
+
+\newpage
+\topic{任意多束相干光的排查}
+设 $\psi=\sum_{j=1}^m c_j\ket{\alpha_j}$，其中 $m\ge2$ 有限，$a_j=|c_j|$，$A=\sum_j a_j>0$，$\chi=\sum_j a_j^2/A^2$。可先不归一化。
+
+\textbf{定理。} 若所有不同中心的距离 $|\alpha_i-\alpha_j|\ge8$ 且 $\chi\le0.9$，则 $\W<\B$。这个充分条件允许任意多个相干分量、任意相对相位，以及重合的干涉条纹中点。
+
+写 $D=\min_{i\ne j}|\alpha_i-\alpha_j|$。每对相干态的非对角干涉项由以中点为中心的高斯包络乘以余弦给出。用第 2 页的傅里叶级数对该高斯积分，第 $k$ 个谐波衰减 $e^{-2k^2|\alpha_i-\alpha_j|^2}$。由三角不等式，
+\[
+ \W\le A^2[\chi+(1-\chi)\kappa_D],\qquad
+ \kappa_D\le \frac2\pi(1+e^{-2D^2}).
+\]
+为下界估计 $\sqrt{\B}$，把各 Husimi 振幅包络记作
+$g_j(u)=a_j e^{-|u-\alpha_j|^2/2}$。逐点有
+$|\sum g_j e^{i\theta_j}|\ge \sum g_j-2\sum_{i<j}\min(g_i,g_j)$。用几何均值估计最小值并积分，得到
+\[
+ \sqrt\B\ge A-2\sum_{i<j}\sqrt{a_i a_j}\,e^{-|\alpha_i-\alpha_j|^2/8}
+ \ge A(1-P_D),\qquad
+ P_D=\sum_{\ell=1}^\infty(2\ell+3)^2 e^{-\ell^2 D^2/8}.
+\]
+最后一步对每个中心按宽度 $D$ 分环，使用 $2\sqrt{a_i a_j}\le a_i+a_j$。
+第 $\ell$ 环内各中心半径 $D/2$ 的互不重叠圆盘均落在半径
+$(\ell+3/2)D$ 的大圆盘内，所以数目至多 $(2\ell+3)^2$。
+当 $D\ge8$ 时，$P_D<0.009$，$\kappa_D<0.64$。因此 $\chi\le0.9$ 时，
+$\W/A^2\le0.964<(1-0.009)^2\le\B/A^2$。更一般地，对任何固定的 $\chi<1$，充分大的 $D$ 都足够。
+
+\textbf{数值搜索的范围。} 以连续位置表象的短时傅里叶变换直接求比值，分别使用前 28 和前 60 个数态作变分。自由、奇宇称、偶宇称及真空系数为零的四组共 44 个起点。原网格中真空附近有浮点误差；终点另外以双精度、更大积分区间和更细网格复算。该搜索只用于寻找见证，不能证明某个有限维空间整体成立。
+
+\textbf{仍待解决。} 全空间上 $\W/\B$ 的上确界目前在本文论证中落在
+$[1,1.519162173\ldots]$。第 3 页的多项式不等式对于任意次数、任意系数仍无统一证明。符号核验见 \texttt{global\_half.wl}，变分程序见 \texttt{half\_order\_search.py}。
+\end{document}

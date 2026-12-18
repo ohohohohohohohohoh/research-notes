@@ -1,0 +1,20 @@
+15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)
+PASS geometry of all 15 links
+PASS all 31 cuts
+PASS fractional network value
+PASS all 9 dual weights positive
+PASS dual link inequalities and strict slack off support
+PASS matching linear-program dual
+PASS active equalities determine unique template
+PASS shortest of 60 unoriented Hamiltonian cycles
+PASS all 1296 spanning trees
+PASS four different prices
+hull, fractional, ring, broadcast MST {20.78460969082652752232935609807046840331`11., 22.19134295108992173131026280516463847686`11., 22.56623050671871340480933269989627886854`11., 24.46410161513775458703903037394056241283`11.}
+cut capacities times 4, counts <|4 -> 9, 6 -> 13, 8 -> 6, 10 -> 3|>
+PASS square and center
+PASS regular polygon and center
+PASS circumference limit
+PASS single unit diagonal across any cut, dyadic cost
+PASS base-six equal-digit-set construction
+PASS dyadic split after rounding capacity
+DONE 16 spatial shared-index checks

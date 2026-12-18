@@ -1,0 +1,158 @@
+--- round1/supplement_parts/coherent.tex
++++ delivered/supplement_parts/coherent.tex
+@@ -2,6 +2,12 @@
+ \label{sec:sup:coh}
+ 
+-Fix an integer \(M\ge 1\). We use dimensionless Bargmann coordinates
+-\(z\in\mathbb C^M\) with \(\hbar=1\). Let \(dV\) be Lebesgue measure, and put
++Fix an integer \(M\ge 1\) and take \(\hbar=1\). For physical quadratures
++\((x_j,p_j)\), the coherent amplitude is \(\alpha_j=(x_j+ip_j)/\sqrt2\).
++The corresponding Bargmann kernel label is \(a_j=\overline{\alpha_j}\),
++so the normalized kernel is
++\(K_a(w)=\exp(\bar a\cdot w-|a|^2/2)\).
++The Wigner coordinate for the parity center of amplitude \(\alpha\) is
++\(z=2\bar\alpha\in\mathbb C^M\). All these complex coordinates are
++dimensionless. Let \(dV\) be Lebesgue measure, and put
+ \[
+  d\mu(z)=\pi^{-M}dV(z),\qquad
+@@ -18,11 +24,22 @@
+  R(f)&=N(f)/D(f)\quad(D(f)>0).
+ \end{align*}
+-All three integrals are evaluated in the indicated conventions. The Wigner
+-coordinate \(z\) is twice the coherent amplitude at the parity center.
++The parity center has kernel label \(z/2\). The volume element is
++\[
++ dV(z)=2^M\prod_{j=1}^M dx_j\,dp_j .
++\]
+ Thus \(W_f(z)=(2\pi)^{-M}\langle f,\Pi_{z/2}f\rangle\) and
+ \(\int W_f\,dV=m(f)\). Both \(R\) and \(\widehat D=D/A^2\) are
+-invariant under nonzero scalar multiplication and displacement. The
+-normalized pure-state convention \(m(f)=1\) is therefore equivalent to
+-using \(A=1\) and \(D\) as the neighborhood parameter.
++invariant under nonzero scalar multiplication and displacement. On the
++physical normalization \(m(f)=1\), write \(D_{\mathrm{phys}}=A(f)^2-1\).
++The relations between neighborhood parameters are
++\[
++ \widehat D=\frac{D}{A^2}=\frac{D_{\mathrm{phys}}}{1+D_{\mathrm{phys}}},
++ \qquad
++ 0<D_{\mathrm{phys}}\le\delta
++ \quad\Longleftrightarrow\quad
++ 0<\widehat D\le\frac{\delta}{1+\delta}.
++\]
++Under the projective normalization \(A=1\) the defect becomes
++\(D=\widehat D\). Passing between these normalizations leaves \(R\) unchanged.
+ 
+ \paragraph{Boundary estimate.}
+@@ -299,20 +316,35 @@
+ \(c\le |B_t|\le C\), then \(|t|\le |p|/c\), and \(Q\) has Gaussian
+ tails. Also \(J_k\) is continuous for \(b\ne0\) by integration by
+-parts against \(\Delta k\) and dominated convergence, with
++parts against \(\Delta k\) and dominated convergence. For \(r>2S\), \(\Delta k=q_M\), so its tail is integrable against a polynomial. We have
+ \(0\le J_k(b)\le J_{G_M}(b)=\int\ell_b(p)q_M\,d^2\zeta
+  \le\int|p|q_M\,d^2\zeta\).
+ 
+-Apply the resulting distributional inequality to the truncated
+-logarithmic Green kernel centered at \(b_0\). More explicitly, for
+-\(0<\varepsilon<a<1/2\), the continuous function
+-\(\min(\log(a/\varepsilon),\log^+(a/|b-b_0|))\) has Laplacian
+-\(2\pi\) times the difference of the uniform probability measures
+-on the outer and inner circles. Smooth nonnegative mollification
+-justifies this test, followed by a limit using continuity of
+-\(J_k\) and local finiteness of \(\nu\). Then let \(\varepsilon\downarrow0\)
+-and \(a\uparrow1/2\). The error kernel increases to
+-\(\log^+(1/|1+2b|)\). The boundary average converges by the bound on
+-\(J_k\), with the exceptional tangency point \(b=0\) of zero angular
+-measure. The error is bounded by \((2\pi)^{-1}\int Q I(p)\,d^2\zeta\), where
++For \(0<\rho<a<1/2\) let \(\lambda_r\) be the uniform probability
++measure on the circle of radius \(r\) about \(b_0\), and define
++\[
++ \mathcal G_{\rho,a}(b)=
++ \min\!\left(\log(a/\rho),\ \log^+(a/|b-b_0|)\right),\qquad
++ \Delta\mathcal G_{\rho,a}=2\pi(\lambda_a-\lambda_\rho).
++\]
++The kernel has support in the closed disk \(\overline B(b_0,a)\), of
++distance \(1/2-a>0\) from \(b=0\). Convolution with a nonnegative smooth
++mollifier of support radius smaller than \((1/2-a)/2\) is therefore an
++admissible test for \(\Delta J_k\ge-\nu\). Sending the mollifier radius to
++zero is justified by uniform convergence of the kernel and local
++finiteness of \(\nu\) on a common compact set, and by continuity of \(J_k\)
++on that compact set for the mollified circle integrals. We obtain
++\begin{gather*}
++ 2\pi\left(\int J_k\,d\lambda_a-\int J_k\,d\lambda_\rho\right)
++ \ge-\int\mathcal G_{\rho,a}\,d\nu,\\
++ \int J_k\,d\lambda_\rho\le
++ \int J_k\,d\lambda_a+\frac{1}{2\pi}\int\mathcal G_{\rho,a}\,d\nu.
++\end{gather*}
++First let \(\rho\downarrow0\) at fixed \(a\). The inner mean tends to
++\(J_k(b_0)\) and the error kernel increases to
++\(\log^+(a/|b-b_0|)\). Then let \(a\uparrow1/2\). The means converge by
++bounded convergence, since \(J_k\le\int|p|q_M\,d^2\zeta\) and the tangency
++at \(b=0\) affects one angle. By monotone convergence the error tends to
++\((2\pi)^{-1}\int\log^+(1/|1+2b|)\,d\nu(b)\), which Tonelli identifies with
++\((2\pi)^{-1}\int Q I(p)\,d^2\zeta\), where
+ \[
+  I(w)=|w|\int_{\mathbb R}\frac{1}{|1+it|}
+@@ -361,8 +393,8 @@
+ The reproducing kernel bound gives
+ \[
+- \sup_{|z|\le2S}|h(z)|\le\eta:=\kappa_M^{-1/2}d^{1/4}.
+-\]
+-Take \(d\) small enough that \(\eta<1/4\) and
+-\(2\eta+e^{S^2/2}m(h)<1\). By \eqref{eq:sup:coh:parity} the exact
++ \sup_{|z|\le2S}|h(z)|\le\varepsilon_d:=\kappa_M^{-1/2}d^{1/4}.
++\]
++Take \(d\) small enough that \(\varepsilon_d<1/4\) and
++\(2\varepsilon_d+e^{S^2/2}m(h)<1\). By \eqref{eq:sup:coh:parity} the exact
+ Wigner density and its vacuum-plus-cross expression are both positive
+ on \(|z|\le S\). Since \(N=2\int(-W)_+\,dV\), the Lipschitz bound
+@@ -386,5 +418,5 @@
+ and \eqref{eq:sup:coh:orlicz}, we obtain
+ \begin{equation}
+- N(1+h)\le\frac4\pi\left(x-\frac{E_S(h)}{1+\eta}\right)
++ N(1+h)\le\frac4\pi\left(x-\frac{E_S(h)}{1+\varepsilon_d}\right)
+        +C_M d\big(S^{-2}+\sqrt d+e^{-S^2/32}\big).
+  \label{eq:sup:coh:master}
+@@ -392,5 +424,5 @@
+ Indeed the full angular integral, averaged over slices, is \(x\), by
+ Jensen and \(\int\operatorname{Re}h\,d\gamma_M=0\). Its interior
+-contribution is at least \(E_S(h)/(1+\eta)\).
++contribution is at least \(E_S(h)/(1+\varepsilon_d)\).
+ By \eqref{eq:sup:coh:inner} and \eqref{eq:sup:coh:amptail},
+ \(E_S(h)\ge m(h)-C_M d(\sqrt d+e^{-S^2/16})\).
+@@ -414,12 +446,15 @@
+ \(g_\nu=h_\nu/\sqrt{d_\nu}\) have bounded Hilbert norm by
+ \eqref{eq:sup:coh:center}. The reproducing kernel and Montel's
+-theorem give a locally uniform subsequential limit \(g\). The tails
+-\eqref{eq:sup:coh:amptail} imply
+-\(\limsup_\nu A_L(g_\nu)\le C_M e^{-L^2/8}\), yielding convergence
+-in \(A\) and hence in the Hilbert norm. All linear coefficients of \(g\)
++theorem give a locally uniform subsequential limit \(g\). By
++\eqref{eq:sup:coh:amptail} the tails satisfy
++\[
++ \limsup_\nu A_L(g_\nu)\le C_M e^{-L^2/8}.
++\]
++This gives convergence in \(A\) and hence in the Hilbert norm.
++All linear coefficients of \(g\)
+ and \(g(0)\) vanish. Fatou applied to
+ \(\Psi(h_\nu)/d_\nu\) gives \(\int|g|^2d\gamma_M<\infty\).
+ For a fixed \(S\ge S_M\), the derivation of \eqref{eq:sup:coh:master}
+-uses \(\eta_\nu=\kappa_M^{-1/2}\sqrt{d_\nu}e^{2S^2}\to0\).
++uses \(\varepsilon_\nu=\kappa_M^{-1/2}\sqrt{d_\nu}e^{2S^2}\to0\).
+ Local uniform convergence gives uniform convergence of slice derivatives
+ on the compact ball, uniformly in directions. The logarithmic
+@@ -475,6 +510,13 @@
+  D(f_{t,L})\longrightarrow2P_M(t).
+ \]
+-The limiting ratio is \(2/\pi\) for each \(t>0\); the limiting normalized
+-defect is \(2P_M(t)/(1+Mt)^2>0\). Sending \(t\downarrow0\) afterwards,
++The limiting ratio is \(2/\pi\) for each \(t>0\). In the two
++normalizations the limiting defects are
++\[
++ \widehat D(f_{t,L})\longrightarrow \frac{2P_M(t)}{(1+Mt)^2}>0,
++ \qquad
++ D_{\mathrm{phys}}\!\left(\frac{f_{t,L}}{\sqrt{m(f_{t,L})}}\right)
++ \longrightarrow \frac{2P_M(t)}{1+Mt^2}>0.
++\]
++Sending \(t\downarrow0\) afterwards,
+ and choosing \(L\) sufficiently large at each step, yields a sequence
+ with positive defect tending to zero. For each \(\delta>0\), one can

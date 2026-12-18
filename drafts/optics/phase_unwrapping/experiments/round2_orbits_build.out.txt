@@ -1,0 +1,4 @@
+U1: group=48, body=34960, retained=20592, discarded=2398, representatives=921
+U2: group=12, body=30723, retained=30723, discarded=0, representatives=5186
+U3: group=48, body=85432, retained=85432, discarded=0, representatives=3612
+U3_IV: group=4, retained=85432, representatives=42814

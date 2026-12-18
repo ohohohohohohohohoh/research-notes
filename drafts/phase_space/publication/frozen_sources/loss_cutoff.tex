@@ -1,0 +1,168 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{xeCJK,amsmath,amssymb,geometry,xcolor}
+\geometry{left=23mm,right=23mm,top=21mm,bottom=21mm}
+\setCJKmainfont[BoldFont=Microsoft YaHei Bold]{SimSun}
+\setCJKsansfont[BoldFont=Microsoft YaHei Bold]{Microsoft YaHei}
+\setCJKmonofont{SimSun}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\linespread{1.17}
+\setlength{\emergencystretch}{2em}
+\definecolor{ink}{HTML}{174653}
+\newcommand{\hd}[1]{\par\smallskip{\Large\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\D}{\mathcal D}\newcommand{\N}{\mathcal N}
+\newcommand{\LL}{\mathcal L}\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\re}{\operatorname{Re}}
+\newcommand{\ket}[1]{|#1\rangle}\newcommand{\norm}[1]{\lVert #1\rVert}
+\begin{document}
+{\color{ink}\LARGE\bfseries 相干态边界的 Wigner 负性}\\[3pt]
+{\large 纯损耗的交叉函数与 Fock 截断的对数尺度}\par
+\small 研究笔记\quad 2026 年 12 月 2 日\quad 单模，$\hbar=1$，自然对数\normalsize
+
+\hd{三个问题的结论}
+环境取真空。$\eta\in[0,1]$ 是纯损耗信道 $\LL_\eta$ 的功率透射率。对迹一输入纯态 $f$，设 $\D(f)$ 为输入态的半阶 Husimi 缺陷，$\N_\eta(f)=\norm{W_{\LL_\eta(|f\rangle\langle f|)}}_1-1$ 为输出 Wigner 负体积的两倍。只取正且有限的缺陷。研究量是
+\[
+ B(\delta,\eta)=\sup_{\substack{m(f)=1\\0<\D(f)\le\delta}}
+           \frac{\N_\eta(f)}{\D(f)},\qquad L_\delta=\log(1/\delta).
+\]
+\textbf{Q03\quad 固定损耗。} 对每个固定 $0\le\eta<1$ 有 $\lim_{\delta\downarrow0}B(\delta,\eta)=0$。特别是透射率任意接近 $1$ 时仍成立。
+
+\textbf{Q04\quad 同时趋近无损与相干态。} 以原稿的无损临界上界 $2/\pi$ 为输入。若 $\delta\downarrow0,\ \eta\to1$ 且 $(1-\eta)L_\delta\to\lambda\in[0,\infty]$，则
+\[
+ \boxed{\displaystyle B(\delta,\eta)\ \longrightarrow\ \frac2\pi e^{-\lambda}.}
+\]
+约定 $e^{-\infty}=0$。上界对全部允许输入一致。达到下界的输入只需真空和一个随 $\delta$ 上升的偶数光子能级。
+
+\textbf{Q06\quad 中心化后的最高光子数。} 无损时，把相干重叠最大点移到原点，再限制 Bargmann 多项式次数不超过 $M$，所得上确界记作 $B_M(\delta,1)$。若 $M/L_\delta\to c<1$，则效率上确界趋零；$c>1$ 时可保持严格正的极限下界；$c\ge2$ 时恢复完整的 $2/\pi$。因此正效率出现的临界前系数为 $1$（两侧意义），恢复完整锐值的增长阶也确定为对数阶。后者的最优前系数仍在 $[1,2]$ 内。
+
+\textbf{归一化。} 在单模 Bargmann 表示中，$\ket n$ 对应 $z^n/\sqrt{n!}$，$z\in\mathbb C$。记
+\[
+ \begin{aligned}
+ \dd\gamma(z)&=\frac{e^{-|z|^2/2}}{2\pi}\dd^2z,& A(f)&=\int |f|\dd\gamma,\\
+ m(f)&=\int |f(z)|^2e^{-|z|^2}\frac{\dd^2z}{\pi},& \D(f)&=A(f)^2-m(f).
+ \end{aligned}
+\]
+工作空间为 $A(f)<\infty$ 的整函数。对未归一化输入，从输出 Wigner 绝对积分中扣除 $m(f)$。此时分子、分母对态向量均二次齐次。输入位移对应输出的衰减位移，商不变。以下 Wigner 积分变量取 $z=2\bar\alpha$，$\alpha=(x+ip)/\sqrt2$，因而真空 Wigner 测度正好是 $\gamma$。
+
+\newpage
+\hd{1\quad 损耗后，哪些项能产生一阶负性}
+将态位移到相干重叠最大点，并除以其原点值，写成 $1+h$。令 $d=\D(1+h)$，$v=m(h)$。有 $h(0)=h'(0)=0$，且物理归一化态的缺陷为 $d/(1+v)$。对趋近相干边界的序列，定量 Wehrl 不等式给出 $v\le C d$ 且 $d\to0$。具体地，齐次稳定性界为 $\D(f)\ge\kappa[m(f)-\sup_\alpha|\langle\alpha|f\rangle|^2]$；先用 $m(f)=1$ 得最大重叠趋 $1$，再缩放即得。令 $\Psi(w)=\sqrt{1+|w|^2}-1$。原稿第 2 节进一步给出
+\[
+ H=\int\Psi(h)\dd\gamma=O(d),\qquad
+ \left(\int_E|h|\dd\gamma\right)^2\le H[H+2\gamma(E)] . \tag{1}
+\]
+第一式可由 $|1+w|-\Psi(w)/(2\sqrt2)$ 次调和、$h(0)=0$ 及 $2(A(1+h)-1)\le d+v$ 得到。第二式是 Cauchy--Schwarz。它保证 $g=h/\sqrt d$ 的 $A$ 范数有界且沿 $d\to0$ 的序列尾部一致可积。结合再生核点值界 $|g(z)|\le\sqrt{m(g)}\,e^{|z|^2/2}$ 与 Montel 定理，任意这样的序列均有 $A$ 范数强收敛子列。
+
+在 Wigner 坐标中，$\LL_\eta$ 的核 $K_\eta$ 把点 $z$ 映成随机点 $\sqrt\eta\,z+\sqrt{1-\eta}\,G$，$G\sim\gamma$。此正核保持质量，且在有符号测度的全变差范数下为压缩。真空固定，$\ket n\langle0|$ 衰减为 $\eta^{n/2}\ket n\langle0|$，所以精确输出 Wigner 测度为
+\[
+ [1+2\re h(\sqrt\eta\,z)]\dd\gamma(z)+K_\eta W_h,\qquad
+ I_\eta(h)=2\int(-1-2\re h(\sqrt\eta\,z))_+\dd\gamma(z).
+\]
+此处 $W_h$ 表示 $\ket h\langle h|$ 的 Wigner 测度。下式对所有 $\eta\in[0,1]$ 一致：
+\[
+                 \N_\eta(1+h)= I_\eta(h)+o(d). \tag{2}
+\]
+\textbf{证明。} 任取 $d_j\to0,\eta_j\in[0,1]$，抽出 $g_j\to g$ 的强子列。原稿的双线性界 $\|W_{u,w}\|_1\le2A(u)A(w)$ 推出 $W_{g_j}\to W_g$ 于 $L^1$。因此这些有符号测度的绝对值尾部一致小。核 $K_{\eta_j}$ 保持这一性质，因为
+\[
+ \int_{|z|>S}|K_{\eta_j}W_{g_j}|
+ \le\int_{|z|>S/2}|W_{g_j}|+\norm{W_{g_j}}_1\,\Pr(|G|>S/2).
+\]
+在每个固定圆盘，$h(\sqrt{\eta_j}\,z)\to0$ 一致；精确输出也一致趋于真空密度（输入密度算符迹范数收敛，信道压缩迹范数，位移宇称算符有界）。两个负部在盘内最终都为零。盘外负部之差的积分至多为 $\int_{|z|>S}|K_{\eta_j}W_h|$。将误差除以 $d_j$ 再令 $S\to\infty$ 即得 (2)；同一抽列论证适用于每个可能违反一致性的序列。
+
+\newpage
+\hd{2\quad 定位负区，得到交叉函数的上界}
+若真空干涉项在 $w$ 点为负，则 $|h(w)|>1/2$。置 $r=|w|,\ s=(1+r)^{-1}$。$\Psi(h)$ 次调和，且 $|z-w|\le s$ 时 $(|z|^2-r^2)/2\le3/2$。用圆盘次平均及 (1) 得
+\[
+ C d\ \ge\int_{|z-w|\le s}\Psi(h(z))\dd\gamma(z)
+ \ \ge\ \tfrac12 s^2 e^{-r^2/2-3/2}\Psi(1/2).
+\]
+令 $\ell=\log(1/d)$。若 $r^2/2<\ell$，则 $2\log(1+r)\le\log(1+\ell)+C$；另一情形已足够。于是所有负点均满足
+\[
+ r^2/2\ge b(\ell),\qquad b(\ell)=\ell-\log(1+\ell)-C . \tag{3}
+\]
+$C$ 与态无关。只用 Hilbert 范数的点值界会在主项中损失一个因子 $2$。
+
+在 $I_\eta$ 中换元 $w=\sqrt\eta z$。对 $0<\eta\le1$，以 $\gamma$ 为参照的新密度为 $\eta^{-1}e^{-(\eta^{-1}-1)|w|^2/2}$。由 (3)，
+\[
+ 0\le I_\eta(h)\le
+ \eta^{-1}\exp[-(\eta^{-1}-1)b(\ell)]\, I_1(h). \tag{4}
+\]
+由于 $(-1-2\re w)_+\le C\Psi(w)$，有 $I_1=O(d)$。故固定 $0<\eta<1$ 时，(2)、(4) 给出 $\N_\eta/d\to0$。$\eta=0$ 输出真空乘以输入迹，负性恒为零。这个固定损耗结论只需 (1) 及紧性估计。
+
+若 $\eta\to1$，使用原稿的无损临界上界 $\limsup I_1/d\le2/\pi$，它由原稿主定理和 (2) 的 $\eta=1$ 情形给出。对任意输入缺陷 $d/(1+v)\le\delta$，有 $\ell\ge L_\delta-o(1)$。$b$ 在远区递增，故 $(1-\eta)L_\delta\to\lambda$ 时，(4) 的乘子上极限至多 $e^{-\lambda}$；当 $\lambda=\infty$，该乘子趋零。由 (2) 得
+\[
+              \limsup B(\delta,\eta)\le \tfrac2\pi e^{-\lambda}. \tag{5}
+\]
+这里的比较用的是整个缺陷邻域，允许实际输入缺陷比给定的 $\delta$ 小任意多个数量级。
+
+\textbf{迭代极限。} 对固定 $\delta$，$K_\eta W_f\to W_f$ 于 $L^1$（高斯近似恒等及伸缩的强连续性）。$K_\eta$ 又压缩 $L^1$，故固定一个任意接近上确界的输入，即得 $B(\delta,\eta)\to B(\delta,1)$。因此先取 $\delta\downarrow0$ 再取 $\eta\uparrow1$ 给 $0$；相反顺序给 $2/\pi$。
+
+\newpage
+\hd{3\quad 一个两能级纯态达到上界}
+令 $0<t<1$，$L=\log(1/t)$，$k=\lceil L+L^{3/4}\rceil$，构造未归一化的纯态
+\[
+ f_t(z)=1+h_t(z),\qquad h_t(z)=\frac{t\,z^{2k}}{2^k k!},\qquad
+ |f_t\rangle=\ket0+t\,\frac{\sqrt{\binom{2k}{k}}}{2^k}\ket{2k}.
+\]
+令 $u=|z|^2/2$，则 $u$ 在 $\gamma$ 下的密度为 $e^{-u}$，角度独立均匀。于是 $A(h_t)=t$，$m(h_t)=t^2\binom{2k}{k}/4^k\le t^2$。对 $t$ 足够小，原点已是相干重叠最大点。在 $|z|\le1$ 上，$|h_t(z)|\le |z|^2/2$，故 $|1+h_t(z)|\le e^{|z|^2/2}$；在 $|z|\ge1$ 上，重叠至多为 $e^{-1/2}+\sqrt{m(h_t)}<1$。
+
+\textbf{振幅积分集中在哪里。} 在概率 $\dd\nu=|h_t|\dd\gamma/t$ 下，$u$ 具有密度 $e^{-u}u^k/k!$，均值与方差均为 $k+1$。以趋于 $1$ 的概率有 $|u-k|\le k^{2/3}$。在这个事件上 Stirling 公式给出一致估计
+\[
+ \log|h_t|=-L+k\log u-\log(k!)=k-L+O(k^{2/3}+\log k)\to+\infty.
+\]
+因此 $\int\min(1,|h_t|)\dd\gamma/t=\E_\nu\min(1,1/|h_t|)\to0$。由
+$\big||1+w|-1-|w|\big|\le2\min(1,|w|)$ 随即得到
+\[
+ A(f_t)=1+t+o(t),\qquad
+ \D(f_t)/m(f_t)=2t+o(t). \tag{6}
+\]
+
+\textbf{损耗下的准确首项。} 损耗将交叉项乘以 $q=\eta^k$。对角余项满足 $\norm{K_\eta W_{h_t}}_1\le2t^2$。将上一段的绝对值不等式用于实数 $2q\re h_t$，误差对 $0\le q\le1$ 一致为 $o(t)$。角平均 $\E_\theta|\cos(2k\theta)|=2/\pi$，所以
+\[
+ \N_\eta(f_t)=\tfrac4\pi q\,t+o(t),\qquad
+ \frac{\N_\eta(f_t)}{\D(f_t)}=\tfrac2\pi\eta^k+o(1). \tag{7}
+\]
+取 $t=\delta/3$，由 (6) 得归一化输入落在所需邻域。又 $k/L_\delta\to1$，故当 $\eta\to1,\ (1-\eta)L_\delta\to\lambda<\infty$ 时，$\eta^k\to e^{-\lambda}$。结合 (5) 得 Q04；$\lambda=\infty$ 时非负性与 (5) 已足够。$\eta=1$ 同时给出 Q06 的充分界。此构造甚至满足对每个固定 $j\ge1$，归一化后的 $\langle\hat n^j\rangle\le t^2(2k)^j\to0$。
+
+\newpage
+\hd{4\quad 截断低于对数尺度时，全部输入的效率趋零}
+令 $h$ 为次数不超过 $M$ 的中心化扰动，$h\ne0$。写 $F(r)=\E_\theta\Psi(h(re^{i\theta}))$，其中角度均匀。关键是 $F(r)/r^{2M}$ 在 $r>0$ 上不增。为证，取反序多项式 $p(z)=z^M\overline{h(1/\bar z)}$，在 $z=0$ 处解析延拓。于是 $|h(re^{i\theta})|=r^M|p(r^{-1}e^{i\theta})|$。若 $r_2\ge r_1>0$，先用 $\Psi(a w)\le a^2\Psi(w)$，$a=(r_2/r_1)^M\ge1$，再用次调和函数 $\Psi(r_1^M p)$ 的圆平均随半径递增，得
+\[
+ F(r_2)\le (r_2/r_1)^{2M}\E_\theta\Psi\!\left(r_1^M p(r_2^{-1}e^{i\theta})\right)
+          \le (r_2/r_1)^{2M}F(r_1).
+\]
+因此，用 $\Psi(h)\dd\gamma/H$ 作概率时，$u=|z|^2/2$ 的密度相对于 $\operatorname{Gamma}(M+1,1)$ 的密度是递减函数（比值正比于 $F(\sqrt{2u})/u^M$）。对任意 $b>0$，在 Gamma 概率下这个比值与 $\mathbf1_{u\ge b}$ 的协方差非正，故
+\[
+ \int_{u\ge b}\Psi(h)\dd\gamma\ \le\ H\,\Pr\{Y\ge b\},
+ \qquad Y\sim\operatorname{Gamma}(M+1,1). \tag{8}
+\]
+物理输入缺陷 $\le\delta$ 时，$\ell=\log(1/d)\ge L_\delta-o(1)$。若 $\limsup M/L_\delta<1$，式 (3) 的 $b(\ell)$ 高于 $M+1$ 至少 $\varepsilon\ell$，其中 $\varepsilon>0$ 与态无关。$Y$ 的均值与方差均为 $M+1$；由 Chebyshev 不等式，(8) 的尾概率一致趋于零。由 $(-1-2\re h)_+\le C\Psi(h)$、$H=O(d)$、(2) 及 (3)，得 $B_M(\delta,1)\to0$。
+
+\hd{5\quad 何时能保持正效率}
+取任意固定 $1<c<2$，令 $p=c/2,\ q=1/p$。考虑 $U\to\infty$、$k/U\to p$ 的单项式
+\[
+ h(z)=(z/\sqrt{2U})^{2k},\qquad |h|=(u/U)^k .
+\]
+有 $A(h)=k!/U^k$ 及 $m(h)\le A(h)^2=o(e^{-U})$，后者由
+$2p(1-\log p)>1$ 及 Stirling 公式得出。与第 3 节相同，$1+h$ 的相干重叠最大点在原点。径向边界 $u=U+s$ 处，对于固定实数 $s$，$|h|\to e^{ps}$。下页计算这个边界层贡献的准确系数。
+
+\newpage
+\hd{6\quad 中间截断的显式效率}
+令 $\phi$ 均匀分布于 $[0,2\pi)$，定义 $J(b)=\E_\phi|1+b e^{i\phi}|-1$、$T(b)=\E_\phi(-1-2b\cos\phi)_+$，$b\ge0$。有 $0\le J(b)\le\min(b,b^2/2)$（三角不等式与均方界），且 $T(b)\le2b\,\mathbf1_{b>1/2}$。径向积分换元 $u=U+s$ 后，$e^U\dd\gamma$ 的径向部分为 $e^{-s}\dd s$。对 $s\ge-U$，$(1+s/U)^k\le e^{(k/U)s}$。在负半轴用 $J,T\le Cb^2$，在正半轴用 $J,T\le Cb$，利用 $1/2<p<1$ 即得可积的统一控制。支配收敛于是给出
+\[
+ e^U(A(1+h)-1)\to J_p=\int_{\mathbb R}e^{-s}J(e^{ps})\dd s,\quad
+ e^U I_1(h)/2\to T_p=\int_{\mathbb R}e^{-s}T(e^{ps})\dd s.
+\]
+二者都正且有限。对角项的 $L^1$ 范数至多为 $2A(h)^2=o(e^{-U})$。因而物理缺陷为 $2J_pe^{-U}(1+o(1))$，比值趋于 $T_p/J_p$。
+
+用 $b=e^{ps}$ 换元，公共积分权为 $b^{-q-1}\dd b/p$。投影恒等式 $|v|=\tfrac12\int_0^\pi|\re(e^{-i\theta}v)|\dd\theta$ 及 $\cos\phi$ 的对称性给出 $J(b)=\int_0^\pi\E_\phi(b\cos\phi-|\cos\theta|)_+\dd\theta$。对 $a,x>0$ 直接积分有 $\int_0^\infty(ba-x)_+b^{-q-1}\dd b=a^qx^{1-q}/[q(q-1)]$。各积分非负，可用 Tonelli 定理消去公共角矩，得到
+\[
+ \frac{T_p}{J_p}
+ =\frac{2^q}{\displaystyle\int_0^\pi|\cos\theta|^{1-q}\dd\theta}
+ =\frac{2^q}{\mathrm B(1/2,1-q/2)},\qquad q=2/c,\quad 1<c<2. \tag{9}
+\]
+取 $U=L_\delta+\log(4J_p)$，$k=\lfloor cL_\delta/2\rfloor$，便有输入缺陷 $\sim\delta/2$，最高光子数不超过 $cL_\delta$。式 (9) 给出该两能级态的极限效率；$c\downarrow1$ 时它趋零，$c\uparrow2$ 时趋于 $2/\pi$。对任意 $\liminf M/L_\delta\ge2$，先固定 $c<2$ 采用此构造，再令 $c\uparrow2$，即由无损锐上界得到 $B_M(\delta,1)\to2/\pi$。在 $1<c<2$，(9) 是对全体允许态的下界。$M/L_\delta\to1$ 时可能涉及的更细尺度亦未判定。
+
+\hd{复核与来源}
+同目录运行 \texttt{wolframscript -file loss\_cutoff.wl}。本机 Wolfram 15.0.1 的 24 项符号检查全部通过，包括高斯核与其雅可比、次调和径向导数、损耗指数、数态归一化、Gamma 尾估计、Mellin 积分及 (9) 的两端极限。紧性、负部线性化及上确界的极限处理由正文证明。
+
+无损锐上界与中心化引理来自同目录的 \texttt{coherent\_uniform.tex} 第 1、2、6 节；其 19 项标量检查也已复跑。定量 Wehrl 输入见 R.\,L.~Frank、F.~Nicola、P.~Tilli，\emph{The generalized Wehrl entropy bound in quantitative form}，arXiv:2307.14089。真空衰减信道的算符表示见 J.~S.~Ivan、K.~K.~Sabapathy、R.~Simon，\emph{Operator-sum representation for bosonic Gaussian channels}，Phys.\ Rev.\ A \textbf{84}, 042311 (2011)，第 IV 节。Q04 的上界使用原稿定理作为前提；本文未独立重证原稿的圆平均定理。
+\end{document}

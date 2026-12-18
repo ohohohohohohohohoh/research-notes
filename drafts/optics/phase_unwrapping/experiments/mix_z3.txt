@@ -1,0 +1,37 @@
+Z3 4.15.4; 96 cells, 33 normalized decisions; charts and deduplication took 1.86 s
+Normalized dimension counts: [(2, 4), (3, 13), (4, 13), (5, 3)]
+['U1.4.0', 'U1.6.0'] direct unsat 0.0 
+['U1.11.0'] direct unsat 0.0 
+['U1.12.0'] direct unsat 0.0 
+['U1.18.0', 'U1.20.0', 'U1.83.0'] direct unsat 0.0 
+['U1.23.0'] direct unsat 0.0 
+['U1.24.0', 'U1.26.0', 'U1.86.0'] direct unsat 0.0 
+['U1.28.0', 'U1.31.0', 'U1.63.0', 'U1.66.0', 'U1.70.0', 'U1.73.0'] direct unsat 0.0 
+['U1.46.0', 'U1.49.0'] direct unsat 0.0 
+['U1.88.0', 'U1.91.0'] direct unsat 0.0 
+['U1.110.0', 'U1.112.0'] direct unsat 0.0 
+['U1.160.0'] direct unsat 0.0 
+['U1.198.0', 'U1.201.0'] direct unsat 0.0 
+['U1.212.0'] direct unsat 0.0 
+['U1.282.0'] direct unsat 0.0 
+['U2.2.0', 'U2.6.0'] direct unsat 0.0 
+['U2.10.0', 'U2.14.0', 'U2.106.0', 'U2.110.0'] direct unsat 0.015 
+['U2.18.0', 'U2.24.0'] direct unsat 0.0 
+['U2.122.0', 'U2.128.0'] direct unsat 0.0 
+['U2.134.0', 'U2.140.0'] direct unsat 0.0 
+['U2.146.0', 'U2.152.0'] direct unsat 0.0 
+['U2.238.0', 'U2.264.0', 'U2.509.0', 'U2.593.0', 'U2.970.0', 'U2.1047.0'] direct unsat 0.0 
+['U2.239.0', 'U2.265.0', 'U2.510.0', 'U2.594.0', 'U2.971.0', 'U2.1048.0'] direct unsat 0.0 
+['U2.241.0', 'U2.267.0', 'U2.512.0', 'U2.596.0', 'U2.973.0', 'U2.1050.0'] direct unsat 0.0 
+['U2.245.0', 'U2.271.0', 'U2.518.0', 'U2.602.0', 'U2.983.0', 'U2.1060.0'] direct unsat 0.0 
+['U2.247.0', 'U2.273.0', 'U2.524.0', 'U2.608.0', 'U2.988.0', 'U2.1065.0', 'U3.132.0', 'U3.134.0', 'U3.143.0', 'U3.145.0', 'U3.158.0', 'U3.162.0'] direct unsat 0.0 
+['U2.517.0', 'U2.601.0'] direct unsat 0.0 
+['U2.521.0', 'U2.605.0'] direct unsat 0.0 
+['U3.5.0', 'U3.7.0', 'U3.13.0'] direct unsat 0.0 
+['U3.20.0', 'U3.22.0', 'U3.28.0', 'U3.30.0', 'U3.106.0', 'U3.109.0'] direct unsat 0.0 
+['U3.39.0', 'U3.51.0'] direct unsat 0.016 
+['U1.209.0'] Bernstein [('constant nonnegative', 0, '1'), ('unsat', 0.0, ''), ('unsat', 0.0, '')]
+['U1.231.0', 'U1.231.1'] Bernstein [('constant nonnegative', 0, '1'), ('unsat', 0.0, ''), ('unsat', 0.0, '')]
+Outcome by normalized decision: {'direct': 30, 'Bernstein': 3}
+Certified original cells: 96/96; exceptions or unresolved: []
+Total elapsed time 2.05 s

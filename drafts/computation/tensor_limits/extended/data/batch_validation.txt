@@ -1,0 +1,31 @@
+15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)
+A. Read out softmax logit ratios and the score and value tensors.
+PASS anchored probabilities
+PASS softmax tangent matrix
+PASS invertible minor including the missing anchor weight
+PASS explicit inverse of reduced tangent matrix
+PASS two rank-one terms per binary gate
+PASS QK matrix multiplication slice
+PASS PV matrix multiplication slice
+PASS online derivative reconstruction
+B. Exponents and finite gate counts
+PASS flat regime
+PASS intermediate regime
+PASS wide regime
+PASS two positive derivatives and boundaries
+PASS phase exponents
+PASS direct exponent losses
+PASS Winograd seven products, fifteen additions
+PASS Winograd ordered bilinear basis pairs
+Winograd tile cost by recursion depth {4177920, 3702784, 3330048, 3079168, 2991360, 3145024, 3682848, 4859338}
+PASS best whole levels for 128-square tiles
+PASS causal direct gate sum
+PASS gate order
+causal exp lower, plain exp, total lower, tiled upper, plain total {8386560, 8390656, 16773120, 3127859200, 4304926720}
+plain / tiled, plain / lower, fraction saved, exp ratio {1.37631729714687924571540816159499762649`11., 256.6562881562881562882`11., 0.2734233580635723341650749399980494906`11., 1.0004884004884004884004884004884004884`11.}
+PASS one-step refined gate bound
+online scalar gates lower and direct, ratio {1052928, 2101888, 1.99623146122052030148310235837588135181`11.}
+C. Private routed FFN shape with variable input and weights
+PASS gated expert embeds matrix multiplication
+PASS batch recursion solves to asymptotic rank bound
+DONE 22 exact batch checks

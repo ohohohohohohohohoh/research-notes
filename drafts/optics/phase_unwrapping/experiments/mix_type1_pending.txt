@@ -1,0 +1,5 @@
+15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)
+Scaled Minkowski bound and test ceiling: {r*(3 - (3*r)/2 + r^2/4), (3 - r)*r}
+Cases: 31 from experiments/mix_orbits_U1.csv
+Counts: <|eliminated-critical-values -> 3, inconsistent-curvature -> 14, cubic-on-flat-directions -> 6, inconsistent-linear-gradient -> 7, winning-orbit -> 1|>
+Pending: {}
