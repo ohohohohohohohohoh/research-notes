@@ -1,5 +1,7 @@
 # 研究札记
 
+[按技术问题查找 16 个专题与复现材料](RESEARCH_INDEX.md) · [Wigner–Husimi 复现入口](drafts/phase_space/publication/reproducibility/README.md)
+
 [English index](README.en.md) · [复现记录](REPRODUCING.md) · [文件校验清单](SHA256SUMS)
 
 这里收录 16 个研究专题的手稿、计算脚本、数据证书、反例和未解决的问题。**所有研究均以草稿公开。** 部分推导、代码和审阅记录有 AI 协助，模拟评审仅供自查。各项结果的适用范围以对应稿件为准。

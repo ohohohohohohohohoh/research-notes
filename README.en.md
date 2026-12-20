@@ -1,5 +1,7 @@
 # Research notes
 
+[Browse 16 research topics and reproduction packages](RESEARCH_INDEX.md) · [Wigner negativity and Husimi Q-function reproduction](drafts/phase_space/publication/reproducibility/README.md)
+
 [中文目录](README.md) · [Reproduction log](REPRODUCING.md) · [File checksums](SHA256SUMS)
 
 **Working drafts.** These notes include conjectures, counterexamples and numerical evidence alongside analytical arguments. Some preparation and checking involved AI assistance. Simulated reviews are internal exercises. No claim of publication or independent peer review is made.
