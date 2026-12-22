@@ -1,0 +1,174 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=23mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={A three-quarter bound for the first three Fock levels}]{hyperref}
+\definecolor{nav}{HTML}{153750}
+\definecolor{sea}{HTML}{086D68}
+\newcommand{\heading}[1]{\par\medskip{\color{nav}\Large\bfseries #1}\par\smallskip}
+\newcommand{\lead}[1]{\textcolor{sea}{\textbf{#1.}}\enspace}
+\newcommand{\E}{\mathbb E}
+\newcommand{\N}{\mathcal N}
+\newcommand{\D}{\mathcal D}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\rr}{\operatorname{Re}}
+\newcommand{\ii}{\operatorname{Im}}
+\newcommand{\ket}[1]{|#1\rangle}
+\setlength{\parskip}{4.5pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\small\bfseries F19\quad / \quad SINGLE MODE}
+\fancyhead[R]{\color{nav}\small Computer-assisted proof \quad 22 December 2026}
+\fancyfoot[L]{\small\color{nav}First three Fock levels \quad $\cdot$ \quad Working note}
+\fancyfoot[R]{\small\color{sea}\thepage}
+\begin{document}
+{\color{nav}\LARGE\bfseries A three-quarter bound for the first three Fock levels\par}
+\medskip
+In the convention of \href{https://openquantumproblems.com/p/F19}{Open Quantum Problems F19},
+take $\hbar=1$, $r=(x,p)$, $\alpha=(x+ip)/\sqrt{2}$ and
+$Q_\rho(r)=\langle\alpha|\rho|\alpha\rangle/(2\pi)$. Write
+\[
+ \N(\rho)=\|W_\rho\|_1-1,\qquad
+ \D(\rho)=\frac{1}{8\pi}\left(\int_{\mathbb R^2}\sqrt{Q_\rho(r)}\dd r\right)^2-1.
+\]
+\lead{Result}Every density operator supported on
+$\mathcal H_2=\mathrm{span}\{\ket{0},\ket{1},\ket{2}\}$ satisfies
+\[
+ \boxed{\quad \N(\rho)\le \tfrac34\,\D(\rho) \quad}
+\]
+with equality only at the vacuum. In particular this proves the proposed inequality on this subspace, with arbitrary complex coherences. The factor $3/4$ is convenient for a short verification. Optimality is left aside.
+
+\heading{1\quad Reduction to a compact parameter set}
+\lead{Mixtures}The Wigner norm is convex. For densities $Q_i$ and probabilities $p_i$,
+Cauchy--Schwarz at any two points $r,s$ gives
+\[
+ \sum_i p_i\sqrt{Q_i(r)Q_i(s)}
+ \le\sqrt{\sum_i p_iQ_i(r)}\sqrt{\sum_i p_iQ_i(s)} .
+\]
+Integration over both points proves concavity of $\D$. A spectral decomposition therefore reduces the claim to pure states, with strictness as soon as a nonvacuum vector has positive weight.
+
+\lead{Pure states}Represent an unnormalized vector by $(a,b,\sqrt{2}c)$ with
+$P(z)=a+bz+cz^2$, $m=|a|^2+|b|^2+2|c|^2>0$ and
+$\mathrm d\gamma=e^{-|z|^2/2}\mathrm d^2z/(2\pi)$. Define
+\[
+ T_P=|P|^2-|P'|^2+2|c|^2,\qquad
+ A=\E_\gamma |P|,\qquad D=A^2-m,\qquad N=2\E_\gamma(-T_P)_+ .
+\]
+Here $x_+=\max(x,0)$. For the normalized state, $D=m\D$ and $N=m\N$.
+Indeed the coherent overlap is $e^{-|\alpha|^2/2}P(\bar\alpha)/\sqrt m$.
+For displaced parity put $z=2\bar\alpha$. Its Bargmann action sends $P(w)$ to
+$e^{\bar z w-|z|^2/2}P(z-w)$. Pairing the first three Taylor coefficients with the state gives
+$W_\rho(r)\dd r=T_P(z)\dd\gamma(z)/m$ and $\E_\gamma T_P=m$.
+
+\lead{Three charts}Divide by a coefficient of largest modulus. A phase rotation of $z$, with a compensating scalar, makes a second coefficient real and nonnegative. Conjugation fixes the remaining imaginary sign. Thus the following closed parameter boxes suffice
+\[
+ (a,b,c)=(1,B,X+iY),\quad (B,1,X+iY),\quad (X+iY,B,1),
+ \qquad B,Y\in[0,1],\quad X\in[-1,1].
+\]
+These symmetries preserve the inequality. Ties, zero coefficients and phases on the real axis are included. Enlarging a disk to a square is harmless.
+
+\medskip
+\lead{Scope and provenance}The problem is \href{https://arxiv.org/abs/2611.30969}{Gagatsos, Conjecture 1}. The three-level target in F19 allows all three amplitudes to be nonzero simultaneously. The present proof adapts the box estimates of the \href{https://github.com/ohohohohohohohohoh/research-notes/blob/6185ce15e516a865dec8d64feadc53922b9bd560/drafts/phase_space/wigner_husimi/qutrit.tex}{earlier three-level draft} to a new integer certificate. It uses neither a local stability theorem for coherent states nor a Taylor expansion at the single photon. The unrestricted single-mode question remains open.
+\newpage
+\heading{2\quad From vertices to closed boxes}
+Fix $s=3/4$. On a cube of half-width $h$, let $e_i$ be its three unit coefficient directions, viewed as polynomials. For any point $P$ choose a random vertex $V$ by independent endpoint choices of mean $P$. The coordinate variances $\sigma_i$ satisfy $0\le\sigma_i\le h^2$. Quadraticity gives
+$-T_P=\E_V[-T_V]+\sum_i\sigma_iT_{e_i}$. Convexity of the positive part yields
+\[
+ N(P)\le \E_V n(V),\qquad
+ n(V)=2\E_\gamma\left[-T_V+h^2\sum_i(T_{e_i})_+\right]_+ .\tag{1}
+\]
+Write $n^+(V)$ for the certified upper bound from Section 3.
+
+\lead{Test L}Choose one real linear functional $\ell$ on the entire cube with
+$|\ell(P)|\le A(P)$. Check at every vertex
+\[
+ s\left(\ell(V)^2-m(V)-h^2\sum_i(\ell(e_i)^2-m(e_i))_+\right)>n^+(V).\tag{2}
+\]
+The mean of $\ell(V)^2-m(V)$ equals its value at $P$ plus
+$\sum_i\sigma_i(\ell(e_i)^2-m(e_i))$. The subtracted penalty dominates this correction even when some terms are negative. Taking expectations proves $N(P)<sD(P)$ throughout the cube.
+
+\lead{Test M}Let $M,U$ be independent with density $e^{-|w|^2}/\pi$. Then $M+U,M-U$ are independent with law $\gamma$. Put $J=PP''-(P')^2=2ac-b^2-2bcz-2c^2z^2$ and
+\[
+ L=P(M+U)P(M-U)=P(M)^2+J(M)U^2+c^2U^4 .
+\]
+Choose a unit phase $\eta(M)$ with $\eta P(M)^2\ge0$. Since $\E|P(M)|^2=m$,
+$D=\E(|L|-\rr(\eta L))$. Write $H=|P(M)|^2+|J(M)||U|^2+|c|^2|U|^4$.
+The integrand is at least $(\ii(\eta L))^2/(2H)$, interpreted as zero at $H=0$.
+Angular orthogonality in $U$ gives $D\ge\E[|J(M)|^2|U|^4/H]/4$.
+Cauchy--Schwarz and $\E|U|^2=1$, $\E|U|^4=2$ give
+\[
+ D\ge\frac{j^2}{4(m+j+2|c|^2)},\quad
+ j=\E|J(M)|\ge\max\{|2ac-b^2|,\sqrt\pi\,|bc|,2|c|^2\} .\tag{3}
+\]
+Each lower bound follows by extracting one angular Fourier coefficient before radial integration. The fraction increases in $j$. On chart 0 bound each modulus below by the distance to its coordinate rectangle, use $1.77<\sqrt\pi$, and bound $m,|c|^2$ above by endpoint maxima. Check that $s$ times this lower bound exceeds every $n^+(V)$.
+
+\lead{Vacuum test V}Let $a=1$ and $0<\lambda=\max(|b|,\sqrt{|c|})\le1/16$.
+If $|c|\ge |b|^2$ or $|c|<|b|^2/4$, the reverse triangle inequality gives $|2c-b^2|\ge\lambda^2/2$. Otherwise $|bc|\ge\lambda^3/4$. In (3) substitute $j=\lambda^3/4$ and use $m+2|c|^2+\lambda^3/4<4$ to get $D\ge\lambda^6/256$.
+For $r=|z|\le1/(2\lambda)$ we have $|P|\ge1/4\ge |P'|$. Outside this disk integrate $2|P'|^2\le4\lambda^2+16\lambda^4r^2$ to obtain
+\[
+ N\le (8+32\lambda^2)\lambda^2 e^{-1/(8\lambda^2)},\quad
+ N/D\le2304\lambda^{-4}e^{-1/(8\lambda^2)}<1/2 .
+\]
+The last bound increases up to $1/16$ on this interval. For $\lambda=0$, $N=D=0$.
+
+\newpage
+\heading{3\quad One-sided integration}
+Use mesh size $1/d$, $d\in\{2,4,8,16,32\}$. A positive mesh tag means Cartesian cells on $[-8,8]^2$. A negative tag uses polar cells on $0\le r\le8$, $0\le v\le1$, with $\theta=k\pi/2+2\arctan v$, $k=0,1,2,3$.
+
+\lead{Support for (2)}Use $\omega=1$ on a Cartesian mesh and $\omega=e^{-i\theta}$ on a polar mesh. For each cell $C$ choose a complex number $\eta_C$ in the closed unit disk, approximately aligning the center polynomial's integral with the positive real axis. Then
+\[
+ \ell(P)=\sum_C\rr\left(\eta_C\int_C\omega P\dd\gamma\right)
+\]
+is admissible by the triangle inequality. Omitted regions have zero support weight. Only disk membership and the use of the same $\eta_C$ for all vertices and directions matter.
+
+\lead{Positive parts in (1)}On polar cells multiply every $T$ by $(1+v^2)^2$ and use the measure
+$r e^{-r^2/2}\dd r\dd v/[\pi(1+v^2)^3]$. The positive factor commutes with positive parts.
+In either mesh the resulting polynomials have degree at most four in each variable. In local coordinates on $[0,1]^2$ expand in products of
+$B_i(t)=\binom4i t^i(1-t)^{4-i}$. The $i$th control of $(x+t/d)^p$ is
+\[
+ \sum_{l=0}^{\min(i,p)}\binom pl\frac{\binom il}{\binom4l}\,x^{p-l}d^{-l}.
+\]
+The basis is nonnegative and sums to one. Thus a polynomial's positive part is bounded above by the polynomial with positive-part controls. Apply this first to the direction terms of (1), add the controls of $-T_V$, then apply it again to the outer positive part. Integrate the resulting upper controls against nonnegative basis masses. A cell can be skipped if an upper bound for all controls before the outer positive part is nonpositive.
+
+\lead{Optional radial refinement}For a polar angular index $j$, let $F_j$ be the radial polynomial of the upper controls before the outer positive part. Convexity bounds the integrand by $\sum_j B_j(v)(F_j)_+$. Let $I_j$ denote integration with the cell weight and factor $B_j(v)$, and $K_j$ the angular mass times the radial width times $\max r e^{-r^2/2}$ in the bin. For a sign-changing column take the least of the preceding control bound and
+\[
+ K_j U(F_j),\qquad I_j(F_j)+K_j U(-F_j),
+\]
+using an upper enclosure of the signed integral. Here $U(F)\ge\int_0^1 F(t)_+\dd t$ is computed by eight midpoint de Casteljau subdivisions, stopping early for uniform signs. Each subinterval uses the mean of its five positive-part controls. The second bound uses $F_+=F+(-F)_+$. All midpoint averages are rounded upward, including those for the separately negated input.
+
+\lead{Tail}Both omitted regions lie in $r\ge8$. Write $v_j$ for the sum of $h^2$ for directions of degree $j$. The Gaussian tail moments of $1,r^2,r^4$ are $e^{-32}(1,66,4360)$. Using $(-T_V)_+\le2|b|^2+8|c|^2 r^2$, add to (1) at most
+\[
+ 2\,\frac{1267}{10^{17}}\left(2|b|^2+528|c|^2+v_0+66v_1+4362v_2\right).
+\]
+Indeed $e^{-32}<1267/10^{17}$ by summing the first 71 terms of $e^{32}$.
+\newpage
+\heading{4\quad Certificate and arithmetic}
+\lead{Coverage}The file \texttt{certificate/direct.txt} encodes six preorder trees in chart order, with $X\in[-1,0]$ first and $X\in[0,1]$ second in each chart. Every \texttt{S} requires all eight children, in lexicographic order of signs $(-,+)^3$ on $(B,X,Y)$. Each child halves every edge. The checker reconstructs endpoints as multiples of $1/2048$ and rejects deeper splits, missing children, trailing tokens and misplaced analytic leaves. The \texttt{--simple} option forbids use of any single-photon lemma. A \texttt{V} leaf must satisfy the vacuum hypotheses on its entire closure.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Chart $(a,b,c)$ & L & M & V & Leaves & Max.\ depth\\
+\midrule
+$0\quad(1,B,X+iY)$ &5,514&1,180&63&6,757&10\\
+$1\quad(B,1,X+iY)$ &25,230&0&0&25,230&9\\
+$2\quad(X+iY,B,1)$ &1,395&0&0&1,395&4\\
+\midrule
+Total&32,139&1,180&63&33,382&10\\
+\bottomrule
+\end{tabular}
+\end{center}
+\lead{Weights}The program \texttt{weights.py} encloses one-dimensional integrals by rational intervals. For $0\le x\le8$ it sums terms $k=0,\ldots,256$ of $e^{-x^2/2}$ and its integrated series. Terms are floored individually in units of $2^{-272}$ and the alternating remainder is bounded by the next term. Integration by parts gives higher moments. Angular moments integrate $v^j/(1+v^2)^3$ by rational primitives and $\arctan v$. Range reduction to $|v|\le1/2$, 160 alternating terms, Machin's identity for $\pi$ and integer square roots suffice. Each series remainder is checked explicitly. One-dimensional intervals are rounded out to units of $2^{-60}$.
+
+\lead{Integer kernel}The program \texttt{kernel.c} forms interval products for basis masses at $2^{-66}$ and support moments at $2^{-60}$. Its nine real polynomial features are
+\[
+ 1,\quad r^2-1,\quad r^4-4r^2+2,\quad x,\quad y,\quad
+ x^2-y^2,\quad 2xy,\quad x(r^2-2),\quad y(r^2-2)
+\]
+for $z=x+iy$, with the polar multiplier where applicable. Integer controls use a common denominator $(12d^4)^2$. Each feature is enclosed between its floor at $2^{-38}$ and the next tick. Coarser $2^{-19}$ extrema are used only for sign exclusion. Signed sums select endpoints by sign. Phases are dyadic with denominator $2^{44}$ and satisfy a checked disk inequality. The sum of widths of the real and imaginary moment intervals bounds either component's error after rotation. The verifier lowers $|\ell(V)|$ and raises $|\ell(e_i)|$ before squaring. Compile with signed overflow trapping and 128-bit integer support.
+
+\lead{Outcome}The 4,768 splits give $6+7\cdot4768=33,382$ leaves. All 266,552 vertex comparisons were strictly positive by rational arithmetic. The least certified residual, at \texttt{01.0000444446}, vertex 7, test \texttt{M2}, was
+\[
+ \frac{23314646711484655279697}{11039444933017600000000000000000}>0 .
+\]
+This is a test residual, with no uniform positive gap asserted at the vacuum. Sections 1--3 and the finite checks give the claim. See the accompanying README for replay instructions. This working note and its verification code were prepared with OpenAI Codex. No external review or proof-assistant verification is claimed.
+\end{document}
