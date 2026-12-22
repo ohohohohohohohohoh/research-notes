@@ -113,17 +113,17 @@ D3IL Avoiding 机器人动作片段拼接。 Pairwise seam matches can overestim
 
 结构光三模板相移、漂移与丢帧后的反馈。 Exact frame-count arguments and certified finite minimax comparisons including notification latency, under explicit affine-drift and single-frame-erasure assumptions.
 
-[Proof and reproduction files](drafts/optics/adaptive_three_template_phase_metrology/) · [Timing addendum](drafts/optics/adaptive_three_template_phase_metrology/lag_notes.md)
+[Proof and reproduction files](drafts/optics/adaptive_three_template_phase_metrology/) · [Timing addendum](drafts/optics/adaptive_three_template_phase_metrology/lag_notes.md) · [Arbitrary fixed-phase lower bound](drafts/optics/adaptive_three_template_phase_metrology/FIXED_FREE_BOUND.md)
 
 ## Wigner-positive three-level states: sharp mixing-line entropy refinement (F16)
 
 三能级光学态 Wigner 正性临界混合权重与熵。 Exact admissibility boundary and a rationally certified entropy comparison in the original two-photon mixing family, not the general entropy optimum.
 
-[Proof and reproduction files](drafts/phase_space/f16_three_level_mixing/)
+[Proof and reproduction files](drafts/phase_space/f16_three_level_mixing/) · [Uniform entropy certificate](drafts/phase_space/f16_three_level_mixing/UNIFORM_CERTIFICATE.md)
 
 ## Optical nonreciprocity: same-port signal, internal energy and technical noise
 
 非互易光网络的同端口信号、储能与技术噪声。 A scoped energy-matched SNR inequality for linear gauge-equivalent chains plus a simulated heterogeneous-noise counterexample.
 
-[Proof and reproduction files](drafts/optics/nonreciprocal_same_port_energy_noise/)
+[Proof and reproduction files](drafts/optics/nonreciprocal_same_port_energy_noise/) · [Optimized reciprocal comparator](drafts/optics/nonreciprocal_same_port_energy_noise/RECIPROCAL_CONTROL.md)
 
