@@ -102,3 +102,28 @@ D3IL Avoiding 机器人动作片段拼接。 Pairwise seam matches can overestim
 神经网络架构的资源下界。 Comparisons of state space, reads and updates for specified tasks.
 
 [Project and reproduction files](drafts/computation/tensor_limits/) · [Primary artifact](drafts/computation/tensor_limits/extended/output/pdf/neural_architecture_bounds.pdf)
+
+## Bounded-time dephasing identifiability with drifting readout (O9)
+
+有限等待预算下退相干参数识别与读出漂移。 Matching sample-complexity estimates for restricted one-qubit models; a tilted-axis counterexample and a remedy with three waiting times. Working note, no hardware test or originality claim.
+
+[Proof and reproduction check](drafts/optics/o9_dephasing_identifiability/NOTE.md)
+
+## Adaptive three-template phase-shifting metrology under a missing frame
+
+结构光三模板相移、漂移与丢帧后的反馈。 Exact frame-count arguments and certified finite minimax comparisons including notification latency, under explicit affine-drift and single-frame-erasure assumptions.
+
+[Proof and reproduction files](drafts/optics/adaptive_three_template_phase_metrology/) · [Timing addendum](drafts/optics/adaptive_three_template_phase_metrology/lag_notes.md)
+
+## Wigner-positive three-level states: sharp mixing-line entropy refinement (F16)
+
+三能级光学态 Wigner 正性临界混合权重与熵。 Exact admissibility boundary and a rationally certified entropy comparison in the original two-photon mixing family, not the general entropy optimum.
+
+[Proof and reproduction files](drafts/phase_space/f16_three_level_mixing/)
+
+## Optical nonreciprocity: same-port signal, internal energy and technical noise
+
+非互易光网络的同端口信号、储能与技术噪声。 A scoped energy-matched SNR inequality for linear gauge-equivalent chains plus a simulated heterogeneous-noise counterexample.
+
+[Proof and reproduction files](drafts/optics/nonreciprocal_same_port_energy_noise/)
+
