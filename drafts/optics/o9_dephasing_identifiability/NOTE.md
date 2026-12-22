@@ -78,3 +78,13 @@ for ix in range(1, 10):
 assert n == 1809 and max_error < 1e-14
 print(n, max_error)
 ```
+
+### Second independent literature audit (23 December 2026)
+
+- [Dette et al., Maximin efficient design of experiment for exponential regression models (2006)](https://doi.org/10.1016/j.jspi.2005.06.006), Eq. (1.1) and Sections 3–4, treat the same offset-amplitude-exponential curve on bounded design intervals under independent constant-variance noise, using local and maximin information-efficiency criteria. This is a direct antecedent of the design problem.
+- [Harper et al.](https://arxiv.org/abs/1901.00535), introduction and Section V, discuss three ordinary fitting lengths versus two after nuisance-offset removal; their estimator can use lengths of order inverse error rate. Offset cancellation and the count of required lengths are not new.
+- [Gadat, Kahn, Marteau and Maugis-Rabusseau, Parameter recovery in two-component contamination mixtures](https://arxiv.org/abs/1604.00306), version 3, Theorems 3.1 and 4.2, Section 5.1 and Appendix C.3, give a fourth-root rate in a weakly identified contamination model and construct alternatives with matching first-order signal by changing both mixture weight and displacement. This is a mathematical antecedent of the near-degeneracy mechanism, not the same controlled binary observation experiment.
+- [Batenkov, Goldman and Yomdin, Super-resolution of near-colliding point sources](https://arxiv.org/abs/1904.09186), Theorem 2.10, concerns clustered unknown nodes in noisy Fourier data; its experiment and its free pole locations differ from this known-unit-pole example.
+- [Ham et al., Design-based confidence sequences](https://arxiv.org/abs/2210.08639), Sections 2–3, develop sequential randomized inference with nonstationarity and carryover. The randomization argument here is an elementary application of established techniques.
+
+The literature screen did not identify a theorem with this exact bounded-wait binary qubit access model, pathwise visibility bound, predictable drift and adaptive waiting lower bound. A negative search result does not establish priority. In particular, neither nuisance-offset cancellation, three-length fitting, the fourth-root exponent by itself, nor first-order cancellation is claimed as a new discovery. Treat this as a scoped calibration benchmark and physical counterexample, not as a claimed resolution of O9 or a stand-alone publication novelty claim.
