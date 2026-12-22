@@ -39,3 +39,19 @@ for(const h of [.25,.1,.01,.001,.0001]){
 }
 console.log('h | true diamond gap | measured mean gap at 1 | fixed H=2 proxy cost | variable horizon proxy cost'); for(const r of rows)console.log(r.map(x=>Number(x.toPrecision(7))).join(' | '));
 console.log('Passed: direct Bloch and Pauli maps, inverse, endpoint gap, Bernoulli KL, proxy cost in 75 feasible designs.');
+
+// Independent check of the stationary-offset certificate in the full model.
+const q=Math.exp(-1), K=((1+q)/(1-q))**4; check(K<22,'extrapolation norm');
+let state=17012027; const R=()=>{state=(Math.imul(1664525,state)+1013904223)>>>0;return state/4294967296};
+for(let i=0;i<160;i++){
+ const mk=()=>({b:.2+.3*R(),w:R(),x:[q*R(),q*R()]});
+ const A=mk(),B=mk(); if(i%3===0)A.x[1]=A.x[0]; if(i%3===1)B.x[1]=Math.min(q,B.x[0]+1e-10); if(i%6===0)B.x[1]=A.x[0];
+ const moment=(M,j)=>M.b+(1-M.b)*(M.w*M.x[0]**j+(1-M.w)*M.x[1]**j);
+ const xs=[...new Set([...A.x,...B.x])]; let p=[1];
+ for(const x of xs){const g=Array(p.length+1).fill(0); for(let j=0;j<p.length;j++){g[j]-=x*p[j]/(1-x);g[j+1]+=p[j]/(1-x)} p=g;}
+ const dif=Array.from({length:5},(_,j)=>moment(A,j)-moment(B,j));
+ near(p.reduce((s,z,j)=>s+z*dif[j],0),A.b-B.b,2e-14);
+ check(p.reduce((s,z)=>s+Math.abs(z),0)<=K+1e-12,'annihilator norm');
+ check(Math.abs(A.b-B.b)<=K*Math.max(...dif.map(Math.abs))+1e-14,'stable offset');
+}
+console.log('Passed: 160 positive-mixture model pairs, including exact and nearly coincident mobile poles. K =',K);
