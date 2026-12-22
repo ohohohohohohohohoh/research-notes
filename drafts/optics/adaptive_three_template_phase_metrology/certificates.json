@@ -1,0 +1,15 @@
+{
+  "unit": "divide both integer endpoints by 10^12",
+  "fixed_9_best": [
+    915599741691,
+    915599741692
+  ],
+  "fixed_9_ABCx3": [
+    919921394868,
+    919921394870
+  ],
+  "feedback_7_minimax": [
+    562271651176,
+    562271651177
+  ]
+}
