@@ -1,0 +1,52 @@
+{
+  "source_csv_sha256": "197424d048c612e5ab8605129a45a46108153758af257ae5b1b63c6436291711",
+  "input_traces": 177,
+  "input_rows": 40787,
+  "eligibility_exclusions": {
+    "scan length or grid outside frozen rule": 144
+  },
+  "numpy": "2.3.5",
+  "python": "3.12.16",
+  "metrics": {
+    "1": {
+      "n_traces": 33,
+      "n_test": 2115,
+      "states": {
+        "0+1": 4,
+        "0+3": 15,
+        "0+4": 4,
+        "0+6": 2,
+        "1+2": 2,
+        "2+3": 6
+      },
+      "median_mse_fixed": 0.07821877957843382,
+      "median_mse_free": 0.0776624397119571,
+      "median_paired_delta": 0.0005078253875612782,
+      "mean_mse_fixed": 0.07295195074766504,
+      "mean_mse_free": 0.06989395125261404,
+      "free_lower": 29,
+      "ties": 0,
+      "median_offset": 0.5026549275753457
+    },
+    "10": {
+      "n_traces": 33,
+      "n_test": 2115,
+      "states": {
+        "0+1": 4,
+        "0+3": 15,
+        "0+4": 4,
+        "0+6": 2,
+        "1+2": 2,
+        "2+3": 6
+      },
+      "median_mse_fixed": 0.009732251523086403,
+      "median_mse_free": 0.008944757709562667,
+      "median_paired_delta": 0.000512175844635615,
+      "mean_mse_fixed": 0.011682205474753283,
+      "mean_mse_free": 0.00862662951982123,
+      "free_lower": 29,
+      "ties": 0,
+      "median_offset": 0.5030448950278882
+    }
+  }
+}
