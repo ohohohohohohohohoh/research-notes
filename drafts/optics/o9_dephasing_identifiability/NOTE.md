@@ -95,3 +95,13 @@ The literature screen did not identify a theorem with this exact bounded-wait bi
 - [Aligned phase cycle and tilted-pulse obstruction](PHASE_CYCLE.md): one switchable operation that fixes the dephasing eigenstates cancels the longitudinal offset, with a physical counterexample to imperfect-axis robustness and [reproducible checks](check_phase_cycle.js).
 
 These are extensions of the same restricted access model, not general Lindbladian-learning claims. Both include prior art and limitations.
+
+
+## Third-round extensions (23 December 2026)
+
+- [Double-switch calibration](SANDWICH_CALIBRATION.md): two independently toggled pulses suppress unwanted longitudinal leakage quadratically; a stationary crossed-reference calibration removes it with extra trusted ports. Exact eight-arm obstruction and confidence bounds.
+- [Two slow dephasing populations](TWO_MODE_SLOW.md): a physically realizable hidden positive-mixture obstruction for the actual one-wait channel despite known separated rates; matching bounded-wait cost for the specified subfamily, and matching long-horizon cost even for unknown at-most-two-mobile-mode mixtures at fixed contrast. [Unknown slow rate](TWO_MODE_SLOPE.md) yields an additional short-window cancellation, a lower bound (not a matching theorem) for the wider two-mode class.
+- [Memory and echo](MEMORY_ECHO.md): an explicit finite static-ensemble benchmark with identical one- and two-slot passive maps, optimal two-slot discrimination, and exact independent-shot errors. Classical moment and echo precedents are credited.
+- [Ramsey offset sensitivity audit](ramsey_offset_audit/README.md): measured-data transcription, within-scan phase holdouts only; not a validation of the above dynamic-identification bounds.
+
+All are AI-assisted working notes, with separately executed numerical checks, no independent human peer review, and no general solution of O9 or established literature priority.
