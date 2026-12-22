@@ -1,0 +1,70 @@
+{
+  "fixed_9_templates3_count": 1680,
+  "fixed_9_best_order": [
+    0,
+    1,
+    2,
+    0,
+    2,
+    1,
+    2,
+    0,
+    1
+  ],
+  "fixed_9_best_risk": 0.9155997416917776,
+  "fixed_9_ABCx3_risk": 0.9199213948690766,
+  "feedback_7_best_risk": 0.5622716511767596,
+  "feedback_7_branches": [
+    {
+      "erasure": null,
+      "emitted": "0121200",
+      "risk": 0.5424572175296514
+    },
+    {
+      "erasure": 1,
+      "emitted": "0012100",
+      "risk": 0.5463460671916727
+    },
+    {
+      "erasure": 2,
+      "emitted": "0112100",
+      "risk": 0.5424572175296509
+    },
+    {
+      "erasure": 3,
+      "emitted": "0122010",
+      "risk": 0.541355356881495
+    },
+    {
+      "erasure": 4,
+      "emitted": "0121210",
+      "risk": 0.3333333333333338
+    },
+    {
+      "erasure": 5,
+      "emitted": "0121220",
+      "risk": 0.5622716511767596
+    },
+    {
+      "erasure": 6,
+      "emitted": "0121200",
+      "risk": 0.5555555555555561
+    },
+    {
+      "erasure": 7,
+      "emitted": "0121200",
+      "risk": 0.5578457837522783
+    }
+  ],
+  "delay_repair_to_frame7_best_risk": 5.946144593806947,
+  "fixed_7_distinct_templates_best_risk": 1.674133769084139,
+  "fixed_7_distinct_templates_best_order": [
+    0,
+    2,
+    4,
+    6,
+    1,
+    3,
+    5
+  ]
+}
