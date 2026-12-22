@@ -88,3 +88,10 @@ print(n, max_error)
 - [Ham et al., Design-based confidence sequences](https://arxiv.org/abs/2210.08639), Sections 2–3, develop sequential randomized inference with nonstationarity and carryover. The randomization argument here is an elementary application of established techniques.
 
 The literature screen did not identify a theorem with this exact bounded-wait binary qubit access model, pathwise visibility bound, predictable drift and adaptive waiting lower bound. A negative search result does not establish priority. In particular, neither nuisance-offset cancellation, three-length fitting, the fourth-root exponent by itself, nor first-order cancellation is claimed as a new discovery. Treat this as a scoped calibration benchmark and physical counterexample, not as a claimed resolution of O9 or a stand-alone publication novelty claim.
+
+## Follow-up working notes (23 December 2026)
+
+- [Horizon–cost tradeoff](HORIZON_COST.md): matched sequential-time upper and lower bounds when longer waits are permitted, with explicit reset/readout costs and predictable drift. The fixed-horizon quartic term is not an unconditional lower bound on elapsed time.
+- [Aligned phase cycle and tilted-pulse obstruction](PHASE_CYCLE.md): one switchable operation that fixes the dephasing eigenstates cancels the longitudinal offset, with a physical counterexample to imperfect-axis robustness and [reproducible checks](check_phase_cycle.js).
+
+These are extensions of the same restricted access model, not general Lindbladian-learning claims. Both include prior art and limitations.
