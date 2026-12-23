@@ -31,6 +31,9 @@ $$ R(E)=\frac{((1+E)^{3/2}-E^{3/2})^{2/3}}{\sqrt{1+E}}.$$
 
 Setting $x=\sqrt{E/(1+E)}$ makes this $(1-x^3)^{2/3}/\sqrt{1-x^2}$. Its logarithmic derivative has the sign of $x(1-2x+x^3)$, which is positive for $0<x<(\sqrt5-1)/2$ and negative thereafter until 1. The maximizer is E=(sqrt(5)-1)/2, and R=1.0629927363301874; two-mode squared value 1.1299535574907393. Direct grid (100001 means between 0 and 10) gives E=0.618 and R=1.062992736264632. This is a numerical sanity check, not the proof.
 
+
+A second independent check on the amplifier side uses gain 2, p=2, r=3. Set $t=1+2E\ge1$. The thermal ratio is $\sqrt{t}/(3t^2+3t+1)^{1/3}$, whose log derivative is $(1+t-t^2)/(2t(3t^2+3t+1))$. Its maximum is at $t=(1+\sqrt5)/2$, or $E=(\sqrt5-1)/4$. The single-mode constant is 0.5314963681650937 and the two-mode constant is 0.28248838937268483, in agreement with adjoint duality. This scalar example was also checked on Windows.
+
 ## Scope and references
 
 - Li, *The Sharp Quantum Young Inequality for Bosonic Convolution*, v1 dated 17 December 2026 [full primary text](https://arxiv.org/html/2612.28990v1), definitions 1.4–1.7, Theorems 1 and 2, the explicit unit-order argument [Section 6.1](https://arxiv.org/html/2612.28990v1#S6.SS1). The full preprint's correctness itself is not certified here.
