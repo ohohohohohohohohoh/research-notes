@@ -73,3 +73,7 @@ First measure whether full-frame losses exist in a relevant instrument and when 
 - [Accurate fringe projection profilometry using an unstable projection light source](https://www.sciencedirect.com/science/article/pii/S0030401821008804) analyzes calibration/reconstruction impacts of projector fluctuations. It supports treating illumination drift as a nuisance, not the numbers above.
 
 No physical measurement or independent replication was performed. No known result is claimed disproved. The literature screen is not exhaustive for experimental design, adaptive phase cycling, or missing-observation theory. The frame counts are analytic consequences of stated assumptions; the variances concern a finite discrete optimization only.
+
+## Deadline-defined erasure and hardware validation gate (23 Dec 2026)
+
+[Source audit, exact policy witness and measurement protocol](DEADLINE_ERASURE_GATE.md). An ordinary industrial-camera driver can silently discard a frame, so detecting *physical* loss by a finite deadline does not follow from an absence in a host delivery stream. The seven-slot policy can instead use irrevocable deadline-defined logical erasure, with actual optical-phase validation and five explicit replacement deadlines. The policy is checked under the stated model; joint real loss/feedback/optical-switching logs and on-hardware performance remain unverified.
