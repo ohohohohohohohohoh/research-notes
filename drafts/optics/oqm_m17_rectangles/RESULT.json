@@ -1,0 +1,10 @@
+{
+  "exact_determinant_comparisons": 648,
+  "negative_control_m2_n1_energy7": true,
+  "sample_m5_n4_normalized_det_at_i": 1475404921,
+  "off_real_witness_E": "i",
+  "gap_midpoint_10000": 0.3012939784560813,
+  "analytic_lower_bound": 0.11380326350556155,
+  "predicted_second_imaginary_moment": 4,
+  "actual_second_imaginary_moment": 0
+}
