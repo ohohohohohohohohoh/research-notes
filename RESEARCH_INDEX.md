@@ -107,7 +107,7 @@ D3IL Avoiding 机器人动作片段拼接。 Pairwise seam matches can overestim
 
 有限等待预算下退相干参数识别与读出漂移。 Matching sample-complexity estimates for restricted one-qubit models; a tilted-axis counterexample and a remedy with three waiting times. Working note, no hardware test or originality claim.
 
-[Proofs and reproduction checks](drafts/optics/o9_dephasing_identifiability/NOTE.md) · [Two-mode resource bounds](drafts/optics/o9_dephasing_identifiability/TWO_MODE_SLOW.md) · [Memory benchmark](drafts/optics/o9_dephasing_identifiability/MEMORY_ECHO.md) · [Ramsey offset audit](drafts/optics/o9_dephasing_identifiability/ramsey_offset_audit/)
+[Proofs and reproduction checks](drafts/optics/o9_dephasing_identifiability/NOTE.md) · [Two-mode resource bounds](drafts/optics/o9_dephasing_identifiability/TWO_MODE_SLOW.md) · [Horizon-dependent two-mode minimax theorem](drafts/optics/o9_dephasing_identifiability/TWO_MODE_SHORT_MINIMAX.md) · [Memory benchmark](drafts/optics/o9_dephasing_identifiability/MEMORY_ECHO.md) · [Ramsey offset audit](drafts/optics/o9_dephasing_identifiability/ramsey_offset_audit/)
 
 ## Adaptive three-template phase-shifting metrology under a missing frame
 
