@@ -1,0 +1,28 @@
+# Capture-retry censoring and optical exposure are different validation problems
+
+Wenrui Ma — AI-assisted working note, 23 December 2026; not peer reviewed.
+
+This is an independent primary-source audit for the [deadline-erasure protocol](DEADLINE_ERASURE_GATE.md), not a new physical experiment. We found one relevant real-scanner acquisition implementation and one published optical-transient comparison; neither supplies the joint attempted-frame/physical-exposure/feedback-decision log required by our seven-frame experiment.
+
+## A concrete capture-writer counterexample
+
+Koch et al., [Hardware Design and Accurate Simulation of Structured-Light Scanning for Benchmarking of 3D Reconstruction Algorithms](https://openreview.net/forum?id=bNL5VlTfe3p), NeurIPS 2021, provide [real physical scans and dataset information](https://geometryprocessing.github.io/scanner-sim/#dataset), most data under CC BY 4.0. We audited their pinned capture source commit `10ba05410ff41a45e02d75cf4f73f6a2d9b5e351` (capture.py Git blob `cd123510f5ad38e20bd33b8ab34c22296843eed2`).
+
+- [The trigger implementation](https://github.com/geometryprocessing/scanner-sim/blob/10ba05410ff41a45e02d75cf4f73f6a2d9b5e351/scanner/capture/capture.py#L171-L213) records a camera exposure-register setting and a host time after software trigger execution. Neither is a sensor-measured exposure-active edge.
+- [The blocking LDR capture](https://github.com/geometryprocessing/scanner-sim/blob/10ba05410ff41a45e02d75cf4f73f6a2d9b5e351/scanner/capture/capture.py#L223-L236) calls the trigger function again after a 0.3 s wait if a received buffer is incomplete. If no buffer ever arrives, the shown inner loop has no local timeout. It returns the initially read exposure setting with the final image, not separately the last retry's exposure setting.
+- [The batch writer](https://github.com/geometryprocessing/scanner-sim/blob/10ba05410ff41a45e02d75cf4f73f6a2d9b5e351/scanner/capture/capture.py#L442-L476) appends one returned setting per requested exposure and saves pairs of requested and returned settings in exposures.json, along with the final available image.
+- [The timeline](https://github.com/geometryprocessing/scanner-sim/blob/10ba05410ff41a45e02d75cf4f73f6a2d9b5e351/scanner/capture/capture.py#L411-L427) draws the exposure segment from the host trigger timestamp plus the read-back setting. [The diagnostic arrays](https://github.com/geometryprocessing/scanner-sim/blob/10ba05410ff41a45e02d75cf4f73f6a2d9b5e351/scanner/capture/capture.py#L368-L381) are cleared on the next asynchronous capture.
+
+Consider a stationary scene and fixed commanded setting. One history has one complete successful capture. In another, the first attempt produces an incomplete buffer, followed after waiting by a complete capture with the same pixel values and same initial register setting. These histories can yield identical saved exposure pairs and final images, despite different attempted-frame counts and elapsed time. The writer alone cannot distinguish them. This is an observation-schema counterexample, not a claim that failures occurred in the released archive. The published archive index lists scan images, settings and acquisition scripts; we did not inspect the contents of the large downloads and do not assert that no other logs exist.
+
+## A real optical example, not our instrument
+
+Wang et al., [Digital micromirror transient response influence on superfast 3D shape measurement](https://engineering.purdue.edu/ZhangLab/publications/papers/2014-ole-transient.pdf#page=4), Optics and Lasers in Engineering 58 (2014), Figs. 4–7, report synchronized camera and projector measurements. At 2 kHz with camera exposure set to 494 μs, changing projected illumination duration from 494 to 200 μs reduced the measured flat-board phase error standard deviation from 0.176 to 0.018 rad. Their reported optical traces and recorded images show the importance of the projector's physical transient even with synchronization. This comparison changed illumination duration and therefore is not an equal-photon or equal-dose test of our proposed adaptive policy. It is an independent published measurement of phase contamination, not our data or a universal delay threshold.
+
+## Additional candidate waveform, access not verified
+
+[Herrnsdorf et al., Comparison of structured illumination patterns for positioning, University of Strathclyde data record](https://doi.org/10.15129/8231a87a-8714-4560-b22d-ee7584726868) advertises small CC BY 4.0 oscilloscope trace files, each with time (ms) and received signal (V), for a fixed optical detector location. The normal public HTTP request from the local machine returned 403 before accessing a file. We did not obtain the data, sample intervals, voltage statistics or hash, and did not attempt an access workaround. Even the documented waveform columns lack a distinct camera exposure or attempted-frame channel.
+
+## Consequence
+
+A useful validation dataset must retain the attempted trigger identity even when the frame is absent, the true exposure timing and measured optical state on a common timebase, validation/rejection and decision timestamps, and the identity of the next optical pattern committed. A stored nominal exposure duration, a final image, or an optical amplitude trace alone does not determine these joint quantities. An existing frame-retry mechanism also makes a fixed-seven-attempt comparison different from a fixed-seven-successful-image comparison. No new physical measurement or synthetic substitute was run for this audit; the real joint dataset remains the gating prerequisite.
