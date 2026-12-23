@@ -1,0 +1,127 @@
+{
+  "environment": {
+    "torch": "2.11.0+cu128",
+    "transformers": "5.2.0",
+    "numpy": "1.26.4",
+    "python": "3.12.7",
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "gpu_bytes": 8585216000,
+    "runtime": "12.8",
+    "params": 77943296,
+    "weights_sha256": "2faa8895e5a0427c2ff8b9b692b1198975964d8143bb84f55193587ab62314f2",
+    "config_sha256": "bcae8ed74fed77fb51c58462b62397fee6b1a1a34aece79183a0dd02ad329e71",
+    "protocol_sha256": "780b433a8de25dc1cebc3342c962d971c3563b129e57ec22b21e92ff84ff1169",
+    "model_load_s": 0.655849099974148,
+    "memory_alloc_peak_MiB": 189.6201171875,
+    "memory_reserved_peak_MiB": 222.0,
+    "elapsed_s": 13.493955500016455,
+    "recorded_driver_sha256": "8f6a5953ae8bba960e706c7089726753e5a446c324f77b7db367c6ffabbb36d0",
+    "public_driver_sha256": "041e4c70d94069b113f5258d0d2eb4b369612d744970cc8bd541432f3ad87ca3",
+    "driver_version": "572.60"
+  },
+  "arms": [
+    {
+      "seed": 73,
+      "method": "random",
+      "accepted": 26,
+      "spent_s": 1.5247925999574363,
+      "late_query_s": 0.024778599967248738,
+      "mae_ms": [
+        0.6737672643275673,
+        0.2686863532971958,
+        0.6805588221921397
+      ]
+    },
+    {
+      "seed": 73,
+      "method": "coverage",
+      "accepted": 25,
+      "spent_s": 1.5037397999549285,
+      "late_query_s": 0.0037308999453671277,
+      "mae_ms": [
+        0.9175453178855784,
+        0.3552649738645522,
+        1.0222881637858479
+      ]
+    },
+    {
+      "seed": 101,
+      "method": "coverage",
+      "accepted": 25,
+      "spent_s": 1.5462703999946825,
+      "late_query_s": 0.046260999981313944,
+      "mae_ms": [
+        0.8908397275008434,
+        0.42532768632552087,
+        1.5745826815573871
+      ]
+    },
+    {
+      "seed": 101,
+      "method": "random",
+      "accepted": 26,
+      "spent_s": 1.5452413000166416,
+      "late_query_s": 0.04523480002535507,
+      "mae_ms": [
+        0.9066995475626829,
+        0.31393420503882075,
+        1.0636514728012973
+      ]
+    },
+    {
+      "seed": 431,
+      "method": "random",
+      "accepted": 26,
+      "spent_s": 1.5213211000082083,
+      "late_query_s": 0.02131569996709004,
+      "mae_ms": [
+        0.5620302371162299,
+        0.27774925215341123,
+        0.8820395050697138
+      ]
+    },
+    {
+      "seed": 431,
+      "method": "coverage",
+      "accepted": 25,
+      "spent_s": 1.5176185999880545,
+      "late_query_s": 0.01761179999448359,
+      "mae_ms": [
+        0.725123514170185,
+        0.420746179398156,
+        0.7746998704609599
+      ]
+    }
+  ],
+  "heldout": 24,
+  "train_pool": 100,
+  "raw_repeats": 645,
+  "first_holdout": [
+    [
+      1,
+      120
+    ],
+    [
+      12.327936172485352,
+      5.360640048980713,
+      17.553700017742813
+    ]
+  ],
+  "mean_mae": {
+    "coverage": [
+      0.8445028531855355,
+      0.400446279862743,
+      1.123856905268065
+    ],
+    "random": [
+      0.71416568300216,
+      0.28678993682980924,
+      0.8754166000210503
+    ]
+  },
+  "hashes": {
+    "raw.csv": "9b8127b21e1bf7852835a91d355cefd99b800e43d0065ed976e857b65f661a22",
+    "predictions.csv": "1fdafbfd759b042c7d222d0a522facc1f56f0590d2ea122e99dde2658be4d4be",
+    "protocol.json": "780b433a8de25dc1cebc3342c962d971c3563b129e57ec22b21e92ff84ff1169"
+  }
+}
