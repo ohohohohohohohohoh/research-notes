@@ -1,0 +1,322 @@
+{
+  "dataset_doi": "10.5281/zenodo.11099521",
+  "inference": {
+    "binomial_marginals": 16,
+    "confidence_assumptions": "independent stationary trials given retained preps; timestamps unavailable",
+    "familywise_alpha": 0.05
+  },
+  "license": "CC-BY-4.0",
+  "prospective_phase_read_not_run": {
+    "accepted_per_setting": 1753,
+    "accepted_total": 14024,
+    "settings": 8
+  },
+  "sources": {
+    "Fig3_bit_flip_0L_1ms.csv": {
+      "bytes": 6290,
+      "md5": "7d1091750852fbc1ebd40cacbdcb626c",
+      "sha256": "7b1ad1e613e837a8143780939a5cc551ebc4a05623999c361c6962125a807e9d"
+    },
+    "Fig3_bit_flip_0L_20us.csv": {
+      "bytes": 3266,
+      "md5": "05b585aa475a019277d352da244fed3d",
+      "sha256": "0294f0674bdec6a9457f8835425d7e19f755e6a148b3bd93f914047c6cc12110"
+    },
+    "Fig3_bit_flip_1L_1ms.csv": {
+      "bytes": 6140,
+      "md5": "7da7038444a4687a03957256d826c621",
+      "sha256": "a4d63826e57dc555db1aed382d90040830831f8b493babf0c2d73fb176d3ff68"
+    },
+    "Fig3_bit_flip_1L_20us.csv": {
+      "bytes": 3185,
+      "md5": "0e32346422994729c3a70936e19221d1",
+      "sha256": "6bb6ac449f30ae47178b393f5fc6e78343ebf0ecbe7e64991002456d27f73763"
+    }
+  },
+  "sweeps": {
+    "1ms": {
+      "delays_us": [
+        "0.024",
+        "50.024",
+        "100.024",
+        "150.024",
+        "200.024",
+        "250.024",
+        "300.024",
+        "350.024",
+        "400.024",
+        "450.024",
+        "500.024",
+        "550.024",
+        "600.024",
+        "650.024",
+        "700.024",
+        "750.024",
+        "800.024",
+        "850.024",
+        "900.024",
+        "950.024",
+        "1000.024"
+      ],
+      "endpoints": {
+        "0.024": {
+          "U": 0.9218017887566057,
+          "U_confidence_interval": [
+            0.9152155360274496,
+            0.9283880328969385
+          ],
+          "U_survivor_only": 0.9998384179402028,
+          "correct_p": [
+            0.9185783743066493,
+            0.9250365145992605
+          ],
+          "counts_by_prep": {
+            "0": {
+              "00_counts": 2739,
+              "01_counts": 67070,
+              "10_counts": 15,
+              "11_counts": 308,
+              "A_counts": 2883,
+              "FSP_counts": 26985,
+              "all_shots": 100000,
+              "total_counts": 73015
+            },
+            "1": {
+              "00_counts": 3458,
+              "01_counts": 7,
+              "10_counts": 70300,
+              "11_counts": 91,
+              "A_counts": 2141,
+              "FSP_counts": 24003,
+              "all_shots": 100000,
+              "total_counts": 75997
+            }
+          },
+          "geometric_survival": 0.9219507594593507,
+          "logical_survival_s": [
+            0.9187838115455729,
+            0.9251286234982959
+          ],
+          "survival_intervals": [
+            [
+              0.9121319291514877,
+              0.9254356939396581
+            ],
+            [
+              0.9186085516325834,
+              0.9316486953640085
+            ]
+          ]
+        },
+        "1000.024": {
+          "U": 0.10090949034337061,
+          "U_confidence_interval": [
+            0.0933737771757853,
+            0.10832070302045999
+          ],
+          "U_survivor_only": 0.979385878669963,
+          "correct_p": [
+            0.17039213007241427,
+            0.05976053727969298
+          ],
+          "counts_by_prep": {
+            "0": {
+              "00_counts": 58860,
+              "01_counts": 12471,
+              "10_counts": 314,
+              "11_counts": 49,
+              "A_counts": 1496,
+              "FSP_counts": 26810,
+              "all_shots": 100000,
+              "total_counts": 73190
+            },
+            "1": {
+              "00_counts": 69989,
+              "01_counts": 77,
+              "10_counts": 4547,
+              "11_counts": 4,
+              "A_counts": 1470,
+              "FSP_counts": 23913,
+              "all_shots": 100000,
+              "total_counts": 76087
+            }
+          },
+          "geometric_survival": 0.10303343405401036,
+          "logical_survival_s": [
+            0.17468233365213828,
+            0.0607725367014076
+          ],
+          "survival_intervals": [
+            [
+              0.16803840846594587,
+              0.1813262588383307
+            ],
+            [
+              0.054256322131274966,
+              0.06728875127154023
+            ]
+          ]
+        }
+      },
+      "totals_by_prep": {
+        "0": {
+          "00_counts": 796087,
+          "01_counts": 694458,
+          "10_counts": 3989,
+          "11_counts": 3412,
+          "A_counts": 37513,
+          "FSP_counts": 564541,
+          "all_shots": 2100000,
+          "total_counts": 1535459
+        },
+        "1": {
+          "00_counts": 1045121,
+          "01_counts": 1276,
+          "10_counts": 513006,
+          "11_counts": 574,
+          "A_counts": 34705,
+          "FSP_counts": 505318,
+          "all_shots": 2100000,
+          "total_counts": 1594682
+        }
+      }
+    },
+    "20us": {
+      "delays_us": [
+        "0.024",
+        "2.024",
+        "4.024",
+        "6.024",
+        "8.024",
+        "10.024",
+        "12.024",
+        "14.024",
+        "16.024",
+        "18.024",
+        "20.024"
+      ],
+      "endpoints": {
+        "0.024": {
+          "U": 0.918775410853561,
+          "U_confidence_interval": [
+            0.9121490746305482,
+            0.9254017431089869
+          ],
+          "U_survivor_only": 0.9998434753643829,
+          "correct_p": [
+            0.915911372732399,
+            0.9216484047695779
+          ],
+          "counts_by_prep": {
+            "0": {
+              "00_counts": 3010,
+              "01_counts": 66595,
+              "10_counts": 16,
+              "11_counts": 355,
+              "A_counts": 2733,
+              "FSP_counts": 27291,
+              "all_shots": 100000,
+              "total_counts": 72709
+            },
+            "1": {
+              "00_counts": 3368,
+              "01_counts": 5,
+              "10_counts": 68637,
+              "11_counts": 102,
+              "A_counts": 2360,
+              "FSP_counts": 25528,
+              "all_shots": 100000,
+              "total_counts": 74472
+            }
+          },
+          "geometric_survival": 0.918919244353445,
+          "logical_survival_s": [
+            0.9161314280212903,
+            0.9217155440971103
+          ],
+          "survival_intervals": [
+            [
+              0.9094655629090898,
+              0.9227972931334909
+            ],
+            [
+              0.9151290531631379,
+              0.9283020350310828
+            ]
+          ]
+        },
+        "20.024": {
+          "U": 0.8790677153388147,
+          "U_confidence_interval": [
+            0.8724399345139697,
+            0.885695496059819
+          ],
+          "U_survivor_only": 0.9996429011194446,
+          "correct_p": [
+            0.8835879702977117,
+            0.8745705850778315
+          ],
+          "counts_by_prep": {
+            "0": {
+              "00_counts": 5507,
+              "01_counts": 64137,
+              "10_counts": 35,
+              "11_counts": 340,
+              "A_counts": 2568,
+              "FSP_counts": 27413,
+              "all_shots": 100000,
+              "total_counts": 72587
+            },
+            "1": {
+              "00_counts": 7093,
+              "01_counts": 11,
+              "10_counts": 65173,
+              "11_counts": 74,
+              "A_counts": 2169,
+              "FSP_counts": 25480,
+              "all_shots": 100000,
+              "total_counts": 74520
+            }
+          },
+          "geometric_survival": 0.8793817415743117,
+          "logical_survival_s": [
+            0.8840701503023958,
+            0.8747181964573268
+          ],
+          "survival_intervals": [
+            [
+              0.8773986857431811,
+              0.8907416148616104
+            ],
+            [
+              0.86813382711817,
+              0.8813025657964837
+            ]
+          ]
+        }
+      },
+      "totals_by_prep": {
+        "0": {
+          "00_counts": 46623,
+          "01_counts": 719164,
+          "10_counts": 273,
+          "11_counts": 3808,
+          "A_counts": 29073,
+          "FSP_counts": 301059,
+          "all_shots": 1100000,
+          "total_counts": 798941
+        },
+        "1": {
+          "00_counts": 58034,
+          "01_counts": 79,
+          "10_counts": 735752,
+          "11_counts": 887,
+          "A_counts": 24489,
+          "FSP_counts": 280759,
+          "all_shots": 1100000,
+          "total_counts": 819241
+        }
+      }
+    }
+  }
+}
