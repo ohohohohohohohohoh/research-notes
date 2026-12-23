@@ -1,0 +1,68 @@
+{
+  "model": "Helsinki-NLP/opus-mt-en-zh",
+  "model_type": "MarianMT real 77.9M parameter encoder-decoder, synthetic token-id workload, offline and batch isolated",
+  "cfg_rev": "408d9bc410a388e1d9aef112a2daba955b945255",
+  "weights_rev": "68e1208cb5c05563fa24b83785b660c65ba7b047",
+  "budget_s": 1.5,
+  "seeds": [
+    1703,
+    1721,
+    1753
+  ],
+  "split_seed": 642035,
+  "lengths": [
+    20,
+    28,
+    36,
+    44,
+    52,
+    60,
+    68,
+    76,
+    84,
+    92,
+    100,
+    108,
+    116,
+    124,
+    132,
+    140,
+    148,
+    156,
+    164,
+    172,
+    180,
+    188,
+    196,
+    204,
+    212,
+    220,
+    228,
+    236,
+    244,
+    252
+  ],
+  "batches": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "holdout_lengths": [
+    108,
+    116,
+    124,
+    132,
+    140
+  ],
+  "fixed_count": 20,
+  "common_anchor": [
+    2,
+    92
+  ],
+  "query_repeats": 3,
+  "test_repeats": 7,
+  "primary": "equally weighted held-out MAE of CUDA event interval from input-ready to first decoder logits. Secondary: cached next decode and joint synchronized CPU wall; no sampling/search endpoint or tokenizer included. Inputs are synthetic token IDs. GPU elapsed intervals may include CPU dispatch stalls.",
+  "selection": "common central anchor (2,92), then random permutation or greedy maximin over normalized log2 batch and log2 length; seeded tie breaks. Complete labels only before budget. Deadline tested after synchronized measurement; last non-interruptible point reported, excluded if late. Twenty held-out shapes for all six arms. Second prespecified equal-count estimate takes first 20 completed labels, including anchor. Keep collecting only if necessary for that estimate; never count late labels in budget estimate.",
+  "prediction": "same inverse distance weighted 3NN. Arm order random/coverage, coverage/random, random/coverage. Scrambled separate reference pass after collection."
+}

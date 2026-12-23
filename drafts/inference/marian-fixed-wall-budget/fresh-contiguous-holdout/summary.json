@@ -1,0 +1,252 @@
+{
+  "environment": {
+    "start_utc": "2026-12-23T09:18:41.453015+00:00",
+    "torch": "2.11.0+cu128",
+    "transformers": "5.2.0",
+    "numpy": "1.26.4",
+    "python": "3.12.7",
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "gpu_bytes": 8585216000,
+    "runtime": "12.8",
+    "params": 77943296,
+    "weights_sha256": "2faa8895e5a0427c2ff8b9b692b1198975964d8143bb84f55193587ab62314f2",
+    "config_sha256": "bcae8ed74fed77fb51c58462b62397fee6b1a1a34aece79183a0dd02ad329e71",
+    "protocol_sha256": "86665e8af8fb390dc74e25783e432c542610741f987ff3b8d961a105f6dd527b",
+    "code_sha256": "3a37919bebcb7495c54e7720fbf4de2e5591c8f2905d4bb8f43ec0da2e6deacd",
+    "model_load_s": 0.5348399000358768,
+    "memory_alloc_peak_MiB": 189.45703125,
+    "memory_reserved_peak_MiB": 222.0,
+    "elapsed_s": 11.972152700007427,
+    "measured_driver_sha256": "3a37919bebcb7495c54e7720fbf4de2e5591c8f2905d4bb8f43ec0da2e6deacd",
+    "published_driver_sha256": "073b40192587577ab4ed8f7211d868e02dc3f6febf58bc9aae69fe8ac9d1326c"
+  },
+  "arms": [
+    {
+      "seed": 1703,
+      "method": "random",
+      "metric": "equal_wall",
+      "accepted": 36,
+      "prefix_end_s": 1.4879954000352882,
+      "total_acquisition_s": 1.5267334000091068,
+      "post_deadline_labels": 1,
+      "late_query_s": 0.026631299988366663,
+      "mae_ms": [
+        0.5478485880598523,
+        0.290823893304662,
+        0.6058518927574426
+      ]
+    },
+    {
+      "seed": 1703,
+      "method": "random",
+      "metric": "equal_count",
+      "accepted": 20,
+      "prefix_end_s": 0.8512187000014819,
+      "total_acquisition_s": 1.5267334000091068,
+      "post_deadline_labels": 1,
+      "late_query_s": 0.026631299988366663,
+      "mae_ms": [
+        0.7493325264230506,
+        0.4231749014069969,
+        1.0168819538954725
+      ]
+    },
+    {
+      "seed": 1703,
+      "method": "coverage",
+      "metric": "equal_wall",
+      "accepted": 35,
+      "prefix_end_s": 1.4586942000314593,
+      "total_acquisition_s": 1.5005354000022635,
+      "post_deadline_labels": 1,
+      "late_query_s": 0.00043860002188012004,
+      "mae_ms": [
+        0.32946998295353624,
+        0.21864613097998284,
+        0.4401833913362919
+      ]
+    },
+    {
+      "seed": 1703,
+      "method": "coverage",
+      "metric": "equal_count",
+      "accepted": 20,
+      "prefix_end_s": 0.8297139999922365,
+      "total_acquisition_s": 1.5005354000022635,
+      "post_deadline_labels": 1,
+      "late_query_s": 0.00043860002188012004,
+      "mae_ms": [
+        0.44923115329468033,
+        0.21939717003662013,
+        0.5167510116918483
+      ]
+    },
+    {
+      "seed": 1721,
+      "method": "coverage",
+      "metric": "equal_wall",
+      "accepted": 36,
+      "prefix_end_s": 1.4816707999561913,
+      "total_acquisition_s": 1.5207688999944367,
+      "post_deadline_labels": 1,
+      "late_query_s": 0.020674599974881858,
+      "mae_ms": [
+        0.4084098909608477,
+        0.17159369792641121,
+        0.5967878160857835
+      ]
+    },
+    {
+      "seed": 1721,
+      "method": "coverage",
+      "metric": "equal_count",
+      "accepted": 20,
+      "prefix_end_s": 0.8140027999761514,
+      "total_acquisition_s": 1.5207688999944367,
+      "post_deadline_labels": 1,
+      "late_query_s": 0.020674599974881858,
+      "mae_ms": [
+        0.4185210884179516,
+        0.164119631128794,
+        0.5546286330504263
+      ]
+    },
+    {
+      "seed": 1721,
+      "method": "random",
+      "metric": "equal_wall",
+      "accepted": 37,
+      "prefix_end_s": 1.4838364000315778,
+      "total_acquisition_s": 1.5220579000306316,
+      "post_deadline_labels": 1,
+      "late_query_s": 0.021963600011076778,
+      "mae_ms": [
+        0.3685809061505118,
+        0.20936632311792466,
+        0.5141981075044322
+      ]
+    },
+    {
+      "seed": 1721,
+      "method": "random",
+      "metric": "equal_count",
+      "accepted": 20,
+      "prefix_end_s": 0.7723030000342987,
+      "total_acquisition_s": 1.5220579000306316,
+      "post_deadline_labels": 1,
+      "late_query_s": 0.021963600011076778,
+      "mae_ms": [
+        0.5930021051568175,
+        0.18139033001296426,
+        0.6950587135211002
+      ]
+    },
+    {
+      "seed": 1753,
+      "method": "random",
+      "metric": "equal_wall",
+      "accepted": 37,
+      "prefix_end_s": 1.4707440999918617,
+      "total_acquisition_s": 1.5100865000276826,
+      "post_deadline_labels": 1,
+      "late_query_s": 0.009992200008127838,
+      "mae_ms": [
+        0.3715318563327205,
+        0.2850141564421102,
+        0.5237044927294663
+      ]
+    },
+    {
+      "seed": 1753,
+      "method": "random",
+      "metric": "equal_count",
+      "accepted": 20,
+      "prefix_end_s": 0.7985888000112027,
+      "total_acquisition_s": 1.5100865000276826,
+      "post_deadline_labels": 1,
+      "late_query_s": 0.009992200008127838,
+      "mae_ms": [
+        0.7055747188673375,
+        0.2481421009862667,
+        0.7471913965588869
+      ]
+    },
+    {
+      "seed": 1753,
+      "method": "coverage",
+      "metric": "equal_wall",
+      "accepted": 36,
+      "prefix_end_s": 1.487489499966614,
+      "total_acquisition_s": 1.5266192000126466,
+      "post_deadline_labels": 1,
+      "late_query_s": 0.02652489999309182,
+      "mae_ms": [
+        0.39328238353253103,
+        0.21352976075719807,
+        0.5768066950595564
+      ]
+    },
+    {
+      "seed": 1753,
+      "method": "coverage",
+      "metric": "equal_count",
+      "accepted": 20,
+      "prefix_end_s": 0.8177401999710128,
+      "total_acquisition_s": 1.5266192000126466,
+      "post_deadline_labels": 1,
+      "late_query_s": 0.02652489999309182,
+      "mae_ms": [
+        0.39318477823290365,
+        0.26110844018310225,
+        0.7316344950544964
+      ]
+    }
+  ],
+  "heldout": 20,
+  "train_pool": 100,
+  "raw_repeats": 809,
+  "first_holdout": [
+    [
+      1,
+      124
+    ],
+    [
+      8.363840103149414,
+      3.796992063522339,
+      12.358299980405718
+    ]
+  ],
+  "mean_mae": {
+    "equal_wall": {
+      "coverage": [
+        0.3770540858156383,
+        0.20125652988786405,
+        0.5379259674938773
+      ],
+      "random": [
+        0.4293204501810282,
+        0.261734790954899,
+        0.547918164330447
+      ]
+    },
+    "equal_count": {
+      "coverage": [
+        0.4203123399818452,
+        0.21487508044950543,
+        0.6010047132655904
+      ],
+      "random": [
+        0.6826364501490686,
+        0.28423577746874257,
+        0.8197106879918198
+      ]
+    }
+  },
+  "hashes": {
+    "raw.csv": "489f0a6ca6c2fe430c8213a7554301ce14208efe55a8e3e571be110c8351958c",
+    "predictions.csv": "4dc9d2fa476c5f26aea11258f63116c5a0d0af1db01a8c649004e2b85b71f34e",
+    "protocol.json": "86665e8af8fb390dc74e25783e432c542610741f987ff3b8d961a105f6dd527b",
+    "run.py": "073b40192587577ab4ed8f7211d868e02dc3f6febf58bc9aae69fe8ac9d1326c"
+  },
+  "publication_transformation": "Only source path/CLI portability and loading the equivalent public weights are changed in the public driver. environment.code_sha256 and measured_driver_sha256 are the actual measuring script; hashes.run.py is the distributed portable script. No timing or predictions were edited."
+}
