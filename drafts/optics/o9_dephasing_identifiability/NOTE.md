@@ -105,3 +105,8 @@ These are extensions of the same restricted access model, not general Lindbladia
 - [Ramsey offset sensitivity audit](ramsey_offset_audit/README.md): measured-data transcription, within-scan phase holdouts only; not a validation of the above dynamic-identification bounds.
 
 All are AI-assisted working notes, with separately executed numerical checks, no independent human peer review, and no general solution of O9 or established literature priority.
+
+### Fourth-round independent proof and literature audit
+
+- [Horizon-dependent two-mode minimax theorem](TWO_MODE_SHORT_MINIMAX.md): matching cost bounds for at most two unknown positive mobile modes and an unknown fixed longitudinal contribution, for every positive wait horizon (including shorter than the target wait). Two accuracy regimes, with explicit physical moment-matching alternatives and target-dependent upper bound. [Arithmetic diagnostic](check_two_mode_short_minimax.js). This extends the earlier SLOPE subfamily and long-window bounds, under the stated fixed-axis stationary access model, not arbitrary time-varying SPAM.
+- Wu and Yang's [Proposition 10, first proof](https://arxiv.org/pdf/1807.07237#page=35), equations (45)–(49), directly precedes the deterministic endpoint moment stability mechanism. Conventional phase cycling also predates these pulse-calibration constructions; the audit does not establish publication priority. No independent hardware validation or external review.
