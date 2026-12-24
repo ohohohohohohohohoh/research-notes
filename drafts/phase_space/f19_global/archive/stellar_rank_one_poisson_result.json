@@ -1,0 +1,8 @@
+{
+  "nodes": 119133,
+  "leaves": 59567,
+  "depth": 23,
+  "minPhysicalMarginLower": "4497925157237779848792/79228162514264337593543950336",
+  "tailBoundaryMarginLower": "3906338549458604251405199/79228162514264337593543950336",
+  "negativeControl": "inflated RHS factor 1.001 is rejected at lambda=4.5,t=.045"
+}

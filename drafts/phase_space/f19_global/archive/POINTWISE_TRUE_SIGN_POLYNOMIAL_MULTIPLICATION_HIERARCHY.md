@@ -1,0 +1,18 @@
+# True unit-sign pointwise polynomial multiplication hierarchy
+
+Addendum to UNIT_SIGN_ADAPTIVE_ROW_AND_POLE_FREE_POLYNOMIAL_GRAM.md. This retains the full pointwise unit-modulus constraint and gives a complete, pole-cancelled finite matrix hierarchy; it is not yet an infeasibility proof at S>1.
+
+With the same conjugated Bargmann labels, define Ψ_g as the weak Bargmann function of Aσg. On every natural polynomial p(u)=u^m conjugate(u)^n, the previous binomial expansion and the exact row formula yield
+   (Kp)(v)= e^(−iφ_f(v)) e^(−|v|²/2)/H ·
+      Σ_(j=0)^n binom(n,j) (∂_v−conjugate(v))^j Ψ_((z^mF)^(n−j))(v).
+Here the physical input indicated in the subscript is its Bargmann symbol; it is an ordinary polynomial derivative of f. For fixed j the derivative is applied to the holomorphic Ψ before Gaussian multiplication. The alternating sign in the displaced-window row and the sign-adjusted numerator of the polynomial expansion cancel. Each original physical window test is L¹ in ν by the established localization, so the finite expression is legitimate even at high-multiplicity Bargmann roots. Individual ratios are not assumed L².
+
+For any finite ordinary ν-orthonormal real-planar polynomial family (P_i), consider, for almost every v, the matrix of the multiplication operator by K(·,v) compressed to these polynomials:
+   mathcal M(v)_(ij)=Eν[K(U,v)P_j(U) conjugate(P_i(U))].
+Every matrix entry is obtained by the displayed row formula on a polynomial. Since the true sign makes |K(U,v)|=1 a.e., this multiplication operator is unitary on L²(ν). Hence
+   mathcal M(v)^* mathcal M(v) ≤ I                               (1)
+as matrices for every finite family, for almost every v. The first-column bound with P_0=1 is the earlier pointwise Bessel row criterion; (1) also tests all the other local moments, not merely the first column or the integrated HS norm. Since the entire ordinary polynomial family is dense in L²ν under the optimizer exponential tail, these compatible compressions determine the actual multiplication operator. In the limit its exact norm, not only a bound, is retained. For a non-unit bounded mask only the contractive side of (1) survives, not the limiting unitarity.
+
+At zero-trace contact, whenever a full signed annihilation null row Aσaf=0 is independently justified (the earlier fractional estimate gives only specified tests without additional density assumptions), (K conjugate(z))(v) reduces to the coherent derivative row of Ψ_f. Every signed-null actual g with Aσg=0 also yields K p_(g,k)=0 on all admitted physical windows. Hence in the adaptive row inverse-form problem one may minimize the ordinary Gram denominator after adding any admissible signed-null-window linear combination, without changing the linear row output. This is an exact Schur-complement reduction, but its general quantitative size is not yet controlled. In particular we do not assume a dense family of annihilation-null rows nor replace the strict X>0 alternative by X=0.
+
+The hierarchy (1) is a specific global spectral target: at a would-be S>1 optimizer, combine the exact signed derivative rows, nonnegative Hessian after nodal correction, and actual complete polynomial Gram, and seek some finite v-polynomial compression whose norm must exceed one. No such universal lower estimate has been established. This exact row hierarchy uses the true unit sign and avoids any erroneous unweighted higher Landau iteration at odd roots.

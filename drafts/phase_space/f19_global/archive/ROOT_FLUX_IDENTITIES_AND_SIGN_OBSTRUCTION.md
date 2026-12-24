@@ -1,0 +1,16 @@
+# Wigner nodal flux for individual stellar roots: exact positive calibration and a sign reversal
+
+Working backward test for the one-mode F19 inequality. This is an auxiliary sign counterexample, not a violation of J≤H².
+
+Let monic P have n simple roots r_i, P_i=P/(z−r_i), S=S(P,P), Y_i=S(P_i,P), v=∂_z S=Σ_iY_i. Complex area Gaussian density γ₀=(2π)⁻¹exp(−|z|²/2). Assume the negative-domain boundary is regular; the squarefree monic minimum has this property as shown in MONIC_NODAL_REGULARITY_AND_GRAM.md. The next bulk identities do not need global minimality. For dν=|P|dγ/h, X_i=(z−r_i)^{-1}, μ_i=Eν X_i, μ=Σ μ_i, one has
+
+• For i≠j, Eν X_i X_j=(μ_i−μ_j)/(r_i−r_j), because the rational functions satisfy that identity pointwise.
+• Σ_j Eν X_i conj X_j=1+r_i μ_i by integrating ∂̄(|P|γ₀ X_i); the point-mass derivative of X_i vanishes after multiplication by |P| at its zero (equivalently excise small circles). Thus the Hermitian covariance has row sum 1+(r_i−conj μ)μ_i. The off-diagonal complex pseudo-covariances needed for the non-phase-averaged Hessian are (μ_i−μ_j)/(r_i−r_j)−μ_iμ_j. These constraints do not hold for generic independent surrogate scores.
+
+**Per-root flux.** The creation-operator identity S((z−r_i)P_i,P)=(z−r_i)Y_i−∂̄Y_i=S gives
+∂̄(e^{−|z−r_i|²}Y_i)=−e^{−|z−r_i|²}S.
+Let D={S<0}, whose boundary is compact for polynomial P. With k_i(z)=exp(−|z−r_i|²+|z|²/2), the Cauchy–Green formula yields for any analytic test b
+∫_D b(z)|S(z)| k_i(z) dγ(z) = ∫_{∂D} b(z) k_i(z) Y_i(z) conj(v(z)) γ₀(z) ds/|∇S(z)|.
+Indeed, the outgoing complex unit normal is 2conj(v)/|∇S|. In particular, for b=1 the right-hand side is real positive for each root whenever D≠∅. This relates its boundary trace to a *positive bulk law* and hence supplies lower bounds on nodal norms by Cauchy-Schwarz and analytic b. The root-dependent Gaussian k_i must not be silently removed.
+
+**Exact counterexample to dropping the weight in the sign conclusion.** Let P(z)=z²−1 and P_i=z+1 (root r_i=1). In real coordinates S=(x²+y²−3)²+4y²−6 and its zeros are regular. Put s=√(3/2), z₀=−s+is. This is a zero, v(z₀)=−4is and Y_i(z₀)=−1+i(3−2s). Thus Re(Y_i/v)(z₀)=(2s−3)/(4s)<0. The boundary is compact and its global maximum of the y coordinate is s, achieved only at (−s,s) and (+s,s). Translate the polynomial ordinarily to P_T(z)=P(z−b_T) with b_T=√T−iT. In base coordinates the Gaussian nodal weight becomes γ₀(z)exp(Ty−√T x) times a constant. Under the positive nodal measure |v|² γ₀ ds/|∇S| this tilt selects (−s,s) as T→∞: outside fixed small neighborhoods of both maxima y≤s−δ; and reflection x↦−x suppresses the positive-x neighborhood exponentially relative to its negative-x mirror. The nondegenerate local y maximum (or a shrinking arc of length 1/T) gives the needed denominator lower bound. Consequently Re[∫ Y_{i,T} conj(v_T) γ₀ ds/|∇S_T|] is strictly negative for all sufficiently large T. These are ordinary physical quadratic input states, squarefree with smooth nodes. Symmetry of a single root's contribution cannot furnish an unconditional positive unweighted nodal Gram row. The sum over roots is, of course, the nonnegative squared gradient integral.

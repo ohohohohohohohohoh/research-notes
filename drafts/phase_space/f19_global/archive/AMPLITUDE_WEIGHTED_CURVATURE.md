@@ -1,0 +1,11 @@
+# Amplitude-weighted curvature and squeeze stationarity
+
+Private F19 addendum. Use notation from PHYSICAL_CURVATURE_LOCAL_POSITIVITY.md. Define k(u,v)=[∫_{|w|≤|u−v|}ψ(|w|²|L(u)+L(v)|/4)dγ(w)]^{1/2} and
+a(y)=∫√[p(u)p(u−y)] k(u,u−y)dμ(u).
+Then the physical slices satisfy
+∫ [H(η_s)−√(2m_s²−e_s)]dμ(s) ≥ T⁻¹ ∫a(y)² dμ(y).
+Indeed H_s+√(2m_s²−e_s)≤2H_s and H_s²≥2m_s²−e_s+R_s. The integrated expression for R_s, retaining 1/(2H_s), yields ∫p(u)p(v)k²/H_{(u+v)/√2}dμ(u)dμ(v). Set y=u−v and apply Cauchy–Schwarz in u for each y separately: ∫H_{(2u−y)/√2}dμ(u)=T. This eliminates 1/m_s while retaining both amplitude weights √p. Repeated pair differences coherently add in a(y); no assumption of spatially bounded satellites is needed.
+
+For ν=√p dμ/(2H), s₁=F'/F−bar z, L=(log F)'', minimization of H along all phase-rotated squeezes gives Eν(F''/F−bar z²)=0 (differentiate the Bargmann metaplectic generator; both real and imaginary variations). Integration by parts of ∂(ν s₁), ∂(ν bar z) gives Eν L=−Eν s₁²/2 and Eν(bar z s₁)=0. Consequently Eν L=Eν s₁²=0 at such a differentiable optimizer. Sufficient regularity holds for exponentially localized optimizer vectors with finite number/weighted derivative moments; for polynomials the disks around zeros cause a vanishing boundary flux, since |F|=O(r^k), s₁=O(1/r), and the 1D boundary measure adds r. The singularity ν|L| is locally integrable at every zero. Gaussian-polynomial truncation is not by itself proof of uniform convergence of the inverse-score expressions in all finite-H states, so no unnecessary differentiability claim is made for arbitrary f. For iid U,V drawn from ν, Jensen then gives E|L(U)+L(V)|≥E|L(U)|. The conditional kernel k still depends on separation, and this stationarity by itself does not deliver a global sharp bound.
+
+Quantitative limitation: x=|a₀|/m, y₂=|a₂|/m; on E={x≤δ, y₂≥η}, |L|≥√2η/δ. Hölder/Markov using D=√2+(3+√2)^{2/3} from the accompanying local positivity note gives ∫_E m≤2^{1/4}η^{−3/2}D^{3/2}√δ. This formally excludes finite amplitude on a pure |2⟩ endpoint with vanishing vacuum mass but does not deliver a substantial new decimal constant with those nonsharp moments.

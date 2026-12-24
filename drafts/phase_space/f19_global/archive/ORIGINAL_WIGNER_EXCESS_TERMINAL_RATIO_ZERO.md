@@ -1,0 +1,21 @@
+# Original Wigner excess versus physical localization excess: exact zero terminal ratio
+
+Private F19 extension, 24 Dec 2026. Let Y(f)=J(f)−M(f), D(f)=T(f)−M(f) (area excess, not the nodal Dirichlet D in older notes). Use the actual Gaussian instrument A_r with mass preservation, and all conventions of PHYSICAL_TERMINAL_FOURIER_CURVATURE_AND_SOFT_RATIO_1_27.md and PHYSICAL_SOFT_TERMINAL_SIMPLE_STAR_LOG_AND_RATIO_1_27.md. For any noncoherent state in either of their Sobolev H² or finite-simple-root-plus-H²-residual sectors, we prove
+
+    lim_(r→0) A_r(J−M)/A_r(T−M)=0.
+
+Thus the terminal excess is asymptotically entirely in the Husimi-area side, for the ORIGINAL functional, not merely the auxiliary chi-square functional. This does not control intermediate attenuation, and does not imply S=1.
+
+## 1. Physical near-vacuum shape lemma
+
+Suppose in actual peak/displacement normalization F_j=1+h_j, h_j(0)=h'_j(0)=0, and h_j/β_j→g in L²(Γ₂), β_j≠0→0, g=κ z² with κ≠0, Γ₂=e^(−|z|²/2)d²z/(2π). The H norm here is the Γ₂ L¹ amplitude norm, so h_j/β_j→g in H. Local uniform convergence follows from its Hilbert norm convergence (Γ₁≤2 Γ₂). The exact coherent cross-Wigner identity in z=√2(q+ip) chart is W_lin=W_0(1+2 Re h_j(z)), W_F=W_lin+W_{h_j}; harmless complex conjugation does not affect the argument. The sets on which W_F<0 escape every fixed disk by local uniform convergence to vacuum; Wigner expectation in displaced parity is continuous uniformly in Hilbert norm. The crude pointwise inequality [−(1+2Re h)]_+≤4|h|² 1_{|h|≥1/2} therefore bounds the total linear negative mass by O(∫|h|² 1_{|h|≥1/2} Γ₂)=o(|β_j|²): on any fixed disk h_j→0 uniformly, and the squared tails of h_j/β_j are uniformly tight by its strong L² convergence. Also W_{h_j}/|β_j|²→W_g in L¹ by the established polarized cross-Wigner H bound and strong H convergence. Hence its absolute integral over {W_F<0} is o(|β_j|²), by L¹ convergence and escape from every fixed disk. Since Y=2∫(−W_F)_+, it follows that Y=o(|β_j|²). The peak-normalized area excess satisfies D/|β_j|²→c_g>0, by the fixed quadratic jet computation in the companion theorem (c_g=2|κ|²). Thus Y/D→0. This concerns genuine rank-one states and includes the phase of β_j.
+
+## 2. Global majorant and integrated terminal limit
+
+There is a finite uniform K with 0≤Y≤K D on every pure finite-H state. Indeed H²/M→1 implies peak normalization near coherent (the established coherent stability theorem), where the independently verified original local radius theorem gives Y≤.987D. Otherwise D/T is uniformly bounded below, while J≤1.117420 T. At D=0 the state is coherent, Y=0.
+
+In the H² sector the companion Fourier-curvature theorem establishes pointwise D(G_(r,x)f)/r⁴→d(x)=p(x)²|ξ'(x)|²/2 and L¹ convergence of its instrument-weighted density to d. At points with d(x)>0, the companion strong weighted quadratic jet (after displacement and scalar normalization) satisfies the shape lemma, so Y_x/r⁴→0. At d=0 use Y≤KD; isolated roots are negligible. The L¹ dominated-by-converging-density lemma therefore gives A_rY/r⁴→0. For noncoherent H² input the limiting total D/r⁴ is strictly positive, proving the claimed ratio.
+
+For the finite-simple-root plus H² remainder sector, the established annuli r^α≤b_i=|x−z_i|≤δ (every fixed 0<α<1) capture fraction α of the actual D budget to leading r⁴ log(1/r). On these annuli the companion uniform peak-centered h/β→z²/2 in L²(Γ₂), |β|≈r²/b_i² uniformly tends to zero. The shape lemma is uniform there by the sequential contradiction argument (any violating sequence of x_r satisfies exactly its strong convergence hypotheses). Hence integrated Y over the annuli is o(A_rD). On the complement Y≤KD bounds its integral by K(1−α+o(1)) A_rD. Send α↑1. This establishes the claimed original-zero terminal ratio in both actual physical sectors, without an assumed global generator sign.
+
+If f is a true original hypothetical maximizer S>1 in these sectors, E_S=ST−J then A_r E_S(f)=(S−1)M+S A_rD−A_rY=(S−1)M+S A_rD(1+o(1)); this is a positive terminal excess with known rate. It is consistent with supercritical maximality and alone gives no contradiction. No claim covers arbitrary infinite simple-root distributions or proves global monotonicity. No external posting.

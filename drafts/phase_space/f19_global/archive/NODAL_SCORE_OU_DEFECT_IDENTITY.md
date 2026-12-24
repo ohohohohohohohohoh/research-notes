@@ -1,0 +1,12 @@
+# Exact forward/backward identity for the sharp F19 defect
+
+This addendum to PAIR_SCORE_DIRICHLET_BUDGET.md links its paired evolution to the variational nodal flux. It is not a proof that the defect is nonnegative. For finite Bargmann polynomial P not identically zero and unnormalized f, define D(P)=H(f)^2 Var_{ν_P}(P′/P) and N(P)=−¼∫sgn(W_f)ΔW_f dr. The latter equals half the integral of |∇W_f| along regular sign-changing nodal arcs, or the corresponding Kato measure. Zeros of measure zero make the signed-Laplacian form immediate for polynomial-Gaussian Wigner functions. The definitions are unchanged by a common global phase.
+
+Let Γ_c mean complex circular normal, density exp(−|r|²/c)/(π c). For 0<s≤1 let a~Γ_{1−s} and Q_{a,s}(z)=P(a+√s z). With A,B the paired processes in the companion note, exact identities are
+
+    E_a D(Q_{a,s}) = 2s A′_P(s),     E_a N(Q_{a,s}) = 2s B′_P(s).
+    T(P)−J(P) = (1/2) ∫₀¹ E_a [D(Q_{a,s})−N(Q_{a,s})] ds/s.
+
+Indeed A′_P(1)=¼ E_{Γ1×Γ1}|P(r+z)P(r−z)||ξ(r+z)−ξ(r−z)|². The variables r±z are independent Γ₂, so A′_P(1)=D(P)/2. For W_f(r_phys)=π⁻¹e^(−|z|²/2)S_1(P)(z), z=√2(r_x+i r_p) up to harmless conjugation. The Jacobian, normal derivative, and probability normalization at a nodal arc give N(P)=∫_{S=0} Γ₂ |∇_z S| dl_z = 2 B′_P(1). This equality can also be obtained by Kato regularization against a Gaussian; one does not need transversality of all zeros. For Q=P(a+√s z), S_1(Q)(u)=S_s(P)(a+√s u) term by term. Each squared-gradient integrand picks up one factor s under the scaling, while Γ_{1−s} convolved with the scaled Γ₁ or Γ₂ laws is Γ₁ or Γ_{1+s}, respectively. This proves the two identities, initially as distributional identities under s-integration; all polynomial moments and finite H are available. Integrating from 0 to 1 proves the sharp-defect formula since A(0)=B(0)=M. Each of the two integral terms is nonnegative and integrable separately.
+
+Equivalently these are Ornstein–Uhlenbeck averages on input symbols: E_a T(Q)=A_P(s), E_a J(Q)=B_P(s), and the maps Φ(P)↦E_a Φ(P(a+√s·)) compose multiplicatively in s. Hence N≤D universally would suffice, but the zero-or-positive sign of every *averaged time integral* is the exact requirement. The statement that N≤D only at actual global maximizers is a separate sufficient condition, not asserted here.

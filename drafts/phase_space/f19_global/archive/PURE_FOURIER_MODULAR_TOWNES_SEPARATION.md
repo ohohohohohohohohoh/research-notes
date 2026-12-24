@@ -1,0 +1,17 @@
+# Pure-input Fourier modulus, Gaussian tests, and a quantitative Townes exclusion
+
+Private working note. The following necessary constraints hold for every normalized pure one-mode input, not just a putative F19 optimizer. They do not prove the conjecture or give a new numerical GN constant.
+
+Use physical phase-plane Lebesgue measure, vacuum Wigner w₀=e^{−|r|²}/π, and the ordinary Fourier transform p̂(k)=∫e^{−ik·s}p(s)ds. With w=W_f let J=∫|w|, p(s)=π w(s/√2)², χ=FT(w); let ℐ be rotation through 90°. The balanced splitter on two identical copies gives p as the Wigner density of the sum mode and the difference-mode Wigner density q(s)=|p̂(2ℐs)|/π. Indeed p̂(k)=χ(k/√2)² while q̂(k)=|χ(k/√2)|². The spatial formula for q is the cross-Wigner Moyal reflection formula, or the partial Fourier transform of the factorized two-copy wavefunction. In particular ∫|p̂|=4π, and q is a genuine nonnegative probability density.
+
+I_p(t)=(4π)⁻¹∫e^{−t|k|²}|p̂(k)|dk satisfies exactly
+    I_p(t)=I_p(1/(16t))/(4t),   I_p(0)=1,   I'_p(1/4)=−2I_p(1/4).
+To see this, Fourier transform the Gaussian against q̂=|p̂| and use q(s)=|p̂(2ℐs)|/π. This also implies I_p(t)≥∫e^{−4t|s−m|²}p(s)ds for every center m, by inserting the Fourier phase and taking the real part. Useful independent tail fact: each matched quadrature of p and q has sum respectively difference distributions (X1±X2)/√2 from iid quadratures of f. Write their difference quadrature as (X1+X3)/√2−(X2+X3)/√2 to bound its two-sided tail by twice that of the sum around any m. Therefore ∫_{|k|>K}|p̂(k)|dk ≤16π P_p(|s−m|>K/(4√2)). Uniform spatial tightness implies frequency L¹ tightness in this class.
+
+Let Q be the normalized Townes solution −ΔQ+Q=Q³, M=∫Q², and h=λ²Q(λ(s−m))⁴/(2M). Choose λ²=M/(8πJ²), so ∫h=1 and ∫√h=2√π J. Fourier positivity is rigorous: taking inverse Fourier transform of |Q̂| preserves its L² and kinetic norms and cannot decrease L⁴ by convolution triangle and Plancherel. Classification of GN optimizers and radiality plus the two fixed norms give the original Q up to constant phase, which is positive at the origin. Thus Q̂≥0; the Euler convolution Q̂*Q̂*Q̂=c(1+|k|²)Q̂ then expands its open ball of positivity by a factor 3 indefinitely. Hence I_h(t)=π(e^{tΔ}h)(m)≤π h(m). Equality of Wiener norms at t=0 would require J=Q(0)²/4; this is only a necessary condition. In fact an everywhere nonzero real Wigner square root has fixed sign; Hudson excludes an exact Townes input at *any* scale.
+
+For J∈[2,9/4], epsilon=||p−h||₁ > 0.00093. Since |I_p(t)−I_h(t)|≤epsilon/(4t), the modular test implies
+    epsilon(1+1/(4t)) ≥ 1−4t E_h|s−m|²−πh(m).
+Q(0)<2.207, so πh(m)=Q(0)⁴/(16J²)<.371. Gaussian trial gives M≤4π and the interval certificate gives M>11.70. Radial monotonicity gives Q(r)≤2/r. For r≥3 use the exterior supersolution (2/3)exp[−sqrt(5)(r−3)/3] of −Δ+5/9, which dominates Q there by comparison. Then ∫r²Q⁴/(2M)≤9+π(2/3)⁴ M⁻¹∫₃∞r³e^{−4sqrt(5)(r−3)/3}dr <9.69 and E_h|s−m|²<105.4. At t=.00075 the displayed inequality gives epsilon>.00093. This is an explicit physical-profile distance, NOT a numerical GN deficit; converting it by general optimizing-sequence compactness alone would be non-effective. Dilation, translation, Fourier conventions and the factor 16 are essential to this test.
+
+Sources for sharp GN and unique ground state: M. Weinstein, DOI 10.1007/BF01208265; M. K. Kwong, DOI 10.1007/BF00251502. Townes certificate and its shooting audit are in this folder.

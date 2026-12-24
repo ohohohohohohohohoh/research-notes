@@ -1,0 +1,12 @@
+# Odd symmetry and a noncentral Laguerre reduction for coincident roots
+Companion to ROOT_SIGNED_HEAT_AND_POSITIVE_BUDGET.md. Partial results.
+
+## The odd splitter has a Pauli occupation constraint
+For F odd and normalized, B(z,w)=F((z+w)/√2)F((z−w)/√2) lies in even functions of each mode, but satisfies B(w,z)=−B(z,w). Mode marginals are identical. For every unit vector g, B projects to zero on |g⟩⊗|g⟩. Thus 2⟨g|σ|g⟩=⟨B|(P_g⊗I+I⊗P_g)|B⟩≤1. In fact the nonzero eigenvalues of σ occur in pairs by the skew Schmidt/Youla decomposition (only the cap σ≤I/2 is needed). Its purity is ≤1/2. Every relative wavefunction conditioned at z is even and vanishes at w=z and −z. If v is the vacuum coefficient and m its norm, then |v|²≤(1−sech|z|²)m²: project vacuum onto the orthogonal complement of the normalized even-cat evaluation vector at z. For general even input the amplitude is symmetric, not antisymmetric, and the rank/pair conclusions need not hold. No odd F19 proof follows from these constraints alone in this note.
+
+## Repeated Bargmann root, all degrees, exact dimension reduction
+For F(z)=(z−a)^n, without normalizing (both original quantities are quadratic), let λ=|a|²/2, and X be noncentral Gamma(shape 1) in the sense K∼Poisson(λ), X|K∼Gamma(K+1,1). Then
+ J=n! E|L_n(2X)|, T=2^n (E X^(n/2))².
+This follows from P_1(z)=n!(−1)^n L_n(|z−a|²) in the Fourier normalization of the companion note; in H the planar Gaussian is the same and |z−a|²/2 has the stated law. Consequently, with g_n(k)=Γ(k+n/2+1)/k! and j_n(k)=E_{X∼Gamma(k+1,1)} |L_n(2X)|, a sufficient coefficient-by-coefficient route is
+ n! E_{K∼Bin(M,1/2)} j_n(K) ≤ 2^n E_{K∼Bin(M,1/2)} [g_n(K)g_n(M−K)]  for all M.
+Indeed take M∼Poisson(2λ) and split it into two independent Poisson(λ) variables. The signed moment of (−1)^n L_n(2X) at shape k+1 is Σ_{j≤min(k,n)} 2^j binom(k,j)binom(n,j); the remaining negative contributions are integrals over a finite set of alternating intervals between Laguerre zeros. This separates the infinite Gaussian tail without approximation. An exploratory double-precision check found no violations on M=0..100 for n=1,2,3,4,6,8,10,14,20,30, but the finite test is not a proof; no all-n comparison claimed. This is only an exact reduction of a one-cluster family, not a replacement for the arbitrary-root comparison.

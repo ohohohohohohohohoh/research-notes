@@ -1,0 +1,15 @@
+# A physical non-Gaussian passes both complete single-orbit derivative-contact tests
+
+Status: a structural no-go, not a counterexample to F19 or to N<=D. In the alpha lab chart let gamma be the 2-D standard normal, h=int |F| gamma, T=h², nu=|F|gamma/h, D=T(Var_nu z-2) and N=-(1/4) int sgn(W) Delta W in physical r with z=sqrt(2)(q+ip). Test the normalized one-photon F=z. Here D0=pi/2, N0=2exp(-1/2), hence N0/D0=4exp(-1/2)/pi < 1. The exact normalized nodal law pi_N on lab z is uniform on the unit circle. The score-pair law Pi on (U,V), used for the sum Z=U+V, is the ordinary two-copy standard Gaussian tilted by |U-V|²/(|U||V|), divided by its expectation pi.
+
+## Linear tilt: global and sharp to second order
+
+For F_eta=exp(eta z) F and t=|eta|, exact signed-tilt equations give N(F_eta)/N0=exp(t²/2) I0(t); D(F_eta)/D0=E_Pi exp(t Re Z). The latter equals exp(t²/2)[I0(x)²+x(I0(x)²-I1(x)²)], x=t²/4. To derive it, put G(t)=E_gamma exp(t Re U)/|U|=sqrt(pi/2) exp(x) I0(x); this Gaussian-Bessel integral also follows by series and the Rayleigh moments. Then E_Pi exp(t Re Z)=[G(G''+G'/t)-(G')²]/G(0)² by expanding |U-V|². The Bessel ODE for I0 implies the stated result.
+
+The bracket dominates I0(2sqrt(x)) coefficientwise, with strict inequality for x>0. At x^(2k) its coefficient is c_k=binom(2k,k)/(4^k(k!)²); at x^(2k+1) it is c_k/(k+1), using the difference of the I0² and I1² coefficients. The comparison-series coefficients at these powers are 1/((2k)!)² and 1/((2k+1)!)². Equalities at k=0; for k>=1 one can use c_k((2k)!)²=binom(2k,k) [(2k)!/(2^k k!)]²>=2 and (2k+1)²/(k+1)>1. Therefore every linear tilt has N/D<=N0/D0. At the origin the tilt-deficit expansion (after division by exp(t²/2)) starts with t^4/64, not t². Cov_law(Z)-Cov_piN=I exactly, in each real lab direction. This is the optimizer's maximum allowed covariance equality at a strictly subcritical physical state.
+
+## Squeeze: global in all real symplectic orientations
+
+For F=z the normalized nodal tensor is I/2, so N(U_s f)/N0=cosh(2s). Write b=tanh(s), c=cos(2theta), A=E_theta sqrt(1+b c), B=E_theta(1+b c)^(3/2), theta uniform. The squeezed Bargmann state, up to an irrelevant phase and rotation, is (1-b²)^(3/4) z exp(b z²/2). Changing to a standard normal and using E(R³)/E(R)=3 gives T_s/T0=(1-b²)^(-1/2) A² and V_s=3B/[(1-b²)A]. Thus D_s/D0=(1-b²)^(-3/2) A[3B-2(1-b²)A]. B>=A from the nonnegative covariance of X=1+bc with sqrt(X) and E X=1. The secant lower bound for sqrt(1+bc) gives A²>=(1+sqrt(1-b²))/2>=sqrt(1-b²). Consequently D_s/D0 >= (1+2b²)/(1-b²) >= (1+b²)/(1-b²)=cosh(2s), strict for b!=0. Rotations cause no change.
+
+The separate exact full-tilt and full-squeeze comparisons, with normalized pure-state moment constraints, do not single out coherent states. This is not a demonstration that *every* condition at a supercritical maximizer is compatible: magnitude N/D>1 and the full first variation in arbitrary state directions are untested here, and separate markings do not test arbitrary group compositions. No published novelty claimed.

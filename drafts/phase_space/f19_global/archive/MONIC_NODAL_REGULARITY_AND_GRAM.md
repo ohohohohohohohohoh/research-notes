@@ -1,0 +1,19 @@
+# Singular Wigner nodes cannot occur at a squarefree monic F19 minimizer, except isolated Morse extrema
+
+December 23, 2026. This is a necessary condition at the minimal-degree extremizer, not a global proof. Conventions follow MINIMAL_DEGREE_MONIC_JET.md: S(Q,P)=Σ(−1)^k Q^(k) conj(P^(k))/k!, S=S(P,P), h=Eγ|P|, monic P of degree n, e=J(P)−h²≥0, and P minimizes h²−J on the full monic affine space. ν=|P|γ/h; M(Q,R)=Eγ sgn(S) S(Q,R).
+
+**Geometric theorem.** If P has only simple Bargmann zeros, every critical zero x₀ of its real Wigner polynomial S has definite nonsingular real Hessian. Thus every sign-changing zero is regular, and a critical zero can only be an isolated nondegenerate local extremum. The result is local and valid at any local monic minimum where the following polar directions have finite weighted second moments.
+
+1. At any S(x₀)=0, there exists a polynomial Q of degree<n with S(Q,P)(x₀)≠0. Indeed Q_j=(z−x₀)^j gives S(Q_j,P)(x₀)=(−1)^j conj(P^(j)(x₀)). If all j<n vanished then P=(z−x₀)^n and S(x₀)=(−1)^n n!≠0, a contradiction. Rotate Q by a scalar phase and work in a fixed small ball on which B(x)=2 Re S(Q,P)(x)≥b>0.
+
+2. If P is squarefree, Eγ |Q|²/|P|<∞ for every polynomial Q. The 1/r singularity at each simple zero is locally integrable. The symmetric second difference of h(P±tQ)² is therefore O(t²), by taking the pointwise norm subgradient and the upper quadratic remainder bounded by a constant times t²|Q|²/|P|. This uses no nodal regularity of S.
+
+3. In contrast, S(P±tQ)=S±tB+t² S(Q,Q). By the triangle inequality its integrated absolute-value symmetric second difference divided by t² is at least (b/t)γ(ball∩{|S|<bt/2})−2J(Q). Suppose S(x₀)=0, ∇S(x₀)=0 and the Hessian is not definite. With x=x₀+√t y, t^{-1}S(x) approaches its homogeneous quadratic Taylor term q(y) on every fixed ball. The planar sublevel set {|q(y)|<b/2} has infinite area for every indefinite, rank-deficient or zero quadratic form. Fatou, positivity of the Gaussian density at x₀, and then increasing the scaled ball show that the lower bound diverges to +∞. Monic local minimality contradicts part 2. A definite Hessian gives an isolated extremum by the usual second derivative test.
+
+For multiplicity d≥2, the same argument applies if a polar Q nonzero at that Wigner node can be chosen vanishing to order floor(d/2) at each multiplicity-d Bargmann root (so that E|Q|²/|P|<∞). No claim that all such polar tests exist is made.
+
+**Boundary vector identity.** Let D(Q,R)=h E[Q conj(R)/|P|]−M(Q,R) on lower polynomials. For deg Q<n use the exact monic first variation on zQ:
+D(Q,P′)+e [z^{n−1}]Q = 2 Eγ[(∂̄ sgn S) S(Q,P)].
+This follows from S(zQ,P)=zS(Q,P)−S(Q,P′), Gaussian integration by parts E zF=2E∂̄F and ∂̄(conj P/|P|)=conj(P′)/(2|P|). The derivative of sign is meant distributionally; it lives on sign-changing boundaries only (an isolated extremum contributes nothing). In the squarefree case just proved these boundaries are regular. Define L(Q,R)=∫_{regular S=0} S(Q,P)conj(S(R,P)) γ_density/|∇S| ds. Then the identity above becomes 4L(Q,P′)=D(Q,P′)+e[z^{n−1}]Q.
+
+The phase-averaged second variation (or a lower bound using the regular nodal curves only) yields 4L≼2D−G, where G(Q,R)=h E[Q conj(R)/|P|]−ℓ(Q)conj(ℓ(R)) is the score covariance. Together with L≥0 and the last vector identity, for v=P′ and w(Q)=D(Q,v)+e[z^{n−1}]Q one has the necessary all-jet interpolation inequality |w(Q)|² ≤ (2D−G)(Q,Q) [D(v,v)+ne]. This matrix estimate uses all variations, not just Q=v. At squarefree minimizing P all forms here are finite. No claim that these conditions alone are incompatible is made.

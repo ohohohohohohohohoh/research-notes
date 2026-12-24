@@ -1,0 +1,13 @@
+{
+  "denominator": "1267650600228229401496703205376",
+  "maxUpper": "1252435890848345571307873171633",
+  "worstQ": [
+    68,
+    69
+  ],
+  "qDenominator": 100,
+  "tCells": 4096,
+  "fockIndexMaxNeeded": 128,
+  "all100BinsPassed": true,
+  "negativeControlThreshold098Rejected": true
+}

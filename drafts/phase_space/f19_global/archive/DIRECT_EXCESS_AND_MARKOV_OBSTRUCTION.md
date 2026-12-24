@@ -1,0 +1,18 @@
+# Direct excess-ratio counterexample search and a positive-transfer obstruction
+2026-12-23. The run is numerical exploration, not an upper bound, proof or disproof of F19.
+
+For a normalized trial f lock s=sign(W_f), set b=|A_f|, and fix a positive baseline-regularized sample weight when needed. For every candidate g,
+\[
+ J(g)\ge\int s W_g,\quad
+ H(g)^2\le \big(\tfrac12\int b\,d\mu\big)
+ \big(\tfrac12\int |A_g|^2/b\,d\mu\big).
+\]
+Without regularization both inequalities touch f when their integrals exist. These are quadratic forms T_f,B_f in the coefficients of g. Optimize the *excess* quotient using the top generalized eigenvector of T_f-I versus B_f-I: this avoids automatically maximizing at an arbitrary coherent state. For actual inputs with H(g)^2>||g||² and positive lower numerator, the resulting quadratic quotient is a lower bound on the genuine excess quotient. A quadrature-only eigenvalue would not suffice for a strict counterexample; roots of A_f may require regularization to keep B finite.
+
+On the user's Windows machine, using one low-priority CPU core:
+- The first 20-dimensional stress test revealed coarse radial undersampling of the cusp at the one-photon zero, so its estimates were not used to judge fine margins. The second implementation uses squared radius and Gauss-Legendre panels, recovering the n=1 exact control (4 exp(-1/2)-2)/(pi/2-1)=0.74654061150546.
+- Full dimension 32, 84 initializations, at most 45 whole-subspace eigensteps each, including complex coefficients, number shells, squeezed and near-odd states. The top six coarse candidates were re-evaluated with finer, differently sized angular/radial panels. Best refined excess quotient 0.7465413988 (J=1.4261067015, H²=1.5707743765); the difference from the single-photon control is far too small to call an improvement.
+- Then seven constrained Fock support classes, 8 independent seeds per class, up to 21 iterations, through photon number 64, with a separately refined quadrature per class. Results in order: supports 8..64: .70400317; 20..64: .69655239; {0,3,6,10,14,19,25,32,41,53,64}: .69945609; multiples of 3: .70779227; multiples of 4: .69992965; odd 5..63: .70838951; mixed bands 2..11, 26..35, 54..64: .72207284. No candidate approached the violating threshold 1. Scripts direct_excess_eigen_search_v2.py and direct_excess_constrained_shells.py contain deterministic seeds, meshes, load and truncation choices. Nothing was uploaded or submitted. Negative scans alone say nothing about a global maximum.
+
+## Genuine analytic obstruction, not a false counterexample
+Suppose a purported universal proof has this form: a state-independent positive, pointwise mass-nonincreasing Markov kernel K (a positive kernel with K(x,all)<=1) takes two independent copies of nu_f=|A_f| dmu/2 and dominates |W_f|dr as measures. This is impossible even on coherent states. For any coherent displacement d in physical quadratures, nu=N(d,2I) and W dr=N(d,I/2) each have total mass one. Domination would be equality. Since the input has everywhere positive density, K is a genuine mass-preserving Markov kernel up to an input-null set simultaneously for every d. For d differing from 0, the input relative entropy of the two independent Gaussian pairs is |d|²/2, while the output relative entropy is |d|². This contradicts data processing. Thus any direct proof at coefficient 1 cannot simply positively transport two amplitude distributions with a fixed kernel; indispensable extra information includes phases, nonlinearity, or cancellations before taking absolute value. This limitation makes no assumption about kernels based on the full quantum state, which it does not rule out.

@@ -1,0 +1,38 @@
+# How many stellar roots can a genuinely occupied supercritical core contain?
+
+Independent conditional theorem for single-mode F19. This report gives explicit upper and lower root counts and isolates why the finite-polynomial nonstationarity proof does not transfer directly to infinite degree. It does not prove J≤T for all states.
+
+## 1. Concentration fixes an occupied physical region
+
+Use A_f(z)=F(z)e^{−|z|²/2}, dµ=d²z/π, H=½∫|A_f|dµ, M=||f||², T=H², J=∫|W| in its physical coordinates. Normalize H=1 and dν=|A_f|dµ/2. In this section take an actual maximizing f with S=J/T≥1+δ (δ>0). The previously verified optimizer estimates imply, after centering ν, Eν e^{|z|/200}<25 and M>1/34.39 (the stated physical-coordinate exponential bound is stronger than the one used here). In particular the maximum p=||A_f||∞≥M/(2H)>p₀=1/70, while p≤||f||≤H=1. Fix a peak a; it exists because coherent overlaps vanish at infinity. Modulus |A_f| is 1-Lipschitz: choose coherent vector phases so that their distance is sqrt[2−2 exp(−|h|²/2)]≤|h|. Thus ν(B(a,p₀/2))≥p₀³/16 and
+    |a|≤A₀:=1+200 log(400/p₀³).
+
+Let rδ=200 log(400/δ). Then ν{|z|>rδ}≤δ/16. In the exact self-pair phase formula J/T=2 E_m |E[cos θ|m]|, m=(U+V)/2, U,V independent ν, this m is the coherent-center coordinate of the Wigner cost. Its cost outside the centered disk rδ is ≤2Pr(|m|>rδ)≤4ν{|z|>rδ}≤δ/4. Since the negative mass is (J−M)/2≥δ/2, this disk contains ≥δ/4 of actual integrated Wigner negativity. It is not merely a disk with an isolated negative pixel.
+
+Displace to the peak. Then |F(z)/F(0)|≤e^{|z|²/2}. By Jensen, for every R>0 the number of stellar zeros in the peak-centered disk R, counting multiplicity, satisfies n(R)log2≤2R². This holds even for infinite stellar rank, with no separation assumption. Thus there are ≤2(rδ+A₀)²/log2 zeros in the above occupied region. This is an upper count, not a claim that only these zeros affect Wigner signs.
+
+## 2. Quantitative second-root lower bound
+
+Here is the part distinguishing a supercritical state from the previously established sharp rank-one family, without assuming the total number of exterior roots finite. Put η=min(.001,δ/100), L=10^9/p₀. Choose a finite r satisfying all of:
+  r≥6L²,  r≥2(L+1),  r≥A₀+200 log(25/η),
+  L²[1+3(r+L²/r)] exp(−r²/(2L²))≤η.
+This last left side tends to zero, so an explicit doubling search terminates. Set R=max(2r,6r³/η). Then the displaced Bargmann function has at least **two roots in the closed disk R about the peak**, multiplicity counted. The enormous radius here is not a practical certificate or a uniform bound on the total rank.
+
+For proof suppose there is at most one root b in the disk. At the peak the normalized Bargmann function has constant 1, linear Taylor coefficient zero, and ordinary logarithmic quadratic coefficient of modulus ≤1/2 by the negative semidefinite Hessian of log|A_f|. No root can have modulus ≤1/3: Cauchy on |z|=1 bounds each Taylor coefficient by e^(1/2), so the sum of all terms of degree ≥2 there has modulus ≤e^(1/2)/6<1 on |z|≤1/3. Entire F has order ≤2; write its canonical Hadamard product using E₂(w)=(1−w)exp(w+w²/2). Jensen's bound above and Stieltjes integration imply Σ_{|b_j|>R}|b_j|^(−3)≤6/(R log2). For |z|≤r≤R/2, |log E₂(z/b_j)|≤(2/3)|z/b_j|³. Consequently, in that disk,
+  F(z)=g(z)exp(E_R(z)),   |E_R(z)|≤6|z|³/R,
+  g(z)=F(0)(1−cz)exp(cz+Bz²),  c=1/b or 0, |c|≤3, |B|≤5.
+This identity, including at the root, uses analytic logs only for the nonzero distant factors.
+
+We must first check g is physical; that does not follow merely from the order bound on F. If |B|≥1/2−1/L², rotate to its major axis so B becomes nonnegative and take a half-rectangle z=x+iy (in these rotated coordinates), 0≤x≤L, |y|≤1, choosing the half-axis sign so the linear real contribution of cx is nonnegative. Then Re(cz)≥−3 and Re(Bz²)−|z|²/2≥−1−5.5. If a root is present and |b|>2(L+1) then |1−cz|≥1/2; otherwise delete the x-interval of width ≤L/4 around the projected real part of the root, whereupon |1−cz|≥L/[16(L+1)]≥1/32. When no root is present the factor is 1. On the retained portion of area ≥3L/2 we have |E_R|≤1. Therefore H(f)≥[p₀ (3L/2)/(64π)]exp(−10.5)>1, contradiction. Hence |B|<1/2−1/L² and the entire g is normalizable of stellar rank at most one.
+
+For |z|=u≥r, |A_g|≤(1+3u)exp(3u−u²/L²)≤(1+3u)exp(−u²/(2L²)); radial integration gives the fourth bound in the definition of r (the elementary Gaussian tail estimate ∫_r^∞ exp(−u²/(2L²))du≤L² exp(−r²/(2L²))/r). Thus the H tails of both f and g beyond r are ≤η. Inside r use |1−exp(−E_R)|≤e^η−1≤2η. Consequently d=H(f−g)≤4η. The verified rank-one theorem J(g)≤H(g)² and the bilinear Wigner bound yield
+  J(f)≤(1+d)²+√2(2+d)d≤1+5d<1+δ.
+This contradiction proves the claimed local lower root count. More generally the same argument applies to any violating f with these peak and occupied-tail bounds; extremality is only used in §1 to make those constants uniform.
+
+## 3. Sharp limitation of the finite-polynomial pole argument
+
+For every fixed n≥1 consider Pε=z^n+ε, real ε→0 but nonzero. Its normalized top-pole discrepancy (see ALL_NONMONOMIAL_POLYNOMIALS_AMBIENT_NONSTATIONARITY.md) is identically 1 because s=0 and there are no diverging sheets over 0; its actual nonnormalized top coefficient is the fixed n!. Yet the operator norm on the full H-unit ball of the first derivative of J/H² tends to zero. The limit z^n is an ambient stationary state by phase-space rotation: nonmatching number modes integrate to zero in both variations and the matching mode changes only norm and phase; density extends this to every finite-H test. The states do not approach the coherent-state orbit.
+
+Here are uniform derivative estimates. The cross Wigner difference due to changing P by ε is O_n(ε) in L¹ for every H(h)≤1. In a fixed disk, the sign changes of W(Pε) from W(z^n) are confined, for all small ε, to O_n(ε)-thick neighborhoods of the finitely many simple radial Laguerre nodal circles of the latter. This follows by factoring the common Gaussian and the nonzero radial derivative on each circle. Outside a fixed disk the positive leading term dominates uniformly over small ε. Each cross Wigner is bounded uniformly in r and h by the Hilbert norms (displaced parity). Thus the dual J-derivative change is O_n(ε). The phase-density change for H is pointwise ≤2 min(1,|ε|/|z|^n); on the unit disk use |A_h|≤H(h)≤1, and outside it use the L¹ mass of A_h. This gives O_n(ε), O_n(ε log(1/ε)), and O_n(ε^(2/n)) for n=1,2, and n>2. Scalar normalizations of J,H change by O_n(ε). These bounds prove the assertion, despite a fixed top-pole mismatch. It rules out a positive norm bound from that mismatch alone, not one additionally using supercriticality.
+
+The positive finite-dimensional counterpart: for each fixed n and δ>0 the normalized polynomial sphere is compact. Every point with J/H²≥1+δ has some strict finite-polynomial ascent by the nonstationarity theorem and the direct number-state bounds. Using continuity of actual objective values at the chosen finite steps, finitely many directions/steps cover the closed supercritical set, with a positive minimum gain η(n,δ) and a finite maximum resulting degree m(n,δ). In principle this can be computed by a terminating search for a finite rational-coefficient perturbation menu and a cover of the sphere by the open conditions R(P)<1+δ or R(P+q)>R(P)+η; Gaussian tail and coefficient Lipschitz estimates allow certified integral enclosures. Neither this argument nor the transcendence certificate supplies a rate uniform as n→∞. Controlling the next root after the first two, or comparing η(n,δ) to the approximation error at a genuine infinite-degree optimizer, remains open.

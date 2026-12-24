@@ -51,7 +51,7 @@ This derives from an equal-weight pair decomposition and established two-plane i
 
 ## Evidence manifest for later artifact transfer
 
-The following checksums identify specific existing working documents and scripts. This manifest is not a substitute for their full contents. Only the integrated intermediate proof is reproduced in this initial commit. Stronger bound files await transfer and review; a missing file is not reconstructed from a summary.
+The following checksums identify specific working documents and scripts. Their full contents are now in the [research archive](archive/); the [scientific-file manifest](archive/PUBLIC_SCIENTIFIC_SHA256.csv) records all 401 published artifacts. The older intermediate analytic proof is separately reproduced for reading convenience. The archive includes exploratory and superseded notes, so read the cited review status and scope before claiming any result.
 
 | Artifact name | SHA-256 | Review status at close |
 |---|---|---|

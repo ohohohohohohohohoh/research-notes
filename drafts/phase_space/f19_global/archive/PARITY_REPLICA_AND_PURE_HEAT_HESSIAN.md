@@ -1,0 +1,25 @@
+# Parity-resolved replicas and the pure-input heat Hessian
+Local research note, 2026-12-23. No proof or counterexample to full F19 is asserted.
+
+## 1. Relative-state identity
+Use real-quadrature coordinates, W_0(r)=exp(-|r|²)/π and dμ=dr/(2π). Write u_f=|⟨f,coh(r)⟩|² (normalized f). Let ρ_m be the reduced state of m−1 relative modes after a passive orthogonal mixer takes f^⊗m to one normalized center mode and its complement. Π denotes parity of all relative modes. Put
+p_m=m∫u_f^m dμ, q_{2m}=(2m/π)∫(πW_f)^{2m}dr.
+The integrated displaced-coherent projector is identity on the center times the relative-vacuum projector, so p_m=ρ_{00}. The integrated product of 2m displaced parities is parity of the complete relative system (with center identity and the given normalization). To see the latter factor: use the mixer to turn product parity into displaced center parity at √(2m)r times undisplaced relative parity, and integrate d r; ∫D(x)ΠD(x)^* d x=π I in these coordinates. Pair the parties into two blocks of m. Reflection on the between-block difference mode acts as SWAP of the two block centers, leaving center sum invariant. Remaining factors are the relative parities Π⊗Π. For amplitude matrix B of one block in a center/relative real number basis, tracing the two-center swap gives Tr[(B Π B*)²]=Tr(ρ_m Π ρ_m Π), with harmless relative transpose. Consequently
+q_{2m}−p_m² = ||ρ_m−p_m |0⟩⟨0|||²_HS −4 ||P_even ρ_m P_odd||²_HS.
+For a parity eigenstate about a phase point, displace that point to zero. Center-relative total parity is fixed, hence ρ_m commutes with Π and q_{2m}≥p_m² for ALL integers m≥1. These integer inequalities alone do not order fractional moments.
+
+## 2. Self-Fourier density is not enough
+For identical pure inputs f, let σ be their balanced splitter's center marginal. W_σ(s)=π W_f(s/√2)^2 = p(s) (rank-one overlap after parity and reflection), and χ_σ(t)=χ_f(t/√2)^2. If f is a parity eigenstate χ_f(2r)=±πW_f(r), so F_s p=p with F_s g(k)=π^−1∫exp(−2iω(k,s))g(s)ds. In a different displacement convention take conjugates consistently. σ has only even Fock levels in this parity case.
+
+The larger cone of positive self-Fourier Wigner densities on even states does not have coherent-sharp heat gain 1. Indeed σ_e=(1−e)|0⟩⟨0|+e|2⟩⟨2| has p=e^{−|r|²}[1+e(L_2(2|r|²)−1)]/π≥0 if e≤1/2 (minimum L_2=−1). For d=1+4t write M_d=∫sqrt(exp(t∆)p)dr. The escort under sqrt of the broadened vacuum has density e^{−|r|²/(2d)}/(2πd). A diagonal |n⟩⟨n| relative to the broadened vacuum integrates under this escort to (1+2/d)^n, by Gaussian integration of the Laguerre polynomial, or its generating function. Hence [M_2²−M_1²]/(4π)=1−2e+o(e), less than 1 for all sufficiently small positive e. This is an auxiliary-state obstruction and cannot be an identical-pure-input splitter marginal for 0<e<1/2: its Wigner density is strictly positive, so the continuous input Wigner square root has constant positive sign. Hudson’s theorem forces a pure Gaussian, inconsistent with this non-Gaussian mixture.
+
+## 3. The missing identical-input correction, to full Hessian order
+Let f_e=(|0⟩+e∑h_n|n⟩)/(1+e²∑|h_n|²)^{1/2}, with finite fixed h on n≥1 and real e. Then
+M_d(f_e)^2/(4π) = d + e² ∑ |h_n|² 2 d^{1−n}[(d+1)^n+1−2^n−d^n] + o(e²), for each fixed 1≤d≤2.
+Thus the heat-gain Hessian coefficient at time 1/4 is 4[(3/2)^n+(1/2)^n−2], positive for n≥2, zero in infinitesimal-displacement n=1. No uniform high-degree conclusion follows by this directional argument.
+
+Details. First-order centered splitter terms contributed by |n,0⟩+|0,n⟩ are a_n,k=2^{1−n/2} sqrt(binomial(n,k)) at |n−k,k⟩, k even; all odd k vanish. The first-order marginal contains a_n,0 |n⟩⟨0| plus its conjugate. Its density-mode ratio to the broadened vacuum is (√2 z/d)^n/sqrt(n!), where z=r_x+i r_y, up to conjugation. The escort moment of its squared modulus is (4/d)^n. In the second-order diagonal, the vacuum has normalization change −2∑|h_n|², and the block |n−k⟩⟨n−k| carries |h_n a_n,k|². Terms from h⊗h have positive total excitation and zero angular mean when paired with vacuum; different total n are likewise orthogonal under angular integration. Expand sqrt(1+eL+e²D) and square the integrated result: the relative second coefficient is E D−E L²/4 since E L=0. Inserting the escort moments gives
+d[2^{2−n}∑_{k even} binomial(n,k)(1+2/d)^{n−k}−2−(1/2)2^{2−n}(4/d)^n],
+which is the displayed coefficient. Positive for d>1, n≥2 since (d+1)^n−d^n increases strictly in d. For genuinely finite fixed h the blurred densities are Gaussian times bounded-degree polynomials; work on |r|≤sqrt(C log(1/|e|)) where |e| times every such polynomial tends to zero, use the square-root Taylor formula there, and bound the tails by Gaussian times fixed polynomials with C chosen sufficiently large. This justifies o(e²), including d=1. The signs, normalization, and argument depend on purity/symmetrization, not self-Fourier positivity alone.
+
+Status: analytic reductions and tests. The general sharp lower heat gain for pure identical inputs, the necessity of that sufficient condition for F19, and the full F19 constant remain open here.

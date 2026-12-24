@@ -1,0 +1,15 @@
+# Explicit Wigner-negative area of high number states, without zero asymptotics
+
+Companion to the stellar-rank upper-area theorem. This is a *geometric area* calculation, not Wigner negative mass. In physical position/momentum coordinates with vacuum W=pi^-1 exp(-q^2-p^2), the nth oscillator number state has
+                 area{W_n<0} = pi n + O(n^(1/3)).
+In the corresponding Wick lab coordinate z=sqrt(2)(q+ip) its area is 2 pi n + O(n^(1/3)). Thus any universal physical area upper bound C n for finite stellar rank has C>=pi, irrespective of the large nonsharp constants in the singular-integral proof. No claim of global optimal prefactor or novelty; such Hermite asymptotics may also be obtained using classical Laguerre estimates.
+
+1. Let 0<x1<...<xn be the zeros of the standard L_n(x). The sign is that of (-1)^n L_n(x), x=2(q^2+p^2)=|z|^2. It is positive beyond xn; the last interzero gap is negative, and the signs alternate. The gaps x_(j+1)-x_j, j>=1, are nondecreasing. Indeed, u(x)=sqrt(x) exp(-x/2) L_n(x) satisfies u''+V_n(x)u=0 with V_n=(n+1/2)/x + 1/(4x^2) - 1/4 strictly decreasing on x>0. Translate a later gap back so its left endpoint matches that of the preceding gap and apply Sturm comparison. All compared intervals have strictly positive endpoints; the singular endpoint zero is not used. In particular the absolute alternating sum of the gaps BETWEEN the roots is bounded by the last gap. If A_n denotes the total length in x>=0 where the sign is negative,
+          |2A_n-xn| <= x1+(xn-x_(n-1))  (n>=2).
+The first possible segment between 0 and x1 costs at most x1. Since L_n(0)=1 and L_n'(0)=-n, sum_j 1/xj=n and hence x1<=1. Lab area=pi A_n and physical area=(pi/2) A_n.
+
+2. The two largest roots obey 4n-C n^(1/3) <= x_(n-1) < xn <= 4n, by a short Jacobi-matrix argument. The n by n real symmetric Jacobi matrix (indices j=0,...,n-1), diagonal 2j+1 and off-diagonal j+1 between j and j+1, has characteristic polynomial (-1)^n n! L_n; this follows directly from the three-term recurrence. Gershgorin gives its largest eigenvalue <=4n. For large n, take m=floor(n^(1/3)) and two disjoint blocks of m consecutive indices in {n-(2m+1),...,n-1}, with one empty index between the blocks. Their normalized first Dirichlet sine vectors have positive components, disjoint supports, and zero matrix cross term. Within each block the diagonal is >=2n-4m-1 and off-diagonals >=n-2m. For each vector, the sum of consecutive products is cos(pi/(m+1)) (unit norm; open-path adjacency eigenvector). Hence each Rayleigh quotient is at least
+ (2n-4m-1)+2(n-2m)cos(pi/(m+1)) >= 4n-8m-1-pi^2 n/(m+1)^2.
+The whole two-dimensional span obeys the same bound. Min-max bounds the second largest eigenvalue. This yields the claimed O(n^(1/3)) radial-length error, without assuming any unverified expansion for alternating Laguerre zero sums.
+
+3. In particular large number states have near-half negative-area fraction in the disk extending to the largest nodal circle. This is not a statement that each interval occupies half its radial width, nor does it say that half the Wigner mass is negative. The full F19 sharp endpoint remains separate.

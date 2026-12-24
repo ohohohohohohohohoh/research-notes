@@ -1,0 +1,15 @@
+# A verified rank-raising test: one distant stellar root buys a cubic perturbation
+
+Finite-rank optical F19 calculation, 2026-12-23. This gives a precise improvement/plateau test, not evidence for either global answer.
+
+Let f=e^qP be any nonzero finite-stellar-rank state, in laboratory Bargmann coordinates. Let s=J(f)/H(f)^2, h=H(f), σ=sign W_f, and define the linear residual ℛ(g)=Mσ(g,f)−s hℓ_f(g), as in GAUSSIAN_OPTIMIZED_FINITE_RANK_EXTRA_TWO_JETS.md. Consider the genuine rank≤rank(f)+1 states
+   f_τ(z)=f(z)(1+τz) exp(−τz+τ² z²/2),   τ complex and small.
+The added zero is −1/τ; the Gaussian factor cancels the first two powers, rather than ignoring the displacement and squeezing they would induce. If f has rank m its added root is distinct from its original zeros at all small nonzero τ. The Gaussian remains strictly normalizable for τ sufficiently small.
+
+**Rank-raising criterion.** If one of ℛ(z³ f), ℛ(z⁴ f), ℛ(z⁵ f) is nonzero, there exist states f_τ arbitrarily close to f with STRICTLY larger J/H². In particular if f is an optimizer of S_m and S_(m+1)=S_m, then all three residues vanish. Together with the two-extra-jet theorem for deg P=m, stationarity extends to e^q Poly_(≤m+5) in such a one-step plateau: e^qPoly_(≤m+2) plus z³f,z⁴f,z⁵f spans it.
+
+Proof. Let E(x)=(1+x)exp(−x+x²/2). Then E(x)=1+x³/3−x⁴/4+x⁵/5+O(x⁶). With δ=f_τ−f, the frozen-sign bound J(f+δ)≥Mσ(f+δ,f+δ) and the quadratic upper remainder for the Euclidean absolute value give
+ J(f_τ)−sH(f_τ)^2 ≥ 2 Re ℛ(δ)−O(|τ|⁶).
+For detail, Eγ |δ|²/|f| = Eγ |f| |E(τz)−1|² = O(|τ|⁶), and H(δ)=O(|τ|³), uniformly in arg τ. Holomorphic Taylor bounds with a polynomial prefactor times exp(C|τz|+C|τz|²) are integrable against the fixed strictly squeezed polynomial–Gaussian amplitude for small τ. The same bounds show the expansion of δ through order five holds with O(|τ|⁶) in H norm, in which ℛ is continuous by the cross-Wigner estimate. Thus Mσ(δ,δ) is O(|τ|⁶) in absolute value. This proof does not require squarefree roots or Wigner-nodal regularity because all variations are divisible by f and the symbol σ is frozen for the lower bound. Choose the phase of τ so that the first nonzero term among cubic, quartic and quintic has positive real part. It dominates the sixth-order remainder.
+
+An analogous k-extra-root test with E_k(x)=exp(−x) Σ_(j=0)^k x^j/j!, k≥1: its first nonzero Taylor coefficient is at degree k+1, and the coefficient at every degree j≥k+1 is (−1)^(j+k) binom(j−1,k)/j! ≠0. The same argument shows that a plateau S_(m+k)=S_m at a rank-m optimizer forces ℛ(z^j f)=0 for every k+1≤j≤2k+1, because the frozen-sign loss is O(|τ|^(2k+2)). This is a plateau statement, not an unconditional bound on successive S_m. Numerical checks should use the lowest nonzero complex residue to select the direction of the new root; a strict increase while below 1 is NOT a counterexample.

@@ -1,0 +1,21 @@
+# Square-free complexified Wigner polynomials and the definite initial heat gain
+F19 working note. Strict all-polynomial structural conclusion, not a proof of the endpoint inequality.
+
+Let F be a single-mode Bargmann polynomial of degree n≥1 and let F*(w)=overline{F(conj w)}. Aside from a Gaussian and nonzero coordinate scaling, its Wigner polynomial is the real restriction w=conj(z) of
+P(z,w)=Σ_{k=0}^n (−1)^k F^(k)(z) F*^(k)(w)/k!.
+This follows by expanding in coherent generating functions or applying exp(−∂_z∂_w) to F(z)F*(w). Positive real changes in the derivative coefficient just rescale z,w.
+
+## Square-freeness for every degree, even with multiple Bargmann roots
+Take a root b of F*, multiplicity m, F*(w)=c(w−b)^m+O((w−b)^{m+1}). As real z→+∞, z^k F^(k)(z)/F(z)→(n)_k (falling factorial). Hence locally uniformly in v,
+ z^m P(z,b+v/z)/F(z) → c Σ_{k=0}^m(−1)^k (n)_k(m)_k v^{m−k}/k! = c(−1)^m m! L_m^{(n−m)}(v).
+The terms k>m vanish in the limit. The generalized Laguerre polynomial has m distinct positive simple roots because n−m≥0 and it is orthogonal against a strictly positive weight on (0,∞). Enclose its roots in disjoint small disks. Rouché gives precisely one root per disk, counted with multiplicity, for every sufficiently large z. The clusters for distinct b are disjoint after scaling back, and sum of their sizes is n, the exact w-degree. Therefore P(z,.) has n distinct simple roots for all sufficiently large real z. No repeated factor with positive w-degree is possible. Nor is there any z-only factor, since the polynomials F*^(k)(w) have distinct degrees, and a common zero of their coefficients would force F^(n)=0 there. Thus P is square-free in C[z,w].
+The linear substitution (z,w)=(x+iy,x−iy) preserves square-freeness. A reduced complex plane affine curve has at most finitely many singular points: take a generic linear combination of its two first derivatives having no common component with the defining polynomial, then use Bézout. The positive Gaussian factor and nonsingular coordinate changes preserve regular zeros.
+
+## There is a smooth real sign-changing nodal arc
+The signed Wigner function has positive integral. Its convolution with a strictly positive Gaussian is the Husimi distribution, which vanishes at any Bargmann zero of F. Thus W takes both signs. If all real zeros were singular, there would be only finitely many; their complement in R² is path connected, contradicting sign change. Every regular real zero lies on a smooth sign-changing real analytic arc. This avoids genericity assumptions and covers all repeated-root cases.
+
+## Consequence for the true splitter heat curve
+Let v(s)=sqrt(π) W_f(s/√2), p=v², P_t=exp(t∆), M(t)=∫sqrt(P_t p)ds. The square-form density p is the actual balanced-splitter center output for identical pure f. For compact regular arcs Γ away from singularities (and a union of disjoint such arcs),
+ liminf_{t↓0} [M(t)−M(0)]/[t log(1/t)] ≥ ∫_Γ |∇v| dℓ.
+Indeed integrand D_t=sqrt(P_t v²)−P_t |v| is everywhere ≥0 by Jensen and ∫D_t=M(t)−M(0). In tubular coordinates (s,r) where r is signed normal distance, |v|=|r||∇v(s)|(1+O(|r|)), uniformly on compact subarcs. For any fixed β<1/2 with β>0, integrate over t^β≤|r|≤δ. Here P_t|v|−|P_t v|=O(exp(−c t^{2β−1})) uniformly, because v keeps one sign in a ball of radius c|r| and v is bounded. The variance P_t v²−(P_t v)²=2t|∇v|²+O(t²) uniformly. The denominator sqrt(P_t v²)+|P_t v|=2|v|(1+o(1)) since t/r²→0 uniformly; the leading variance stays nonzero near the regular arc. Hence D_t≥(1−O(δ)−o(1))t |∇v(s)|/|r|. The normal metric correction is 1+O(δ). Both sides together give 2β times the claimed coefficient. Exhaust the arc, δ↓0 then β↑1/2.
+Since at least one such arc exists, the right derivative of M, and of M², is +∞ for every nonconstant pure polynomial. In particular its sufficiently short-time heat gain strictly exceeds the coherent linear law. There is no uniform endpoint scale in this argument. The rate itself is consistent with the separate nodal heat note; the new algebraic point is automatic existence with no exception for degree n≥1. Displacement of these inputs only translates coordinates.

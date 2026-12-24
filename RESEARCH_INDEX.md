@@ -129,6 +129,6 @@ D3IL Avoiding 机器人动作片段拼接。 Pairwise seam matches can overestim
 
 ## F19: Wigner–Husimi global sharp constant, phase-space localization
 
-单模 Wigner–Husimi 全局锐界：阶段研究报告、完整中间解析界证明、方法和失败路线。 Latest internally checked upper-bound report S<1.117420; full certificate is not yet included, and S=1 remains open.
+单模 Wigner–Husimi 全局锐界：阶段研究报告、完整中间解析界证明、方法和失败路线。 Latest internally checked upper-bound report S<1.117420; full certificate and the 401-file scientific research archive are included, and S=1 remains open.
 
-[Stage report](drafts/phase_space/f19_global/README.md) · [Research process](drafts/phase_space/f19_global/RESEARCH_PROCESS.md) · [Analytic proof of intermediate bound](drafts/phase_space/f19_global/INTEGRATED_PARITY_BOUND.md)
+[Stage report](drafts/phase_space/f19_global/README.md) · [Research process](drafts/phase_space/f19_global/RESEARCH_PROCESS.md) · [Analytic proof of intermediate bound](drafts/phase_space/f19_global/INTEGRATED_PARITY_BOUND.md) · [Complete scientific archive](drafts/phase_space/f19_global/archive/)

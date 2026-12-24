@@ -1,0 +1,16 @@
+# A disconnected filled negative island rules out a finite-polynomial maximizer of the actual F19 ratio
+
+This is the J/T version of REGULAR_NODAL_QUADRATURE_CARRIER.md. Unlike the companion N/D test, no hypothesis on nodal regularity is needed.
+
+Let F be any nonconstant unsqueezed finite Bargmann polynomial. Let Omega be the bounded, semialgebraic, open set where its Wigner function W is negative, written in complex lab coordinates z=sqrt(2)(q+ip). Let K be the convex hull of 0 together with the odd-multiplicity complex roots of F; the hull of {0} alone is {0}. Let L be the planar polynomial hull of K union the closure of Omega. Equivalently fill all bounded complementary components. If L is disconnected, J/T has a strict admissible ascent direction at F.
+
+Indeed the structures here are compact semialgebraic sets, so the filled hull has finitely many compact connected components separated by a positive distance. K is connected and contained in only one of them. Any other component contains an open subset of Omega: a filled complementary component attaches to the boundary of the original set, and the original part outside K is the closure of an open negative set. Choose such a component E. The function identically one near E and zero near the other components is holomorphic on their disjoint neighborhoods. Runge approximation gives polynomials p_j converging to it with all fixed derivatives on L: first enlarge the components to small disjoint filled neighborhoods whose union has connected complement, then use uniform polynomial approximation and Cauchy's estimates. This enlargement is possible because the filled neighborhood of a full compact component decreases to the component (polynomial separation) and there are only finitely many disjoint full components.
+
+Set h_j=F p_j. For real scalar perturbations F+epsilon h_j, T'=2H Re int |F|p_j gamma, which tends to zero by the exact Bernstein jet-measure formula of the companion note, omitting its quadratic weight. M'=2 Re <F,h_j> depends on finitely many jets at 0 and tends to zero as well. Wigner zeros are Lebesgue null since its symbol is a nonzero polynomial, so ordinary differentiation in L1 gives
+
+ J'[h_j]=M'[h_j]-4 Re int_Omega W(F,h_j).
+
+The cross Wigner uses finitely many jets of p_j. Uniform convergence on compact Omega implies J' tends to -4 int_{Omega intersect E} W, strictly positive. Therefore, for some sufficiently large fixed j, J'-(J/T)T'>0. This is actual ascent, not a mere necessary inequality at an unknown constant.
+
+Consequences. If F is a square up to complex scalar, every finite-polynomial J/T local maximizer must have a **connected filled negative support containing 0**: a disjoint point does not connect bounded disjoint filled components. Multiple nested annuli are possible; no assertion that every zero or every negative component individually contains a Bargmann zero. When a separate theorem excludes all nonzero-squeezed finite-stellar states as global maximizers, the remaining finite-polynomial candidates are thus constrained without any genericity assumption. The argument is not a uniform ratio bound on states it excludes and gives no conclusion on genuinely arbitrary infinite-stellar states.
+
