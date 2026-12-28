@@ -45,3 +45,4 @@ The next decisive step would be a genuinely rank-one, phase-sensitive intermedia
 ## 28 December 2026 addendum
 
 - [Finite-Fock four-level companion](four_level_companion/): newly published restricted-family working proof and integer-only verifier for the {1,3} and {2,3} Fock blocks. Both 256-cell certificates were rerun successfully on 28 December. The parity and partial-dephasing corollaries are scoped as in the original note; this does not resolve the global sharp endpoint.
+- [Quantitative coherent-stability candidate (28 December 2026)](CONJECTURE_QUANTITATIVE_COHERENT_STABILITY_20261228.md): open, unproved stronger statement for pure states, with elementary necessary checks and explicit relationship to prior literature.
