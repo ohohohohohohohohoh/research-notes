@@ -41,3 +41,7 @@ Integration of the nonnegative integrands yields T(ρ)≥∑p_j T(ψ_j). Consequ
 The next decisive step would be a genuinely rank-one, phase-sensitive intermediate-scale inequality for the actual signed Wigner geometry, or a rigorously verified state with J>T. Numerically small improvements to a non-sharp constant do not establish S=1. In particular an auxiliary-generator failure or a relaxed two-mode vector outside the physical equal-copy constraint is not an F19 counterexample.
 
 **Archive status:** the [research archive](archive/) contains 401 original mathematical notes, working drafts, audit receipts, reproducibility scripts and data files, including the latest global proof, exact verifier, and unsuccessful routes. [SHA-256 manifest](archive/PUBLIC_SCIENTIFIC_SHA256.csv). Private author verification materials, original full manifests with excluded-file references, duplicate renderings and redundant packages are kept separately. Historical draft labels and superseded estimates are preserved as research provenance, not asserted as current results. No claim of novelty or priority beyond the cited literature is made before review.
+
+## 28 December 2026 addendum
+
+- [Finite-Fock four-level companion](four_level_companion/): newly published restricted-family working proof and integer-only verifier for the {1,3} and {2,3} Fock blocks. Both 256-cell certificates were rerun successfully on 28 December. The parity and partial-dephasing corollaries are scoped as in the original note; this does not resolve the global sharp endpoint.
